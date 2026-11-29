@@ -86,7 +86,8 @@ Estimated dates are the sponsors' registry estimates; results usually post month
 | When | Event | What we do |
 |---|---|---|
 | Weekly | Forecast check and evidence watch ([workflow](../.github/workflows/forecast-check.yml)) | Triage leads ([`watch-triage.md`](../forecasts/watch-triage.md)); seal before results appear |
-| H1 2027 | Incyte plans to file povorcitinib | Score the sealed STOP-V T-VASI50 forecasts when numbers are public |
+| Now (completed 2026-02-05) | Tranquillo (NCT05583526) has not posted results on ClinicalTrials.gov | The weekly check scores two of the seven [scoreboard](../forecasts/README.md#scoreboard) targets, F-VASI75 and T-VASI50 at week 24 (v0.4 against v0.5), once they post |
+| H1 2027 | Incyte plans to file povorcitinib | ~~Score the sealed STOP-V T-VASI50 forecasts when numbers are public~~ (Done: scored against the trial report published 2 November 2026; see the [check](../forecasts/povorcitinib-phase3/README.md#resolved-t-vasi50-at-week-52-2026-11-02)) |
 | 2027-03 (primary completion) | Tranquillo LTE: stopping ritlecitinib | Score the [sealed durability forecast](durability-forecast-preregistration.md) |
 | 2027-07 (primary completion) | Tranquillo 2 Part Ia: 50 vs 100 mg | Seal the tapering forecast for Part Ib before its results |
 | 2027-12 (primary completion) | IBI3013 (anti-IL-15) phase 1, includes active vitiligo | Read the first data on targeting resident memory since AMG 714 |
@@ -138,7 +139,7 @@ All are small; use them to generate hypotheses, never as evidence that a treatme
 
 | Series | What it holds | Samples | Use here |
 |---|---|---|---|
-| GSE203262 | Single-cell RNA sequencing, matched lesional and non-lesional skin, stable disease | 12 | 3.6: derive the memory score — **labels unresolved**, see above |
+| GSE203262 | Single-cell RNA sequencing, matched lesional and non-lesional skin, stable disease | 12 | 3.6: the memory score is derived from it and sealed (labels resolved, see above) |
 | GSE169238 | Mouse melanoma-associated vitiligo: single-cell and TCR sequencing of CD8 T cells from draining lymph node and affected skin | 16 | 3.6: resident-memory reference |
 | GSE311770 | Bulk RNA sequencing of 1 mm biopsies: lesional, perilesional, non-lesional, control (2026; PMID 42220516) | 105 | 3.5: shows 1 mm biopsies work; regional signatures |
 | GSE150954 | Hair-follicle melanocyte precursors from untreated and NB-UVB-treated vitiligo skin | 24 | 2.1: what drives regrowth |
