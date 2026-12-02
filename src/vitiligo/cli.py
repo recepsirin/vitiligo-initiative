@@ -146,6 +146,11 @@ gnn_app = typer.Typer(
     no_args_is_help=True,
 )
 app.add_typer(gnn_app, name="gnn")
+cellgemma_app = typer.Typer(
+    help="In-silico cellular perturbation benchmark and triage using google/cellgemma-e4b (needs: [train]).",
+    no_args_is_help=True,
+)
+app.add_typer(cellgemma_app, name="cellgemma")
 MODEL_HELP = (
     "A model saved by `vitiligo relations train`: its directory, or its Hugging Face id"
     " (id@revision pins one version)."
@@ -1007,6 +1012,131 @@ def gnn_reverse_screen(
         console.print()
 
     console.print(f"Detailed discovery report written to [cyan]{out_md}[/cyan]")
+
+
+@cellgemma_app.command("baselines")
+def cellgemma_baselines(
+    force_rebuild: bool = typer.Option(
+        False, "--force", help="Rebuild vitiligo GEO pseudobulk baselines from raw archives."
+    ),
+) -> None:
+    """Build or inspect vitiligo GEO baseline profiles for CellGemma."""
+    from vitiligo.cellgemma.baselines import load_all_vitiligo_baselines
+
+    profiles = load_all_vitiligo_baselines(force_rebuild=force_rebuild)
+    table = Table(title="Vitiligo Baseline Transcriptomic States for CellGemma")
+    table.add_column("Baseline ID", style="cyan")
+    table.add_column("Source", style="bold")
+    table.add_column("Cells / Samples", justify="right")
+    table.add_column("Donors", justify="right")
+    table.add_column("Expressed Genes", justify="right")
+    for p in profiles.values():
+        table.add_row(
+            p.baseline_id,
+            p.source_gse,
+            f"{p.n_cells_or_samples:,}",
+            str(p.n_donors),
+            f"{len(p.raw_counts):,}",
+        )
+    console.print(table)
+
+
+@cellgemma_app.command("sanity")
+def cellgemma_sanity(
+    max_new_tokens: int = typer.Option(1024, "--max-new-tokens", help="Stage-1 token cap."),
+    seed: int = typer.Option(42, "--seed", help="Deterministic PRNG seed."),
+    force: bool = typer.Option(False, "--force", help="Bypass prediction cache."),
+) -> None:
+    """Run the official Tahoe Panobinostat (0.5 uM) sanity check on google/cellgemma-e4b."""
+    from vitiligo.cellgemma.engine import CellGemmaRunner
+
+    runner = CellGemmaRunner()
+    res = runner.predict_official_control(
+        max_new_tokens=max_new_tokens,
+        seed=seed,
+        force_rerun=force,
+    )
+    console.print(
+        f"[bold green]Panobinostat (tahoe cell 0)[/bold green] on [cyan]{res.device} ({res.dtype})[/cyan]: "
+        f"{len(res.up_genes)} up, {len(res.down_genes)} down, {res.output_tokens} tok in {res.elapsed_s:.1f}s "
+        f"(truncated={res.is_truncated})"
+    )
+    console.print(f"Top up:   {', '.join(res.up_genes[:12])}")
+    console.print(f"Top down: {', '.join(res.down_genes[:12])}")
+
+
+@cellgemma_app.command("gate1")
+def cellgemma_gate1(
+    max_new_tokens: int = typer.Option(512, "--max-new-tokens", help="Stage-1 token cap."),
+    batch_size: int = typer.Option(4, "--batch-size", help="Batched prompts per forward pass."),
+    seed: int = typer.Option(42, "--seed", help="Deterministic PRNG seed."),
+    temperature: float = typer.Option(0.7, "--temperature", help="Sampling temperature."),
+    out_json: str = typer.Option(
+        "exports/cellgemma_gate1_benchmark.json", "--out-json", help="JSON benchmark output."
+    ),
+    out_md: str = typer.Option(
+        "exports/cellgemma-gate1-report.md", "--out-md", help="Markdown benchmark report."
+    ),
+    force: bool = typer.Option(False, "--force", help="Bypass cached CellGemma predictions."),
+) -> None:
+    """Run the pre-registered Gate 1 CellGemma benchmark (PREREG-CELLGEMMA-GATE1-2026-V1)."""
+    from vitiligo.cellgemma.benchmark import run_gate1_benchmark
+
+    console.rule("[bold]CellGemma Gate 1 Benchmark (PREREG-CELLGEMMA-GATE1-2026-V1)[/bold]")
+    payload = run_gate1_benchmark(
+        max_new_tokens=max_new_tokens,
+        batch_size=batch_size,
+        seed=seed,
+        temperature=temperature,
+        out_json=Path(out_json),
+        out_md=Path(out_md),
+        force_rerun=force,
+    )
+    dec = payload["decision"]
+    console.print(f"\n[bold]Gate 1 Verdict:[/bold] [cyan]{dec['verdict']}[/cyan]")
+    console.print(dec["recommendation"])
+    console.print(f"Report written to [cyan]{out_md}[/cyan] and [cyan]{out_json}[/cyan]")
+
+
+@cellgemma_app.command("screen")
+def cellgemma_screen(
+    concentration_um: float = typer.Option(
+        1.0, "--conc", help="Small-molecule concentration (uM)."
+    ),
+    max_new_tokens: int = typer.Option(512, "--max-new-tokens", help="Stage-1 token cap."),
+    batch_size: int = typer.Option(4, "--batch-size", help="Batched prompts per forward pass."),
+    seed: int = typer.Option(42, "--seed", help="Deterministic PRNG seed."),
+    out_json: str = typer.Option(
+        "exports/cellgemma_perturbation_screen.json", "--out-json", help="JSON screen output."
+    ),
+    out_md: str = typer.Option(
+        "exports/cellgemma-screen-report.md", "--out-md", help="Markdown screen report."
+    ),
+    force: bool = typer.Option(False, "--force", help="Bypass cached CellGemma predictions."),
+    allow_failed_gate1: bool = typer.Option(
+        False,
+        "--allow-failed-gate1",
+        help="Override pre-registered Gate 1 stop rule for exploratory diagnostics only.",
+    ),
+) -> None:
+    """Run offline CellGemma perturbation triage across Stage-2 reranked candidates."""
+    from vitiligo.cellgemma.benchmark import run_candidate_screen
+
+    console.rule("[bold]CellGemma In-Silico Perturbation Triage Screen[/bold]")
+    payload = run_candidate_screen(
+        concentration_um=concentration_um,
+        max_new_tokens=max_new_tokens,
+        batch_size=batch_size,
+        seed=seed,
+        out_json=Path(out_json),
+        out_md=Path(out_md),
+        force_rerun=force,
+        allow_failed_gate1=allow_failed_gate1,
+    )
+    console.print(
+        f"Screened [bold green]{payload['n_screened']}[/bold green] candidates -> "
+        f"[cyan]{out_json}[/cyan] & [cyan]{out_md}[/cyan]"
+    )
 
 
 @ingest_app.command("vitiligo-as-outcome")

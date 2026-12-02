@@ -1,0 +1,277 @@
+"""Unit tests for CellGemma prompt formatting, residual parsing, Stage-2 decoder, and Gate 1 metrics."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from vitiligo.cellgemma.baselines import GroundTruthDEG
+from vitiligo.cellgemma.benchmark import (
+    IFN_JAK_MODULE,
+    GroupSeparationMetrics,
+    GSE272551Eval,
+    compute_predicted_trm_delta,
+    decide_gate1_verdict,
+    evaluate_group_separation,
+    evaluate_gse272551_prediction,
+    score_module,
+)
+from vitiligo.cellgemma.decoder import (
+    PREAMBLE,
+    build_decoder_features,
+    build_prompt,
+    canonicalize_smiles,
+    compute_mean_baseline,
+    create_expression_decoder,
+    format_crispr_perturbation,
+    format_cytokine_perturbation,
+    format_drug_perturbation,
+    normalize_to_log1p,
+    parse_residual_tokens,
+    reconstruct_expression,
+    wrap_gemma4_turn,
+)
+
+
+def test_prompt_matches_official_cellgemma_template() -> None:
+    genes = ["CXCL10", "STAT1", "MITF", "GAPDH"]
+    ctrl = np.array([1.2, 2.5, 0.0, 4.1], dtype=np.float32)
+    base = np.array([1.1, 2.6, 0.2, 4.0], dtype=np.float32)
+    pert = format_drug_perturbation(
+        "Ruxolitinib",
+        "C1CCC(C1)C(CC#N)N2C=C(C=N2)C3=C4C=CNC4=NC=N3",
+        concentration_um=1.0,
+    )
+    prompt = build_prompt(pert, genes, ctrl, base, top_k=1000)
+
+    assert prompt.startswith(PREAMBLE)
+    assert "Drug name: Ruxolitinib\n" in prompt
+    assert "Concentration: 1 uM\n" in prompt
+    assert "Source: GAPDH STAT1 CXCL10\n" in prompt  # MITF == 0 excluded
+    assert "Mean Global prediction: GAPDH STAT1 CXCL10 MITF\nTarget: " in prompt
+
+    wrapped = wrap_gemma4_turn(prompt)
+    assert wrapped.startswith("<bos><|turn>user\n")
+    assert wrapped.endswith("<turn|>\n<|turn>model\n")
+
+
+def test_smiles_salt_stripping_and_validation() -> None:
+    stripped = canonicalize_smiles("CN1CCNCC1.OS(=O)(=O)O", strip_salts=True)
+    assert "." not in stripped
+    assert "N" in stripped
+
+    with pytest.raises(ValueError):
+        canonicalize_smiles("")
+
+
+def test_crispr_and_cytokine_formatters() -> None:
+    assert (
+        format_crispr_perturbation("JAK1", "JAK1 functional STAT1")
+        == "Gene knockdown: JAK1 functional STAT1"
+    )
+    assert (
+        format_cytokine_perturbation("IFNG", "IFNG signals via IFNGR1") == "IFNG signals via IFNGR1"
+    )
+    assert format_cytokine_perturbation("IFNG", "signals via IFNGR1") == "IFNG signals via IFNGR1"
+
+
+def test_normalize_to_log1p_exact_target_sum() -> None:
+    genes = ["A", "B", "C"]
+    vec = normalize_to_log1p({"a": 100.0, "b": 300.0, "ignored": 999.0}, genes, target_sum=1543.0)
+    assert vec.shape == (3,)
+    assert vec[2] == pytest.approx(0.0)
+    assert float(np.expm1(vec).sum()) == pytest.approx(1543.0, rel=1e-4)
+
+    baseline = compute_mean_baseline(vec, genes, {"A": -100.0, "B": 0.25})
+    assert baseline[0] == pytest.approx(0.0)  # clamped non-negative
+    assert baseline[1] == pytest.approx(vec[1] + 0.25, rel=1e-5)
+
+
+def test_parse_residual_tokens_deduplicates_and_preserves_order() -> None:
+    g2i = {"CXCL10": 0, "STAT1": 1, "MITF": 2, "TYR": 3}
+    raw = "+MITF -CXCL10 +MITF -UNKNOWN +TYR -STAT1 badtoken +"
+    up, down = parse_residual_tokens(raw, g2i)
+    assert up == ["MITF", "TYR"]
+    assert down == ["CXCL10", "STAT1"]
+
+    feats, ctrl_vals, idxs = build_decoder_features(
+        up, down, g2i, np.array([1.0, 2.0, 0.5, 0.8], dtype=np.float32), is_truncated=False
+    )
+    assert feats.shape == (4, 12)
+    assert idxs == [2, 3, 0, 1]
+    assert ctrl_vals.tolist() == pytest.approx([0.5, 0.8, 1.0, 2.0])
+    # First entry: is_up=1, rank=0, n_up=2, n_dn=2, task_oh=[0..0, 1]
+    assert feats[0, :4].tolist() == pytest.approx([1.0, 0.0, 2.0, 2.0])
+    assert feats[0, 4:].tolist() == pytest.approx([0, 0, 0, 0, 0, 0, 0, 1])
+
+
+def test_expression_decoder_keeps_predictions_non_negative() -> None:
+    torch = pytest.importorskip("torch")
+    decoder = create_expression_decoder(12, [32, 32, 32]).eval()
+    genes = ["CXCL10", "STAT1", "MITF", "TYR"]
+    ctrl = np.array([1.5, 2.0, 0.3, 0.1], dtype=np.float32)
+    base = np.array([1.4, 2.1, 0.3, 0.1], dtype=np.float32)
+    up, down, res_vec, pred_expr, pred_lfc = reconstruct_expression(
+        raw_text="+MITF +TYR -CXCL10 -STAT1",
+        genes=genes,
+        ctrl_expr=ctrl,
+        baseline=base,
+        decoder=decoder,
+        is_truncated=False,
+    )
+    assert up == ["MITF", "TYR"]
+    assert down == ["CXCL10", "STAT1"]
+    assert pred_expr.shape == (4,)
+    assert np.all(pred_expr >= 0.0)
+    assert pred_lfc == pytest.approx(pred_expr - ctrl, rel=1e-5)
+    assert res_vec.shape == (4,)
+    _ = torch
+
+
+def test_module_scoring_and_trm_delta() -> None:
+    genes = [
+        *IFN_JAK_MODULE,
+        "CD8A",
+        "CD8B",
+        "ITGAE",
+        "CD69",
+        "CXCR6",
+        "IL2RB",
+        "IL15RA",
+        "GZMB",
+        "PRF1",
+        "CCR7",
+        "SELL",
+        "S1PR1",
+        "ACTB",
+        "GAPDH",
+        "RPLP0",
+    ]
+    ctrl = np.full(len(genes), 1.5, dtype=np.float32)
+    pred = ctrl.copy()
+    # Suppress CXCL9, CXCL10, STAT1, CD69, ITGAE
+    for g in ("CXCL9", "CXCL10", "STAT1", "CD69", "ITGAE"):
+        pred[genes.index(g)] = 0.2
+    lfc = pred - ctrl
+
+    mod = score_module(
+        genes=genes,
+        predicted_lfc=lfc,
+        residual_vec=lfc,
+        up_genes=[],
+        down_genes=["CXCL10", "CXCL9", "STAT1"],
+        module_genes=IFN_JAK_MODULE,
+    )
+    assert mod.mean_lfc < 0.0
+    assert mod.n_down_hits == 3
+    assert mod.rank_score < 0.0
+
+    trm = compute_predicted_trm_delta(genes=genes, ctrl_expr=ctrl, predicted_expr=pred)
+    assert trm["delta_trm_score"] < 0.0
+
+
+def test_gse272551_eval_and_group_separation() -> None:
+    genes = ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10"]
+    gt = {
+        g: GroundTruthDEG(gene=g, log2fc=val, padj=0.01, pvalue=0.001, base_mean=100.0)
+        for g, val in zip(
+            genes, [2.0, 1.5, 1.2, 0.9, 0.5, -0.6, -1.0, -1.3, -1.7, -2.2], strict=True
+        )
+    }
+    pred_lfc = np.array([1.8, 1.4, 1.0, 0.7, 0.4, -0.5, -0.9, -1.2, -1.6, -2.0], dtype=np.float32)
+    mean_lfc = np.zeros(10, dtype=np.float32)
+    ev = evaluate_gse272551_prediction(
+        drug_name="crisaborole",
+        ground_truth_arm="crisaborole",
+        concentration_um=5.0,
+        genes=genes,
+        predicted_lfc=pred_lfc,
+        mean_shift_lfc=mean_lfc,
+        up_genes=["G1", "G2", "G3", "G4", "G5"],
+        down_genes=["G10", "G9", "G8", "G7", "G6"],
+        ground_truth=gt,
+    )
+    assert ev.pearson_cellgemma > 0.95
+    assert ev.residual_sign_accuracy == 1.0
+    assert ev.beats_mean_shift is True
+
+    sep = evaluate_group_separation(
+        metric_name="test",
+        pos_scores=[-0.4, -0.35, -0.3, -0.25, -0.2, -0.15],
+        neg_scores=[0.05, 0.1, 0.2, 0.3],
+        lower_is_better=True,
+    )
+    assert sep.auroc == 1.0
+    assert sep.mannwhitney_p < 0.01
+
+
+def test_gate1_decision_logic_cases() -> None:
+    good_1a = GSE272551Eval(
+        drug_name="crisaborole",
+        ground_truth_arm="crisaborole",
+        concentration_um=5.0,
+        n_overlap_degs=200,
+        pearson_cellgemma=0.35,
+        pearson_pvalue=0.001,
+        pearson_mean_shift=0.05,
+        spearman_cellgemma=0.3,
+        n_residual_overlap=40,
+        n_residual_concordant=28,
+        residual_sign_accuracy=0.70,
+        residual_sign_pvalue=0.01,
+        beats_mean_shift=True,
+    )
+    bad_1a = GSE272551Eval(
+        drug_name="crisaborole",
+        ground_truth_arm="crisaborole",
+        concentration_um=5.0,
+        n_overlap_degs=200,
+        pearson_cellgemma=0.02,
+        pearson_pvalue=0.8,
+        pearson_mean_shift=0.05,
+        spearman_cellgemma=0.01,
+        n_residual_overlap=10,
+        n_residual_concordant=5,
+        residual_sign_accuracy=0.50,
+        residual_sign_pvalue=1.0,
+        beats_mean_shift=False,
+    )
+    good_1b = {"pbmc": GroupSeparationMetrics("pbmc", 6, 4, -0.15, 0.02, 0.88, 21.0, 0.019, True)}
+    bad_1b = {"pbmc": GroupSeparationMetrics("pbmc", 6, 4, 0.01, 0.02, 0.50, 12.0, 0.5, True)}
+
+    assert (
+        decide_gate1_verdict(
+            sanity_passed=True, track1a_evals=[good_1a], track1b_separations=good_1b
+        )["verdict"]
+        == "PASS"
+    )
+    assert (
+        decide_gate1_verdict(
+            sanity_passed=True, track1a_evals=[bad_1a], track1b_separations=good_1b
+        )["verdict"]
+        == "PARTIAL_PASS"
+    )
+    assert (
+        decide_gate1_verdict(
+            sanity_passed=True, track1a_evals=[bad_1a], track1b_separations=bad_1b
+        )["verdict"]
+        == "FAIL"
+    )
+    assert (
+        decide_gate1_verdict(
+            sanity_passed=False, track1a_evals=[good_1a], track1b_separations=good_1b
+        )["verdict"]
+        == "INFRASTRUCTURE_ERROR"
+    )
+
+
+def test_screen_enforces_gate1_stop_rule(tmp_path: object) -> None:
+    import json
+    from pathlib import Path
+
+    from vitiligo.cellgemma.benchmark import run_candidate_screen
+
+    g1_path = Path(str(tmp_path)) / "gate1.json"
+    g1_path.write_text(json.dumps({"decision": {"verdict": "FAIL"}}), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="stop rule"):
+        run_candidate_screen(gate1_json=g1_path, allow_failed_gate1=False)

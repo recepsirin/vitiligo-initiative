@@ -19,7 +19,7 @@ The order of work from October 2026 to mid-2027, and the gates after. [`success.
 
 A generic plan for AI in vitiligo starts by building an evidence base, a knowledge graph and predictive models. Those exist: the [engine](engine.md), the [JAK atlas and scenario model](findings.md), the [sealed forecasts](../forecasts/README.md) and the [discovery loop](discovery-loop-plan.md). Two lessons from building them shape what comes next:
 
-- **Bigger models must earn their place.** The mechanistic simulator beat the scenario model on its search data, then failed its locked exam ([`lab/simulator/`](../lab/simulator/README.md)). A model must beat the simpler one on data it has not seen before we use it.
+- **Bigger models must earn their place.** The mechanistic simulator beat the scenario model on its search data, then failed its locked exam ([`lab/simulator/`](../lab/simulator/README.md)). Likewise, Google DeepMind's `google/cellgemma-e4b` passed its official in-distribution Panobinostat check but failed its pre-registered Gate 1 vitiligo benchmark across `GSE272551`, `GSE231794` and `GSE203262` (AUROC `0.35–0.56`; [`docs/cellgemma-gate1-result.md`](cellgemma-gate1-result.md)), so it is excluded from drug rankings. A model must beat the simpler one on data it has not seen before we use it.
 - **Re-analysing public data is not a finding.** Under [`success.md`](success.md), a result counts only once a prediction is sealed and then tested on data that did not exist at sealing. For omics, the rule is: derive a signature from data already deposited, seal it, and test it on series deposited later.
 
 ## Checks on what exists
