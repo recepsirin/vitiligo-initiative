@@ -36,7 +36,7 @@ vitiligo_run report candidates \
   --markdown "$OUT/candidate-report-v1.md"
 cp src/vitiligo/reports/candidate-intents.json "$OUT/"
 
-vitiligo_info "Copy briefs and dossiers"
+vitiligo_info "Copy briefs, dossiers, and CellGemma perturbation audits"
 cp docs/scientific-brief.md docs/eval-queries.json "$OUT/"
 if [[ -d exports/hf_space/dossiers ]]; then
   mkdir -p "$OUT/dossiers"
@@ -45,6 +45,30 @@ elif [[ -d docs/validation-proposals ]]; then
   mkdir -p "$OUT/validation-proposals"
   cp docs/validation-proposals/*.md "$OUT/validation-proposals/"
 fi
+
+mkdir -p "$OUT/cellgemma"
+for f in \
+  docs/vitiligo-cure-pathway-synthesis.md \
+  docs/cellgemma-gate1-preregistration.md \
+  docs/cellgemma-gate1-result.md \
+  docs/cellgemma-immune-preregistration.md \
+  docs/cellgemma-immune-result.md \
+  docs/cellgemma-cure-screen-preregistration.md \
+  docs/cellgemma-robustness-preregistration.md \
+  docs/cellgemma-robustness-result.md \
+  exports/cellgemma-gate1-report.md \
+  exports/cellgemma-immune-report.md \
+  exports/cellgemma-cure-pathway-report.md \
+  exports/cellgemma-robustness-report.md; do
+  [[ -f "$f" ]] && cp "$f" "$OUT/cellgemma/"
+done
+
+vitiligo_info "Mechanistic hypothesis verification"
+{
+  vitiligo_run mechanism verify
+  echo ""
+  vitiligo_run mechanism list
+} >"$OUT/mechanisms-verified.txt" 2>&1 || true
 
 vitiligo_info "JAK evidence: atlas, arm table, model, forecasts, curated results"
 mkdir -p "$OUT/jak"
@@ -72,7 +96,9 @@ Contents:
   candidate-report-v1.md    — evidence-scored therapeutic candidate rankings
   candidate-report.json     — machine-readable candidate report
   candidate-intents.json    — research intents used for per-intent rankings
-  dossiers/                 — translational dossiers (cascade, formulation, protocol bridges)
+  dossiers/                 — translational dossiers (cascade, formulation, protocol bridges, cytokine rescue)
+  cellgemma/                — pre-registered CellGemma benchmarks (Gate 1, Gate 2, Screen V3, V4 robustness) & curative synthesis
+  mechanisms-verified.txt   — automated causal-ladder verification of all curated mechanistic hypotheses
   jak/docs/findings.md      — START HERE for the JAK work: what we found, what we need checked
   jak/jak-atlas.*           — every registered JAK-inhibitor vitiligo trial, with posted results
   jak/jak-arms.*            — harmonized arm x endpoint x week table (+ curated paper rows)

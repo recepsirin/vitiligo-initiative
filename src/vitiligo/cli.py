@@ -1209,6 +1209,54 @@ def cellgemma_cure_screen(
     console.print(f"Report written to [cyan]{out_md}[/cyan] and [cyan]{out_json}[/cyan]")
 
 
+@cellgemma_app.command("robustness-screen")
+def cellgemma_robustness_screen(
+    seeds: str = typer.Option(
+        "42,101,202,303,404",
+        "--seeds",
+        help="Comma-separated PRNG seeds for independent Monte Carlo draws.",
+    ),
+    max_new_tokens: int = typer.Option(512, "--max-new-tokens", help="Stage-1 token cap."),
+    batch_size: int = typer.Option(2, "--batch-size", help="Batched prompts per forward pass."),
+    temperature: float = typer.Option(0.7, "--temperature", help="Sampling temperature."),
+    out_json: str = typer.Option(
+        "exports/cellgemma_robustness_validation.json", "--out-json", help="JSON output."
+    ),
+    out_md: str = typer.Option(
+        "exports/cellgemma-robustness-report.md", "--out-md", help="Markdown report."
+    ),
+    force: bool = typer.Option(False, "--force", help="Bypass cached CellGemma predictions."),
+) -> None:
+    """Run PREREG-CELLGEMMA-ROBUSTNESS-2026-V4 multi-seed robustness, triple-storm & synergy audit."""
+    from vitiligo.cellgemma.robustness import run_robustness_validation
+
+    seed_tuple = tuple(int(s.strip()) for s in seeds.split(",") if s.strip())
+    console.rule("[bold]CellGemma Multi-Seed Robustness & Triple-Storm Validation (V4)[/bold]")
+    payload = run_robustness_validation(
+        seeds=seed_tuple,
+        max_new_tokens=max_new_tokens,
+        batch_size=batch_size,
+        temperature=temperature,
+        out_json=Path(out_json),
+        out_md=Path(out_md),
+        force_rerun=force,
+    )
+    hyp = payload["hypotheses"]
+    h1 = hyp["h1_single_rescuer_replication"]
+    console.print(
+        f"H1 IL1RN: [bold]{h1['IFNG+IL15+IL1RN']['verdict']}[/bold] "
+        f"(p={h1['IFNG+IL15+IL1RN']['welch_p_ifn']:.4g}) | "
+        f"IL22: [bold]{h1['IFNG+IL15+IL22']['verdict']}[/bold] | "
+        f"IL4: [bold]{h1['IFNG+IL15+IL4']['verdict']}[/bold]"
+    )
+    console.print(
+        f"H2 Triple-Storm Rescue: [bold]{hyp['h2_triple_storm_il1b_rescue']['verdict']}[/bold] | "
+        f"H3 Dual Synergy: [bold]{hyp['h3_dual_rescue_synergy']['verdict']}[/bold] | "
+        f"H4 Specificity: [bold]{hyp['h4_specificity_control']['verdict']}[/bold]"
+    )
+    console.print(f"Report written to [cyan]{out_md}[/cyan] and [cyan]{out_json}[/cyan]")
+
+
 @ingest_app.command("vitiligo-as-outcome")
 def ingest_vitiligo_as_outcome() -> None:
     """Hold the cancer immunotherapy trials in which vitiligo appeared.

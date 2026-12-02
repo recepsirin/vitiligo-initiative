@@ -248,6 +248,192 @@
    "uncertainty": "GSE256271 has a small sample size (8 paired biopsies); whether PDE4B is universally upregulated across all refractory anatomical sites (especially acral glabrous skin vs trunk) remains to be confirmed across larger cohorts.",
    "last_reviewed": "2026-11-10",
    "note": "Curative Triad Pillar 3 mechanism. Directly addresses Outcome 2 of docs/success.md and links to docs/repigmentation/README.md."
+  },
+  {
+   "id": "nlrp1-il1b-trm-amplification",
+   "title": "Cutaneous inflammasome IL-1beta amplifies the IFN-gamma/IL-15 loop and directly damages melanocytes in progressing lesions",
+   "status": "draft",
+   "outcome": 3,
+   "biological_state": "In progressing and perilesional vitiligo skin, Langerhans cells and oxidatively stressed keratinocytes activate inflammasomes (NLRP1/NLRP3) and elevate IL-1beta alongside IL1R1/IL1RAP receptor signaling and CD8+ TRM IFN-gamma/IL-15 inflammation.",
+   "mechanistic_claim": "Cutaneous IL-1beta acts as a parallel innate amplifier of the IFN-gamma/IL-15 autoimmune loop and directly impairs melanocyte survival and melanogenesis; neutralizing IL-1R1 signaling (via IL-1RA / anakinra) or inflammasome IL-1beta release on top of JAK/TYK2 inhibition reduces inflammatory relapse pressure beyond single-axis kinase blockade.",
+   "intervention": "Add IL-1R1 receptor antagonism (anakinra / recombinant IL-1RN) or NLRP1/NLRP3 inflammasome inhibition to JAK/TYK2 blockade during active-lesion induction or post-response consolidation.",
+   "experimental_outcome": "In ex-vivo human vitiligo skin explants or PBMC+keratinocyte co-cultures stimulated with IFN-gamma, IL-15, and IL-1beta, adding IL-1RN reduces CXCL9/CXCL10/CXCL11/IDO1 and sealed S_TRM expression and protects melanocyte viability compared with JAK/IL-15 modulation alone.",
+   "clinical_outcome": "Higher active-lesion stabilization rates and lower 52-week relapse rate after stepping down or stopping induction therapy.",
+   "context": {
+    "subtype": "non-segmental",
+    "tissue": "active perilesional and lesional vitiligo skin",
+    "cell_type": "epidermal Langerhans cells, stressed keratinocytes, melanocytes, and CD8+ resident memory T cells",
+    "disease_stage": "active progressing disease and post-induction consolidation"
+   },
+   "upstream": [
+    "Oxidative and sterile epidermal stress activating NLRP1/NLRP3 inflammasomes",
+    "Langerhans cell and keratinocyte cleavage and release of bioactive IL-1beta",
+    "IL1R1/IL1RAP signaling on cutaneous immune cells and melanocytes"
+   ],
+   "downstream": [
+    "Amplification of the IFN-gamma/STAT1/CXCL9-10-11 chemokine cascade",
+    "Direct melanocyte apoptosis and impaired melanosome translocation",
+    "Sustained innate-adaptive feedback loop promoting lesion spread and relapse"
+   ],
+   "evidence": [
+    {
+     "ref": "pubmed:24734946",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "In lesional and perilesional skin biopsies of 14 NSV patients, NLRP1 (p = 0.009) and IL-1beta (p = 0.04) immunostaining in perilesional margins was significantly associated with progressive disease and outperformed simple lymphocytic infiltrate detection."
+    },
+    {
+     "ref": "pubmed:32754591",
+     "stance": "supports",
+     "causal_level": "perturbation_in_vitro",
+     "shows": "In human keratinocytes and melanocytes under oxidative stress, keratinocyte-derived IL-1beta directly increased melanocyte apoptosis and impaired melanogenesis and melanosome translocation; inhibiting NLRP3-mediated IL-1beta release with tranilast rescued melanocyte survival and reduced IL-6, IL-8, TNF-alpha, and IL-18."
+    },
+    {
+     "ref": "pubmed:28082234",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "Across 42 active NSV, 30 stable NSV, and 30 control subjects, serum and epidermal IL-1beta and receptor mRNA were significantly elevated specifically in active progressing disease alongside suppressed MITF."
+    },
+    {
+     "ref": "geo:GSE298871",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "Single-cell RNA sequencing of human vitiligo skin identifies 35.1x enrichment of IL1B in epidermal Langerhans cells alongside IL15 and CXCL9/CXCL10 dysregulation."
+    },
+    {
+     "ref": "geo:GSE311770",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "Bulk RNA sequencing of 105 1 mm vitiligo biopsies shows coordinate lesional upregulation of the IL-1 receptor axis and endogenous antagonist: IL1RN (+0.48 log2FC), IL1R1 (+0.38 log2FC), and IL1RAP (+0.31 log2FC), while bulk IL1B is diluted (-0.41 log2FC) because its expression is localized to rare epidermal Langerhans/cDC1 cells (35.1x enriched in GSE298871)."
+    },
+    {
+     "ref": "gwas:GCST004785",
+     "stance": "supports",
+     "causal_level": "human_genetics",
+     "shows": "European vitiligo GWAS identifies IL1RAPL1 (rs73456411, p = 7e-10, OR = 1.77) among genome-wide significant vitiligo susceptibility loci, implicating IL-1 receptor family signaling in inherited risk."
+    },
+    {
+     "ref": "pubmed:29152150",
+     "stance": "bounds",
+     "causal_level": "human_genetics",
+     "shows": "A meta-analysis of 19 case-control studies evaluating candidate NLRP1 polymorphisms (rs12150220, rs2670660, rs6502867) found no statistically significant main effect in vitiligo cases vs controls across most genetic models (p > 0.05), bounding the contribution of common NLRP1 variants alone."
+    }
+   ],
+   "competing": [
+    {
+     "explanation": "Perilesional IL-1beta elevation is a secondary consequence of keratinocyte stress and CD8+ T-cell killing rather than an independent relapse amplifier, so blocking IL-1R1 adds nothing once IFN-gamma/JAK signaling is suppressed.",
+     "distinguished_by": "Compare JAK inhibitor monotherapy vs JAK inhibitor + recombinant IL-1RA (anakinra) in ex-vivo human active-vitiligo skin explants and PBMC+keratinocyte co-cultures; if adding IL-1RA fails to lower CXCL9/10/11, S_TRM, or melanocyte loss beyond JAK inhibition alone, IL-1beta is downstream bystander noise."
+    },
+    {
+     "explanation": "Endogenous IL1RN upregulation (+0.48 log2FC in GSE311770) already buffers cutaneous IL-1beta sufficiently, making exogenous IL-1R1 blockade clinically redundant.",
+     "distinguished_by": "Measure the bioactive IL-1beta:IL-1RA protein ratio and IL-1R1 target gene activity (IL6, CCL3, S100A9) in perilesional biopsies and test whether physiological supraphysiologic IL-1RA dosing suppresses downstream transcripts further."
+    }
+   ],
+   "test": {
+    "question": "In ex-vivo human vitiligo PBMCs and lesional skin explants stimulated with IFN-gamma + IL-15 (+ IL-1beta), does adding IL-1RA (anakinra) reduce CXCL9/10/11, sealed S_TRM, and melanocyte apoptosis beyond JAK or IL-15 blockade alone?",
+    "data": "Paired human donor PBMC + keratinocyte/melanocyte co-cultures and 4 mm active-edge vitiligo skin explants randomized to vehicle, ruxolitinib/deucravacitinib alone, anakinra alone, or combination, assayed by RNA-seq (IFN/JAK module and sealed S_TRM), CXCL9/10 ELISA, and cleaved-caspase-3/Melan-A immunofluorescence.",
+    "if_correct": "Adding anakinra produces a statistically significant (>=20%) reduction in CXCL9/10/11 and S_TRM transcripts and lowers melanocyte apoptosis relative to single-agent JAK or vehicle controls.",
+    "if_incorrect": "No additive suppression of IFN/JAK chemokines, S_TRM score, or melanocyte loss when anakinra is added to JAK/IL-15 modulation despite confirmed IL-1R1 target engagement.",
+    "decides": "Additive suppression in primary human skin explants advances Regimen 1 (JAK/TYK2 + IL-1R1 blockade) to a Phase 2a proof-of-mechanism trial. Null additive benefit drops IL-1R1 from combination durability regimens.",
+    "needs_new_data": true,
+    "new_data": "No registered vitiligo clinical trial or public GEO perturbation dataset has tested anakinra / IL-1R1 blockade in human vitiligo skin or PBMCs (0 vitiligo trials in ClinicalTrials.gov)."
+   },
+   "uncertainty": "Human interventional data for IL-1R1 blockade in vitiligo do not yet exist (0 clinical trials). Candidate NLRP1 polymorphism meta-analysis was null overall (pubmed:29152150). Moreover, in our pre-registered 5-seed CellGemma robustness audit (PREREG-CELLGEMMA-ROBUSTNESS-2026-V4), single-seed in-silico IL1RN rescue (-25.0% at seed=42) did not replicate significantly due to bimodal trajectory switching (3/5 suppressed vs 2/5 full-storm seeds; mean -8.0%, Welch p = 0.331 on IFNG+IL15; -17.8%, p = 0.255 on IFNG+IL15+IL1B), so this hypothesis rests on verified human tissue, in-vitro, and GWAS evidence rather than CellGemma combinatorial rescue.",
+   "last_reviewed": "2026-12-03",
+   "note": "Synthesized from PREREG-CELLGEMMA-CURE-2026-V3 (docs/vitiligo-cure-pathway-synthesis.md) and downgraded on the in-silico rescue arm by PREREG-CELLGEMMA-ROBUSTNESS-2026-V4 (docs/cellgemma-robustness-result.md). CellGemma readouts sit below perturbation_in_vitro and are excluded from the causal support rung."
+  },
+  {
+   "id": "gamma-c-redundancy-il7-escape",
+   "title": "Common-gamma-chain cytokines (IL-7, IL-2, IL-21) sustain cutaneous TRM survival and bypass selective anti-IL-15 monotherapy",
+   "status": "draft",
+   "outcome": 3,
+   "biological_state": "Epidermal CD8+ resident memory T cells in vitiligo skin express IL7R (CD127) alongside IL2RB/IL2RG and sit within a lesional niche expressing elevated IL-7 and IL-15RA, while inherited risk variants map to IL2RA and IL4R-IL21R.",
+   "mechanistic_claim": "Because IL-7, IL-2, and IL-21 share the common-gamma-chain (IL2RG) / JAK3 survival axis with IL-15, neutralizing IL-15 alone leaves redundant survival signals intact for autoreactive TRM cells; durable TRM clearance requires convergent downstream blockade (e.g. JAK3/TEC or pan-gamma-c receptor antagonism) rather than single-ligand anti-IL-15 monotherapy.",
+   "intervention": "Target convergent gamma-c signaling (e.g. JAK3/TEC inhibition with ritlecitinib or pan-gamma-c/CD132 blockade) rather than isolated anti-IL-15 ligand neutralization during post-repigmentation consolidation.",
+   "experimental_outcome": "Combined IL-15 + IL-7 (or JAK3) blockade depletes CD69+CD103+ CD8+ TRM cells from vitiligo skin explants more completely than anti-IL-15 monotherapy when exogenous IL-7 is present.",
+   "clinical_outcome": "Greater proportion of patients maintaining F-VASI75 and T-VASI50 52 weeks after stopping therapy compared with anti-IL-15 monotherapy.",
+   "context": {
+    "subtype": "non-segmental",
+    "tissue": "lesional and repigmented vitiligo skin",
+    "cell_type": "CD8+CD69+CD103+IL7R+ tissue-resident memory T cells",
+    "disease_stage": "active disease and post-repigmentation maintenance"
+   },
+   "upstream": [
+    "Keratinocyte and stromal production of IL-7 and IL-15",
+    "T-cell and follicular helper production of IL-2 and IL-21",
+    "Shared IL2RG / JAK1-JAK3-STAT5 survival signaling in TRM cells"
+   ],
+   "downstream": [
+    "Persistence of melanocyte-reactive CD8+ TRM cells despite isolated IL-15 blockade",
+    "Maintenance of IFN-gamma/CXCL9/CXCL10 reactivation capacity",
+    "Disease non-response to single-ligand anti-IL-15 or post-withdrawal relapse"
+   ],
+   "evidence": [
+    {
+     "ref": "gwas:GCST004785",
+     "stance": "supports",
+     "causal_level": "human_genetics",
+     "shows": "European vitiligo GWAS identifies IL2RA (rs706779, p = 7e-27, OR = 1.30) as a top genome-wide significant susceptibility locus on the common-gamma-chain receptor axis."
+    },
+    {
+     "ref": "gwas:GCST90455548",
+     "stance": "supports",
+     "causal_level": "human_genetics",
+     "shows": "Multi-ancestry vitiligo GWAS identifies the IL4R-IL21R locus (rs982204, p = 9e-9, OR = 0.838), linking both IL-21 gamma-c signaling and IL-4R type-2 counter-regulation to vitiligo susceptibility."
+    },
+    {
+     "ref": "pubmed:37777018",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_human",
+     "shows": "In the Phase 2b biomarker substudy (NCT03715829, n = 65), oral JAK3/TEC blockade with ritlecitinib simultaneously downregulated IL-2, IL2RA, and IL-15 in lesional skin (p < 0.05), depleted CD3+/CD8+ infiltrates, and increased tyrosinase and Melan-A expression in correlation with clinical response. Because ritlecitinib also inhibits TEC kinases and was not compared against isolated anti-IL-15, this bounds rather than isolates gamma-c redundancy."
+    },
+    {
+     "ref": "pubmed:42144579",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "In 264 vitiligo patients vs 390 healthy controls, serum IL-21 was elevated nearly 4-fold in NSV (71.50 vs 18.70 pg/mL, p < 0.0001) and IL-21 rs2055979 associated with both NSV and SV susceptibility."
+    },
+    {
+     "ref": "geo:GSE298871",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "Human vitiligo skin scRNA-seq demonstrates 13.9x enrichment of IL7R and 19.9x enrichment of IL2RG on cutaneous CD8+ TRM cells, plus 24.0x enrichment of IL2RA on cutaneous Tregs."
+    },
+    {
+     "ref": "geo:GSE311770",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "Bulk RNA-seq across 105 human vitiligo biopsies shows lesional upregulation of IL7 (+0.41 log2FC), IL2RB (+0.49 log2FC), and IL15RA (+0.21 log2FC)."
+    },
+    {
+     "ref": "trial:NCT04338581",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_human",
+     "shows": "Isolated anti-IL-15 antibody monotherapy (AMG 714) missed its primary Week 24 F-VASI35 induction endpoint (15.0% vs 5.3%, p = 0.41). Because it tested induction rather than post-repigmentation relapse prevention, it bounds whether blocking IL-15 alone is insufficient due to gamma-c redundancy vs trial timing."
+    }
+   ],
+   "competing": [
+    {
+     "explanation": "AMG 714 failed in NCT04338581 solely because anti-IL-15 was given for acute induction rather than post-repigmentation maintenance (or because dosing was sub-saturating), and IL-15 alone really is non-redundant for established TRM survival.",
+     "distinguished_by": "Ex-vivo human vitiligo skin TRM survival assay comparing anti-IL-15 alone vs anti-IL-15 + anti-IL-7R (or JAK3 inhibition) in the presence of physiological cutaneous IL-7 concentrations, and readout of ongoing high-affinity anti-IL-15/CD122 maintenance trials."
+    },
+    {
+     "explanation": "Systemic JAK3 inhibition (ritlecitinib) works primarily by blocking TCR/TEC signaling in circulating effector T cells rather than by eliminating IL-7/IL-15 gamma-c redundancy in resident memory cells.",
+     "distinguished_by": "Compare selective anti-CD132 (common gamma-chain) or dual anti-IL-15 + anti-IL-7R antibody blockade (zero TEC kinase activity) against anti-IL-15 alone on epidermal CD8+CD103+ TRM depletion."
+    }
+   ],
+   "test": {
+    "question": "In primary human vitiligo skin explants or sorted cutaneous CD8+CD69+CD103+ TRM cells, does physiological IL-7 rescue TRM survival and IFN-gamma responsiveness under saturating anti-IL-15 blockade, and does dual IL-15+IL-7R or JAK3 blockade overcome that escape?",
+    "data": "Human lesional vitiligo skin explants and FACS-sorted cutaneous CD8+ TRM cells cultured with saturating anti-IL-15 (AMG 714 / anisulimab) +/- physiological recombinant IL-7 (1-10 ng/mL) +/- anti-IL-7R (lusvertikimab) or ritlecitinib, quantifying viable CD103+CD69+ TRM counts, BCL2/pSTAT5, and sealed S_TRM.",
+    "if_correct": "Physiological IL-7 preserves >=50% of TRM viability and pSTAT5 despite saturating anti-IL-15, and adding anti-IL-7R or JAK3 blockade collapses TRM survival by >=60% compared with anti-IL-15 alone.",
+    "if_incorrect": "Saturating anti-IL-15 depletes cutaneous TRM cells completely regardless of physiological IL-7, with no incremental depletion from anti-IL-7R or JAK3 co-blockade.",
+    "decides": "Confirmed IL-7 rescue prioritizes convergent pan-gamma-c / JAK3 consolidation regimens (Regimen 2) over isolated anti-IL-15 antibodies. Complete TRM depletion by anti-IL-15 alone despite IL-7 keeps isolated anti-IL-15/CD122 monotherapy as the preferred relapse-prevention strategy.",
+    "needs_new_data": true,
+    "new_data": "Primary human lesional skin explant perturbation data testing saturating anti-IL-15 +/- IL-7 / anti-IL-7R do not exist in public GEO repositories."
+   },
+   "uncertainty": "Ritlecitinib inhibits both JAK3 and TEC family kinases (so NCT03715829 cannot isolate gamma-c blockade from TEC inhibition), and AMG 714's negative Phase 2a trial tested induction rather than withdrawal relapse. CellGemma's in-silico finding that IL2 (+0.77 LFC), IL7 (+0.67 LFC), and IL21 (+0.36 LFC) independently drive the IFN/JAK module in human PBMCs sits below perturbation_in_vitro.",
+   "last_reviewed": "2026-12-02",
+   "note": "Synthesized from PREREG-CELLGEMMA-CURE-2026-V3 (docs/vitiligo-cure-pathway-synthesis.md). Complements sealed hypothesis trm-il15-relapse by specifying the gamma-c escape mechanism for Outcome 3 durability."
   }
  ]
 }

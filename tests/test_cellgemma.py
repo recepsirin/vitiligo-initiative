@@ -372,3 +372,72 @@ def test_cure_screen_classification_and_rescue_metrics() -> None:
     )
     assert toxic["meets_rescue_bar"] is False
     assert toxic["induces_cytotoxins"] is True
+
+
+def test_robustness_statistics_and_hypothesis_verdicts() -> None:
+    from vitiligo.cellgemma.robustness import (
+        compare_two_arms,
+        evaluate_robustness_hypotheses,
+        summarize_samples,
+    )
+
+    s = summarize_samples([1.20, 1.25, 1.30, 1.22, 1.28])
+    assert s["n"] == 5
+    assert s["mean"] == pytest.approx(1.25, abs=1e-4)
+    assert s["ci95_low"] < s["mean"] < s["ci95_high"]
+
+    c_sig = compare_two_arms([0.88, 0.92, 0.95, 0.90, 0.94], [1.22, 1.26, 1.28, 1.24, 1.27])
+    assert c_sig["delta_mean"] < -0.30
+    assert c_sig["welch_p"] < 0.001
+    assert c_sig["mannwhitney_p"] < 0.01
+    assert c_sig["pct_reduction_vs_ref"] > 0.25
+
+    c_null = compare_two_arms([1.24, 1.25, 1.26, 1.25, 1.25], [1.24, 1.25, 1.26, 1.25, 1.25])
+    assert c_null["delta_mean"] == 0.0
+    assert c_null["welch_p"] == pytest.approx(1.0)
+
+    def _mk(
+        delta_ifn: float, p_ifn: float, delta_trm: float = -0.04, p_trm: float = 0.01
+    ) -> dict[str, dict[str, float]]:
+        return {
+            "ifn_jak_lfc": {
+                "delta_mean": delta_ifn,
+                "pct_reduction_vs_ref": -delta_ifn / 1.25,
+                "welch_p": p_ifn,
+            },
+            "delta_trm_score": {
+                "delta_mean": delta_trm,
+                "pct_reduction_vs_ref": -delta_trm / 0.14,
+                "welch_p": p_trm,
+            },
+        }
+
+    arm_summaries = {
+        "IFNG+IL15+IL1RN": {"cytotoxic_induction_seeds": 0},
+        "IFNG+IL15+IL22": {"cytotoxic_induction_seeds": 0},
+        "IFNG+IL15+IL4": {"cytotoxic_induction_seeds": 0},
+        "IFNG+IL15+IL1B+IL1RN": {"cytotoxic_induction_seeds": 0},
+    }
+    contrasts = {
+        "IFNG+IL15+IL1RN": _mk(-0.30, 0.002),
+        "IFNG+IL15+IL22": _mk(-0.10, 0.20, -0.01, 0.40),
+        "IFNG+IL15+IL4": _mk(-0.20, 0.01, 0.05, 0.10),
+        "IFNG+IL15+IL1RN+IL22": _mk(-0.50, 0.0005),
+        "IFNG+IL15+IL7": _mk(0.02, 0.70, 0.01, 0.60),
+    }
+    hyp = evaluate_robustness_hypotheses(
+        arm_summaries=arm_summaries,
+        contrasts_vs_storm=contrasts,
+        triple_rescue_contrast=_mk(-0.28, 0.004),
+        dual_vs_best_single_contrast=_mk(-0.20, 0.01),
+        best_single_rescuer="IFNG+IL15+IL1RN",
+    )
+    assert hyp["h1_single_rescuer_replication"]["IFNG+IL15+IL1RN"]["verdict"] == "REPLICATED"
+    assert (
+        hyp["h1_single_rescuer_replication"]["IFNG+IL15+IL22"]["verdict"]
+        == "UNREPLICATED_DOWNGRADE"
+    )
+    assert hyp["h1_single_rescuer_replication"]["IFNG+IL15+IL4"]["verdict"] == "REPLICATED"
+    assert hyp["h2_triple_storm_il1b_rescue"]["verdict"] == "TRIPLE_STORM_RESCUED"
+    assert hyp["h3_dual_rescue_synergy"]["verdict"] == "SYNERGISTIC"
+    assert hyp["h4_specificity_control"]["verdict"] == "SPECIFIC"
