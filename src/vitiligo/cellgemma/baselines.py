@@ -283,23 +283,33 @@ def load_gse203262_lesional_profiles(
     ]
 
 
-def load_gse231794_pv_pbmc_cd8(
+def load_gse231794_pbmc_profiles(
     gse231794_tar: Path = DEFAULT_GSE231794_TAR,
-) -> BaselineProfile:
-    """Pseudobulk CD3D+CD8A+ cytotoxic T cells across progressive NSV patients PV1-PV5 (GSE231794)."""
+) -> list[BaselineProfile]:
+    """Pseudobulk whole PBMCs and CD3D+CD8A+ T cells for HC (HC1-3) and PV (PV1-5) in GSE231794."""
     if not gse231794_tar.is_file():
         raise FileNotFoundError(f"GSE231794 archive missing: {gse231794_tar}")
 
-    cd8_sums: dict[str, float] = {}
-    n_cells = 0
-    n_donors = 0
+    buckets: dict[str, dict[str, float]] = {
+        "hc_all": {},
+        "hc_cd8": {},
+        "pv_all": {},
+        "pv_cd8": {},
+    }
+    cell_counts = {"hc_all": 0, "hc_cd8": 0, "pv_all": 0, "pv_cd8": 0}
+    donor_counts = {"hc": 0, "pv": 0}
 
     with tarfile.open(gse231794_tar, "r") as outer:
-        pv_members = sorted(
-            [m for m in outer.getmembers() if "_PV" in m.name and m.name.endswith(".tar.gz")],
+        members = sorted(
+            [
+                m
+                for m in outer.getmembers()
+                if ("_PV" in m.name or "_HC" in m.name) and m.name.endswith(".tar.gz")
+            ],
             key=lambda m: m.name,
         )
-        for mem in pv_members:
+        for mem in members:
+            grp = "pv" if "_PV" in mem.name else "hc"
             extracted = outer.extractfile(mem)
             if extracted is None:
                 continue
@@ -333,30 +343,109 @@ def load_gse231794_pv_pbmc_cd8(
                 if mtx.shape[0] != len(genes):
                     mtx = mtx.T.tocsr()
 
-                if "CD3D" not in g2i or "CD8A" not in g2i:
-                    continue
-                cd3 = mtx[g2i["CD3D"]].toarray().ravel() > 0
-                cd8 = mtx[g2i["CD8A"]].toarray().ravel() > 0
-                mask = cd3 & cd8
-                if not mask.any():
-                    continue
-                summed = np.asarray(mtx[:, mask].sum(axis=1)).ravel()
-                nz = np.flatnonzero(summed > 0)
-                for idx in nz:
+                # Whole PBMC pseudobulk
+                all_sum = np.asarray(mtx.sum(axis=1)).ravel()
+                all_bucket = buckets[f"{grp}_all"]
+                for idx in np.flatnonzero(all_sum > 0):
                     sym = genes[int(idx)]
-                    cd8_sums[sym] = cd8_sums.get(sym, 0.0) + float(summed[int(idx)])
-                n_cells += int(mask.sum())
-                n_donors += 1
+                    all_bucket[sym] = all_bucket.get(sym, 0.0) + float(all_sum[int(idx)])
+                cell_counts[f"{grp}_all"] += int(mtx.shape[1])
+                donor_counts[grp] += 1
 
-    return BaselineProfile(
-        baseline_id="gse231794_pv_pbmc_cd8",
-        title="Progressive Vitiligo Peripheral CD8+ T Cells (GSE231794, PV1-PV5)",
-        source_gse="GSE231794",
-        tissue_context="vitiligo_peripheral_pbmc_cd8",
-        n_cells_or_samples=n_cells,
-        n_donors=n_donors,
-        raw_counts=cd8_sums,
-    )
+                # CD3D+ CD8A+ T cell pseudobulk
+                if "CD3D" in g2i and "CD8A" in g2i:
+                    cd3 = mtx[g2i["CD3D"]].toarray().ravel() > 0
+                    cd8 = mtx[g2i["CD8A"]].toarray().ravel() > 0
+                    mask = cd3 & cd8
+                    if mask.any():
+                        cd8_sum = np.asarray(mtx[:, mask].sum(axis=1)).ravel()
+                        cd8_bucket = buckets[f"{grp}_cd8"]
+                        for idx in np.flatnonzero(cd8_sum > 0):
+                            sym = genes[int(idx)]
+                            cd8_bucket[sym] = cd8_bucket.get(sym, 0.0) + float(cd8_sum[int(idx)])
+                        cell_counts[f"{grp}_cd8"] += int(mask.sum())
+
+    return [
+        BaselineProfile(
+            baseline_id="gse231794_pv_pbmc_cd8",
+            title="Progressive Vitiligo Peripheral CD8+ T Cells (GSE231794, PV1-PV5)",
+            source_gse="GSE231794",
+            tissue_context="vitiligo_peripheral_pbmc_cd8",
+            n_cells_or_samples=cell_counts["pv_cd8"],
+            n_donors=donor_counts["pv"],
+            raw_counts=buckets["pv_cd8"],
+        ),
+        BaselineProfile(
+            baseline_id="gse231794_pv_pbmc_all",
+            title="Progressive Vitiligo Whole PBMCs (GSE231794, PV1-PV5)",
+            source_gse="GSE231794",
+            tissue_context="vitiligo_peripheral_pbmc_all",
+            n_cells_or_samples=cell_counts["pv_all"],
+            n_donors=donor_counts["pv"],
+            raw_counts=buckets["pv_all"],
+        ),
+        BaselineProfile(
+            baseline_id="gse231794_hc_pbmc_cd8",
+            title="Healthy Control Peripheral CD8+ T Cells (GSE231794, HC1-HC3)",
+            source_gse="GSE231794",
+            tissue_context="healthy_peripheral_pbmc_cd8",
+            n_cells_or_samples=cell_counts["hc_cd8"],
+            n_donors=donor_counts["hc"],
+            raw_counts=buckets["hc_cd8"],
+        ),
+        BaselineProfile(
+            baseline_id="gse231794_hc_pbmc_all",
+            title="Healthy Control Whole PBMCs (GSE231794, HC1-HC3)",
+            source_gse="GSE231794",
+            tissue_context="healthy_peripheral_pbmc_all",
+            n_cells_or_samples=cell_counts["hc_all"],
+            n_donors=donor_counts["hc"],
+            raw_counts=buckets["hc_all"],
+        ),
+    ]
+
+
+def load_gse231794_pv_pbmc_cd8(
+    gse231794_tar: Path = DEFAULT_GSE231794_TAR,
+) -> BaselineProfile:
+    """Pseudobulk CD3D+CD8A+ cytotoxic T cells across progressive NSV patients PV1-PV5 (GSE231794)."""
+    for prof in load_gse231794_pbmc_profiles(gse231794_tar):
+        if prof.baseline_id == "gse231794_pv_pbmc_cd8":
+            return prof
+    raise RuntimeError("gse231794_pv_pbmc_cd8 profile missing")
+
+
+def compute_pseudobulk_log2fc(
+    case: BaselineProfile,
+    ctrl: BaselineProfile,
+    target_sum: float = 10000.0,
+    pseudocount: float = 0.05,
+) -> dict[str, float]:
+    """Compute library-size-normalized log2 fold-change (case vs. ctrl) over shared genes."""
+    case_total = sum(v for v in case.raw_counts.values() if v > 0)
+    ctrl_total = sum(v for v in ctrl.raw_counts.values() if v > 0)
+    if case_total <= 0 or ctrl_total <= 0:
+        return {}
+    all_genes = set(case.raw_counts.keys()) | set(ctrl.raw_counts.keys())
+    out: dict[str, float] = {}
+    for g in all_genes:
+        c_case = (case.raw_counts.get(g, 0.0) / case_total) * target_sum
+        c_ctrl = (ctrl.raw_counts.get(g, 0.0) / ctrl_total) * target_sum
+        if c_case > 0.0 or c_ctrl > 0.0:
+            out[g.upper()] = float(np.log2((c_case + pseudocount) / (c_ctrl + pseudocount)))
+    return out
+
+
+_REQUIRED_BASELINE_IDS: tuple[str, ...] = (
+    "gse272551_mel300b_dmso",
+    "gse203262_lesional_tcells",
+    "gse203262_lesional_keratinocytes",
+    "gse203262_lesional_epidermis",
+    "gse231794_pv_pbmc_cd8",
+    "gse231794_pv_pbmc_all",
+    "gse231794_hc_pbmc_cd8",
+    "gse231794_hc_pbmc_all",
+)
 
 
 def load_all_vitiligo_baselines(
@@ -366,15 +455,16 @@ def load_all_vitiligo_baselines(
     """Load or build all vitiligo baseline profiles with persistent JSON caching."""
     if cache_path.is_file() and not force_rebuild:
         payload = json.loads(cache_path.read_text(encoding="utf-8"))
-        return {k: BaselineProfile.from_dict(v) for k, v in payload.items()}
+        if all(bid in payload for bid in _REQUIRED_BASELINE_IDS):
+            return {k: BaselineProfile.from_dict(v) for k, v in payload.items()}
 
     profiles: dict[str, BaselineProfile] = {}
     p_mel = load_gse272551_dmso_baseline()
     profiles[p_mel.baseline_id] = p_mel
     for prof in load_gse203262_lesional_profiles():
         profiles[prof.baseline_id] = prof
-    p_pbmc = load_gse231794_pv_pbmc_cd8()
-    profiles[p_pbmc.baseline_id] = p_pbmc
+    for prof in load_gse231794_pbmc_profiles():
+        profiles[prof.baseline_id] = prof
 
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(

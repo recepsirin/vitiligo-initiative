@@ -44,6 +44,7 @@ SOURCES = {
     "reverse_target_screening.json": "exports/reverse_target_screening.json",
     "gnn_train_results.json": "exports/gnn_train_results.json",
     "cellgemma_gate1_benchmark.json": "exports/cellgemma_gate1_benchmark.json",
+    "cellgemma_immune_benchmark.json": "exports/cellgemma_immune_benchmark.json",
     "maintenance-cost.json": "docs/durability/data/maintenance-cost.json",
     "trm_signature.json": "docs/durability/data/trm-signature-reference.json",
 }

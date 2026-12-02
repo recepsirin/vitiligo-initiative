@@ -275,3 +275,68 @@ def test_screen_enforces_gate1_stop_rule(tmp_path: object) -> None:
     g1_path.write_text(json.dumps({"decision": {"verdict": "FAIL"}}), encoding="utf-8")
     with pytest.raises(RuntimeError, match="stop rule"):
         run_candidate_screen(gate1_json=g1_path, allow_failed_gate1=False)
+
+
+def test_pseudobulk_log2fc_and_immune_gate_decision() -> None:
+    from vitiligo.cellgemma.baselines import BaselineProfile, compute_pseudobulk_log2fc
+    from vitiligo.cellgemma.immune_benchmark import decide_immune_gate_verdict
+
+    case = BaselineProfile("c", "c", "GSE", "t", 10, 1, {"IFNG": 400.0, "GAPDH": 600.0})
+    ctrl = BaselineProfile("k", "k", "GSE", "t", 10, 1, {"IFNG": 100.0, "GAPDH": 900.0})
+    lfc = compute_pseudobulk_log2fc(case, ctrl)
+    assert lfc["IFNG"] > 1.5
+    assert lfc["GAPDH"] < 0.0
+
+    rows_pass = [
+        {"cytokine_label": "IFNG", "ifn_jak_module": {"mean_lfc": 0.25, "n_up_hits": 7}},
+        {"cytokine_label": "IFNG+IL15", "ifn_jak_module": {"mean_lfc": 0.30, "n_up_hits": 8}},
+    ]
+    sep_2a_ok = GroupSeparationMetrics("2a", 4, 3, 0.22, -0.02, 1.0, 12.0, 0.028, False)
+    sep_2a_bad = GroupSeparationMetrics("2a", 4, 3, 0.02, 0.01, 0.5, 6.0, 0.5, False)
+    sep_2b_ok = GroupSeparationMetrics("2b", 8, 6, -0.15, 0.0, 0.90, 44.0, 0.005, True)
+    sep_2b_bad = GroupSeparationMetrics("2b", 8, 6, 0.0, 0.0, 0.50, 24.0, 0.5, True)
+
+    assert (
+        decide_immune_gate_verdict(
+            track2a_pbmc_rows=rows_pass,
+            track2a_pbmc_sep=sep_2a_ok,
+            track2b_sep_skin_cyto=sep_2b_ok,
+            track2b_sep_all_cyto=sep_2b_ok,
+            track2b_sep_skin_trm=sep_2b_bad,
+            track2b_sep_all_trm=sep_2b_bad,
+        )["verdict"]
+        == "PASS"
+    )
+    assert (
+        decide_immune_gate_verdict(
+            track2a_pbmc_rows=rows_pass,
+            track2a_pbmc_sep=sep_2a_ok,
+            track2b_sep_skin_cyto=sep_2b_bad,
+            track2b_sep_all_cyto=sep_2b_bad,
+            track2b_sep_skin_trm=sep_2b_bad,
+            track2b_sep_all_trm=sep_2b_bad,
+        )["verdict"]
+        == "PARTIAL_PASS_CYTOKINES_ONLY"
+    )
+    assert (
+        decide_immune_gate_verdict(
+            track2a_pbmc_rows=rows_pass,
+            track2a_pbmc_sep=sep_2a_bad,
+            track2b_sep_skin_cyto=sep_2b_ok,
+            track2b_sep_all_cyto=sep_2b_ok,
+            track2b_sep_skin_trm=sep_2b_bad,
+            track2b_sep_all_trm=sep_2b_bad,
+        )["verdict"]
+        == "PARTIAL_PASS_CRISPR_ONLY"
+    )
+    assert (
+        decide_immune_gate_verdict(
+            track2a_pbmc_rows=rows_pass,
+            track2a_pbmc_sep=sep_2a_bad,
+            track2b_sep_skin_cyto=sep_2b_bad,
+            track2b_sep_all_cyto=sep_2b_bad,
+            track2b_sep_skin_trm=sep_2b_bad,
+            track2b_sep_all_trm=sep_2b_bad,
+        )["verdict"]
+        == "FAIL"
+    )

@@ -1139,6 +1139,39 @@ def cellgemma_screen(
     )
 
 
+@cellgemma_app.command("immune-gate")
+def cellgemma_immune_gate(
+    max_new_tokens: int = typer.Option(512, "--max-new-tokens", help="Stage-1 token cap."),
+    batch_size: int = typer.Option(2, "--batch-size", help="Batched prompts per forward pass."),
+    seed: int = typer.Option(42, "--seed", help="Deterministic PRNG seed."),
+    temperature: float = typer.Option(0.7, "--temperature", help="Sampling temperature."),
+    out_json: str = typer.Option(
+        "exports/cellgemma_immune_benchmark.json", "--out-json", help="JSON benchmark output."
+    ),
+    out_md: str = typer.Option(
+        "exports/cellgemma-immune-report.md", "--out-md", help="Markdown benchmark report."
+    ),
+    force: bool = typer.Option(False, "--force", help="Bypass cached CellGemma predictions."),
+) -> None:
+    """Run Gate 2 in-distribution immune benchmark (parse cytokines + jurkat CRISPRi)."""
+    from vitiligo.cellgemma.immune_benchmark import run_immune_gate_benchmark
+
+    console.rule("[bold]CellGemma Gate 2 Immune Benchmark (PREREG-CELLGEMMA-IMMUNE-2026-V2)[/bold]")
+    payload = run_immune_gate_benchmark(
+        max_new_tokens=max_new_tokens,
+        batch_size=batch_size,
+        seed=seed,
+        temperature=temperature,
+        out_json=Path(out_json),
+        out_md=Path(out_md),
+        force_rerun=force,
+    )
+    dec = payload["decision"]
+    console.print(f"\n[bold]Immune Gate Verdict:[/bold] [cyan]{dec['verdict']}[/cyan]")
+    console.print(dec["recommendation"])
+    console.print(f"Report written to [cyan]{out_md}[/cyan] and [cyan]{out_json}[/cyan]")
+
+
 @ingest_app.command("vitiligo-as-outcome")
 def ingest_vitiligo_as_outcome() -> None:
     """Hold the cancer immunotherapy trials in which vitiligo appeared.
