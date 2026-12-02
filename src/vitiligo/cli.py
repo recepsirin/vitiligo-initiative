@@ -1172,6 +1172,43 @@ def cellgemma_immune_gate(
     console.print(f"Report written to [cyan]{out_md}[/cyan] and [cyan]{out_json}[/cyan]")
 
 
+@cellgemma_app.command("cure-screen")
+def cellgemma_cure_screen(
+    max_new_tokens: int = typer.Option(512, "--max-new-tokens", help="Stage-1 token cap."),
+    batch_size: int = typer.Option(2, "--batch-size", help="Batched prompts per forward pass."),
+    seed: int = typer.Option(42, "--seed", help="Deterministic PRNG seed."),
+    temperature: float = typer.Option(0.7, "--temperature", help="Sampling temperature."),
+    out_json: str = typer.Option(
+        "exports/cellgemma_cure_pathway_screen.json", "--out-json", help="JSON output."
+    ),
+    out_md: str = typer.Option(
+        "exports/cellgemma-cure-pathway-report.md", "--out-md", help="Markdown report."
+    ),
+    force: bool = typer.Option(False, "--force", help="Bypass cached CellGemma predictions."),
+) -> None:
+    """Run validated parse-decoder cytokine escape-driver and IFNG+IL15 combinatorial rescue screen."""
+    from vitiligo.cellgemma.cure_screen import run_cure_pathway_screen
+
+    console.rule("[bold]Vitiligo Cytokine Escape & Combinatorial Rescue Screen (V3)[/bold]")
+    payload = run_cure_pathway_screen(
+        max_new_tokens=max_new_tokens,
+        batch_size=batch_size,
+        seed=seed,
+        temperature=temperature,
+        out_json=Path(out_json),
+        out_md=Path(out_md),
+        force_rerun=force,
+    )
+    s = payload["summary"]
+    console.print(
+        f"High-potency escape drivers: [bold yellow]{', '.join(s['high_potency_escape_drivers']) or 'none'}[/bold yellow]"
+    )
+    console.print(
+        f"Rescuers meeting bar:       [bold green]{', '.join(s['rescuers_meeting_bar']) or 'none'}[/bold green]"
+    )
+    console.print(f"Report written to [cyan]{out_md}[/cyan] and [cyan]{out_json}[/cyan]")
+
+
 @ingest_app.command("vitiligo-as-outcome")
 def ingest_vitiligo_as_outcome() -> None:
     """Hold the cancer immunotherapy trials in which vitiligo appeared.

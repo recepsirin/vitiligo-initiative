@@ -45,6 +45,7 @@ SOURCES = {
     "gnn_train_results.json": "exports/gnn_train_results.json",
     "cellgemma_gate1_benchmark.json": "exports/cellgemma_gate1_benchmark.json",
     "cellgemma_immune_benchmark.json": "exports/cellgemma_immune_benchmark.json",
+    "cellgemma_cure_pathway_screen.json": "exports/cellgemma_cure_pathway_screen.json",
     "maintenance-cost.json": "docs/durability/data/maintenance-cost.json",
     "trm_signature.json": "docs/durability/data/trm-signature-reference.json",
 }

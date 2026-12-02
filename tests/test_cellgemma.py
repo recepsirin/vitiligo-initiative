@@ -340,3 +340,35 @@ def test_pseudobulk_log2fc_and_immune_gate_decision() -> None:
         )["verdict"]
         == "FAIL"
     )
+
+
+def test_cure_screen_classification_and_rescue_metrics() -> None:
+    from vitiligo.cellgemma.cure_screen import (
+        classify_escape_driver,
+        evaluate_combinatorial_rescue,
+    )
+
+    assert classify_escape_driver(1.03, 11, 0.24) == "high_potency_escape_driver"
+    assert classify_escape_driver(0.32, 3, 0.01) == "moderate_amplifier"
+    assert classify_escape_driver(0.05, 1, 0.00) == "minimal_or_non_driver"
+
+    good = evaluate_combinatorial_rescue(
+        storm_ifn_lfc=1.264,
+        storm_delta_trm=0.140,
+        combo_ifn_lfc=0.80,
+        combo_delta_trm=0.05,
+        combo_cyto_up_hits=["-PRF1", "-GZMA"],
+    )
+    assert good["meets_rescue_bar"] is True
+    assert good["rescue_tier"] == "meaningful_in_silico_rescue"
+    assert good["rescue_delta_ifn_lfc"] < -0.4
+
+    toxic = evaluate_combinatorial_rescue(
+        storm_ifn_lfc=1.264,
+        storm_delta_trm=0.140,
+        combo_ifn_lfc=0.80,
+        combo_delta_trm=0.05,
+        combo_cyto_up_hits=["+GZMB"],
+    )
+    assert toxic["meets_rescue_bar"] is False
+    assert toxic["induces_cytotoxins"] is True

@@ -20,6 +20,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent.parent
 GATE1_JSON = ROOT / "exports" / "cellgemma_gate1_benchmark.json"
 GATE2_JSON = ROOT / "exports" / "cellgemma_immune_benchmark.json"
+CURE_JSON = ROOT / "exports" / "cellgemma_cure_pathway_screen.json"
 OUT_DIR = ROOT / "exports" / "hf_cellgemma_benchmark"
 DEFAULT_REPO_ID = "re-cep/vitiligo-cellgemma-benchmark"
 
@@ -81,6 +82,18 @@ configs:
     data_files:
       - split: test
         path: data/gate2_jurkat_crispri.jsonl
+  - config_name: cure_escape_drivers
+    data_files:
+      - split: test
+        path: data/cure_escape_drivers.jsonl
+  - config_name: cure_combinatorial_rescues
+    data_files:
+      - split: test
+        path: data/cure_combinatorial_rescues.jsonl
+  - config_name: cure_pv_reprogramming
+    data_files:
+      - split: test
+        path: data/cure_pv_reprogramming.jsonl
 ---
 
 # Vitiligo CellGemma Perturbation Benchmark (Gate 1 & Gate 2)
@@ -259,6 +272,53 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
 
     shutil.copyfile(GATE1_JSON, raw_dir / "cellgemma_gate1_benchmark.json")
     shutil.copyfile(GATE2_JSON, raw_dir / "cellgemma_immune_benchmark.json")
+    if CURE_JSON.is_file():
+        cure = json.loads(CURE_JSON.read_text(encoding="utf-8"))
+        _write_jsonl(
+            data_dir / "cure_escape_drivers.jsonl",
+            [
+                {
+                    "escape_rank": r["escape_rank"],
+                    "cytokine": r["cytokine"],
+                    "family": r["family"],
+                    "escape_tier": r["escape_tier"],
+                    "ifn_jak_lfc": r["ifn_jak_lfc"],
+                    "ifn_up_hits": r["ifn_up_hits"],
+                    "delta_trm_score": r["delta_trm_score"],
+                    "max_skin_log2fc": r["triangulation"]["max_skin_log2fc"],
+                    "gwas_genes": [g["gene"] for g in r["triangulation"]["gwas_hits"]],
+                    "kg_drugs": [d["drug"] for d in r["triangulation"]["kg_drugs"]],
+                    "ifn_hits": r["ifn_hits"],
+                }
+                for r in cure["axis3a_escape_drivers"]
+            ],
+        )
+        _write_jsonl(
+            data_dir / "cure_combinatorial_rescues.jsonl",
+            [
+                {
+                    "rescue_rank": r["rescue_rank"],
+                    "combo_label": r["combo_label"],
+                    "counter_cytokine": r["counter_cytokine"],
+                    "family": r["family"],
+                    "rescue_tier": r["rescue_tier"],
+                    "meets_rescue_bar": r["meets_rescue_bar"],
+                    "combo_ifn_jak_lfc": r["combo_ifn_jak_lfc"],
+                    "rescue_delta_ifn_lfc": r["rescue_delta_ifn_lfc"],
+                    "rescue_pct_ifn_reduction": r["rescue_pct_ifn_reduction"],
+                    "combo_delta_trm_score": r["combo_delta_trm_score"],
+                    "rescue_delta_trm": r["rescue_delta_trm"],
+                    "max_skin_log2fc": r["triangulation"]["max_skin_log2fc"],
+                    "gwas_genes": [g["gene"] for g in r["triangulation"]["gwas_hits"]],
+                }
+                for r in cure["axis3b_combinatorial_rescues"]
+            ],
+        )
+        _write_jsonl(
+            data_dir / "cure_pv_reprogramming.jsonl",
+            cure["axis3b_pv_reprogramming"],
+        )
+        shutil.copyfile(CURE_JSON, raw_dir / "cellgemma_cure_pathway_screen.json")
     (out_dir / "README.md").write_text(_build_dataset_card(g1, g2), encoding="utf-8")
     print(f"Built CellGemma benchmark dataset bundle in {out_dir}")
     return out_dir
