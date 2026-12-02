@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Build and publish the Vitiligo CellGemma Benchmark dataset to Hugging Face.
+
+Produces clean, Dataset-Viewer-compatible JSONL splits and a comprehensive Dataset Card
+from `exports/cellgemma_gate1_benchmark.json` and `exports/cellgemma_immune_benchmark.json`.
+
+Usage:
+    python scripts/release/publish_cellgemma_dataset.py              # build local folder only
+    python scripts/release/publish_cellgemma_dataset.py --upload     # build and push to HF Hub
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+GATE1_JSON = ROOT / "exports" / "cellgemma_gate1_benchmark.json"
+GATE2_JSON = ROOT / "exports" / "cellgemma_immune_benchmark.json"
+OUT_DIR = ROOT / "exports" / "hf_cellgemma_benchmark"
+DEFAULT_REPO_ID = "re-cep/vitiligo-cellgemma-benchmark"
+
+
+def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
+    lines = [json.dumps(row, ensure_ascii=False) for row in rows]
+    path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+
+
+def _build_dataset_card(g1: dict[str, Any], g2: dict[str, Any]) -> str:
+    n_t1a = len(g1["track1a_gse272551"])
+    n_t1b = len(g1["track1b_predictions"])
+    n_t2a = len(g2["track2a_cytokines"])
+    n_t2b = len(g2["track2b_knockdowns"])
+    total_runs = n_t1a + n_t1b + n_t2a + n_t2b
+
+    return f"""---
+license: apache-2.0
+language:
+  - en
+pretty_name: Vitiligo CellGemma Perturbation Benchmark (Gate 1 & Gate 2)
+tags:
+  - biology
+  - single-cell
+  - transcriptomics
+  - perturbation-prediction
+  - gene-expression
+  - cellgemma
+  - gemma4
+  - vitiligo
+  - autoimmune
+  - immunology
+  - dermatology
+  - cytokines
+  - crispr
+  - drug-repurposing
+  - benchmark
+  - open-science
+  - medical
+task_categories:
+  - tabular-classification
+  - other
+size_categories:
+  - n<1K
+configs:
+  - config_name: gate1_gse272551_ground_truth
+    data_files:
+      - split: test
+        path: data/gate1_gse272551.jsonl
+  - config_name: gate1_small_molecules
+    data_files:
+      - split: test
+        path: data/gate1_small_molecules.jsonl
+  - config_name: gate2_pbmc_cytokines
+    data_files:
+      - split: test
+        path: data/gate2_pbmc_cytokines.jsonl
+  - config_name: gate2_jurkat_crispri
+    data_files:
+      - split: test
+        path: data/gate2_jurkat_crispri.jsonl
+---
+
+# Vitiligo CellGemma Perturbation Benchmark (Gate 1 & Gate 2)
+
+Pre-registered, reproducible empirical benchmark of Google DeepMind's [`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b) across **three primary human vitiligo cohorts** (`GSE272551`, `GSE231794`, `GSE203262`) and **three perturbation modalities** (`tahoe` small molecules, `jurkat` T-cell CRISPRi, and `parse` PBMC cytokines; {total_runs} scored runs plus official `Panobinostat` A549 sanity check).
+
+Built by **[The Vitiligo Initiative](https://github.com/recepsirin/vitiligo-initiative)** to establish empirically **where CellGemma generalizes cleanly and where assay/lineage mismatch breaks zero-shot transfer** in primary autoimmune skin and blood cells.
+
+- **Interactive Space:** [re-cep/vitiligo-curative-discovery](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-architecture)
+- **Vitiligo Knowledge Graph:** [re-cep/vitiligo-knowledge-graph](https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph)
+- **Evaluated Model:** [google/cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b)
+- **Reproducible Code:** [`src/vitiligo/cellgemma/`](https://github.com/recepsirin/vitiligo-initiative/tree/master/src/vitiligo/cellgemma)
+
+---
+
+## Summary of Empirical Findings
+
+| Modality & Decoder | Lineage / Assay Alignment | Pre-Registered Verdict | Key Metric | Interpretation |
+|---|---|---|---|---|
+| **Small molecules** (`tahoe` → primary skin & T cells) | Out-of-distribution (tumor cell lines → primary vitiligo) | **FAIL** (Gate 1) | `GSE272551` Crisaborole $r = +0.051$ ($p = 0.42$); JAKi vs. KG-hub AUROC `0.354-0.562` | Excluded from drug rankings; cancer-line small-molecule transfer fails on primary vitiligo tissue |
+| **T-cell CRISPRi** (`jurkat` → primary CD8⁺ T cells) | Partial mismatch (non-cytotoxic CD4⁺ Jurkat → primary CD8⁺) | **FAIL** (Gate 2B) | Pos vs. skin-only neg AUROC `0.479` (vs. expressed T neg `0.688`, $p = 0.166$) | Unexpressed skin controls (`KRT14` 0 counts, `EDNRB` 2 counts, `MITF` 40 counts) triggered cytotoxic regression toward Jurkat baseline; exploratory target rankings withheld |
+| **PBMC Cytokines** (`parse` → primary human PBMCs) | **Exact in-distribution match** (Parse 10M PBMCs → `GSE231794` PBMCs) | **PASS** (Gate 2A) | **AUROC `1.000`** ($p = 0.0286$) on `IFN_JAK_MODULE` (`+1.052` vs. `+0.171`) and sealed $\\Delta S_{{\\text{{TRM}}}}$ (`+0.131` vs. `+0.010`) | Combinatorial `IFNG+IL15` upregulated **14/16** IFN-gamma/JAK genes (`+1.264`), while Th2 controls (`IL4`, `IL13`, `TGFB1`) induced `+SOCS1` or suppressed `-IRF1` |
+
+Official pipeline sanity check (`tahoe` Panobinostat `0.5 uM` on `controls_sample.json` A549 cell 0) **PASSED** (`249 up / 256 down`, reproducing 7/8 canonical HDACi markers: `+H3-3B`, `+H1-0`, `+HSPA5`, `+CALR`, `+H1-2`, `+H1-4`, `-MDM2`), confirming that Gate 1 and Gate 2B failures reflect biological/assay domain shift rather than implementation bugs.
+
+---
+
+## Dataset Splits
+
+| Config | File | Rows | Description |
+|---|---|---:|---|
+| `gate1_gse272551_ground_truth` | `data/gate1_gse272551.jsonl` | {n_t1a} | `GSE272551` 3D human epidermal + melanocyte (`MEL-300-B`) Crisaborole, `PF-07038124`, and negative-control Haloperidol vs. DESeq2 ground truth and `mean_delta_global` |
+| `gate1_small_molecules` | `data/gate1_small_molecules.jsonl` | {n_t1b} | 14 locked drugs (6 JAKi, 4 other vitiligo actives, 4 KG-hub suspects) x 3 vitiligo scRNA-seq baselines (`GSE231794` PV PBMC CD8⁺, `GSE203262` lesional T cells & keratinocytes) |
+| `gate2_pbmc_cytokines` | `data/gate2_pbmc_cytokines.jsonl` | {n_t2a} | 8 single and combinatorial cytokines (`IFNG`, `IL15`, `IFNG+IL15`, `IFNB1`, `TNF`, `IL4`, `IL13`, `TGFB1`) x 2 healthy `GSE231794` PBMC baselines under `decoders/parse/` |
+| `gate2_jurkat_crispri` | `data/gate2_jurkat_crispri.jsonl` | {n_t2b} | 30 single-gene CRISPRi knockdowns (8 positive vitiligo immune targets, 6 skin-only neg, 4 expression-matched T-cell neg, 12 exploratory) on `GSE231794` PV CD8⁺ T cells under `decoders/jurkat/` |
+
+Full nested audit payloads are also included under `raw/cellgemma_gate1_benchmark.json` and `raw/cellgemma_immune_benchmark.json`.
+
+---
+
+## Pre-Registrations & Post-Mortems
+
+- Gate 1 Pre-Registration: [`docs/cellgemma-gate1-preregistration.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-gate1-preregistration.md)
+- Gate 1 Result Record: [`docs/cellgemma-gate1-result.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-gate1-result.md)
+- Gate 2 Pre-Registration: [`docs/cellgemma-immune-preregistration.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-immune-preregistration.md)
+- Gate 2 Result Record: [`docs/cellgemma-immune-result.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-immune-result.md)
+
+---
+
+## Usage
+
+```python
+from datasets import load_dataset
+
+# Load the validated in-distribution PBMC cytokine perturbation atlas (Track 2A)
+ds = load_dataset("re-cep/vitiligo-cellgemma-benchmark", "gate2_pbmc_cytokines", split="test")
+for row in ds:
+    if row["baseline_id"] == "gse231794_hc_pbmc_all":
+        print(row["cytokine_label"], row["ifn_jak_mean_lfc"], row["delta_trm_score"], row["ifn_hits"])
+```
+
+**Research use only.** All CellGemma outputs sit below `perturbation_in_vitro` on the causal ladder and are not clinical advice or experimental validation. Licensed Apache-2.0.
+"""
+
+
+def build_bundle(out_dir: Path = OUT_DIR) -> Path:
+    if not GATE1_JSON.is_file() or not GATE2_JSON.is_file():
+        raise FileNotFoundError("Run Gate 1 and Gate 2 benchmarks before building dataset bundle.")
+
+    g1 = json.loads(GATE1_JSON.read_text(encoding="utf-8"))
+    g2 = json.loads(GATE2_JSON.read_text(encoding="utf-8"))
+
+    data_dir = out_dir / "data"
+    raw_dir = out_dir / "raw"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. Gate 1 Track 1A (GSE272551)
+    t1a_rows = [
+        {
+            "drug_name": e["drug_name"],
+            "ground_truth_arm": e["ground_truth_arm"],
+            "concentration_um": e["concentration_um"],
+            "n_overlap_degs": e["n_overlap_degs"],
+            "pearson_cellgemma": e["pearson_cellgemma"],
+            "pearson_pvalue": e["pearson_pvalue"],
+            "pearson_mean_shift": e["pearson_mean_shift"],
+            "spearman_cellgemma": e["spearman_cellgemma"],
+            "n_residual_overlap": e["n_residual_overlap"],
+            "n_residual_concordant": e["n_residual_concordant"],
+            "residual_sign_accuracy": e["residual_sign_accuracy"],
+            "residual_sign_pvalue": e["residual_sign_pvalue"],
+            "beats_mean_shift": e["beats_mean_shift"],
+            "n_up": e["prediction"]["n_up"],
+            "n_down": e["prediction"]["n_down"],
+            "top_up_genes": [x["gene"] for x in e["prediction"]["top_up"]],
+            "top_down_genes": [x["gene"] for x in e["prediction"]["top_down"]],
+        }
+        for e in g1["track1a_gse272551"]
+    ]
+    _write_jsonl(data_dir / "gate1_gse272551.jsonl", t1a_rows)
+
+    # 2. Gate 1 Track 1B (Small molecules across 3 vitiligo baselines)
+    t1b_rows = [
+        {
+            "baseline_id": r["baseline_id"],
+            "decoder": r["dataset"],
+            "drug_name": r["perturbation_name"],
+            "control_group": r["control_group"],
+            "smiles": r["smiles"],
+            "concentration_um": r["concentration_um"],
+            "n_up": r["n_up"],
+            "n_down": r["n_down"],
+            "ifn_jak_mean_lfc": r["ifn_jak_module"]["mean_lfc"],
+            "ifn_jak_rank_score": r["ifn_jak_module"]["rank_score"],
+            "ifn_hits": r["ifn_jak_module"]["hit_genes"],
+            "trm_core_mean_lfc": r["trm_core_module"]["mean_lfc"],
+            "trm_hits": r["trm_core_module"]["hit_genes"],
+            "delta_trm_score": r["trm_index"]["delta_trm_score"],
+            "regen_mean_lfc": r["regen_module"]["mean_lfc"],
+            "barrier_reversal_lfc": r["barrier_reversal_lfc"],
+            "immune_suppression_lfc": r["immune_suppression_lfc"],
+            "top_up_genes": [x["gene"] for x in r["top_up"]],
+            "top_down_genes": [x["gene"] for x in r["top_down"]],
+        }
+        for r in g1["track1b_predictions"]
+    ]
+    _write_jsonl(data_dir / "gate1_small_molecules.jsonl", t1b_rows)
+
+    # 3. Gate 2 Track 2A (PBMC cytokines under decoders/parse/)
+    t2a_rows = [
+        {
+            "baseline_id": r["baseline_id"],
+            "decoder": r["dataset"],
+            "cytokine_label": r["cytokine_label"],
+            "cytokine_genes": r["cytokine_genes"],
+            "control_group": r["control_group"],
+            "n_up": r["n_up"],
+            "n_down": r["n_down"],
+            "ifn_jak_mean_lfc": r["ifn_jak_module"]["mean_lfc"],
+            "ifn_jak_up_hits": r["ifn_jak_module"]["n_up_hits"],
+            "ifn_hits": r["ifn_jak_module"]["hit_genes"],
+            "trm_cytotoxic_mean_lfc": r["trm_cytotoxic_module"]["mean_lfc"],
+            "trm_cytotoxic_hits": r["trm_cytotoxic_module"]["hit_genes"],
+            "delta_trm_score": r["trm_index"]["delta_trm_score"],
+            "pv_vs_hc_pearson": r["pv_vs_hc_concordance"]["pearson_cellgemma"],
+            "pv_vs_hc_sign_accuracy": r["pv_vs_hc_concordance"]["residual_sign_accuracy"],
+            "top_up_genes": [x["gene"] for x in r["top_up"]],
+            "top_down_genes": [x["gene"] for x in r["top_down"]],
+        }
+        for r in g2["track2a_cytokines"]
+    ]
+    _write_jsonl(data_dir / "gate2_pbmc_cytokines.jsonl", t2a_rows)
+
+    # 4. Gate 2 Track 2B (T-cell CRISPRi under decoders/jurkat/)
+    t2b_rows = [
+        {
+            "baseline_id": r["baseline_id"],
+            "decoder": r["dataset"],
+            "target_gene": r["target_gene"],
+            "control_group": r["control_group"],
+            "baseline_pv_cd8_counts": r["baseline_pv_cd8_counts"],
+            "n_up": r["n_up"],
+            "n_down": r["n_down"],
+            "trm_cytotoxic_mean_lfc": r["trm_cytotoxic_module"]["mean_lfc"],
+            "trm_cytotoxic_hits": r["trm_cytotoxic_module"]["hit_genes"],
+            "delta_trm_score": r["trm_index"]["delta_trm_score"],
+            "ifn_jak_mean_lfc": r["ifn_jak_module"]["mean_lfc"],
+            "ifn_hits": r["ifn_jak_module"]["hit_genes"],
+            "top_up_genes": [x["gene"] for x in r["top_up"]],
+            "top_down_genes": [x["gene"] for x in r["top_down"]],
+        }
+        for r in g2["track2b_knockdowns"]
+    ]
+    _write_jsonl(data_dir / "gate2_jurkat_crispri.jsonl", t2b_rows)
+
+    shutil.copyfile(GATE1_JSON, raw_dir / "cellgemma_gate1_benchmark.json")
+    shutil.copyfile(GATE2_JSON, raw_dir / "cellgemma_immune_benchmark.json")
+    (out_dir / "README.md").write_text(_build_dataset_card(g1, g2), encoding="utf-8")
+    print(f"Built CellGemma benchmark dataset bundle in {out_dir}")
+    return out_dir
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--repo-id", default=DEFAULT_REPO_ID, help="Target HF Dataset repo ID.")
+    parser.add_argument("--upload", action="store_true", help="Create repo (if needed) and upload.")
+    parser.add_argument(
+        "--message",
+        default="feat(dataset): publish Vitiligo CellGemma Gate 1 & Gate 2 perturbation benchmark",
+        help="HF commit message.",
+    )
+    args = parser.parse_args()
+
+    out_dir = build_bundle()
+    if not args.upload:
+        return
+
+    from huggingface_hub import HfApi
+
+    api = HfApi()
+    user = api.whoami()
+    print(f"Authenticated as: {user.get('name')}")
+    api.create_repo(repo_id=args.repo_id, repo_type="dataset", exist_ok=True)
+    info = api.upload_folder(
+        folder_path=str(out_dir),
+        repo_id=args.repo_id,
+        repo_type="dataset",
+        commit_message=args.message,
+    )
+    print("Dataset published:", info)
+
+
+if __name__ == "__main__":
+    main()
