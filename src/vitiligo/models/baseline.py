@@ -397,3 +397,230 @@ def paired_error_difference(
         "favours": "model" if observed > 0 else "baseline",
         "separates_from_zero": bool(lo > 0 or hi < 0),
     }
+
+
+def _trial_routes(rows: Sequence[ArmEndpointRow], agent_routes: dict[str, str]) -> dict[str, str]:
+    """Infer each trial's route from its active arms when unambiguous."""
+    per_trial: dict[str, set[str]] = {}
+    for row in rows:
+        if row.arm_role != "active":
+            continue
+        rt = _route_of(row, agent_routes)
+        if rt is not None:
+            per_trial.setdefault(row.source_id, set()).add(rt)
+    return {t: next(iter(rts)) for t, rts in per_trial.items() if len(rts) == 1}
+
+
+def control_rate_samples(
+    rows: Sequence[ArmEndpointRow],
+    *,
+    instrument: str,
+    route: str | None,
+    threshold: int,
+    exclude_trial: str,
+    agent_routes: dict[str, str],
+) -> list[float]:
+    """Log-odds of usable control arms (one largest-population row per trial and week)."""
+    controls = control_rates(rows, instrument)
+    t_routes = _trial_routes(rows, agent_routes)
+    out: list[float] = []
+    for (trial, thr, _week), obs in sorted(controls.items()):
+        if trial == exclude_trial or thr != threshold:
+            continue
+        if route is not None and t_routes.get(trial) != route:
+            continue
+        out.append(logit(obs.rate))
+    return out
+
+
+def active_rate_samples_any_week(
+    rows: Sequence[ArmEndpointRow],
+    *,
+    instrument: str,
+    route: str | None,
+    threshold: int,
+    exclude_trial: str,
+    agent_routes: dict[str, str],
+) -> list[float]:
+    """Log-odds of usable active arms across all weeks for fallback when a week pool is empty."""
+    filters = ModelFilters.of(rows, instrument)
+    out: list[float] = []
+    for row in rows:
+        if row.arm_role != "active" or row.source_id == exclude_trial:
+            continue
+        if not usable(row, instrument, filters) or row.threshold != threshold:
+            continue
+        if route is not None and _route_of(row, agent_routes) != route:
+            continue
+        assert row.responders is not None and row.n_analyzed is not None
+        out.append(logit(jeffreys_rate(row.responders, row.n_analyzed)))
+    return out
+
+
+def interval_summary(draws: np.ndarray) -> dict[str, float]:
+    """Mean, median, 80% and 95% intervals matching ``jak_mbma.Interval``."""
+    arr = np.asarray(draws, dtype=float)
+    median, lo80, hi80, lo95, hi95 = np.quantile(arr, [0.5, 0.1, 0.9, 0.025, 0.975])
+    return {
+        "mean": float(np.mean(arr)),
+        "median": float(median),
+        "lo80": float(lo80),
+        "hi80": float(hi80),
+        "lo95": float(lo95),
+        "hi95": float(hi95),
+    }
+
+
+def _student_t_pool(values: Sequence[float], rng: np.random.Generator, n_draws: int) -> np.ndarray:
+    """Student-t predictive draws for a new observation from a finite pool."""
+    arr = np.asarray(values, dtype=float)
+    m = int(arr.size)
+    if m < MIN_POOL:
+        raise ValueError(f"need at least {MIN_POOL} observations to pool, got {m}")
+    spread = float(np.std(arr, ddof=1)) * math.sqrt(1.0 + 1.0 / m)
+    return float(np.mean(arr)) + spread * rng.standard_t(m - 1, size=n_draws)
+
+
+def prospective_pooled_draws(
+    rows: Sequence[ArmEndpointRow],
+    *,
+    instrument: str,
+    route: str | None,
+    threshold: int,
+    week: int,
+    exclude_trial: str,
+    agent_routes: dict[str, str],
+    rng: np.random.Generator,
+    n_draws: int = 6000,
+) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    """Prospective probability draws for ``baseline-pooled`` (independent active & control pools)."""
+    ctrl_pool = control_rate_samples(
+        rows,
+        instrument=instrument,
+        route=route,
+        threshold=threshold,
+        exclude_trial=exclude_trial,
+        agent_routes=agent_routes,
+    )
+    ctrl_level = "route"
+    if len(ctrl_pool) < MIN_POOL:
+        ctrl_pool = control_rate_samples(
+            rows,
+            instrument=instrument,
+            route=None,
+            threshold=threshold,
+            exclude_trial=exclude_trial,
+            agent_routes=agent_routes,
+        )
+        ctrl_level = "any_route"
+
+    act_pool = active_rates(
+        rows,
+        instrument=instrument,
+        route=route,
+        threshold=threshold,
+        week=week,
+        exclude_trial=exclude_trial,
+        agent_routes=agent_routes,
+    )
+    act_level = "route_week"
+    if len(act_pool) < MIN_POOL:
+        act_pool = active_rate_samples_any_week(
+            rows,
+            instrument=instrument,
+            route=route,
+            threshold=threshold,
+            exclude_trial=exclude_trial,
+            agent_routes=agent_routes,
+        )
+        act_level = "route_any_week"
+    if len(act_pool) < MIN_POOL:
+        act_pool = active_rate_samples_any_week(
+            rows,
+            instrument=instrument,
+            route=None,
+            threshold=threshold,
+            exclude_trial=exclude_trial,
+            agent_routes=agent_routes,
+        )
+        act_level = "any_route_any_week"
+
+    p_control = np.clip(expit(_student_t_pool(ctrl_pool, rng, n_draws)), 1e-6, 1.0 - 1e-6)
+    p_active = np.clip(expit(_student_t_pool(act_pool, rng, n_draws)), 1e-6, 1.0 - 1e-6)
+    meta = {
+        "method": "baseline-pooled",
+        "control_pool_n": len(ctrl_pool),
+        "control_pool_level": ctrl_level,
+        "active_pool_n": len(act_pool),
+        "active_pool_level": act_level,
+    }
+    return p_active, p_control, meta
+
+
+def prospective_effect_draws(
+    rows: Sequence[ArmEndpointRow],
+    *,
+    instrument: str,
+    route: str | None,
+    threshold: int,
+    exclude_trial: str,
+    agent_routes: dict[str, str],
+    rng: np.random.Generator,
+    n_draws: int = 6000,
+) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    """Prospective probability draws for ``baseline-effect`` (pooled control + pooled lift)."""
+    controls = control_rates(rows, instrument)
+    ctrl_pool = control_rate_samples(
+        rows,
+        instrument=instrument,
+        route=route,
+        threshold=threshold,
+        exclude_trial=exclude_trial,
+        agent_routes=agent_routes,
+    )
+    ctrl_level = "route"
+    if len(ctrl_pool) < MIN_POOL:
+        ctrl_pool = control_rate_samples(
+            rows,
+            instrument=instrument,
+            route=None,
+            threshold=threshold,
+            exclude_trial=exclude_trial,
+            agent_routes=agent_routes,
+        )
+        ctrl_level = "any_route"
+
+    effects = effect_samples(
+        rows,
+        controls,
+        instrument=instrument,
+        route=route,
+        threshold=threshold,
+        exclude_trial=exclude_trial,
+        agent_routes=agent_routes,
+    )
+    eff_level = "route"
+    if len(effects) < MIN_POOL:
+        effects = effect_samples(
+            rows,
+            controls,
+            instrument=instrument,
+            route=None,
+            threshold=threshold,
+            exclude_trial=exclude_trial,
+            agent_routes=agent_routes,
+        )
+        eff_level = "any_route"
+
+    z_control = _student_t_pool(ctrl_pool, rng, n_draws)
+    delta = _student_t_pool([e.delta for e in effects], rng, n_draws)
+    p_control = np.clip(expit(z_control), 1e-6, 1.0 - 1e-6)
+    p_active = np.clip(expit(z_control + delta), 1e-6, 1.0 - 1e-6)
+    meta = {
+        "method": "baseline-effect",
+        "control_pool_n": len(ctrl_pool),
+        "control_pool_level": ctrl_level,
+        "effect_pool_n": len(effects),
+        "effect_pool_level": eff_level,
+    }
+    return p_active, p_control, meta

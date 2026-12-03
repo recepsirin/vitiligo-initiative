@@ -354,3 +354,53 @@ def test_predictions_stay_inside_zero_and_one() -> None:
     assert prediction is not None
     assert 0.0 <= prediction.lo95 <= prediction.hi95 <= 1.0
     assert not math.isnan(prediction.median)
+
+
+def test_prospective_baseline_draws_are_bounded_and_coupled() -> None:
+    from vitiligo.models.baseline import (
+        interval_summary,
+        prospective_effect_draws,
+        prospective_pooled_draws,
+    )
+
+    rows = [
+        _row(source_id="NCT1", arm_role="placebo", arm_agent=None, responders=3, n_analyzed=100),
+        _row(source_id="NCT1", arm_role="active", responders=28, n_analyzed=100),
+        _row(source_id="NCT2", arm_role="placebo", arm_agent=None, responders=6, n_analyzed=100),
+        _row(source_id="NCT2", arm_role="active", responders=34, n_analyzed=100),
+        _row(source_id="NCT3", arm_role="placebo", arm_agent=None, responders=5, n_analyzed=100),
+        _row(source_id="NCT3", arm_role="active", responders=30, n_analyzed=100),
+    ]
+    pa_p, pc_p, meta_p = prospective_pooled_draws(
+        rows,
+        instrument="F-VASI",
+        route="oral",
+        threshold=75,
+        week=24,
+        exclude_trial="NCT999",
+        agent_routes=ROUTES,
+        rng=_rng(),
+        n_draws=2000,
+    )
+    assert pa_p.shape == (2000,)
+    assert pc_p.shape == (2000,)
+    assert np.all((pa_p > 0) & (pa_p < 1))
+    assert np.all((pc_p > 0) & (pc_p < 1))
+    assert meta_p["control_pool_level"] == "route"
+    assert meta_p["active_pool_level"] == "route_week"
+    assert float(np.median(pa_p)) > float(np.median(pc_p))
+
+    pa_e, pc_e, meta_e = prospective_effect_draws(
+        rows,
+        instrument="F-VASI",
+        route="oral",
+        threshold=75,
+        exclude_trial="NCT999",
+        agent_routes=ROUTES,
+        rng=_rng(),
+        n_draws=2000,
+    )
+    assert meta_e["effect_pool_level"] == "route"
+    assert float(np.corrcoef(pa_e, pc_e)[0, 1]) > 0.25
+    summ = interval_summary(pa_e)
+    assert summ["lo95"] <= summ["lo80"] <= summ["median"] <= summ["hi80"] <= summ["hi95"]

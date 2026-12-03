@@ -14,6 +14,27 @@ What we decided about each lead from `vitiligo discover watch`, so that a lead t
 - **Tranquillo 2 Part Ia (NCT06072183), 50 vs 100 mg.** When public, and before Part Ib results: pre-register and seal durability forecast 2 (tapering).
 - **Evidence ranking items** (the watch marks them). When one's result is public: curate it into [`voi/ranking/resolved.json`](voi/ranking/README.md#prospective-test) and run `python scripts/model/voi_core.py rank-score`.
 
+## 2026-12-04 (leads since 2026-11-20)
+
+### Trials (ClinicalTrials.gov)
+
+| Lead | Decision | Reason |
+|---|---|---|
+| [NCT06072183](https://clinicaltrials.gov/study/NCT06072183) (Tranquillo 2, ritlecitinib 50/100 mg, phase 3) | No action; sealed forecasts pending | Updated 2026-12-02 to `ACTIVE_NOT_RECRUITING`, `hasResults=False`. Stabilization secondary outcome still does not state the operational threshold (e.g. VSAS = 0), so Roadmap 1.1 remains waiting on public protocol details |
+| [NCT05583526](https://clinicaltrials.gov/study/NCT05583526) (Tranquillo, ritlecitinib 50 mg, phase 3) | No action; sealed forecasts pending | `COMPLETED` (2026-02-05, n = 607), `hasResults=False` on ClinicalTrials.gov; FDA PDUFA H2 2027 / EMA validated. Week-24 F-VASI75 and T-VASI50 numbers remain unpublished |
+| [NCT07968519](https://clinicaltrials.gov/study/NCT07968519) (German Registry for Vitiligo, n = 1,000 planned) | Not sealed | Observational registry (VASI/F-VASI at 6/18/30 months); not randomized against placebo |
+
+### Papers (Europe PMC)
+
+| Lead | Decision | Reason |
+|---|---|---|
+| [From Repigmentation to Disease Control in Vitiligo](https://doi.org/10.1007/s13555-026-02006-3) (*Dermatol Ther (Heidelb)*, 2026-12-02) | Not model data; durability context | Review integrating phototherapy, targeted therapies, and maintenance strategies (Outcome 3 context, no new randomized responder arms) |
+| [Treatment of vitiligo with narrowband ultraviolet B phototherapy](https://doi.org/10.1016/j.annder.2026.103543) (*Ann Dermatol Venereol*, 2026-11-21) | Not model data | Review of NB-UVB phototherapy |
+
+### NCBI GEO
+
+- Nothing new since 2026-11-20.
+
 ## 2026-10-22 (leads since 2026-09-01)
 
 ### Trials (ClinicalTrials.gov)
