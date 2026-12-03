@@ -41,8 +41,8 @@ An outside review of the public repository (2026-10-23) asked whether these part
 
 | # | Deliverable | Needs | How we will know |
 |---|---|---|---|
-| 0.1 | Seal a baseline forecast beside every model forecast, and score both as results post. The back-test comparison is [done](jak-scenario-model.md#compared-with-simple-baselines) and post hoc; this is the clean test | Now | If v0.2 does not beat the baseline prospectively, the simpler model becomes the default. The body (T-VASI) is where it is most at risk |
-| 0.2 | A published corpus snapshot (Zenodo), with the fingerprint the sealed forecasts cite, before either preprint | Now | A clean install reproduces a sealed forecast from the snapshot |
+| 0.1 | Seal a baseline forecast beside every model forecast, and score both as results post. The back-test comparison is [done](jak-scenario-model.md#compared-with-simple-baselines) and post hoc; this is the clean test | **Done** (`2026-12-04`) | Sealed `baseline-pooled` & `baseline-effect` across all 9 unreported targets ([pre-registration](baseline-prospective-preregistration.md), `forecasts/baseline-*/`; `vitiligo discover check-forecasts`: 59 verified). If `v0.2`/`v0.5` does not beat them prospectively, the simpler baseline becomes the default |
+| 0.2 | A published corpus snapshot (Zenodo), with the fingerprint the sealed forecasts cite, before either preprint | **Packaged** (upload ready) | [`scripts/release/build_zenodo_snapshot.py`](../scripts/release/build_zenodo_snapshot.py) builds SHA-256-verified `exports/zenodo-snapshot-v1.2.0.tar.gz` (213 files checksummed + `corpus_provenance.json`); ready for Zenodo DOI minting |
 | 0.3 | Extract baseline severity per arm from the registry (six trials post baseline F-VASI, T-VASI or body-surface area) and pre-register whether adding it to the model improves held-out prediction | Now | Adopted only if it beats v0.2 on trials it has not seen, by the rule that governs every model change |
 
 ### The review's four priorities
@@ -164,11 +164,11 @@ All are small; use them to generate hypotheses, never as evidence that a treatme
 In order:
 1. **Send the review pack** to 2–3 clinicians or researchers and one patient organization (gate A). Reviewer.
 2. ~~**Add GEO to the watch**~~ (Done: `watch.geo()` via NCBI E-utilities; refresh registries on schedule). Now.
-3. **Seal a baseline beside the next model forecast** (0.1), now that the back-test comparison is done. Now.
+3. ~~**Seal a baseline beside the next model forecast**~~ (Done `2026-12-04`: `baseline-pooled` & `baseline-effect` sealed for all 9 unreported targets, [`baseline-prospective-preregistration.md`](baseline-prospective-preregistration.md)). Now.
 4. ~~**Build and seal the resident-memory score**~~ (Done: [`docs/durability/trm-signature-preregistration.md`](durability/trm-signature-preregistration.md), sealed `2c102804`). Now.
 5. ~~**Build the repigmentation evidence map**~~ (Done: [`docs/repigmentation/README.md`](repigmentation/README.md)). Now.
-6. **Look for Tranquillo's stabilization definition**, and seal 1.1 if it is public. Now.
+6. **Look for Tranquillo's stabilization definition**, and seal 1.1 if it is public (checked `2026-12-04`: `NCT06072183` updated to `ACTIVE_NOT_RECRUITING`, operational threshold still undisclosed on CT.gov). Now.
 7. **Get the two 2026 TRuE-V papers** (3.2) and ~~**cost the maintenance regimen**~~ (Done: evaluated in the [Translational Discovery Suite](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery)). Now.
-8. **Publish a corpus snapshot** (0.2) and **finish the methods preprint's Methods** once reviewers have answered ([draft](methods-preprint-draft.md)). Now, then Reviewer.
+8. **Publish a corpus snapshot** (0.2 — SHA-256 snapshot builder built & verified; ready for Zenodo upload) and **finish the methods preprint's Methods** once reviewers have answered ([draft](methods-preprint-draft.md), updated with mechanisms, CellGemma 4-stage audit, and prospective baselines). Now, then Reviewer.
 
 **By 2027-01-21 we should know** whether reviewers will engage, whether the memory score is sealed and waiting for its test, and what limits repigmentation on the body and hands. We will have no answer yet to the durability question itself: that waits for Tranquillo LTE.

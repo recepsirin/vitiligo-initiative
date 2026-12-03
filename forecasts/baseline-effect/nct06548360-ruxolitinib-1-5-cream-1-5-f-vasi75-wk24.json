@@ -1,0 +1,78 @@
+{
+  "frozen_at": "2026-12-03T23:21:33.893978+00:00",
+  "label": "NCT06548360: Ruxolitinib 1.5 % Cream vs Vehicle Cream, F-VASI75 at week 24",
+  "target": {
+    "trial": "NCT06548360",
+    "group": null,
+    "arm_label": "Ruxolitinib 1.5 % Cream",
+    "control_label": "Vehicle Cream",
+    "agent": "ruxolitinib",
+    "dose_value": 1.5,
+    "dose_unit": "%",
+    "frequency": null,
+    "phototherapy": false,
+    "instrument": "F-VASI",
+    "threshold": 75,
+    "week": 24,
+    "registry_measure": "Proportion of Participants Achieving a \u2265 75% Improvement From Baseline in the Facial Vitiligo Area Scoring Index (F-VASI75)",
+    "assumptions": [
+      "dosing frequency not stated in the registry: equal QD/BID mixture"
+    ],
+    "phase3": true,
+    "key": "NCT06548360|Ruxolitinib 1.5 % Cream|1.5%|F-VASI75|wk24"
+  },
+  "prediction": {
+    "p_active": {
+      "mean": 0.3581539945559689,
+      "median": 0.3034809623665761,
+      "lo80": 0.05084072935702449,
+      "hi80": 0.7869719417418061,
+      "lo95": 6.746665674350156e-05,
+      "hi95": 0.9996183473088797
+    },
+    "p_control": {
+      "mean": 0.14080527805229287,
+      "median": 0.09428394120252964,
+      "lo80": 0.031187823362183422,
+      "hi80": 0.24598588030589427,
+      "lo95": 0.0007724598362833123,
+      "hi95": 0.916073637689745
+    },
+    "difference": {
+      "mean": 0.21734871650367601,
+      "median": 0.19467376187595517,
+      "lo80": 0.0011502390576241146,
+      "hi80": 0.4384724629388395,
+      "lo95": -0.08047492745166064,
+      "hi95": 0.8240200412563449
+    },
+    "p_active_beats_control": 0.919,
+    "extrapolation": [
+      "simple log-odds baseline (baseline-effect): no dose-response, time-course, or agent hierarchy",
+      "pools: {\"control_pool_level\": \"route\", \"control_pool_n\": 2, \"effect_pool_level\": \"route\", \"effect_pool_n\": 2, \"method\": \"baseline-effect\", \"min_week\": 24}"
+    ]
+  },
+  "draws_file": "nct06548360-ruxolitinib-1-5-cream-1-5-f-vasi75-wk24.npz",
+  "draws_sha256": "027f2e41f10a8e5663e824c6b28e13d32053495788957c965a505a5d05030e61",
+  "engine_version": "1.1.0",
+  "model": "baseline-effect",
+  "baseline_meta": {
+    "method": "baseline-effect",
+    "min_week": 24,
+    "control_pool_n": 2,
+    "control_pool_level": "route",
+    "effect_pool_n": 2,
+    "effect_pool_level": "route"
+  },
+  "seed": 20261208,
+  "n_draws": 6000,
+  "data_sha256": "adf416834907e5bec8c209c3b97a892cc277157916790c06f2785ec31c1d0a46",
+  "preregistration": "docs/baseline-prospective-preregistration.md",
+  "registry_last_update": null,
+  "public_results_check": "Verified 2026-12-04 via ClinicalTrials.gov API (`vitiligo discover check-forecasts`) and web search: NCT06548360 (TRuE-VIP1), NCT06804811 (pediatric ruxolitinib), NCT07865312 (China povorcitinib phase 3, est. primary completion 2028-05), NCT05583526 (Tranquillo week-24 F-VASI75/T-VASI50), and NCT06072183 (Tranquillo 2 50 mg week-52 F-VASI75/T-VASI50) have no posted ClinicalTrials.gov results or public exact responder numbers for these targets. STOP-V1/V2 (published 2026-11-02) are excluded.",
+  "code": {
+    "commit": "76e6c6c55eed539752d5c212c95dae4e93404b9d"
+  },
+  "disclaimer": "Research baseline forecast; not medical advice. No results for this target existed when sealed.",
+  "sha256": "530087a35c055798cd0c345e581f7e1013c41b0823df62b4b53cbc8bd579c2ba"
+}

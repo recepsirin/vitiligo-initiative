@@ -1,0 +1,76 @@
+{
+  "frozen_at": "2026-12-03T23:21:33.876424+00:00",
+  "label": "NCT07865312: Povorcitinib phosphate vs Placebo, F-VASI75 at week 52",
+  "target": {
+    "trial": "NCT07865312",
+    "group": null,
+    "arm_label": "Povorcitinib phosphate",
+    "control_label": "Placebo",
+    "agent": "povorcitinib",
+    "dose_value": 30.0,
+    "dose_unit": "mg",
+    "frequency": "QD",
+    "phototherapy": false,
+    "instrument": "F-VASI",
+    "threshold": 75,
+    "week": 52,
+    "registry_measure": "Proportion of participants achieving F-VASI 75 at Week 52",
+    "assumptions": [],
+    "phase3": true,
+    "key": "NCT07865312|Povorcitinib phosphate|30mg|F-VASI75|wk52"
+  },
+  "prediction": {
+    "p_active": {
+      "mean": 0.2342201350836564,
+      "median": 0.16705364425308378,
+      "lo80": 0.03136729129477152,
+      "hi80": 0.528374654634509,
+      "lo95": 0.00014119405898714932,
+      "hi95": 0.9968451575430696
+    },
+    "p_control": {
+      "mean": 0.07074350519094458,
+      "median": 0.0504662145986816,
+      "lo80": 0.016655074208021085,
+      "hi80": 0.13755649856140467,
+      "lo95": 0.0069516746945549115,
+      "hi95": 0.2620202783299914
+    },
+    "difference": {
+      "mean": 0.1634766298927118,
+      "median": 0.10833896887036015,
+      "lo80": -0.04268928884733834,
+      "hi80": 0.4671161992116311,
+      "lo95": -0.14349743142175928,
+      "hi95": 0.9228506151427118
+    },
+    "p_active_beats_control": 0.8093333333333333,
+    "extrapolation": [
+      "simple log-odds baseline (baseline-pooled): no dose-response, time-course, or agent hierarchy",
+      "pools: {\"active_pool_level\": \"route_week\", \"active_pool_n\": 2, \"control_pool_level\": \"route\", \"control_pool_n\": 6, \"method\": \"baseline-pooled\", \"min_week\": 24}"
+    ]
+  },
+  "draws_file": "nct07865312-povorcitinib-phosphate-30mg-f-vasi75-wk52.npz",
+  "draws_sha256": "fc2b1e240a9b982fe441600d701a0be3b64331ecab682e7289af2ce0e5c6fbd6",
+  "engine_version": "1.1.0",
+  "model": "baseline-pooled",
+  "baseline_meta": {
+    "method": "baseline-pooled",
+    "min_week": 24,
+    "control_pool_n": 6,
+    "control_pool_level": "route",
+    "active_pool_n": 2,
+    "active_pool_level": "route_week"
+  },
+  "seed": 20261211,
+  "n_draws": 6000,
+  "data_sha256": "adf416834907e5bec8c209c3b97a892cc277157916790c06f2785ec31c1d0a46",
+  "preregistration": "docs/baseline-prospective-preregistration.md",
+  "registry_last_update": "2026-10-08",
+  "public_results_check": "Verified 2026-12-04 via ClinicalTrials.gov API (`vitiligo discover check-forecasts`) and web search: NCT06548360 (TRuE-VIP1), NCT06804811 (pediatric ruxolitinib), NCT07865312 (China povorcitinib phase 3, est. primary completion 2028-05), NCT05583526 (Tranquillo week-24 F-VASI75/T-VASI50), and NCT06072183 (Tranquillo 2 50 mg week-52 F-VASI75/T-VASI50) have no posted ClinicalTrials.gov results or public exact responder numbers for these targets. STOP-V1/V2 (published 2026-11-02) are excluded.",
+  "code": {
+    "commit": "76e6c6c55eed539752d5c212c95dae4e93404b9d"
+  },
+  "disclaimer": "Research baseline forecast; not medical advice. No results for this target existed when sealed.",
+  "sha256": "69189cbf9f815aa1d535d3cb7324d7d503f5526fc8e9c4df4cd4cbbdb7f16580"
+}

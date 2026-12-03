@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Build a SHA-256-verified Zenodo reproducibility snapshot (Roadmap 0.2).
+
+Packages all curated evidence tables, sealed trial forecasts (including prospective
+baselines), pre-registrations, mechanistic hypothesis records, CellGemma 4-stage
+benchmark audits, and a SQLite corpus provenance fingerprint into a deterministic
+directory and `.tar.gz` archive ready for Zenodo DOI minting.
+
+Usage:
+    python scripts/release/build_zenodo_snapshot.py
+    python scripts/release/build_zenodo_snapshot.py --version 1.2.0 --tarball
+    python scripts/release/build_zenodo_snapshot.py --include-db --tarball
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import shutil
+import sqlite3
+import subprocess
+import tarfile
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+DEFAULT_DB = ROOT / "data" / "vitiligo.db"
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _git_commit() -> str:
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def _corpus_provenance(db_path: Path) -> dict[str, Any]:
+    info: dict[str, Any] = {
+        "db_path": str(db_path.relative_to(ROOT)) if db_path.is_relative_to(ROOT) else str(db_path),
+        "db_present": db_path.is_file(),
+    }
+    if not db_path.is_file():
+        return info
+    info["db_size_bytes"] = db_path.stat().st_size
+    con = sqlite3.connect(db_path)
+    try:
+        doc_by_src = dict(
+            con.execute(
+                "SELECT source, COUNT(*) FROM documents GROUP BY source ORDER BY source"
+            ).fetchall()
+        )
+        info["documents_by_source"] = doc_by_src
+        info["documents_total"] = sum(int(v) for v in doc_by_src.values())
+        for table in ("trials", "genetic_associations", "graph_entities", "graph_edges"):
+            try:
+                cnt = con.execute(f"SELECT COUNT(*) FROM {table}").fetchone()
+                info[f"{table}_count"] = int(cnt[0]) if cnt else 0
+            except sqlite3.OperationalError:
+                info[f"{table}_count"] = None
+    finally:
+        con.close()
+    return info
+
+
+def _copy_if_exists(src: Path, dst: Path) -> bool:
+    if not src.exists():
+        return False
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if src.is_dir():
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(src, dst)
+    else:
+        shutil.copy2(src, dst)
+    return True
+
+
+def build_snapshot(
+    *,
+    version: str = "1.2.0",
+    out_dir: Path | None = None,
+    db_path: Path = DEFAULT_DB,
+    include_db: bool = False,
+    make_tarball: bool = False,
+) -> tuple[Path, Path | None]:
+    target = out_dir or (ROOT / "exports" / f"zenodo-snapshot-v{version}")
+    if target.exists():
+        shutil.rmtree(target)
+    target.mkdir(parents=True, exist_ok=True)
+
+    # 1. Core project metadata & licensing
+    for name in ("CITATION.cff", "LICENSE", "NOTICE", "README.md", "CHANGELOG.md"):
+        _copy_if_exists(ROOT / name, target / name)
+
+    # 2. Curated evidence & verified mechanistic hypotheses (curation/)
+    _copy_if_exists(ROOT / "curation", target / "curation")
+
+    # 3. Sealed forecasts, draws, pre-registration SHA-256 seals, and discovery ledger export
+    _copy_if_exists(ROOT / "forecasts", target / "forecasts")
+
+    # 4. Pre-registrations, CellGemma audit results, synthesis & preprint draft
+    docs_out = target / "docs"
+    docs_out.mkdir(parents=True, exist_ok=True)
+    for pattern in (
+        "*preregistration*.md",
+        "cellgemma-*.md",
+        "vitiligo-cure-pathway-synthesis.md",
+        "methods-preprint-draft.md",
+        "roadmap.md",
+        "findings.md",
+        "jak-scenario-model.md",
+    ):
+        for p in sorted((ROOT / "docs").glob(pattern)):
+            _copy_if_exists(p, docs_out / p.name)
+    _copy_if_exists(
+        ROOT / "docs" / "durability" / "trm-signature-preregistration.md",
+        docs_out / "durability" / "trm-signature-preregistration.md",
+    )
+    _copy_if_exists(
+        ROOT / "docs" / "durability" / "data" / "trm-signature-reference.json",
+        docs_out / "durability" / "data" / "trm-signature-reference.json",
+    )
+
+    # 5. CellGemma benchmark & robustness audit JSON/MD exports
+    cg_out = target / "cellgemma_audits"
+    for fname in (
+        "cellgemma_gate1_benchmark.json",
+        "cellgemma-gate1-report.md",
+        "cellgemma_immune_benchmark.json",
+        "cellgemma-immune-report.md",
+        "cellgemma_cure_pathway_screen.json",
+        "cellgemma-cure-pathway-report.md",
+        "cellgemma_robustness_validation.json",
+        "cellgemma-robustness-report.md",
+    ):
+        _copy_if_exists(ROOT / "exports" / fname, cg_out / fname)
+
+    # 6. Optional full SQLite database (for Zenodo full-data deposit; ~890 MB)
+    if include_db and db_path.is_file():
+        _copy_if_exists(db_path, target / "data" / db_path.name)
+
+    # 7. Provenance metadata
+    provenance = {
+        "snapshot_version": version,
+        "generated_at": datetime.now(UTC).isoformat(),
+        "git_commit": _git_commit(),
+        "repository": "https://github.com/recepsirin/vitiligo-initiative",
+        "hf_space": "https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery",
+        "hf_cellgemma_benchmark": "https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark",
+        "hf_knowledge_graph": "https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph",
+        "includes_sqlite_db": bool(include_db and db_path.is_file()),
+        "corpus": _corpus_provenance(db_path),
+    }
+    (target / "corpus_provenance.json").write_text(
+        json.dumps(provenance, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+    # 8. Snapshot README
+    (target / "SNAPSHOT_README.md").write_text(
+        f"""# Vitiligo Initiative — Reproducibility Snapshot (v{version})
+
+- **Generated:** `{provenance["generated_at"]}`
+- **Git commit:** `{provenance["git_commit"]}`
+- **Repository:** {provenance["repository"]}
+- **License:** Apache-2.0 (see `LICENSE` and `NOTICE`)
+
+## Verification Commands
+
+```bash
+# 1. Verify every file checksum in this snapshot
+shasum -a 256 -c MANIFEST.sha256
+
+# 2. Verify all cryptographic pre-registration seals
+python scripts/model/verify_preregistrations.py
+
+# 3. Verify all sealed trial forecasts & prospective baselines against ClinicalTrials.gov
+vitiligo discover check-forecasts forecasts
+
+# 4. Verify all curated mechanistic hypotheses against the corpus
+vitiligo mechanism verify
+```
+""",
+        encoding="utf-8",
+    )
+
+    # 9. Deterministic MANIFEST.sha256 across all files in snapshot
+    manifest_lines: list[str] = []
+    for fpath in sorted(p for p in target.rglob("*") if p.is_file()):
+        rel = fpath.relative_to(target).as_posix()
+        manifest_lines.append(f"{_sha256_file(fpath)}  {rel}")
+    (target / "MANIFEST.sha256").write_text("\n".join(manifest_lines) + "\n", encoding="utf-8")
+
+    tar_path: Path | None = None
+    if make_tarball:
+        tar_path = target.parent / f"{target.name}.tar.gz"
+        with tarfile.open(tar_path, "w:gz") as tf:
+            tf.add(target, arcname=target.name)
+
+    print(
+        f"Zenodo snapshot v{version} built at {target} "
+        f"({len(manifest_lines)} files checksummed)"
+        + (f"; tarball: {tar_path}" if tar_path else "")
+    )
+    return target, tar_path
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--version", default="1.2.0", help="Release / snapshot semantic version.")
+    parser.add_argument("--out-dir", default=None, help="Override output directory.")
+    parser.add_argument(
+        "--include-db",
+        action="store_true",
+        help="Include data/vitiligo.db in the snapshot (~890 MB; recommended for full Zenodo deposit).",
+    )
+    parser.add_argument(
+        "--tarball",
+        action="store_true",
+        help="Also compress the snapshot directory to .tar.gz.",
+    )
+    args = parser.parse_args()
+    build_snapshot(
+        version=args.version,
+        out_dir=Path(args.out_dir) if args.out_dir else None,
+        include_db=args.include_db,
+        make_tarball=args.tarball,
+    )
+
+
+if __name__ == "__main__":
+    main()

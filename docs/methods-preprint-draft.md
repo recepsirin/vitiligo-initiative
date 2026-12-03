@@ -178,6 +178,13 @@ The web application is packaged as a lightweight, containerized ASGI application
 - Complete static UI bundle styled with GitHub Primer design tokens, requiring zero external CDN JavaScript dependencies.
 - A static companion site on Hugging Face Spaces (`re-cep/vitiligo-curative-discovery`) that presents the model outputs, the trial explorer and the published outcome tables from exported JSON files, drawn in the browser with plain JavaScript; it runs no search over the corpus and calls no server.
 
+### 2.11 Mechanistic Hypothesis Verification and Pre-Registered Foundation-Model Gating
+
+To prevent literature synthesis or deep-learning predictions from outranking their causal evidence, two mechanical verification gates govern translational hypotheses:
+1. **Verified Mechanistic Hypothesis Registry (`curation/mechanisms.json`, `vitiligo mechanism verify`):** Each hypothesis specifies an explicit biological state, mechanistic claim, intervention, competing rival explanations, and falsifiable assay criteria. Every citation (`pubmed:`, `pmc:`, `geo:`, `trial:`, `gwas:`) must resolve in `data/vitiligo.db`, cannot claim a causal level contradicted by the corpus classifier (e.g., animal or in-vitro papers cannot carry `perturbation_in_human`), and the record's overall causal support rung is computed automatically from supporting citations only.
+2. **Pre-Registered Single-Cell Perturbation Gating (`src/vitiligo/cellgemma/`):** External foundation models (here Google DeepMind's `google/cellgemma-e4b`, Apache-2.0) must pass locked positive-vs-negative control gates on primary human vitiligo cohorts (`GSE272551`, `GSE231794`, `GSE203262`) before entering downstream discovery screens, and multi-cytokine combinations must pass pre-registered multi-seed ($N = 5$) statistical replication with specificity controls. Failed or unreplicated modalities are halted and archived transparently rather than silently dropped or overclaimed. Every foundation-model prediction remains strictly below `perturbation_in_vitro` on the causal ladder.
+3. **Prospective Baseline Sealing (`src/vitiligo/models/baseline.py`):** Every complex forecasting model (`jak_mbma` `v0.2`/`v0.4`/`v0.5`) is evaluated prospectively against cryptographically sealed, NumPy-only log-odds pooling baselines (`baseline-pooled`, `baseline-effect`) sealed prior to trial readout (`forecasts/baseline-pooled/`, `forecasts/baseline-effect/`).
+
 ---
 
 ## 3. Results
@@ -238,7 +245,17 @@ where $\bar{E}$ is the mean expression over a gene set, $G_{\text{TRM}} = \{\tex
 
 The score was higher in lesional than in non-lesional pseudobulks in all 6 patients (sign test, $p = 0.0156$; Wilcoxon signed-rank test, $p = 0.031$), with lesional-to-non-lesional ratios from 1.03 to 4.8. This describes the samples the score was derived from; it is not a test of the score. The prospective prediction that post-treatment residual $S_{\text{TRM}}$ elevation correlates with clinical disease relapse ($\text{HR}_{\text{SD}} > 1.0$) was formally sealed under cryptographic hash `2c102804`, the hash of the hypothesis record `trm-il15-relapse` (its claim, context and test), prior to the unblinding of ongoing withdrawal trials.
 
-### 3.5 Illustrative Translational Workflows
+### 3.5 Pre-Registered Single-Cell Perturbation Audit (`google/cellgemma-e4b`) and Verified Mechanisms
+
+Across four pre-registered evaluation stages on primary human vitiligo cohorts (`GSE272551`, `GSE231794`, `GSE203262`; published in `re-cep/vitiligo-cellgemma-benchmark`), `google/cellgemma-e4b` reproduced its official in-distribution Panobinostat A549 sanity check (`7/8` canonical HDACi markers) but exhibited sharp assay- and lineage-alignment boundaries:
+- **Gate 1 (`tahoe` small molecules → primary skin & T cells): FAIL.** Correlation with DESeq2 ground truth on 3D pigmented human skin equivalents (`GSE272551` Crisaborole) was $r = +0.051$ ($p = 0.42$), and JAK inhibitor separation against off-target KG hubs across `GSE231794` and `GSE203262` was near chance (`AUROC 0.354–0.562`). Excluded from Drug Discovery rankings.
+- **Gate 2B (`jurkat` CRISPRi → primary progressive-vitiligo CD8⁺ T cells): FAIL.** Unexpressed skin controls (`KRT14`, `EDNRB`, `MITF`) triggered cytotoxic gene downregulation due to baseline regression toward non-cytotoxic CD4⁺ Jurkat profiles (`AUROC 0.479`). Exploratory CRISPR target rankings were withheld.
+- **Gate 2A & Screen V3 Axis 3A (`parse` single cytokines → primary human PBMCs): PASS.** On exact in-distribution primary PBMCs (`GSE231794`, 59,000 healthy cells), single-cytokine stimulation separated Th1/vitiligo drivers (`IFNG`, `IL15`, `IFNG+IL15`, `IFNB1`) from Th2/regulatory controls (`IL4`, `IL13`, `TGFB1`) with **AUROC `1.000`** ($p = 0.0286$) on both `IFN_JAK_MODULE` and sealed $\Delta S_{\text{TRM}}$, while correctly ranking clinically failed targets (`IL17A` #14, `TNF` #16, `0/16` hits) at the bottom and mapping redundant common-$\gamma$-chain (`IL15`, `IL2`, `IL7`, `IL21`) and `TYK2`-axis (`IL12A/B`, `IL27`, `IFNA2`, `IFNB1`) escape drivers.
+- **Audit V4 (5-seed combinatorial rescue & triple-storm validation, 40 runs across 8 arms):** Testing whether single-seed (`seed=42`, $T = 0.7$) combinatorial `IFNG+IL15+X` rescues replicated across 5 independent seeds revealed severe single-seed winner's curse and bimodal attractor switching in out-of-distribution 3–4 cytokine prompts: `IL22` ($p = 0.89$) and `IL4` ($p = 0.94$) collapsed to null and were retracted; `IL1RN` split `3/5` suppressed vs. `2/5` full-storm seeds (`-8.0%`, $p = 0.331$ on `IFNG+IL15`; `-17.8%`, $p = 0.255$ on `IFNG+IL15+IL1B`) and was downgraded to a non-significant bimodal trend. By contrast, co-stimulating storms (`IFNG+IL15+IL1B`: `+1.255 ± 0.030`, `5/5` core ISGs; `IFNG+IL15+IL7`: `+1.247 ± 0.042`, `H4 SPECIFIC`) remained tightly reproducible.
+
+Five mechanistic hypotheses currently pass automated verification (`vitiligo mechanism verify`: `5/5`): `trm-il15-relapse` (sealed, `perturbation_in_animal`), `follicular-reservoir-limits-repigmentation` (`association`), `pde4b-barrier-non-responder` (`perturbation_in_vitro`), `nlrp1-il1b-trm-amplification` (`perturbation_in_vitro`), and `gamma-c-redundancy-il7-escape` (`human_genetics`).
+
+### 3.6 Illustrative Translational Workflows
 
 Three real-world translational queries demonstrate engine utility:
 1. **Target Disarmament and Epidermal Clearance:** When querying for *follicular melanocyte stem-cell mobilization*, the semantic search surfaces GSE150954 showing that hair follicle bulge stem cells retain repigmentation capacity even after years of epidermal depigmentation, provided that local IFN-γ mediated $T_{\text{RM}}$ surveillance is suppressed.
@@ -278,8 +295,10 @@ Future developments will expand single-cell omics re-analyses, incorporate prosp
 - **Interactive Web Platform:** https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery.
 - **Relational GNN Model Weights:** https://huggingface.co/re-cep/vitiligo-relational-gnn.
 - **Knowledge Graph Dataset:** https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph.
+- **CellGemma Perturbation Benchmark Dataset (9 Viewer splits):** https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark.
 - **Evaluation Benchmark:** [`docs/eval-queries.json`](eval-queries.json).
 - **Relapse Signature Specification:** [`docs/durability/trm-signature-preregistration.md`](durability/trm-signature-preregistration.md), implemented in [`src/vitiligo/models/trm_score.py`](../src/vitiligo/models/trm_score.py) (hypothesis seal `2c102804`).
+- **Zenodo Reproducibility Snapshot Builder:** [`scripts/release/build_zenodo_snapshot.py`](../scripts/release/build_zenodo_snapshot.py) (generates SHA-256 `MANIFEST.sha256` covering all curated tables, 59 sealed forecasts, pre-registration seals, CellGemma audits, and corpus provenance).
 
 ---
 

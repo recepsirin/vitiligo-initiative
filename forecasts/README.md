@@ -11,6 +11,7 @@ Sealed forecasts of unreported JAK-inhibitor trials. [`ledger-export.json`](ledg
 | [`v0.4/`](v0.4/README.md), [`v0.5/`](v0.5/README.md) | Challenger models, sealed for the same 7 targets as v0.2 |
 | [`povorcitinib-phase3/`](povorcitinib-phase3/README.md) | Out-of-sample check of v0.2, v0.4 and v0.5 against povorcitinib's phase 3 F-VASI75 (post-hoc), and sealed T-VASI50 forecasts |
 | [`2026-10-22-new-trials/`](2026-10-22-new-trials/) | v0.2, v0.4, v0.5 for new trials found by the weekly watch: povorcitinib phase 3 in China (2 targets) |
+| [`baseline-pooled/`](baseline-pooled/), [`baseline-effect/`](baseline-effect/) | Prospective simple log-odds baselines (Roadmap 0.1; [pre-registration](../docs/baseline-prospective-preregistration.md)) sealed 2026-12-04 for all 9 unreported targets |
 | [`durability/`](durability/) | Durability forecasts: stopping ritlecitinib in Tranquillo LTE ([plan](../docs/durability-forecast-preregistration.md), [evidence](../docs/durability/README.md)) |
 | [`watch-triage.md`](watch-triage.md) | What was decided about each lead from the weekly watch, and why |
 | [`voi/`](voi/README.md) | Value-of-information engine: pre-registered gate (passed narrowly), how much each pending result can tell, and the pre-registered [ranking of pending evidence](voi/ranking/README.md) |
@@ -19,15 +20,15 @@ Sealed forecasts of unreported JAK-inhibitor trials. [`ledger-export.json`](ledg
 
 The 7 targets whose results were not public at sealing. F-VASI75 unless noted; active arm, median with 80% interval, then placebo.
 
-| Target | v0.2 (default) | v0.4 | v0.5 |
-|---|---|---|---|
-| Ruxolitinib 1.5% cream, children, wk 24 (NCT06548360) | 24.0% (6–57) / 2.8% | 12.8% (3–34) / 1.9% | 20.3% (6–44) / 4.2% |
-| Ruxolitinib 0.75% cream, children, wk 24 (NCT06804811) | 20.3% (5–53) / 2.8% | 9.8% (2–29) / 1.9% | 16.0% (5–38) / 4.2% |
-| Ruxolitinib 1.5% cream, children, wk 24 (NCT06804811) | 24.0% (6–57) / 2.8% | 12.8% (3–34) / 1.9% | 20.3% (6–44) / 4.2% |
-| Ritlecitinib 50 mg, wk 24 (Tranquillo) | 16.6% (3–49) / 2.9%* | 8.0% (2–25) / 1.9% | 5.4% (1–17) / 1.2% |
-| Ritlecitinib 50 mg, T-VASI50 wk 24 (Tranquillo) | 5.0% (1–18) / 6.9%* | 7.9% (2–23) / 3.7% | 6.7% (1–20) / 2.9% |
-| Ritlecitinib 50 mg, wk 52 (Tranquillo 2) | 45.8% (14–84) / 9.5% | 22.7% (7–51) / 5.6% | 18.1% (6–42) / 4.0% |
-| Ritlecitinib 50 mg, T-VASI50 wk 52 (Tranquillo 2) | 11.2% (2–41) / 15.5% | 14.4% (4–38) / 6.3% | 12.4% (3–35) / 5.1% |
+| Target | v0.2 (default) | v0.4 | v0.5 | `baseline-pooled` | `baseline-effect` |
+|---|---|---|---|---|---|
+| Ruxolitinib 1.5% cream, children, wk 24 (NCT06548360) | 24.0% (6–57) / 2.8% | 12.8% (3–34) / 1.9% | 20.3% (6–44) / 4.2% | 34.6% (22–51) / 9.4% | 30.3% (5–79) / 9.4% |
+| Ruxolitinib 0.75% cream, children, wk 24 (NCT06804811) | 20.3% (5–53) / 2.8% | 9.8% (2–29) / 1.9% | 16.0% (5–38) / 4.2% | 34.5% (21–50) / 9.4% | 30.6% (5–80) / 9.4% |
+| Ruxolitinib 1.5% cream, children, wk 24 (NCT06804811) | 24.0% (6–57) / 2.8% | 12.8% (3–34) / 1.9% | 20.3% (6–44) / 4.2% | 34.5% (21–50) / 9.3% | 30.3% (4–76) / 9.3% |
+| Ritlecitinib 50 mg, wk 24 (Tranquillo) | 16.6% (3–49) / 2.9%* | 8.0% (2–25) / 1.9% | 5.4% (1–17) / 1.2% | 7.6% (4–15) / 5.8% | 5.0% (1–30) / 5.8% |
+| Ritlecitinib 50 mg, T-VASI50 wk 24 (Tranquillo) | 5.0% (1–18) / 6.9%* | 7.9% (2–23) / 3.7% | 6.7% (1–20) / 2.9% | 7.5% (5–12) / 4.8% | 6.8% (2–25) / 4.8% |
+| Ritlecitinib 50 mg, wk 52 (Tranquillo 2) | 45.8% (14–84) / 9.5% | 22.7% (7–51) / 5.6% | 18.1% (6–42) / 4.0% | 8.6% (4–20) / 5.7% | 4.9% (1–29) / 5.7% |
+| Ritlecitinib 50 mg, T-VASI50 wk 52 (Tranquillo 2) | 11.2% (2–41) / 15.5% | 14.4% (4–38) / 6.3% | 12.4% (3–35) / 5.1% | 8.6% (4–16) / 4.6% | 6.7% (1–25) / 4.6% |
 
 \* Sealed without draws, so not scored.
 

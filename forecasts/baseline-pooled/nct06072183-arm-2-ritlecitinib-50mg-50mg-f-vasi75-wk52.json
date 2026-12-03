@@ -1,0 +1,76 @@
+{
+  "frozen_at": "2026-12-03T23:21:33.862062+00:00",
+  "label": "NCT06072183: Arm 2- Ritlecitinib 50mg vs Arm 3- Placebo, F-VASI75 at week 52",
+  "target": {
+    "trial": "NCT06072183",
+    "group": null,
+    "arm_label": "Arm 2- Ritlecitinib 50mg",
+    "control_label": "Arm 3- Placebo",
+    "agent": "ritlecitinib",
+    "dose_value": 50.0,
+    "dose_unit": "mg",
+    "frequency": "QD",
+    "phototherapy": false,
+    "instrument": "F-VASI",
+    "threshold": 75,
+    "week": 52,
+    "registry_measure": "Tranquillo 2 co-primary endpoint at week 52 (50 mg arm, exploratory)",
+    "assumptions": [],
+    "phase3": true,
+    "key": "NCT06072183|Arm 2- Ritlecitinib 50mg|50mg|F-VASI75|wk52"
+  },
+  "prediction": {
+    "p_active": {
+      "mean": 0.10431036077747037,
+      "median": 0.08613918246163549,
+      "lo80": 0.03592010349778545,
+      "hi80": 0.19550988569981617,
+      "lo95": 0.021541316023502743,
+      "hi95": 0.29126142782163383
+    },
+    "p_control": {
+      "mean": 0.08310381669208428,
+      "median": 0.05668909246757317,
+      "lo80": 0.01778210267038495,
+      "hi80": 0.1623647563668213,
+      "lo95": 0.0066124382650879715,
+      "hi95": 0.3417262927052189
+    },
+    "difference": {
+      "mean": 0.0212065440853861,
+      "median": 0.02633657757225549,
+      "lo80": -0.08302662318975809,
+      "hi80": 0.13838479769166015,
+      "lo95": -0.24836564314127244,
+      "hi95": 0.2297264271940158
+    },
+    "p_active_beats_control": 0.6578333333333334,
+    "extrapolation": [
+      "simple log-odds baseline (baseline-pooled): no dose-response, time-course, or agent hierarchy",
+      "pools: {\"active_pool_level\": \"route_mature\", \"active_pool_n\": 21, \"control_pool_level\": \"route\", \"control_pool_n\": 5, \"method\": \"baseline-pooled\", \"min_week\": 24}"
+    ]
+  },
+  "draws_file": "nct06072183-arm-2-ritlecitinib-50mg-50mg-f-vasi75-wk52.npz",
+  "draws_sha256": "b0338e7ea0d052dfee7b6357f058f8c6fa3ca049040399a923fabe3961948ecd",
+  "engine_version": "1.1.0",
+  "model": "baseline-pooled",
+  "baseline_meta": {
+    "method": "baseline-pooled",
+    "min_week": 24,
+    "control_pool_n": 5,
+    "control_pool_level": "route",
+    "active_pool_n": 21,
+    "active_pool_level": "route_mature"
+  },
+  "seed": 20261206,
+  "n_draws": 6000,
+  "data_sha256": "adf416834907e5bec8c209c3b97a892cc277157916790c06f2785ec31c1d0a46",
+  "preregistration": "docs/baseline-prospective-preregistration.md",
+  "registry_last_update": null,
+  "public_results_check": "Verified 2026-12-04 via ClinicalTrials.gov API (`vitiligo discover check-forecasts`) and web search: NCT06548360 (TRuE-VIP1), NCT06804811 (pediatric ruxolitinib), NCT07865312 (China povorcitinib phase 3, est. primary completion 2028-05), NCT05583526 (Tranquillo week-24 F-VASI75/T-VASI50), and NCT06072183 (Tranquillo 2 50 mg week-52 F-VASI75/T-VASI50) have no posted ClinicalTrials.gov results or public exact responder numbers for these targets. STOP-V1/V2 (published 2026-11-02) are excluded.",
+  "code": {
+    "commit": "76e6c6c55eed539752d5c212c95dae4e93404b9d"
+  },
+  "disclaimer": "Research baseline forecast; not medical advice. No results for this target existed when sealed.",
+  "sha256": "c80feaba7952ca2aae92f5e77b365dfd591e42d574f0b37bbadacb294b4329b3"
+}
