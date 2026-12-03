@@ -109,6 +109,7 @@ def main() -> None:
                     instrument=target.instrument,
                     route=route,
                     threshold=target.threshold,
+                    week=target.week,
                     exclude_trial=target.trial,
                     agent_routes=canonical_routes,
                     rng=rng,

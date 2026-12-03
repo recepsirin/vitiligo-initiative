@@ -419,13 +419,14 @@ def control_rate_samples(
     threshold: int,
     exclude_trial: str,
     agent_routes: dict[str, str],
+    min_week: int = 0,
 ) -> list[float]:
     """Log-odds of usable control arms (one largest-population row per trial and week)."""
     controls = control_rates(rows, instrument)
     t_routes = _trial_routes(rows, agent_routes)
     out: list[float] = []
-    for (trial, thr, _week), obs in sorted(controls.items()):
-        if trial == exclude_trial or thr != threshold:
+    for (trial, thr, week), obs in sorted(controls.items()):
+        if trial == exclude_trial or thr != threshold or week < min_week:
             continue
         if route is not None and t_routes.get(trial) != route:
             continue
@@ -441,8 +442,9 @@ def active_rate_samples_any_week(
     threshold: int,
     exclude_trial: str,
     agent_routes: dict[str, str],
+    min_week: int = 0,
 ) -> list[float]:
-    """Log-odds of usable active arms across all weeks for fallback when a week pool is empty."""
+    """Log-odds of usable active arms (with ``week >= min_week``) for fallback pooling."""
     filters = ModelFilters.of(rows, instrument)
     out: list[float] = []
     for row in rows:
@@ -450,9 +452,11 @@ def active_rate_samples_any_week(
             continue
         if not usable(row, instrument, filters) or row.threshold != threshold:
             continue
+        assert row.week is not None and row.responders is not None and row.n_analyzed is not None
+        if row.week < min_week:
+            continue
         if route is not None and _route_of(row, agent_routes) != route:
             continue
-        assert row.responders is not None and row.n_analyzed is not None
         out.append(logit(jeffreys_rate(row.responders, row.n_analyzed)))
     return out
 
@@ -492,8 +496,10 @@ def prospective_pooled_draws(
     agent_routes: dict[str, str],
     rng: np.random.Generator,
     n_draws: int = 6000,
+    min_week: int | None = None,
 ) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
     """Prospective probability draws for ``baseline-pooled`` (independent active & control pools)."""
+    floor_week = (24 if week >= 24 else 0) if min_week is None else min_week
     ctrl_pool = control_rate_samples(
         rows,
         instrument=instrument,
@@ -501,6 +507,7 @@ def prospective_pooled_draws(
         threshold=threshold,
         exclude_trial=exclude_trial,
         agent_routes=agent_routes,
+        min_week=floor_week,
     )
     ctrl_level = "route"
     if len(ctrl_pool) < MIN_POOL:
@@ -511,6 +518,7 @@ def prospective_pooled_draws(
             threshold=threshold,
             exclude_trial=exclude_trial,
             agent_routes=agent_routes,
+            min_week=floor_week,
         )
         ctrl_level = "any_route"
 
@@ -532,8 +540,9 @@ def prospective_pooled_draws(
             threshold=threshold,
             exclude_trial=exclude_trial,
             agent_routes=agent_routes,
+            min_week=floor_week,
         )
-        act_level = "route_any_week"
+        act_level = "route_mature"
     if len(act_pool) < MIN_POOL:
         act_pool = active_rate_samples_any_week(
             rows,
@@ -542,13 +551,15 @@ def prospective_pooled_draws(
             threshold=threshold,
             exclude_trial=exclude_trial,
             agent_routes=agent_routes,
+            min_week=floor_week,
         )
-        act_level = "any_route_any_week"
+        act_level = "any_route_mature"
 
     p_control = np.clip(expit(_student_t_pool(ctrl_pool, rng, n_draws)), 1e-6, 1.0 - 1e-6)
     p_active = np.clip(expit(_student_t_pool(act_pool, rng, n_draws)), 1e-6, 1.0 - 1e-6)
     meta = {
         "method": "baseline-pooled",
+        "min_week": floor_week,
         "control_pool_n": len(ctrl_pool),
         "control_pool_level": ctrl_level,
         "active_pool_n": len(act_pool),
@@ -563,12 +574,15 @@ def prospective_effect_draws(
     instrument: str,
     route: str | None,
     threshold: int,
+    week: int = 24,
     exclude_trial: str,
     agent_routes: dict[str, str],
     rng: np.random.Generator,
     n_draws: int = 6000,
+    min_week: int | None = None,
 ) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
     """Prospective probability draws for ``baseline-effect`` (pooled control + pooled lift)."""
+    floor_week = (24 if week >= 24 else 0) if min_week is None else min_week
     controls = control_rates(rows, instrument)
     ctrl_pool = control_rate_samples(
         rows,
@@ -577,6 +591,7 @@ def prospective_effect_draws(
         threshold=threshold,
         exclude_trial=exclude_trial,
         agent_routes=agent_routes,
+        min_week=floor_week,
     )
     ctrl_level = "route"
     if len(ctrl_pool) < MIN_POOL:
@@ -587,29 +602,38 @@ def prospective_effect_draws(
             threshold=threshold,
             exclude_trial=exclude_trial,
             agent_routes=agent_routes,
+            min_week=floor_week,
         )
         ctrl_level = "any_route"
 
-    effects = effect_samples(
-        rows,
-        controls,
-        instrument=instrument,
-        route=route,
-        threshold=threshold,
-        exclude_trial=exclude_trial,
-        agent_routes=agent_routes,
-    )
-    eff_level = "route"
-    if len(effects) < MIN_POOL:
-        effects = effect_samples(
+    effects = [
+        e
+        for e in effect_samples(
             rows,
             controls,
             instrument=instrument,
-            route=None,
+            route=route,
             threshold=threshold,
             exclude_trial=exclude_trial,
             agent_routes=agent_routes,
         )
+        if e.week >= floor_week
+    ]
+    eff_level = "route"
+    if len(effects) < MIN_POOL:
+        effects = [
+            e
+            for e in effect_samples(
+                rows,
+                controls,
+                instrument=instrument,
+                route=None,
+                threshold=threshold,
+                exclude_trial=exclude_trial,
+                agent_routes=agent_routes,
+            )
+            if e.week >= floor_week
+        ]
         eff_level = "any_route"
 
     z_control = _student_t_pool(ctrl_pool, rng, n_draws)
@@ -618,6 +642,7 @@ def prospective_effect_draws(
     p_active = np.clip(expit(z_control + delta), 1e-6, 1.0 - 1e-6)
     meta = {
         "method": "baseline-effect",
+        "min_week": floor_week,
         "control_pool_n": len(ctrl_pool),
         "control_pool_level": ctrl_level,
         "effect_pool_n": len(effects),

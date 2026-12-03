@@ -364,12 +364,43 @@ def test_prospective_baseline_draws_are_bounded_and_coupled() -> None:
     )
 
     rows = [
-        _row(source_id="NCT1", arm_role="placebo", arm_agent=None, responders=3, n_analyzed=100),
-        _row(source_id="NCT1", arm_role="active", responders=28, n_analyzed=100),
-        _row(source_id="NCT2", arm_role="placebo", arm_agent=None, responders=6, n_analyzed=100),
-        _row(source_id="NCT2", arm_role="active", responders=34, n_analyzed=100),
-        _row(source_id="NCT3", arm_role="placebo", arm_agent=None, responders=5, n_analyzed=100),
-        _row(source_id="NCT3", arm_role="active", responders=30, n_analyzed=100),
+        # Early week-4 visits near 0% must be excluded when predicting week >= 24 targets
+        _row(
+            source_id="NCT1",
+            arm_role="placebo",
+            arm_agent=None,
+            week=4,
+            responders=0,
+            n_analyzed=100,
+        ),
+        _row(source_id="NCT1", arm_role="active", week=4, responders=0, n_analyzed=100),
+        _row(
+            source_id="NCT1",
+            arm_role="placebo",
+            arm_agent=None,
+            week=24,
+            responders=3,
+            n_analyzed=100,
+        ),
+        _row(source_id="NCT1", arm_role="active", week=24, responders=28, n_analyzed=100),
+        _row(
+            source_id="NCT2",
+            arm_role="placebo",
+            arm_agent=None,
+            week=24,
+            responders=6,
+            n_analyzed=100,
+        ),
+        _row(source_id="NCT2", arm_role="active", week=24, responders=34, n_analyzed=100),
+        _row(
+            source_id="NCT3",
+            arm_role="placebo",
+            arm_agent=None,
+            week=24,
+            responders=5,
+            n_analyzed=100,
+        ),
+        _row(source_id="NCT3", arm_role="active", week=24, responders=30, n_analyzed=100),
     ]
     pa_p, pc_p, meta_p = prospective_pooled_draws(
         rows,

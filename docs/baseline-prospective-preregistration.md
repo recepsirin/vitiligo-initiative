@@ -39,4 +39,4 @@ The Bayesian forecasts (`v0.2`, `v0.4`, `v0.5`) were sealed on 2026-10-14 / 2026
 
 ## Amendments
 
-None yet.
+1. **Mature-window filter (`min_week = 24`), 2026-12-04, prior to committing any sealed baseline files and with zero target results observed.** The first dry run revealed that pooling all weeks indiscriminately allowed early interim visits from `NCT03715829` (weeks 4, 8, 12, 16, and 20, where F-VASI75 and T-VASI50 are near 0% in both arms) to constitute ~80% of the oral effect pool (`61` rows), pulling `baseline-effect` active medians down to ~3.4% (below placebo!). When forecasting mature primary endpoints (`week >= 24`), `control_rate_samples`, fallback `active_rate_samples_any_week`, and `effect_samples` now restrict pooling to mature visits (`week >= 24`). No unreported target results existed or were consulted.
