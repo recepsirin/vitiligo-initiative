@@ -441,3 +441,64 @@ def test_robustness_statistics_and_hypothesis_verdicts() -> None:
     assert hyp["h2_triple_storm_il1b_rescue"]["verdict"] == "TRIPLE_STORM_RESCUED"
     assert hyp["h3_dual_rescue_synergy"]["verdict"] == "SYNERGISTIC"
     assert hyp["h4_specificity_control"]["verdict"] == "SPECIFIC"
+
+
+def test_multidecoder_small_molecule_and_dong_verdicts() -> None:
+    from vitiligo.cellgemma.multidecoder import (
+        evaluate_dong_hypotheses,
+        evaluate_small_molecule_decoder,
+    )
+
+    good_drug = GSE272551Eval(
+        "crisaborole", "crisaborole", 5.0, 120, 0.35, 0.001, 0.05, 0.3, 30, 22, 0.73, 0.01, True
+    )
+    neg_drug = GSE272551Eval(
+        "haloperidol", "crisaborole", 5.0, 120, 0.05, 0.5, 0.05, 0.02, 10, 5, 0.5, 1.0, False
+    )
+    bad_drug = GSE272551Eval(
+        "crisaborole", "crisaborole", 5.0, 120, 0.08, 0.3, 0.05, 0.04, 10, 5, 0.5, 1.0, False
+    )
+
+    assert evaluate_small_molecule_decoder([good_drug, neg_drug])["verdict"] == "PASS"
+    assert evaluate_small_molecule_decoder([bad_drug, neg_drug])["verdict"] == "FAIL"
+
+    cal_rows = [
+        {"cytokine_label": "IFNG", "ifn_jak_module": {"mean_lfc": 0.8, "n_up_hits": 10}},
+        {"cytokine_label": "IFNG+IL15", "ifn_jak_module": {"mean_lfc": 1.1, "n_up_hits": 12}},
+    ]
+    arm_summaries = {
+        "IFNG+IL15+IL1RN": {"ifn_jak_lfc": {"sd": 0.05}, "cytotoxic_induction_seeds": 0},
+        "IFNG+IL15+IL10": {"ifn_jak_lfc": {"sd": 0.06}, "cytotoxic_induction_seeds": 0},
+        "IFNG+IL15+IL4": {"ifn_jak_lfc": {"sd": 0.07}, "cytotoxic_induction_seeds": 0},
+        "IFNG+IL15+IL1B+IL1RN": {"ifn_jak_lfc": {"sd": 0.08}, "cytotoxic_induction_seeds": 0},
+    }
+
+    def _c(d_ifn: float, p_ifn: float) -> dict[str, dict[str, float]]:
+        return {
+            "ifn_jak_lfc": {"delta_mean": d_ifn, "pct_reduction_vs_ref": -d_ifn, "welch_p": p_ifn},
+            "delta_trm_score": {
+                "delta_mean": -0.04 if d_ifn < -0.15 else 0.0,
+                "pct_reduction_vs_ref": 0.2,
+                "welch_p": p_ifn,
+            },
+        }
+
+    dh = evaluate_dong_hypotheses(
+        cal_rows=cal_rows,
+        cal_auroc=1.0,
+        cal_p=0.028,
+        arm_summaries=arm_summaries,
+        contrasts_vs_storm={
+            "IFNG+IL15+IL1RN": _c(-0.30, 0.002),
+            "IFNG+IL15+IL10": _c(-0.20, 0.01),
+            "IFNG+IL15+IL4": _c(-0.02, 0.8),
+            "IFNG+IL15+IL7": _c(0.05, 0.5),
+        },
+        triple_rescue_contrast=_c(-0.25, 0.005),
+    )
+    assert dh["track3b_calibration_verdict"] == "PASS"
+    assert dh["d1_variance_vs_parse"]["verdict"] == "LOWER_VARIANCE_THAN_PARSE"
+    assert dh["d2_combinatorial_rescues"]["IFNG+IL15+IL1RN"]["verdict"] == "REPLICATED_RESCUE"
+    assert dh["d2_combinatorial_rescues"]["IFNG+IL15+IL4"]["verdict"] == "NOT_REPLICATED"
+    assert dh["d3_triple_storm_rescue"]["verdict"] == "TRIPLE_STORM_RESCUED"
+    assert dh["d4_specificity_control"]["verdict"] == "SPECIFIC"

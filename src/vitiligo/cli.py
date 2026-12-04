@@ -1257,6 +1257,52 @@ def cellgemma_robustness_screen(
     console.print(f"Report written to [cyan]{out_md}[/cyan] and [cyan]{out_json}[/cyan]")
 
 
+@cellgemma_app.command("multidecoder-gate")
+def cellgemma_multidecoder_gate(
+    seeds: str = typer.Option(
+        "42,101,202,303,404",
+        "--seeds",
+        help="Comma-separated PRNG seeds for Track 3B dong combinatorial audit.",
+    ),
+    max_new_tokens: int = typer.Option(512, "--max-new-tokens", help="Stage-1 token cap."),
+    batch_size: int = typer.Option(2, "--batch-size", help="Batched prompts per forward pass."),
+    temperature: float = typer.Option(0.7, "--temperature", help="Sampling temperature."),
+    out_json: str = typer.Option(
+        "exports/cellgemma_multidecoder_benchmark.json", "--out-json", help="JSON output."
+    ),
+    out_md: str = typer.Option(
+        "exports/cellgemma-multidecoder-report.md", "--out-md", help="Markdown report."
+    ),
+    force: bool = typer.Option(False, "--force", help="Bypass cached CellGemma predictions."),
+) -> None:
+    """Run PREREG-CELLGEMMA-MULTIDECODER-2026-V5 (4 small-mol decoders, dong 5-seed, tisch mirror)."""
+    from vitiligo.cellgemma.multidecoder import run_multidecoder_benchmark
+
+    seed_tuple = tuple(int(s.strip()) for s in seeds.split(",") if s.strip())
+    console.rule("[bold]CellGemma Multi-Decoder Benchmark (Gate 3 / V5)[/bold]")
+    payload = run_multidecoder_benchmark(
+        seeds=seed_tuple,
+        max_new_tokens=max_new_tokens,
+        batch_size=batch_size,
+        temperature=temperature,
+        out_json=Path(out_json),
+        out_md=Path(out_md),
+        force_rerun=force,
+    )
+    t3a = payload["track3a_small_molecules"]
+    dh = payload["track3b_dong_cytokines"]["hypotheses"]
+    console.print(
+        f"Track 3A Small-Mol Passing Decoders: [bold]{', '.join(t3a['passing_decoders']) or 'none (0/4)'}[/bold]"
+    )
+    console.print(
+        f"Track 3B Dong Calibration: [bold]{dh['track3b_calibration_verdict']}[/bold] | "
+        f"D1 Variance: [bold]{dh['d1_variance_vs_parse']['verdict']}[/bold] | "
+        f"D3 Triple: [bold]{dh['d3_triple_storm_rescue']['verdict']}[/bold] | "
+        f"D4 Spec: [bold]{dh['d4_specificity_control']['verdict']}[/bold]"
+    )
+    console.print(f"Report written to [cyan]{out_md}[/cyan] and [cyan]{out_json}[/cyan]")
+
+
 @ingest_app.command("vitiligo-as-outcome")
 def ingest_vitiligo_as_outcome() -> None:
     """Hold the cancer immunotherapy trials in which vitiligo appeared.
