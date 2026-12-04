@@ -1257,6 +1257,99 @@ def cellgemma_robustness_screen(
     console.print(f"Report written to [cyan]{out_md}[/cyan] and [cyan]{out_json}[/cyan]")
 
 
+@cellgemma_app.command("multidecoder-gate")
+def cellgemma_multidecoder_gate(
+    seeds: str = typer.Option(
+        "42,101,202,303,404",
+        "--seeds",
+        help="Comma-separated PRNG seeds for Track 3B dong combinatorial audit.",
+    ),
+    max_new_tokens: int = typer.Option(512, "--max-new-tokens", help="Stage-1 token cap."),
+    batch_size: int = typer.Option(2, "--batch-size", help="Batched prompts per forward pass."),
+    temperature: float = typer.Option(0.7, "--temperature", help="Sampling temperature."),
+    out_json: str = typer.Option(
+        "exports/cellgemma_multidecoder_benchmark.json", "--out-json", help="JSON output."
+    ),
+    out_md: str = typer.Option(
+        "exports/cellgemma-multidecoder-report.md", "--out-md", help="Markdown report."
+    ),
+    force: bool = typer.Option(False, "--force", help="Bypass cached CellGemma predictions."),
+) -> None:
+    """Run PREREG-CELLGEMMA-MULTIDECODER-2026-V5 (4 small-mol decoders, dong 5-seed, tisch mirror)."""
+    from vitiligo.cellgemma.multidecoder import run_multidecoder_benchmark
+
+    seed_tuple = tuple(int(s.strip()) for s in seeds.split(",") if s.strip())
+    console.rule("[bold]CellGemma Multi-Decoder Benchmark (Gate 3 / V5)[/bold]")
+    payload = run_multidecoder_benchmark(
+        seeds=seed_tuple,
+        max_new_tokens=max_new_tokens,
+        batch_size=batch_size,
+        temperature=temperature,
+        out_json=Path(out_json),
+        out_md=Path(out_md),
+        force_rerun=force,
+    )
+    t3a = payload["track3a_small_molecules"]
+    dh = payload["track3b_dong_cytokines"]["hypotheses"]
+    console.print(
+        f"Track 3A Small-Mol Passing Decoders: [bold]{', '.join(t3a['passing_decoders']) or 'none (0/4)'}[/bold]"
+    )
+    console.print(
+        f"Track 3B Dong Calibration: [bold]{dh['track3b_calibration_verdict']}[/bold] | "
+        f"D1 Variance: [bold]{dh['d1_variance_vs_parse']['verdict']}[/bold] | "
+        f"D3 Triple: [bold]{dh['d3_triple_storm_rescue']['verdict']}[/bold] | "
+        f"D4 Spec: [bold]{dh['d4_specificity_control']['verdict']}[/bold]"
+    )
+    console.print(f"Report written to [cyan]{out_md}[/cyan] and [cyan]{out_json}[/cyan]")
+
+
+@cellgemma_app.command("immunome-atlas")
+def cellgemma_immunome_atlas(
+    seed: int = typer.Option(42, "--seed", help="PRNG seed for Stage-1 generation."),
+    max_new_tokens: int = typer.Option(512, "--max-new-tokens", help="Stage-1 token cap."),
+    batch_size: int = typer.Option(4, "--batch-size", help="Batched prompts per forward pass."),
+    temperature: float = typer.Option(0.7, "--temperature", help="Sampling temperature."),
+    out_json: str = typer.Option(
+        "exports/cellgemma_immunome_atlas.json", "--out-json", help="JSON output."
+    ),
+    out_md: str = typer.Option(
+        "exports/cellgemma-immunome-atlas-report.md", "--out-md", help="Markdown report."
+    ),
+    force: bool = typer.Option(False, "--force", help="Bypass cached CellGemma predictions."),
+) -> None:
+    """Run PREREG-CELLGEMMA-IMMUNOME-ATLAS-2026-V6 (6 lineages + 8 donors, parse + dong)."""
+    from vitiligo.cellgemma.immunome_atlas import run_immunome_atlas
+
+    console.rule("[bold]CellGemma Phase B: Dual-Decoder Vitiligo Immunome Atlas (V6)[/bold]")
+    payload = run_immunome_atlas(
+        seed=seed,
+        max_new_tokens=max_new_tokens,
+        batch_size=batch_size,
+        temperature=temperature,
+        output_json=Path(out_json),
+        output_md=Path(out_md),
+        force_rerun=force,
+    )
+    t4a = payload["track4a_summary"]
+    t4b = payload["track4b_summary"]
+    console.print(
+        f"Completed [bold]{payload['n_total_runs']}[/bold] dual-decoder runs "
+        f"(Track 4A: {payload['n_track4a_runs']}, Track 4B: {payload['n_track4b_runs']})"
+    )
+    console.print(
+        f"H-I1 Concordance: [bold]{t4a['h_i1_dual_decoder_concordance']['verdict']}[/bold] "
+        f"(r={t4a['h_i1_dual_decoder_concordance']['ifn_jak_pearson_r']:+.3f}) | "
+        f"H-I2a IL1B Myeloid: [bold]{t4a['h_i2a_il1b_myeloid_specificity']['verdict']}[/bold] | "
+        f"H-I2b Treg Sel: [bold]{t4a['h_i2b_treg_selectivity']['verdict']}[/bold] | "
+        f"H-I3 Gamma-c: [bold]{t4a['h_i3_gamma_c_lineage_redundancy']['verdict']}[/bold]"
+    )
+    console.print(
+        f"H-I4 Validated Donor Shifts: [bold]{t4b['n_validated_donor_shifts']}[/bold] | "
+        f"H-I5 Variance: [bold]{t4b['h_i5_inter_donor_variance']['verdict']}[/bold]"
+    )
+    console.print(f"Report written to [cyan]{out_md}[/cyan] and [cyan]{out_json}[/cyan]")
+
+
 @ingest_app.command("vitiligo-as-outcome")
 def ingest_vitiligo_as_outcome() -> None:
     """Hold the cancer immunotherapy trials in which vitiligo appeared.

@@ -56,10 +56,16 @@ for f in \
   docs/cellgemma-cure-screen-preregistration.md \
   docs/cellgemma-robustness-preregistration.md \
   docs/cellgemma-robustness-result.md \
+  docs/cellgemma-multidecoder-preregistration.md \
+  docs/cellgemma-multidecoder-result.md \
+  docs/cellgemma-immunome-atlas-preregistration.md \
+  docs/cellgemma-immunome-atlas-result.md \
   exports/cellgemma-gate1-report.md \
   exports/cellgemma-immune-report.md \
   exports/cellgemma-cure-pathway-report.md \
-  exports/cellgemma-robustness-report.md; do
+  exports/cellgemma-robustness-report.md \
+  exports/cellgemma-multidecoder-report.md \
+  exports/cellgemma-immunome-atlas-report.md; do
   [[ -f "$f" ]] && cp "$f" "$OUT/cellgemma/"
 done
 
@@ -97,7 +103,7 @@ Contents:
   candidate-report.json     — machine-readable candidate report
   candidate-intents.json    — research intents used for per-intent rankings
   dossiers/                 — translational dossiers (cascade, formulation, protocol bridges, cytokine rescue)
-  cellgemma/                — pre-registered CellGemma benchmarks (Gate 1, Gate 2, Screen V3, V4 robustness) & curative synthesis
+  cellgemma/                — pre-registered 8-decoder CellGemma benchmarks & Phase B 6-lineage/8-donor immunome atlas (Gates 1-3, V3-V6)
   mechanisms-verified.txt   — automated causal-ladder verification of all curated mechanistic hypotheses
   jak/docs/findings.md      — START HERE for the JAK work: what we found, what we need checked
   jak/jak-atlas.*           — every registered JAK-inhibitor vitiligo trial, with posted results

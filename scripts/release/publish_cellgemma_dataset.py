@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build and publish the Vitiligo CellGemma Benchmark dataset to Hugging Face.
 
-Produces clean, Dataset-Viewer-compatible JSONL splits and a comprehensive Dataset Card
-from `exports/cellgemma_gate1_benchmark.json` and `exports/cellgemma_immune_benchmark.json`.
+Produces clean, Dataset-Viewer-compatible JSONL splits — led by a unified `default`
+(`all_benchmark_runs`, 220+ rows spanning 8 of 13 pretrained CellGemma decoders)
+followed by per-stage splits — and a comprehensive Dataset Card.
 
 Usage:
     python scripts/release/publish_cellgemma_dataset.py              # build local folder only
@@ -22,6 +23,8 @@ GATE1_JSON = ROOT / "exports" / "cellgemma_gate1_benchmark.json"
 GATE2_JSON = ROOT / "exports" / "cellgemma_immune_benchmark.json"
 CURE_JSON = ROOT / "exports" / "cellgemma_cure_pathway_screen.json"
 ROBUST_JSON = ROOT / "exports" / "cellgemma_robustness_validation.json"
+MULTI_JSON = ROOT / "exports" / "cellgemma_multidecoder_benchmark.json"
+IMMUNOME_JSON = ROOT / "exports" / "cellgemma_immunome_atlas.json"
 OUT_DIR = ROOT / "exports" / "hf_cellgemma_benchmark"
 DEFAULT_REPO_ID = "re-cep/vitiligo-cellgemma-benchmark"
 
@@ -31,18 +34,13 @@ def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
     path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
 
 
-def _build_dataset_card(g1: dict[str, Any], g2: dict[str, Any]) -> str:
-    n_t1a = len(g1["track1a_gse272551"])
-    n_t1b = len(g1["track1b_predictions"])
-    n_t2a = len(g2["track2a_cytokines"])
-    n_t2b = len(g2["track2b_knockdowns"])
-    total_runs = n_t1a + n_t1b + n_t2a + n_t2b
-
+def _build_dataset_card(counts: dict[str, int]) -> str:
+    n_all = counts["all_benchmark_runs"]
     return f"""---
 license: apache-2.0
 language:
   - en
-pretty_name: Vitiligo CellGemma Perturbation Benchmark (Gate 1 & Gate 2)
+pretty_name: Vitiligo CellGemma 8-Decoder Perturbation Benchmark & Atlas
 tags:
   - biology
   - single-cell
@@ -67,6 +65,10 @@ task_categories:
 size_categories:
   - n<1K
 configs:
+  - config_name: default
+    data_files:
+      - split: test
+        path: data/all_benchmark_runs.jsonl
   - config_name: gate1_gse272551_ground_truth
     data_files:
       - split: test
@@ -103,13 +105,37 @@ configs:
     data_files:
       - split: test
         path: data/robustness_multiseed_runs.jsonl
+  - config_name: multidecoder_small_molecules
+    data_files:
+      - split: test
+        path: data/multidecoder_small_molecules.jsonl
+  - config_name: multidecoder_dong_calibration
+    data_files:
+      - split: test
+        path: data/multidecoder_dong_calibration.jsonl
+  - config_name: multidecoder_dong_multiseed_runs
+    data_files:
+      - split: test
+        path: data/multidecoder_dong_multiseed_runs.jsonl
+  - config_name: multidecoder_tisch_clinical
+    data_files:
+      - split: test
+        path: data/multidecoder_tisch_clinical.jsonl
+  - config_name: immunome_lineage_atlas
+    data_files:
+      - split: test
+        path: data/immunome_lineage_atlas.jsonl
+  - config_name: immunome_donor_priming
+    data_files:
+      - split: test
+        path: data/immunome_donor_priming.jsonl
 ---
 
-# Vitiligo CellGemma Perturbation Benchmark (Gates 1-4)
+# Vitiligo CellGemma 8-Decoder Benchmark & Dual-Decoder Immunome Atlas
 
-Pre-registered, reproducible empirical benchmark of Google DeepMind's [`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b) across **three primary human vitiligo cohorts** (`GSE272551`, `GSE231794`, `GSE203262`), **three perturbation modalities** (`tahoe` small molecules, `jurkat` T-cell CRISPRi, and `parse` PBMC cytokines), and a **5-seed statistical robustness & combinatorial audit** (40 multi-seed draws across 8 arms, in addition to {total_runs} Gate 1/2 runs, 32 Screen V3 runs, and the official `Panobinostat` A549 sanity check).
+Pre-registered, reproducible empirical benchmark and cell-type/donor perturbation atlas of Google DeepMind's [`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b) across **8 of 13 pretrained ExpressionDecoders** (`parse`, `dong`, `tahoe`, `l1000`, `emeraldbay`, `sciplex`, `jurkat`, `tisch`), **three primary human vitiligo cohorts** (`GSE272551`, `GSE231794` [135,256 single PBMCs across 6 lineages and 8 individual donors `PV1-PV5` vs `HC1-HC3`], `GSE203262`), and **{n_all} unified scored perturbation runs** (plus the official `Panobinostat` A549 sanity check).
 
-Built by **[The Vitiligo Initiative](https://github.com/recepsirin/vitiligo-initiative)** to establish empirically **where CellGemma generalizes cleanly, where assay/lineage mismatch breaks zero-shot transfer, and where single-seed combinatorial prompts suffer sampling variance** in primary autoimmune skin and blood cells.
+Built by **[The Vitiligo Initiative](https://github.com/recepsirin/vitiligo-initiative)** to establish empirically **where CellGemma generalizes cleanly, where assay/lineage mismatch breaks zero-shot transfer, and where multi-cytokine combinatorial prompts exhibit stochastic mode-switching** in primary autoimmune skin and blood cells.
 
 - **Interactive Space:** [re-cep/vitiligo-curative-discovery](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#combinations-cytokines)
 - **Vitiligo Knowledge Graph:** [re-cep/vitiligo-knowledge-graph](https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph)
@@ -118,16 +144,20 @@ Built by **[The Vitiligo Initiative](https://github.com/recepsirin/vitiligo-init
 
 ---
 
-## Summary of Empirical Findings
+## Summary Across All 8 Benchmarked Decoders
 
-| Modality & Decoder | Lineage / Assay Alignment | Pre-Registered Verdict | Key Metric | Interpretation |
+| Decoder | Modality | Primary Vitiligo Target | Pre-Registered Verdict | Key Metric |
 |---|---|---|---|---|
-| **Small molecules** (`tahoe` → primary skin & T cells) | Out-of-distribution (tumor cell lines → primary vitiligo) | **FAIL** (Gate 1) | `GSE272551` Crisaborole $r = +0.051$ ($p = 0.42$); JAKi vs. KG-hub AUROC `0.354-0.562` | Excluded from drug rankings; cancer-line small-molecule transfer fails on primary vitiligo tissue |
-| **T-cell CRISPRi** (`jurkat` → primary CD8⁺ T cells) | Partial mismatch (non-cytotoxic CD4⁺ Jurkat → primary CD8⁺) | **FAIL** (Gate 2B) | Pos vs. skin-only neg AUROC `0.479` (vs. expressed T neg `0.688`, $p = 0.166$) | Unexpressed skin controls (`KRT14` 0 counts, `EDNRB` 2 counts, `MITF` 40 counts) triggered cytotoxic regression toward Jurkat baseline; exploratory target rankings withheld |
-| **Single PBMC Cytokines** (`parse` → primary human PBMCs) | **Exact in-distribution match** (Parse 10M PBMCs → `GSE231794` PBMCs) | **PASS** (Gate 2A & V3 Axis 3A) | **AUROC `1.000`** ($p = 0.0286$) on `IFN_JAK_MODULE` (`+1.052` vs. `+0.171`) and sealed $\\Delta S_{{\\text{{TRM}}}}$ (`+0.131` vs. `+0.010`); `IL17A`/`TNF` negative-calibrated | Clean biological specificity on single-cytokine stimulation, mapping redundant $\\gamma_c$ (`IL15`/`IL2`/`IL7`/`IL21`) and `TYK2` (`IL12A/B`/`IL27`/`IFNA2`/`IFNB1`) escape axes |
-| **3-4 Cytokine Combinatorial Rescue** (`parse`, 5 seeds x 8 arms) | Combinatorially out-of-distribution (`\\n\\n`-joined opposing cytokines) | **H1/H2/H3 FAIL; H4 SPECIFIC** (Audit V4) | `IL22` ($p=0.89$) & `IL4` ($p=0.94$) collapsed to null; `IL1RN` bimodal (`3/5` suppressed vs `2/5` storm, `-8.0%`, $p=0.331$; triple storm `-17.8%`, $p=0.255$); `IL1B`/`IL7` storms tight (`SD=0.030/0.042`) | Enforced downgrade of single-seed rescue claims; demonstrates that multi-seed ensembles ($N \\ge 5$) are mandatory for combinatorial CellGemma prompts at `T=0.7` |
+| **`parse`** | Single PBMC cytokines | `GSE231794` healthy PBMCs | **PASS** (Gate 2A & V3 Axis 3A) | **AUROC `1.000`** ($p = 0.0286$) on `IFN_JAK_MODULE` & sealed $\\Delta S_{{\\text{{TRM}}}}$; `IL17A`/`TNF` negative-calibrated |
+| **`dong`** | Single & combinatorial PBMC cytokines | `GSE231794` healthy PBMCs | **Calibration PASS; 2.7x Lower Var** (Gate 3B) | **AUROC `1.000`** ($p = 0.0286$); triple-storm rescue SD `0.139` vs. `parse` `0.376` (`0/5` cytotoxic); Stage-1 `IL1RN` bimodality still non-significant ($p = 0.242$) |
+| **`tahoe`** | Small molecules (cancer scRNA) | `GSE272551` 3D skin + melanocytes | **FAIL** (Gate 1 / Track 3A) | Crisaborole $r = +0.051$ ($p = 0.42$); `PF-07038124` $r = -0.096$; JAKi AUROC `0.35-0.56` |
+| **`l1000`** | Small molecules (bulk cancer lines) | `GSE272551` 3D skin + melanocytes | **FAIL** (Track 3A) | Crisaborole $r = +0.027$ ($p = 0.73$); `PF-07038124` $r = +0.034$; neg Haloperidol $r = +0.037$ |
+| **`emeraldbay`** | Small molecules (cancer scRNA) | `GSE272551` 3D skin + melanocytes | **FAIL** (Track 3A) | Crisaborole $r = +0.081$ ($p = 0.20$); `PF-07038124` $r = -0.011$; neg Haloperidol $r = +0.035$ |
+| **`sciplex`** | Small molecules (cancer scRNA) | `GSE272551` 3D skin + melanocytes | **FAIL** (Track 3A) | Crisaborole $r = +0.085$ ($p = 0.18$); `PF-07038124` $r = -0.045$; neg Haloperidol $r = +0.095$ |
+| **`jurkat`** | T-cell CRISPRi (CD4+ leukemia) | `GSE231794` PV CD8+ T cells | **FAIL** (Gate 2B) | Pos vs. skin-only neg AUROC `0.479`; unexpressed `KRT14`/`EDNRB` caused Jurkat baseline regression |
+| **`tisch`** | Clinical TME therapies | `GSE231794` HC CD8+ T cells | **FAIL / Non-Transfer** (Track 3C) | `0/16` IFN/JAK hits across `Anti-PD-1`, `Anti-PD-1 + Anti-CTLA-4`, `Chemotherapy`, `Cisplatin`; PV CD8+ $r = +0.021$ to $-0.096$ |
 
-Official pipeline sanity check (`tahoe` Panobinostat `0.5 uM` on `controls_sample.json` A549 cell 0) **PASSED** (`249 up / 256 down`, reproducing 7/8 canonical HDACi markers: `+H3-3B`, `+H1-0`, `+HSPA5`, `+CALR`, `+H1-2`, `+H1-4`, `-MDM2`), confirming that Gate 1, Gate 2B, and V4 boundaries reflect domain/sampling properties rather than implementation bugs.
+Official pipeline sanity check (`tahoe` Panobinostat `0.5 uM` on `controls_sample.json` A549 cell 0) **PASSED** (`249 up / 256 down`, reproducing 7/8 canonical HDACi markers: `+H3-3B`, `+H1-0`, `+HSPA5`, `+CALR`, `+H1-2`, `+H1-4`, `-MDM2`), confirming that negative transfer verdicts reflect biological/assay domain shift rather than implementation bugs.
 
 ---
 
@@ -135,17 +165,24 @@ Official pipeline sanity check (`tahoe` Panobinostat `0.5 uM` on `controls_sampl
 
 | Config | File | Rows | Description |
 |---|---|---:|---|
-| `gate1_gse272551_ground_truth` | `data/gate1_gse272551.jsonl` | {n_t1a} | `GSE272551` 3D human epidermal + melanocyte (`MEL-300-B`) Crisaborole, `PF-07038124`, and negative-control Haloperidol vs. DESeq2 ground truth and `mean_delta_global` |
-| `gate1_small_molecules` | `data/gate1_small_molecules.jsonl` | {n_t1b} | 14 locked drugs (6 JAKi, 4 other vitiligo actives, 4 KG-hub suspects) x 3 vitiligo scRNA-seq baselines (`GSE231794` PV PBMC CD8⁺, `GSE203262` lesional T cells & keratinocytes) |
-| `gate2_pbmc_cytokines` | `data/gate2_pbmc_cytokines.jsonl` | {n_t2a} | 8 single and combinatorial cytokines (`IFNG`, `IL15`, `IFNG+IL15`, `IFNB1`, `TNF`, `IL4`, `IL13`, `TGFB1`) x 2 healthy `GSE231794` PBMC baselines under `decoders/parse/` |
-| `gate2_jurkat_crispri` | `data/gate2_jurkat_crispri.jsonl` | {n_t2b} | 30 single-gene CRISPRi knockdowns (8 positive vitiligo immune targets, 6 skin-only neg, 4 expression-matched T-cell neg, 12 exploratory) on `GSE231794` PV CD8⁺ T cells under `decoders/jurkat/` |
-| `cure_escape_drivers` | `data/cure_escape_drivers.jsonl` | 16 | Screen V3 Axis 3A: 16 single cytokines on healthy human PBMCs triangulated with `GSE311770` skin RNA-seq, `GSE298871` scRNA-seq, GWAS, and KG drugs |
-| `cure_combinatorial_rescues` | `data/cure_combinatorial_rescues.jsonl` | 10 | Archived single-seed (`seed=42`) combinatorial `IFNG+IL15+X` rescue screen (superseded by `robustness_multiseed_*`) |
-| `cure_pv_reprogramming` | `data/cure_pv_reprogramming.jsonl` | 6 | Direct single-cytokine perturbations on progressive vitiligo patient PBMCs (`GSE231794` `PV1-PV5`, 76,256 cells) |
-| `robustness_multiseed_arms` | `data/robustness_multiseed_arms.jsonl` | 8 | Audit V4 arm-level 5-seed summaries (Mean, SD, 95% t-CI, Welch p vs storm, per-gene reproducibility) |
-| `robustness_multiseed_runs` | `data/robustness_multiseed_runs.jsonl` | 40 | Audit V4 individual per-seed runs across 8 arms x 5 independent seeds (`42, 101, 202, 303, 404`) |
+| **`default`** | `data/all_benchmark_runs.jsonl` | **{counts["all_benchmark_runs"]}** | **Unified master table** spanning all 8 benchmarked CellGemma decoders, stages (Gates 1-3, V3, V4, Phase B V6), 6 immune cell lineages, 8 individual human donors, perturbations, seeds, and module LFCs |
+| `gate1_gse272551_ground_truth` | `data/gate1_gse272551.jsonl` | {counts["gate1_gse272551"]} | Gate 1 Track 1A (`tahoe` on `GSE272551` `MEL-300-B` DESeq2 ground truth) |
+| `gate1_small_molecules` | `data/gate1_small_molecules.jsonl` | {counts["gate1_small_molecules"]} | Gate 1 Track 1B (14 locked drugs x 3 vitiligo scRNA-seq baselines) |
+| `gate2_pbmc_cytokines` | `data/gate2_pbmc_cytokines.jsonl` | {counts["gate2_pbmc_cytokines"]} | Gate 2 Track 2A (8 cytokines x 2 `GSE231794` PBMC baselines under `parse`) |
+| `gate2_jurkat_crispri` | `data/gate2_jurkat_crispri.jsonl` | {counts["gate2_jurkat_crispri"]} | Gate 2 Track 2B (30 CRISPRi knockdowns on `GSE231794` PV CD8+ T cells under `jurkat`) |
+| `cure_escape_drivers` | `data/cure_escape_drivers.jsonl` | {counts["cure_escape_drivers"]} | Screen V3 Axis 3A (16 single cytokines triangulated with `GSE311770`, `GSE298871`, GWAS, KG) |
+| `cure_combinatorial_rescues` | `data/cure_combinatorial_rescues.jsonl` | {counts["cure_combinatorial_rescues"]} | Archived single-seed (`seed=42`) `IFNG+IL15+X` rescues (superseded by V4 & V5 multi-seed splits) |
+| `cure_pv_reprogramming` | `data/cure_pv_reprogramming.jsonl` | {counts["cure_pv_reprogramming"]} | Direct single-cytokine perturbations on progressive vitiligo patient PBMCs (`PV1-PV5`) |
+| `robustness_multiseed_arms` | `data/robustness_multiseed_arms.jsonl` | {counts["robustness_multiseed_arms"]} | Audit V4 (`parse`) 5-seed arm-level summaries (Mean, SD, 95% CI, Welch p) |
+| `robustness_multiseed_runs` | `data/robustness_multiseed_runs.jsonl` | {counts["robustness_multiseed_runs"]} | Audit V4 (`parse`) individual per-seed runs (8 arms x 5 seeds) |
+| `multidecoder_small_molecules` | `data/multidecoder_small_molecules.jsonl` | {counts["multidecoder_small_molecules"]} | Gate 3 Track 3A (all 4 small-molecule decoders `tahoe`/`l1000`/`emeraldbay`/`sciplex` on `GSE272551`) |
+| `multidecoder_dong_calibration` | `data/multidecoder_dong_calibration.jsonl` | {counts["multidecoder_dong_calibration"]} | Gate 3 Track 3B-1 (`dong` 8-cytokine calibration on `GSE231794` PBMCs; AUROC 1.000) |
+| `multidecoder_dong_multiseed_runs` | `data/multidecoder_dong_multiseed_runs.jsonl` | {counts["multidecoder_dong_multiseed_runs"]} | Gate 3 Track 3B-2 (`dong` 7 combinatorial arms x 5 seeds = 35 runs) |
+| `multidecoder_tisch_clinical` | `data/multidecoder_tisch_clinical.jsonl` | {counts["multidecoder_tisch_clinical"]} | Gate 3 Track 3C (`tisch` clinical checkpoint therapies on healthy CD8+ T cells) |
+| `immunome_lineage_atlas` | `data/immunome_lineage_atlas.jsonl` | {counts["immunome_lineage_atlas"]} | Phase B V6 Track 4A (6 PBMC lineages x 2 disease states x 7 cytokines x 2 decoders `parse`+`dong`; H-I1 r=+0.751, p=1.92e-16) |
+| `immunome_donor_priming` | `data/immunome_donor_priming.jsonl` | {counts["immunome_donor_priming"]} | Phase B V6 Track 4B (8 individual donors `PV1-PV5` vs `HC1-HC3` across PBMCs & CD8+ T cells in `parse`+`dong`; CD8+ IL15 S_TRM ceiling blunting g=-4.26, p=0.026) |
 
-Full nested audit payloads are also included under `raw/`.
+Full nested audit JSON payloads are archived under `raw/`.
 
 ---
 
@@ -154,7 +191,9 @@ Full nested audit payloads are also included under `raw/`.
 - Gate 1: [`docs/cellgemma-gate1-preregistration.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-gate1-preregistration.md) · [`docs/cellgemma-gate1-result.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-gate1-result.md)
 - Gate 2: [`docs/cellgemma-immune-preregistration.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-immune-preregistration.md) · [`docs/cellgemma-immune-result.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-immune-result.md)
 - Screen V3: [`docs/cellgemma-cure-screen-preregistration.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-cure-screen-preregistration.md) · [`docs/vitiligo-cure-pathway-synthesis.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/vitiligo-cure-pathway-synthesis.md)
-- Audit V4 (5-Seed Robustness): [`docs/cellgemma-robustness-preregistration.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-robustness-preregistration.md) · [`docs/cellgemma-robustness-result.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-robustness-result.md)
+- Audit V4 (Parse 5-Seed): [`docs/cellgemma-robustness-preregistration.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-robustness-preregistration.md) · [`docs/cellgemma-robustness-result.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-robustness-result.md)
+- Gate 3 / V5 (8-Decoder & Dong): [`docs/cellgemma-multidecoder-preregistration.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-multidecoder-preregistration.md) · [`docs/cellgemma-multidecoder-result.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-multidecoder-result.md)
+- Phase B / V6 (6-Lineage & 8-Donor Immunome Atlas): [`docs/cellgemma-immunome-atlas-preregistration.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-immunome-atlas-preregistration.md) · [`docs/cellgemma-immunome-atlas-result.md`](https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/cellgemma-immunome-atlas-result.md)
 
 ---
 
@@ -163,11 +202,12 @@ Full nested audit payloads are also included under `raw/`.
 ```python
 from datasets import load_dataset
 
-# Load the validated in-distribution PBMC cytokine perturbation atlas (Track 2A)
-ds = load_dataset("re-cep/vitiligo-cellgemma-benchmark", "gate2_pbmc_cytokines", split="test")
-for row in ds:
-    if row["baseline_id"] == "gse231794_hc_pbmc_all":
-        print(row["cytokine_label"], row["ifn_jak_mean_lfc"], row["delta_trm_score"], row["ifn_hits"])
+# Load the unified 8-decoder master benchmark table (default split)
+ds = load_dataset("re-cep/vitiligo-cellgemma-benchmark", split="test")
+print(len(ds), sorted(set(ds["decoder"])))
+
+# Filter to the two validated PBMC cytokine decoders (parse & dong)
+validated = [r for r in ds if r["decoder"] in ("parse", "dong")]
 ```
 
 **Research use only.** All CellGemma outputs sit below `perturbation_in_vitro` on the causal ladder and are not clinical advice or experimental validation. Licensed Apache-2.0.
@@ -185,6 +225,45 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
     raw_dir = out_dir / "raw"
     data_dir.mkdir(parents=True, exist_ok=True)
     raw_dir.mkdir(parents=True, exist_ok=True)
+
+    unified_rows: list[dict[str, Any]] = []
+    counts: dict[str, int] = {}
+
+    def _u(
+        *,
+        stage: str,
+        decoder: str,
+        modality: str,
+        baseline_id: str,
+        perturbation: str,
+        control_group: str,
+        seed: int,
+        stage_verdict: str,
+        ifn_jak_lfc: float | None = None,
+        ifn_up_hits: int | None = None,
+        delta_trm_score: float | None = None,
+        trm_cytotoxic_lfc: float | None = None,
+        gse272551_pearson_r: float | None = None,
+        top_up: list[str] | None = None,
+        top_down: list[str] | None = None,
+    ) -> dict[str, Any]:
+        return {
+            "stage": stage,
+            "decoder": decoder,
+            "modality": modality,
+            "baseline_id": baseline_id,
+            "perturbation": perturbation,
+            "control_group": control_group,
+            "seed": seed,
+            "stage_verdict": stage_verdict,
+            "ifn_jak_lfc": ifn_jak_lfc,
+            "ifn_up_hits": ifn_up_hits,
+            "delta_trm_score": delta_trm_score,
+            "trm_cytotoxic_lfc": trm_cytotoxic_lfc,
+            "gse272551_pearson_r": gse272551_pearson_r,
+            "top_up_genes": top_up or [],
+            "top_down_genes": top_down or [],
+        }
 
     # 1. Gate 1 Track 1A (GSE272551)
     t1a_rows = [
@@ -210,6 +289,7 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
         for e in g1["track1a_gse272551"]
     ]
     _write_jsonl(data_dir / "gate1_gse272551.jsonl", t1a_rows)
+    counts["gate1_gse272551"] = len(t1a_rows)
 
     # 2. Gate 1 Track 1B (Small molecules across 3 vitiligo baselines)
     t1b_rows = [
@@ -237,6 +317,24 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
         for r in g1["track1b_predictions"]
     ]
     _write_jsonl(data_dir / "gate1_small_molecules.jsonl", t1b_rows)
+    counts["gate1_small_molecules"] = len(t1b_rows)
+    for r in t1b_rows:
+        unified_rows.append(
+            _u(
+                stage="gate1_track1b",
+                decoder=r["decoder"],
+                modality="small_molecule",
+                baseline_id=r["baseline_id"],
+                perturbation=r["drug_name"],
+                control_group=r["control_group"],
+                seed=42,
+                stage_verdict="FAIL",
+                ifn_jak_lfc=r["ifn_jak_mean_lfc"],
+                delta_trm_score=r["delta_trm_score"],
+                top_up=r["top_up_genes"][:6],
+                top_down=r["top_down_genes"][:6],
+            )
+        )
 
     # 3. Gate 2 Track 2A (PBMC cytokines under decoders/parse/)
     t2a_rows = [
@@ -262,6 +360,26 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
         for r in g2["track2a_cytokines"]
     ]
     _write_jsonl(data_dir / "gate2_pbmc_cytokines.jsonl", t2a_rows)
+    counts["gate2_pbmc_cytokines"] = len(t2a_rows)
+    for r in t2a_rows:
+        unified_rows.append(
+            _u(
+                stage="gate2_track2a",
+                decoder=r["decoder"],
+                modality="cytokine",
+                baseline_id=r["baseline_id"],
+                perturbation=r["cytokine_label"],
+                control_group=r["control_group"],
+                seed=42,
+                stage_verdict="PASS",
+                ifn_jak_lfc=r["ifn_jak_mean_lfc"],
+                ifn_up_hits=r["ifn_jak_up_hits"],
+                delta_trm_score=r["delta_trm_score"],
+                trm_cytotoxic_lfc=r["trm_cytotoxic_mean_lfc"],
+                top_up=r["top_up_genes"][:6],
+                top_down=r["top_down_genes"][:6],
+            )
+        )
 
     # 4. Gate 2 Track 2B (T-cell CRISPRi under decoders/jurkat/)
     t2b_rows = [
@@ -284,114 +402,433 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
         for r in g2["track2b_knockdowns"]
     ]
     _write_jsonl(data_dir / "gate2_jurkat_crispri.jsonl", t2b_rows)
+    counts["gate2_jurkat_crispri"] = len(t2b_rows)
+    for r in t2b_rows:
+        unified_rows.append(
+            _u(
+                stage="gate2_track2b",
+                decoder=r["decoder"],
+                modality="crispri",
+                baseline_id=r["baseline_id"],
+                perturbation=f"KD:{r['target_gene']}",
+                control_group=r["control_group"],
+                seed=42,
+                stage_verdict="FAIL",
+                ifn_jak_lfc=r["ifn_jak_mean_lfc"],
+                delta_trm_score=r["delta_trm_score"],
+                trm_cytotoxic_lfc=r["trm_cytotoxic_mean_lfc"],
+                top_up=r["top_up_genes"][:6],
+                top_down=r["top_down_genes"][:6],
+            )
+        )
 
     shutil.copyfile(GATE1_JSON, raw_dir / "cellgemma_gate1_benchmark.json")
     shutil.copyfile(GATE2_JSON, raw_dir / "cellgemma_immune_benchmark.json")
+
+    # 5. Screen V3 (Escape drivers, archived seed-42 rescues, PV reprogramming)
+    counts["cure_escape_drivers"] = 0
+    counts["cure_combinatorial_rescues"] = 0
+    counts["cure_pv_reprogramming"] = 0
     if CURE_JSON.is_file():
         cure = json.loads(CURE_JSON.read_text(encoding="utf-8"))
-        _write_jsonl(
-            data_dir / "cure_escape_drivers.jsonl",
-            [
-                {
-                    "escape_rank": r["escape_rank"],
-                    "cytokine": r["cytokine"],
-                    "family": r["family"],
-                    "escape_tier": r["escape_tier"],
-                    "ifn_jak_lfc": r["ifn_jak_lfc"],
-                    "ifn_up_hits": r["ifn_up_hits"],
-                    "delta_trm_score": r["delta_trm_score"],
-                    "max_skin_log2fc": r["triangulation"]["max_skin_log2fc"],
-                    "gwas_genes": [g["gene"] for g in r["triangulation"]["gwas_hits"]],
-                    "kg_drugs": [d["drug"] for d in r["triangulation"]["kg_drugs"]],
-                    "ifn_hits": r["ifn_hits"],
-                }
-                for r in cure["axis3a_escape_drivers"]
-            ],
-        )
-        _write_jsonl(
-            data_dir / "cure_combinatorial_rescues.jsonl",
-            [
-                {
-                    "rescue_rank": r["rescue_rank"],
-                    "combo_label": r["combo_label"],
-                    "counter_cytokine": r["counter_cytokine"],
-                    "family": r["family"],
-                    "rescue_tier": r["rescue_tier"],
-                    "meets_rescue_bar": r["meets_rescue_bar"],
-                    "combo_ifn_jak_lfc": r["combo_ifn_jak_lfc"],
-                    "rescue_delta_ifn_lfc": r["rescue_delta_ifn_lfc"],
-                    "rescue_pct_ifn_reduction": r["rescue_pct_ifn_reduction"],
-                    "combo_delta_trm_score": r["combo_delta_trm_score"],
-                    "rescue_delta_trm": r["rescue_delta_trm"],
-                    "max_skin_log2fc": r["triangulation"]["max_skin_log2fc"],
-                    "gwas_genes": [g["gene"] for g in r["triangulation"]["gwas_hits"]],
-                }
-                for r in cure["axis3b_combinatorial_rescues"]
-            ],
-        )
-        _write_jsonl(
-            data_dir / "cure_pv_reprogramming.jsonl",
-            cure["axis3b_pv_reprogramming"],
-        )
+        esc_rows = [
+            {
+                "escape_rank": r["escape_rank"],
+                "cytokine": r["cytokine"],
+                "family": r["family"],
+                "escape_tier": r["escape_tier"],
+                "ifn_jak_lfc": r["ifn_jak_lfc"],
+                "ifn_up_hits": r["ifn_up_hits"],
+                "delta_trm_score": r["delta_trm_score"],
+                "max_skin_log2fc": r["triangulation"]["max_skin_log2fc"],
+                "gwas_genes": [g["gene"] for g in r["triangulation"]["gwas_hits"]],
+                "kg_drugs": [d["drug"] for d in r["triangulation"]["kg_drugs"]],
+                "ifn_hits": r["ifn_hits"],
+            }
+            for r in cure["axis3a_escape_drivers"]
+        ]
+        _write_jsonl(data_dir / "cure_escape_drivers.jsonl", esc_rows)
+        counts["cure_escape_drivers"] = len(esc_rows)
+        for r in cure["axis3a_escape_drivers"]:
+            unified_rows.append(
+                _u(
+                    stage="screen_v3_escape",
+                    decoder="parse",
+                    modality="cytokine",
+                    baseline_id="gse231794_hc_pbmc_all",
+                    perturbation=r["cytokine"],
+                    control_group=r["family"],
+                    seed=42,
+                    stage_verdict="PASS",
+                    ifn_jak_lfc=r["ifn_jak_lfc"],
+                    ifn_up_hits=r["ifn_up_hits"],
+                    delta_trm_score=r["delta_trm_score"],
+                    trm_cytotoxic_lfc=r["trm_cytotoxic_lfc"],
+                    top_up=r["top_up"][:6],
+                    top_down=r["top_down"][:6],
+                )
+            )
+
+        res_rows = [
+            {
+                "rescue_rank": r["rescue_rank"],
+                "combo_label": r["combo_label"],
+                "counter_cytokine": r["counter_cytokine"],
+                "family": r["family"],
+                "rescue_tier": r["rescue_tier"],
+                "meets_rescue_bar": r["meets_rescue_bar"],
+                "combo_ifn_jak_lfc": r["combo_ifn_jak_lfc"],
+                "rescue_delta_ifn_lfc": r["rescue_delta_ifn_lfc"],
+                "rescue_pct_ifn_reduction": r["rescue_pct_ifn_reduction"],
+                "combo_delta_trm_score": r["combo_delta_trm_score"],
+                "rescue_delta_trm": r["rescue_delta_trm"],
+                "max_skin_log2fc": r["triangulation"]["max_skin_log2fc"],
+                "gwas_genes": [g["gene"] for g in r["triangulation"]["gwas_hits"]],
+            }
+            for r in cure["axis3b_combinatorial_rescues"]
+        ]
+        _write_jsonl(data_dir / "cure_combinatorial_rescues.jsonl", res_rows)
+        counts["cure_combinatorial_rescues"] = len(res_rows)
+        for r in cure["axis3b_combinatorial_rescues"]:
+            unified_rows.append(
+                _u(
+                    stage="screen_v3_combo_seed42",
+                    decoder="parse",
+                    modality="cytokine_combo",
+                    baseline_id="gse231794_hc_pbmc_all",
+                    perturbation=r["combo_label"],
+                    control_group=r["family"],
+                    seed=42,
+                    stage_verdict="SUPERSEDED_BY_V4",
+                    ifn_jak_lfc=r["combo_ifn_jak_lfc"],
+                    ifn_up_hits=r["combo_ifn_up_hits"],
+                    delta_trm_score=r["combo_delta_trm_score"],
+                    trm_cytotoxic_lfc=r["combo_trm_cyto_lfc"],
+                    top_up=r["top_up"][:6],
+                    top_down=r["top_down"][:6],
+                )
+            )
+
+        pv_rows = cure["axis3b_pv_reprogramming"]
+        _write_jsonl(data_dir / "cure_pv_reprogramming.jsonl", pv_rows)
+        counts["cure_pv_reprogramming"] = len(pv_rows)
+        for r in pv_rows:
+            unified_rows.append(
+                _u(
+                    stage="screen_v3_pv_reprog",
+                    decoder="parse",
+                    modality="cytokine",
+                    baseline_id=r["baseline_id"],
+                    perturbation=r["cytokine"],
+                    control_group="pv_pbmc_reprogramming",
+                    seed=42,
+                    stage_verdict="PASS",
+                    ifn_jak_lfc=r["ifn_jak_lfc"],
+                    ifn_up_hits=r["ifn_up_hits"],
+                    delta_trm_score=r["delta_trm_score"],
+                    trm_cytotoxic_lfc=r["trm_cytotoxic_lfc"],
+                    top_up=r["top_up"][:6],
+                    top_down=r["top_down"][:6],
+                )
+            )
         shutil.copyfile(CURE_JSON, raw_dir / "cellgemma_cure_pathway_screen.json")
+
+    # 6. Audit V4 (Parse 5-seed robustness)
+    counts["robustness_multiseed_arms"] = 0
+    counts["robustness_multiseed_runs"] = 0
     if ROBUST_JSON.is_file():
         rob = json.loads(ROBUST_JSON.read_text(encoding="utf-8"))
         contrasts = rob.get("contrasts_vs_storm", {})
-        _write_jsonl(
-            data_dir / "robustness_multiseed_arms.jsonl",
-            [
-                {
-                    "arm": a["arm"],
-                    "cytokines": a["cytokines"],
-                    "role": a["role"],
-                    "n_seeds": a["n_seeds"],
-                    "ifn_jak_mean": a["ifn_jak_lfc"]["mean"],
-                    "ifn_jak_sd": a["ifn_jak_lfc"]["sd"],
-                    "ifn_jak_ci95_low": a["ifn_jak_lfc"]["ci95_low"],
-                    "ifn_jak_ci95_high": a["ifn_jak_lfc"]["ci95_high"],
-                    "delta_trm_mean": a["delta_trm_score"]["mean"],
-                    "delta_trm_sd": a["delta_trm_score"]["sd"],
-                    "delta_ifn_vs_storm": (
-                        contrasts[a["arm"]]["ifn_jak_lfc"]["delta_mean"]
-                        if a["arm"] in contrasts
-                        else 0.0
-                    ),
-                    "welch_p_ifn_vs_storm": (
-                        contrasts[a["arm"]]["ifn_jak_lfc"]["welch_p"]
-                        if a["arm"] in contrasts
-                        else 1.0
-                    ),
-                    "cxcl9_up_seeds": a["gene_reproducibility"]["CXCL9"]["up_seeds"],
-                    "ido1_up_seeds": a["gene_reproducibility"]["IDO1"]["up_seeds"],
-                    "cytotoxic_induction_seeds": a["cytotoxic_induction_seeds"],
-                }
-                for a in rob["arms"]
-            ],
-        )
-        _write_jsonl(
-            data_dir / "robustness_multiseed_runs.jsonl",
-            [
-                {
-                    "arm": a["arm"],
-                    "role": a["role"],
-                    "seed": r["seed"],
-                    "cache_key": r["cache_key"],
-                    "ifn_jak_lfc": r["ifn_jak_lfc"],
-                    "ifn_up_hits": r["ifn_up_hits"],
-                    "delta_trm_score": r["delta_trm_score"],
-                    "trm_cytotoxic_lfc": r["trm_cytotoxic_lfc"],
-                    "induces_cytotoxins": r["induces_cytotoxins"],
-                    "ifn_hits": r["ifn_hits"],
-                    "top_up": r["top_up"],
-                    "top_down": r["top_down"],
-                }
-                for a in rob["arms"]
-                for r in a["per_seed"]
-            ],
-        )
+        arm_rows = [
+            {
+                "arm": a["arm"],
+                "cytokines": a["cytokines"],
+                "role": a["role"],
+                "n_seeds": a["n_seeds"],
+                "ifn_jak_mean": a["ifn_jak_lfc"]["mean"],
+                "ifn_jak_sd": a["ifn_jak_lfc"]["sd"],
+                "ifn_jak_ci95_low": a["ifn_jak_lfc"]["ci95_low"],
+                "ifn_jak_ci95_high": a["ifn_jak_lfc"]["ci95_high"],
+                "delta_trm_mean": a["delta_trm_score"]["mean"],
+                "delta_trm_sd": a["delta_trm_score"]["sd"],
+                "delta_ifn_vs_storm": (
+                    contrasts[a["arm"]]["ifn_jak_lfc"]["delta_mean"]
+                    if a["arm"] in contrasts
+                    else 0.0
+                ),
+                "welch_p_ifn_vs_storm": (
+                    contrasts[a["arm"]]["ifn_jak_lfc"]["welch_p"] if a["arm"] in contrasts else 1.0
+                ),
+                "cxcl9_up_seeds": a["gene_reproducibility"]["CXCL9"]["up_seeds"],
+                "ido1_up_seeds": a["gene_reproducibility"]["IDO1"]["up_seeds"],
+                "cytotoxic_induction_seeds": a["cytotoxic_induction_seeds"],
+            }
+            for a in rob["arms"]
+        ]
+        _write_jsonl(data_dir / "robustness_multiseed_arms.jsonl", arm_rows)
+        counts["robustness_multiseed_arms"] = len(arm_rows)
+
+        run_rows = [
+            {
+                "arm": a["arm"],
+                "role": a["role"],
+                "seed": r["seed"],
+                "cache_key": r["cache_key"],
+                "ifn_jak_lfc": r["ifn_jak_lfc"],
+                "ifn_up_hits": r["ifn_up_hits"],
+                "delta_trm_score": r["delta_trm_score"],
+                "trm_cytotoxic_lfc": r["trm_cytotoxic_lfc"],
+                "induces_cytotoxins": r["induces_cytotoxins"],
+                "ifn_hits": r["ifn_hits"],
+                "top_up": r["top_up"],
+                "top_down": r["top_down"],
+            }
+            for a in rob["arms"]
+            for r in a["per_seed"]
+        ]
+        _write_jsonl(data_dir / "robustness_multiseed_runs.jsonl", run_rows)
+        counts["robustness_multiseed_runs"] = len(run_rows)
+        for r in run_rows:
+            unified_rows.append(
+                _u(
+                    stage="audit_v4_parse_5seed",
+                    decoder="parse",
+                    modality="cytokine_combo",
+                    baseline_id="gse231794_hc_pbmc_all",
+                    perturbation=r["arm"],
+                    control_group=r["role"],
+                    seed=r["seed"],
+                    stage_verdict="H1_H3_FAIL_H4_SPECIFIC",
+                    ifn_jak_lfc=r["ifn_jak_lfc"],
+                    ifn_up_hits=r["ifn_up_hits"],
+                    delta_trm_score=r["delta_trm_score"],
+                    trm_cytotoxic_lfc=r["trm_cytotoxic_lfc"],
+                    top_up=r["top_up"][:6],
+                    top_down=r["top_down"][:6],
+                )
+            )
         shutil.copyfile(ROBUST_JSON, raw_dir / "cellgemma_robustness_validation.json")
-    (out_dir / "README.md").write_text(_build_dataset_card(g1, g2), encoding="utf-8")
-    print(f"Built CellGemma benchmark dataset bundle in {out_dir}")
+
+    # 7. Gate 3 / V5 (All-4 small-mol decoders, Dong calibration + 5-seed, TISCH clinical)
+    counts["multidecoder_small_molecules"] = 0
+    counts["multidecoder_dong_calibration"] = 0
+    counts["multidecoder_dong_multiseed_runs"] = 0
+    counts["multidecoder_tisch_clinical"] = 0
+    if MULTI_JSON.is_file():
+        multi = json.loads(MULTI_JSON.read_text(encoding="utf-8"))
+        t3a_rows = multi["track3a_small_molecules"]["rows"]
+        _write_jsonl(data_dir / "multidecoder_small_molecules.jsonl", t3a_rows)
+        counts["multidecoder_small_molecules"] = len(t3a_rows)
+        for r in t3a_rows:
+            unified_rows.append(
+                _u(
+                    stage="gate3_track3a_skin",
+                    decoder=r["decoder"],
+                    modality="small_molecule",
+                    baseline_id="gse272551_mel300b_dmso",
+                    perturbation=r["drug_name"],
+                    control_group=r["ground_truth_arm"],
+                    seed=42,
+                    stage_verdict="FAIL",
+                    gse272551_pearson_r=r["pearson_cellgemma"],
+                )
+            )
+
+        dong_cal = [
+            {
+                "decoder": "dong",
+                "baseline_id": r["baseline_id"],
+                "cytokine_label": r["cytokine_label"],
+                "control_group": r["control_group"],
+                "ifn_jak_mean_lfc": r["ifn_jak_module"]["mean_lfc"],
+                "ifn_jak_up_hits": r["ifn_jak_module"]["n_up_hits"],
+                "ifn_hits": r["ifn_jak_module"]["hit_genes"],
+                "trm_cytotoxic_mean_lfc": r["trm_cytotoxic_module"]["mean_lfc"],
+                "delta_trm_score": r["trm_index"]["delta_trm_score"],
+                "top_up_genes": [x["gene"] for x in r["top_up"]],
+                "top_down_genes": [x["gene"] for x in r["top_down"]],
+            }
+            for r in multi["track3b_dong_cytokines"]["calibration_rows"]
+        ]
+        _write_jsonl(data_dir / "multidecoder_dong_calibration.jsonl", dong_cal)
+        counts["multidecoder_dong_calibration"] = len(dong_cal)
+        for r in dong_cal:
+            unified_rows.append(
+                _u(
+                    stage="gate3_track3b_dong_cal",
+                    decoder="dong",
+                    modality="cytokine",
+                    baseline_id=r["baseline_id"],
+                    perturbation=r["cytokine_label"],
+                    control_group=r["control_group"],
+                    seed=42,
+                    stage_verdict="PASS",
+                    ifn_jak_lfc=r["ifn_jak_mean_lfc"],
+                    ifn_up_hits=r["ifn_jak_up_hits"],
+                    delta_trm_score=r["delta_trm_score"],
+                    trm_cytotoxic_lfc=r["trm_cytotoxic_mean_lfc"],
+                    top_up=r["top_up_genes"][:6],
+                    top_down=r["top_down_genes"][:6],
+                )
+            )
+
+        dong_runs = [
+            {
+                "decoder": "dong",
+                "arm": a["arm"],
+                "role": a["role"],
+                "seed": r["seed"],
+                "cache_key": r["cache_key"],
+                "ifn_jak_lfc": r["ifn_jak_lfc"],
+                "ifn_up_hits": r["ifn_up_hits"],
+                "delta_trm_score": r["delta_trm_score"],
+                "trm_cytotoxic_lfc": r["trm_cytotoxic_lfc"],
+                "induces_cytotoxins": r["induces_cytotoxins"],
+                "ifn_hits": r["ifn_hits"],
+                "top_up": r["top_up"],
+                "top_down": r["top_down"],
+            }
+            for a in multi["track3b_dong_cytokines"]["arms"]
+            for r in a["per_seed"]
+        ]
+        _write_jsonl(data_dir / "multidecoder_dong_multiseed_runs.jsonl", dong_runs)
+        counts["multidecoder_dong_multiseed_runs"] = len(dong_runs)
+        for r in dong_runs:
+            unified_rows.append(
+                _u(
+                    stage="gate3_track3b_dong_5seed",
+                    decoder="dong",
+                    modality="cytokine_combo",
+                    baseline_id="gse231794_hc_pbmc_all",
+                    perturbation=r["arm"],
+                    control_group=r["role"],
+                    seed=r["seed"],
+                    stage_verdict="LOWER_VAR_D2_D3_FAIL_D4_SPECIFIC",
+                    ifn_jak_lfc=r["ifn_jak_lfc"],
+                    ifn_up_hits=r["ifn_up_hits"],
+                    delta_trm_score=r["delta_trm_score"],
+                    trm_cytotoxic_lfc=r["trm_cytotoxic_lfc"],
+                    top_up=r["top_up"][:6],
+                    top_down=r["top_down"][:6],
+                )
+            )
+
+        tisch_rows = multi["track3c_tisch_clinical"]["rows"]
+        _write_jsonl(data_dir / "multidecoder_tisch_clinical.jsonl", tisch_rows)
+        counts["multidecoder_tisch_clinical"] = len(tisch_rows)
+        for r in tisch_rows:
+            unified_rows.append(
+                _u(
+                    stage="gate3_track3c_tisch",
+                    decoder="tisch",
+                    modality="clinical_therapy",
+                    baseline_id=r["baseline_id"],
+                    perturbation=r["treatment"],
+                    control_group=r["control_group"],
+                    seed=42,
+                    stage_verdict="FAIL",
+                    ifn_jak_lfc=r["ifn_jak_lfc"],
+                    ifn_up_hits=r["ifn_up_hits"],
+                    delta_trm_score=r["delta_trm_score"],
+                    trm_cytotoxic_lfc=r["trm_cytotoxic_lfc"],
+                    top_up=r["top_up"][:6],
+                    top_down=r["top_down"][:6],
+                )
+            )
+        shutil.copyfile(MULTI_JSON, raw_dir / "cellgemma_multidecoder_benchmark.json")
+
+    # 8. Phase B / V6 (Cell-Type & Donor-Resolved Dual-Decoder Immunome Atlas)
+    counts["immunome_lineage_atlas"] = 0
+    counts["immunome_donor_priming"] = 0
+    if IMMUNOME_JSON.is_file():
+        imm = json.loads(IMMUNOME_JSON.read_text(encoding="utf-8"))
+
+        def _flat_imm(r: dict[str, Any]) -> dict[str, Any]:
+            return {
+                "track": r["track"],
+                "decoder": r["decoder"],
+                "baseline_id": r["baseline_id"],
+                "lineage": r["lineage"],
+                "disease_group": r["disease_group"],
+                "donor_id": r["donor_id"],
+                "cytokine": r["cytokine"],
+                "mechanism_axis": r["mechanism_axis"],
+                "seed": r["seed"],
+                "cache_key": r["cache_key"],
+                "ifn_jak_lfc": r["ifn_jak_lfc"],
+                "ifn_jak_hits": r["ifn_jak_hits"],
+                "trm_score_ctrl": r["trm_score_ctrl"],
+                "trm_score_pred": r["trm_score_pred"],
+                "trm_score_delta": r["trm_score_delta"],
+                "treg_identity_lfc": r["treg_identity_lfc"],
+                "cd8_cytotoxic_lfc": r["cd8_cytotoxic_lfc"],
+                "trm_residency_lfc": r["trm_residency_lfc"],
+                "myeloid_inflammasome_lfc": r["myeloid_inflammasome_lfc"],
+                "bcell_activation_lfc": r["bcell_activation_lfc"],
+                "foxp3_lfc": r["foxp3_lfc"],
+                "il2ra_lfc": r["il2ra_lfc"],
+                "itgae_lfc": r["itgae_lfc"],
+                "gzmb_lfc": r["gzmb_lfc"],
+                "il1b_lfc": r["il1b_lfc"],
+                "il1rn_lfc": r["il1rn_lfc"],
+                "top_up_genes": [x["gene"] for x in r.get("top_up", [])[:6]],
+                "top_down_genes": [x["gene"] for x in r.get("top_down", [])[:6]],
+            }
+
+        t4a_flat = [_flat_imm(r) for r in imm.get("track4a_runs", [])]
+        t4b_flat = [_flat_imm(r) for r in imm.get("track4b_runs", [])]
+        _write_jsonl(data_dir / "immunome_lineage_atlas.jsonl", t4a_flat)
+        _write_jsonl(data_dir / "immunome_donor_priming.jsonl", t4b_flat)
+        counts["immunome_lineage_atlas"] = len(t4a_flat)
+        counts["immunome_donor_priming"] = len(t4b_flat)
+
+        for r in t4a_flat:
+            unified_rows.append(
+                _u(
+                    stage="phase_b_v6_lineage_atlas",
+                    decoder=r["decoder"],
+                    modality="cytokine_lineage",
+                    baseline_id=r["baseline_id"],
+                    perturbation=r["cytokine"],
+                    control_group=f"{r['disease_group']}_{r['lineage']}",
+                    seed=r["seed"],
+                    stage_verdict="HI1_CONCORDANT_PASS",
+                    ifn_jak_lfc=r["ifn_jak_lfc"],
+                    ifn_up_hits=r["ifn_jak_hits"],
+                    delta_trm_score=r["trm_score_delta"],
+                    trm_cytotoxic_lfc=r["cd8_cytotoxic_lfc"],
+                    top_up=r["top_up_genes"],
+                    top_down=r["top_down_genes"],
+                )
+            )
+        for r in t4b_flat:
+            unified_rows.append(
+                _u(
+                    stage="phase_b_v6_donor_priming",
+                    decoder=r["decoder"],
+                    modality="cytokine_donor",
+                    baseline_id=r["baseline_id"],
+                    perturbation=r["cytokine"],
+                    control_group=f"{r['donor_id']}_{r['lineage']}",
+                    seed=r["seed"],
+                    stage_verdict="DONOR_REPLICATE_ATLAS",
+                    ifn_jak_lfc=r["ifn_jak_lfc"],
+                    ifn_up_hits=r["ifn_jak_hits"],
+                    delta_trm_score=r["trm_score_delta"],
+                    trm_cytotoxic_lfc=r["cd8_cytotoxic_lfc"],
+                    top_up=r["top_up_genes"],
+                    top_down=r["top_down_genes"],
+                )
+            )
+        shutil.copyfile(IMMUNOME_JSON, raw_dir / "cellgemma_immunome_atlas.json")
+
+    _write_jsonl(data_dir / "all_benchmark_runs.jsonl", unified_rows)
+    counts["all_benchmark_runs"] = len(unified_rows)
+    (out_dir / "README.md").write_text(_build_dataset_card(counts), encoding="utf-8")
+    print(
+        f"Built CellGemma 8-decoder benchmark dataset bundle in {out_dir} "
+        f"(default unified split: {len(unified_rows)} rows)"
+    )
     return out_dir
 
 
@@ -401,7 +838,7 @@ def main() -> None:
     parser.add_argument("--upload", action="store_true", help="Create repo (if needed) and upload.")
     parser.add_argument(
         "--message",
-        default="feat(dataset): publish Vitiligo CellGemma Gate 1 & Gate 2 perturbation benchmark",
+        default="feat(dataset): Phase B 6-lineage + 8-donor dual-decoder immunome atlas (515 unified rows)",
         help="HF commit message.",
     )
     args = parser.parse_args()

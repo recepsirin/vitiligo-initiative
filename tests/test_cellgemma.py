@@ -441,3 +441,252 @@ def test_robustness_statistics_and_hypothesis_verdicts() -> None:
     assert hyp["h2_triple_storm_il1b_rescue"]["verdict"] == "TRIPLE_STORM_RESCUED"
     assert hyp["h3_dual_rescue_synergy"]["verdict"] == "SYNERGISTIC"
     assert hyp["h4_specificity_control"]["verdict"] == "SPECIFIC"
+
+
+def test_multidecoder_small_molecule_and_dong_verdicts() -> None:
+    from vitiligo.cellgemma.multidecoder import (
+        evaluate_dong_hypotheses,
+        evaluate_small_molecule_decoder,
+    )
+
+    good_drug = GSE272551Eval(
+        "crisaborole", "crisaborole", 5.0, 120, 0.35, 0.001, 0.05, 0.3, 30, 22, 0.73, 0.01, True
+    )
+    neg_drug = GSE272551Eval(
+        "haloperidol", "crisaborole", 5.0, 120, 0.05, 0.5, 0.05, 0.02, 10, 5, 0.5, 1.0, False
+    )
+    bad_drug = GSE272551Eval(
+        "crisaborole", "crisaborole", 5.0, 120, 0.08, 0.3, 0.05, 0.04, 10, 5, 0.5, 1.0, False
+    )
+
+    assert evaluate_small_molecule_decoder([good_drug, neg_drug])["verdict"] == "PASS"
+    assert evaluate_small_molecule_decoder([bad_drug, neg_drug])["verdict"] == "FAIL"
+
+    cal_rows = [
+        {"cytokine_label": "IFNG", "ifn_jak_module": {"mean_lfc": 0.8, "n_up_hits": 10}},
+        {"cytokine_label": "IFNG+IL15", "ifn_jak_module": {"mean_lfc": 1.1, "n_up_hits": 12}},
+    ]
+    arm_summaries = {
+        "IFNG+IL15+IL1RN": {"ifn_jak_lfc": {"sd": 0.05}, "cytotoxic_induction_seeds": 0},
+        "IFNG+IL15+IL10": {"ifn_jak_lfc": {"sd": 0.06}, "cytotoxic_induction_seeds": 0},
+        "IFNG+IL15+IL4": {"ifn_jak_lfc": {"sd": 0.07}, "cytotoxic_induction_seeds": 0},
+        "IFNG+IL15+IL1B+IL1RN": {"ifn_jak_lfc": {"sd": 0.08}, "cytotoxic_induction_seeds": 0},
+    }
+
+    def _c(d_ifn: float, p_ifn: float) -> dict[str, dict[str, float]]:
+        return {
+            "ifn_jak_lfc": {"delta_mean": d_ifn, "pct_reduction_vs_ref": -d_ifn, "welch_p": p_ifn},
+            "delta_trm_score": {
+                "delta_mean": -0.04 if d_ifn < -0.15 else 0.0,
+                "pct_reduction_vs_ref": 0.2,
+                "welch_p": p_ifn,
+            },
+        }
+
+    dh = evaluate_dong_hypotheses(
+        cal_rows=cal_rows,
+        cal_auroc=1.0,
+        cal_p=0.028,
+        arm_summaries=arm_summaries,
+        contrasts_vs_storm={
+            "IFNG+IL15+IL1RN": _c(-0.30, 0.002),
+            "IFNG+IL15+IL10": _c(-0.20, 0.01),
+            "IFNG+IL15+IL4": _c(-0.02, 0.8),
+            "IFNG+IL15+IL7": _c(0.05, 0.5),
+        },
+        triple_rescue_contrast=_c(-0.25, 0.005),
+    )
+    assert dh["track3b_calibration_verdict"] == "PASS"
+    assert dh["d1_variance_vs_parse"]["verdict"] == "LOWER_VARIANCE_THAN_PARSE"
+    assert dh["d2_combinatorial_rescues"]["IFNG+IL15+IL1RN"]["verdict"] == "REPLICATED_RESCUE"
+    assert dh["d2_combinatorial_rescues"]["IFNG+IL15+IL4"]["verdict"] == "NOT_REPLICATED"
+    assert dh["d3_triple_storm_rescue"]["verdict"] == "TRIPLE_STORM_RESCUED"
+    assert dh["d4_specificity_control"]["verdict"] == "SPECIFIC"
+
+
+def test_immunome_atlas_track4a_and_track4b_evaluators() -> None:
+    from vitiligo.cellgemma.baselines import (
+        GSE231794_HC_DONORS,
+        GSE231794_PV_DONORS,
+        IMMUNOME_LINEAGES,
+    )
+    from vitiligo.cellgemma.immunome_atlas import (
+        IMMUNOME_DECODERS,
+        TRACK4A_CYTOKINES,
+        TRACK4B_CD8_CYTOKINES,
+        TRACK4B_PBMC_CYTOKINES,
+        evaluate_track4a_hypotheses,
+        evaluate_track4b_hypotheses,
+    )
+
+    # Synthetic Track 4A rows matching all biological expectations
+    t4a_rows: list[dict[str, object]] = []
+    base_ifn = {
+        "IFNG": 0.90,
+        "IL15": 0.80,
+        "IL7": 0.55,
+        "IL2": 0.45,
+        "IL1B": 0.15,
+        "IL10": -0.10,
+        "TGFB1": -0.05,
+    }
+    for dec in IMMUNOME_DECODERS:
+        scale = 1.0 if dec == "parse" else 0.85
+        for grp in ("pv", "hc"):
+            for lin in IMMUNOME_LINEAGES:
+                for cyt in TRACK4A_CYTOKINES:
+                    ifn = base_ifn[cyt] * scale + (0.05 if lin in ("cd8", "nk") else 0.0)
+                    mye = 0.65 * scale if (cyt == "IL1B" and lin == "mono_dc") else 0.05 * scale
+                    treg = (
+                        0.40 * scale if (lin == "treg" and cyt in ("IL2", "TGFB1", "IL10")) else 0.0
+                    )
+                    cyto = 0.50 * scale if (lin == "cd8" and cyt in ("IFNG", "IL15")) else 0.0
+                    t4a_rows.append(
+                        {
+                            "decoder": dec,
+                            "disease_group": grp,
+                            "lineage": lin,
+                            "cytokine": cyt,
+                            "ifn_jak_lfc": ifn,
+                            "trm_score_delta": 0.10 * ifn,
+                            "treg_identity_lfc": treg,
+                            "cd8_cytotoxic_lfc": cyto,
+                            "trm_residency_lfc": 0.05,
+                            "myeloid_inflammasome_lfc": mye,
+                            "bcell_activation_lfc": 0.02,
+                        }
+                    )
+
+    res4a = evaluate_track4a_hypotheses(t4a_rows)
+    assert res4a["h_i1_dual_decoder_concordance"]["verdict"] == "PASS"
+    assert res4a["h_i2a_il1b_myeloid_specificity"]["verdict"] == "PASS"
+    assert res4a["h_i2b_treg_selectivity"]["verdict"] == "PASS"
+    assert res4a["h_i3_gamma_c_lineage_redundancy"]["verdict"] == "PASS"
+    assert len(res4a["consensus_matrix"]) == len(IMMUNOME_LINEAGES) * len(TRACK4A_CYTOKINES) * 2
+
+    # Synthetic Track 4B rows: PV primed on IFNG in pbmc in both decoders, discordant on IL10
+    t4b_rows: list[dict[str, object]] = []
+    for dec in IMMUNOME_DECODERS:
+        for comp, cyts in (("pbmc", TRACK4B_PBMC_CYTOKINES), ("cd8", TRACK4B_CD8_CYTOKINES)):
+            for cyt in cyts:
+                for idx, d in enumerate(GSE231794_PV_DONORS):
+                    if comp == "pbmc" and cyt == "IFNG":
+                        ifn_v = 1.05 + 0.01 * idx
+                    elif comp == "pbmc" and cyt == "IL10":
+                        ifn_v = (0.80 if dec == "parse" else 0.20) + 0.01 * idx
+                    else:
+                        ifn_v = 0.50 + 0.01 * idx
+                    t4b_rows.append(
+                        {
+                            "decoder": dec,
+                            "lineage": comp,
+                            "disease_group": "pv",
+                            "donor_id": d.upper(),
+                            "cytokine": cyt,
+                            "ifn_jak_lfc": ifn_v,
+                            "trm_score_delta": 0.05,
+                            "cd8_cytotoxic_lfc": 0.10,
+                            "myeloid_inflammasome_lfc": 0.05,
+                            "treg_identity_lfc": 0.02,
+                        }
+                    )
+                for idx, d in enumerate(GSE231794_HC_DONORS):
+                    if comp == "pbmc" and cyt == "IFNG":
+                        ifn_v = 0.70 + 0.01 * idx
+                    else:
+                        ifn_v = 0.50 + 0.01 * idx
+                    t4b_rows.append(
+                        {
+                            "decoder": dec,
+                            "lineage": comp,
+                            "disease_group": "hc",
+                            "donor_id": d.upper(),
+                            "cytokine": cyt,
+                            "ifn_jak_lfc": ifn_v,
+                            "trm_score_delta": 0.05,
+                            "cd8_cytotoxic_lfc": 0.10,
+                            "myeloid_inflammasome_lfc": 0.05,
+                            "treg_identity_lfc": 0.02,
+                        }
+                    )
+
+    res4b = evaluate_track4b_hypotheses(t4b_rows)
+    by_c = {
+        (c["compartment"], c["cytokine"], c["module"]): c["status"] for c in res4b["all_contrasts"]
+    }
+    assert by_c[("pbmc", "IFNG", "ifn_jak_lfc")] == "VALIDATED_PRIMING"
+    assert by_c[("pbmc", "IL10", "ifn_jak_lfc")] == "DECODER_DISCORDANT"
+    assert res4b["n_validated_donor_shifts"] >= 1
+
+
+def test_score_immunome_prediction_real_dataclass() -> None:
+    from vitiligo.cellgemma.engine import PerturbationResult
+    from vitiligo.cellgemma.immunome_atlas import (
+        BCELL_ACTIVATION_GENES,
+        CD8_CYTOTOXIC_GENES,
+        MYELOID_INFLAMMASOME_GENES,
+        TREG_IDENTITY_GENES,
+        TRM_RESIDENCY_NEG_GENES,
+        TRM_RESIDENCY_POS_GENES,
+        score_immunome_prediction,
+    )
+
+    genes = sorted(
+        set(
+            IFN_JAK_MODULE
+            + TREG_IDENTITY_GENES
+            + CD8_CYTOTOXIC_GENES
+            + TRM_RESIDENCY_POS_GENES
+            + TRM_RESIDENCY_NEG_GENES
+            + MYELOID_INFLAMMASOME_GENES
+            + BCELL_ACTIVATION_GENES
+            + ("CXCL9", "CXCL10", "GZMB", "FOXP3", "ITGAE", "IL1B")
+        )
+    )
+    g2i = {g: i for i, g in enumerate(genes)}
+    n = len(genes)
+    ctrl = np.full(n, 1.0, dtype=np.float32)
+    lfc = np.zeros(n, dtype=np.float32)
+    lfc[g2i["FOXP3"]] = 1.2
+    lfc[g2i["IL2RA"]] = 1.0
+    lfc[g2i["CXCL9"]] = 0.8
+    pred = ctrl + lfc
+    res = PerturbationResult(
+        cache_key="abc123",
+        model_id="google/cellgemma-e4b",
+        dataset="parse",
+        baseline_id="gse231794_pv_lineage_treg",
+        perturbation_kind="cytokine",
+        perturbation_name="CYTOKINE:IL2",
+        perturbation_text="IL2",
+        smiles=None,
+        concentration_um=None,
+        seed=42,
+        temperature=0.7,
+        max_new_tokens=512,
+        is_truncated=False,
+        input_tokens=100,
+        output_tokens=20,
+        elapsed_s=1.0,
+        device="cpu",
+        dtype="float32",
+        raw_text="+FOXP3 +IL2RA +CXCL9",
+        up_genes=["FOXP3", "IL2RA", "CXCL9"],
+        down_genes=[],
+        genes=genes,
+        ctrl_expr=ctrl,
+        baseline_expr=ctrl,
+        residual_vec=lfc,
+        predicted_expr=pred,
+        predicted_lfc=lfc,
+    )
+    scored = score_immunome_prediction(
+        res,
+        track="track4a_lineage_atlas",
+        lineage="treg",
+        disease_group="pv",
+    )
+    assert scored["foxp3_lfc"] == pytest.approx(1.2, abs=1e-3)
+    assert scored["foxp3_direction"] == "up"
+    assert scored["treg_identity_up_hits"] == 2
+    assert scored["ifn_jak_hits"] == 1

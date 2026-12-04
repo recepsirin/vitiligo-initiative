@@ -408,6 +408,7 @@ class CellGemmaRunner:
         del inputs, outputs
         gc.collect()
         if self._device == "mps" and hasattr(torch, "mps"):
+            torch.mps.synchronize()
             torch.mps.empty_cache()
         elif self._device == "cuda":
             torch.cuda.empty_cache()
@@ -918,6 +919,172 @@ class CellGemmaRunner:
             out_cf_final: Path = item["cache_file"]
             if not out_cf_final.is_file() or force_rerun:
                 out_cf_final.write_text(json.dumps(res.to_cache_dict(), indent=2), encoding="utf-8")
+            results.append(res)
+        return results
+
+    def predict_clinical_batch(
+        self,
+        *,
+        baseline: BaselineProfile,
+        treatments: list[str],
+        dataset: str = "tisch",
+        seed: int = 42,
+        temperature: float = 0.7,
+        max_new_tokens: int = 512,
+        batch_size: int = 2,
+        force_rerun: bool = False,
+    ) -> list[PerturbationResult]:
+        """Run cached, batched clinical-treatment predictions (e.g. TISCH2 plain-text therapies)."""
+        decoder, mean_deltas, genes = self.get_decoder(dataset)
+        target_sum = DECODER_TARGET_SUMS.get(dataset, 10000.0)
+        ctrl_expr = normalize_to_log1p(baseline.raw_counts, genes, target_sum=target_sum)
+        baseline_expr = compute_mean_baseline(ctrl_expr, genes, mean_deltas)
+
+        prepared: list[dict[str, Any]] = []
+        uncached_indices: list[int] = []
+
+        for idx, treatment in enumerate(treatments):
+            label = treatment.strip()
+            prompt = build_prompt(label, genes, ctrl_expr, baseline_expr, top_k=1000)
+            cache_key = compute_cache_key(
+                model_id=self.model_id,
+                dataset=dataset,
+                baseline_id=baseline.baseline_id,
+                prompt=prompt,
+                seed=seed,
+                temperature=temperature,
+                max_new_tokens=max_new_tokens,
+            )
+            cache_file = self.cache_dir / f"{cache_key}.json"
+            prepared.append(
+                {
+                    "label": label,
+                    "pert_text": label,
+                    "prompt": prompt,
+                    "cache_key": cache_key,
+                    "cache_file": cache_file,
+                    "stage1": None,
+                }
+            )
+            if cache_file.is_file() and not force_rerun:
+                cached = json.loads(cache_file.read_text(encoding="utf-8"))
+                prepared[-1]["stage1"] = (
+                    str(cached["raw_text"]),
+                    bool(cached["is_truncated"]),
+                    int(cached["input_tokens"]),
+                    int(cached["output_tokens"]),
+                    float(cached["elapsed_s"]),
+                    str(cached["device"]),
+                    str(cached["dtype"]),
+                )
+            else:
+                uncached_indices.append(idx)
+
+        step = max(1, batch_size)
+        for start in range(0, len(uncached_indices), step):
+            chunk_idxs = uncached_indices[start : start + step]
+            chunk_prompts = [prepared[i]["prompt"] for i in chunk_idxs]
+            logger.info(
+                "Clinical batch [%d-%d/%d] (%s) on %s: %s",
+                start + 1,
+                start + len(chunk_idxs),
+                len(uncached_indices),
+                dataset,
+                baseline.baseline_id,
+                ", ".join(prepared[i]["label"] for i in chunk_idxs),
+            )
+            outputs = self._run_stage1_batch(
+                prompts=chunk_prompts,
+                seed=seed,
+                temperature=temperature,
+                max_new_tokens=max_new_tokens,
+            )
+            for i, (raw_text, is_trunc, in_tok, out_tok, elapsed) in zip(
+                chunk_idxs, outputs, strict=True
+            ):
+                prepared[i]["stage1"] = (
+                    raw_text,
+                    is_trunc,
+                    in_tok,
+                    out_tok,
+                    elapsed,
+                    self._device,
+                    self._dtype_name,
+                )
+                out_cf_clin: Path = prepared[i]["cache_file"]
+                out_cf_clin.write_text(
+                    json.dumps(
+                        {
+                            "cache_key": prepared[i]["cache_key"],
+                            "model_id": self.model_id,
+                            "dataset": dataset,
+                            "baseline_id": baseline.baseline_id,
+                            "perturbation_kind": "clinical",
+                            "perturbation_name": f"CLINICAL:{prepared[i]['label']}",
+                            "perturbation_text": prepared[i]["pert_text"],
+                            "smiles": None,
+                            "concentration_um": None,
+                            "seed": seed,
+                            "temperature": temperature,
+                            "max_new_tokens": max_new_tokens,
+                            "is_truncated": is_trunc,
+                            "input_tokens": in_tok,
+                            "output_tokens": out_tok,
+                            "elapsed_s": elapsed,
+                            "device": self._device,
+                            "dtype": self._dtype_name,
+                            "raw_text": raw_text,
+                        },
+                        indent=2,
+                    ),
+                    encoding="utf-8",
+                )
+
+        results: list[PerturbationResult] = []
+        for item in prepared:
+            raw_text, is_trunc, in_tok, out_tok, elapsed, device, dtype = item["stage1"]
+            up, down, residual_vec, predicted_expr, predicted_lfc = reconstruct_expression(
+                raw_text=raw_text,
+                genes=genes,
+                ctrl_expr=ctrl_expr,
+                baseline=baseline_expr,
+                decoder=decoder,
+                is_truncated=is_trunc,
+            )
+            res = PerturbationResult(
+                cache_key=item["cache_key"],
+                model_id=self.model_id,
+                dataset=dataset,
+                baseline_id=baseline.baseline_id,
+                perturbation_kind="clinical",
+                perturbation_name=f"CLINICAL:{item['label']}",
+                perturbation_text=item["pert_text"],
+                smiles=None,
+                concentration_um=None,
+                seed=seed,
+                temperature=temperature,
+                max_new_tokens=max_new_tokens,
+                is_truncated=is_trunc,
+                input_tokens=in_tok,
+                output_tokens=out_tok,
+                elapsed_s=elapsed,
+                device=device,
+                dtype=dtype,
+                raw_text=raw_text,
+                up_genes=up,
+                down_genes=down,
+                genes=genes,
+                ctrl_expr=ctrl_expr,
+                baseline_expr=baseline_expr,
+                residual_vec=residual_vec,
+                predicted_expr=predicted_expr,
+                predicted_lfc=predicted_lfc,
+            )
+            out_cf_final2: Path = item["cache_file"]
+            if not out_cf_final2.is_file() or force_rerun:
+                out_cf_final2.write_text(
+                    json.dumps(res.to_cache_dict(), indent=2), encoding="utf-8"
+                )
             results.append(res)
         return results
 

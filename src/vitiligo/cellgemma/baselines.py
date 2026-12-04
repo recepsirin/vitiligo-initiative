@@ -32,6 +32,29 @@ DEFAULT_GSE272551_DIR = Path("data/geo/GSE272551")
 DEFAULT_GSE203262_DIR = Path("data/geo/GSE203262")
 DEFAULT_GSE231794_TAR = Path("data/geo/GSE231794/GSE231794_RAW.tar")
 DEFAULT_BASELINES_CACHE = Path("data/cache/cellgemma/vitiligo_baselines.json")
+DEFAULT_IMMUNOME_BASELINES_CACHE = Path("data/cache/cellgemma/vitiligo_immunome_baselines.json")
+
+IMMUNOME_LINEAGES: tuple[str, ...] = (
+    "cd8",
+    "cd4",
+    "treg",
+    "nk",
+    "mono_dc",
+    "bcell",
+)
+
+IMMUNOME_LINEAGE_LABELS: dict[str, str] = {
+    "cd8": "CD8+ Cytotoxic T Cells",
+    "cd4": "CD4+ Helper T Cells",
+    "treg": "Regulatory T Cells (Treg)",
+    "nk": "Natural Killer (NK) Cells",
+    "mono_dc": "Monocytes & Dendritic Cells",
+    "bcell": "B Cells",
+}
+
+GSE231794_PV_DONORS: tuple[str, ...] = ("pv1", "pv2", "pv3", "pv4", "pv5")
+GSE231794_HC_DONORS: tuple[str, ...] = ("hc1", "hc2", "hc3")
+GSE231794_ALL_DONORS: tuple[str, ...] = GSE231794_PV_DONORS + GSE231794_HC_DONORS
 
 # Verified DMSO 72h control column indices (0-based after gene column) in GSE272551:
 # Plate 1 (Low GF DMSO 72h): MEL300B_7, MEL300B_8, MEL300B_9 -> indices 0, 1, 2
@@ -473,3 +496,232 @@ def load_all_vitiligo_baselines(
     )
     logger.info("Cached %d vitiligo baseline profiles to %s", len(profiles), cache_path)
     return profiles
+
+
+def _parse_gse231794_donor_id(member_name: str) -> tuple[str, str] | None:
+    """Extract (disease_group, donor_id) such as ('pv', 'pv1') from a GSE231794 tar member."""
+    upper = member_name.upper()
+    for grp, donors in (("pv", GSE231794_PV_DONORS), ("hc", GSE231794_HC_DONORS)):
+        for donor in donors:
+            token = f"_{donor.upper()}_"
+            if token in upper:
+                return grp, donor
+    return None
+
+
+def _compute_pbmc_lineage_masks(
+    mtx: Any,
+    g2i: dict[str, int],
+) -> dict[str, np.ndarray]:
+    """Partition PBMC single cells into 6 mutually exclusive canonical immune lineages."""
+    n_cells = int(mtx.shape[1])
+
+    def has(gene: str) -> np.ndarray:
+        if gene not in g2i:
+            return np.zeros(n_cells, dtype=bool)
+        return np.asarray(mtx[g2i[gene]].toarray().ravel() > 0, dtype=bool)
+
+    cd3 = has("CD3D") | has("CD3E")
+    cd8 = cd3 & (has("CD8A") | has("CD8B"))
+    treg = cd3 & (~cd8) & (has("FOXP3") | (has("IL2RA") & has("CTLA4")))
+    cd4 = cd3 & (~cd8) & (~treg) & (has("CD4") | has("IL7R"))
+    nk = (~cd3) & (has("NKG7") | has("GNLY")) & (has("KLRD1") | has("NCAM1") | has("FCGR3A"))
+    mono_dc = (
+        (~cd3) & (~nk) & (has("LYZ") | has("S100A8") | has("CD14") | has("FCGR3A") | has("FCER1A"))
+    )
+    bcell = (~cd3) & (~nk) & (~mono_dc) & (has("MS4A1") | has("CD79A"))
+    return {
+        "cd8": cd8,
+        "cd4": cd4,
+        "treg": treg,
+        "nk": nk,
+        "mono_dc": mono_dc,
+        "bcell": bcell,
+    }
+
+
+def load_gse231794_immunome_profiles(
+    gse231794_tar: Path = DEFAULT_GSE231794_TAR,
+) -> tuple[dict[str, BaselineProfile], dict[str, dict[str, int]]]:
+    """Build 12 cell-type x disease baselines + 16 individual-donor baselines from GSE231794.
+
+    Returns ``(profiles, donor_cell_counts)`` where ``donor_cell_counts[donor_id]`` holds
+    per-lineage and total cell counts for each of the 8 human donors (PV1-PV5, HC1-HC3).
+    """
+    if not gse231794_tar.is_file():
+        raise FileNotFoundError(f"GSE231794 archive missing: {gse231794_tar}")
+
+    lineage_buckets: dict[tuple[str, str], dict[str, float]] = {
+        (grp, lin): {} for grp in ("pv", "hc") for lin in IMMUNOME_LINEAGES
+    }
+    lineage_cells: dict[tuple[str, str], int] = {
+        (grp, lin): 0 for grp in ("pv", "hc") for lin in IMMUNOME_LINEAGES
+    }
+    lineage_donors: dict[tuple[str, str], int] = {
+        (grp, lin): 0 for grp in ("pv", "hc") for lin in IMMUNOME_LINEAGES
+    }
+
+    profiles: dict[str, BaselineProfile] = {}
+    donor_cell_counts: dict[str, dict[str, int]] = {}
+
+    with tarfile.open(gse231794_tar, "r") as outer:
+        members = sorted(
+            [m for m in outer.getmembers() if m.name.endswith(".tar.gz")],
+            key=lambda m: m.name,
+        )
+        for mem in members:
+            parsed = _parse_gse231794_donor_id(mem.name)
+            if parsed is None:
+                continue
+            grp, donor_id = parsed
+            extracted = outer.extractfile(mem)
+            if extracted is None:
+                continue
+            raw_bytes = extracted.read()
+            with tarfile.open(fileobj=io.BytesIO(raw_bytes), mode="r:gz") as inner:
+                gn_mem = next(
+                    (
+                        m
+                        for m in inner.getmembers()
+                        if m.name.endswith(("genes.tsv", "features.tsv"))
+                    ),
+                    None,
+                )
+                mx_mem = next(
+                    (m for m in inner.getmembers() if m.name.endswith("matrix.mtx")),
+                    None,
+                )
+                if gn_mem is None or mx_mem is None:
+                    continue
+                gn_file = inner.extractfile(gn_mem)
+                mx_file = inner.extractfile(mx_mem)
+                if gn_file is None or mx_file is None:
+                    continue
+
+                genes = [
+                    (line.split("\t")[1] if "\t" in line else line).strip().upper()
+                    for line in gn_file.read().decode("utf-8").strip().splitlines()
+                ]
+                g2i = {g: i for i, g in enumerate(genes)}
+                mtx = mmread(mx_file).tocsr()
+                if mtx.shape[0] != len(genes):
+                    mtx = mtx.T.tocsr()
+
+                n_all = int(mtx.shape[1])
+                masks = _compute_pbmc_lineage_masks(mtx, g2i)
+                counts_row: dict[str, int] = {"all": n_all}
+
+                # Individual donor whole-PBMC baseline
+                all_sum = np.asarray(mtx.sum(axis=1)).ravel()
+                donor_all_counts: dict[str, float] = {}
+                for idx in np.flatnonzero(all_sum > 0):
+                    sym = genes[int(idx)]
+                    donor_all_counts[sym] = donor_all_counts.get(sym, 0.0) + float(
+                        all_sum[int(idx)]
+                    )
+                grp_label = "Progressive Vitiligo" if grp == "pv" else "Healthy Control"
+                donor_pbmc_id = f"gse231794_donor_{donor_id}_pbmc"
+                profiles[donor_pbmc_id] = BaselineProfile(
+                    baseline_id=donor_pbmc_id,
+                    title=f"{grp_label} Donor {donor_id.upper()} Whole PBMCs (GSE231794)",
+                    source_gse="GSE231794",
+                    tissue_context=f"{grp}_donor_pbmc_all",
+                    n_cells_or_samples=n_all,
+                    n_donors=1,
+                    raw_counts=donor_all_counts,
+                )
+
+                # Per-lineage pooled pseudobulks + donor-level CD8+ T-cell baseline
+                for lin in IMMUNOME_LINEAGES:
+                    mask = masks[lin]
+                    n_lin = int(mask.sum())
+                    counts_row[lin] = n_lin
+                    if n_lin == 0:
+                        continue
+                    lin_sum = np.asarray(mtx[:, mask].sum(axis=1)).ravel()
+                    nz = np.flatnonzero(lin_sum > 0)
+                    pooled_bucket = lineage_buckets[(grp, lin)]
+                    donor_lin_counts: dict[str, float] = {}
+                    for idx in nz:
+                        sym = genes[int(idx)]
+                        val = float(lin_sum[int(idx)])
+                        pooled_bucket[sym] = pooled_bucket.get(sym, 0.0) + val
+                        if lin == "cd8":
+                            donor_lin_counts[sym] = donor_lin_counts.get(sym, 0.0) + val
+                    lineage_cells[(grp, lin)] += n_lin
+                    lineage_donors[(grp, lin)] += 1
+                    if lin == "cd8":
+                        donor_cd8_id = f"gse231794_donor_{donor_id}_cd8"
+                        profiles[donor_cd8_id] = BaselineProfile(
+                            baseline_id=donor_cd8_id,
+                            title=(
+                                f"{grp_label} Donor {donor_id.upper()} CD8+ T Cells (GSE231794)"
+                            ),
+                            source_gse="GSE231794",
+                            tissue_context=f"{grp}_donor_pbmc_cd8",
+                            n_cells_or_samples=n_lin,
+                            n_donors=1,
+                            raw_counts=donor_lin_counts,
+                        )
+                donor_cell_counts[donor_id] = counts_row
+
+    for grp in ("pv", "hc"):
+        grp_label = "Progressive Vitiligo" if grp == "pv" else "Healthy Control"
+        donor_span = "PV1-PV5" if grp == "pv" else "HC1-HC3"
+        for lin in IMMUNOME_LINEAGES:
+            bid = f"gse231794_{grp}_lineage_{lin}"
+            profiles[bid] = BaselineProfile(
+                baseline_id=bid,
+                title=f"{grp_label} {IMMUNOME_LINEAGE_LABELS[lin]} (GSE231794, {donor_span})",
+                source_gse="GSE231794",
+                tissue_context=f"{grp}_pbmc_lineage_{lin}",
+                n_cells_or_samples=lineage_cells[(grp, lin)],
+                n_donors=lineage_donors[(grp, lin)],
+                raw_counts=lineage_buckets[(grp, lin)],
+            )
+
+    return profiles, donor_cell_counts
+
+
+def load_immunome_baselines(
+    cache_path: Path = DEFAULT_IMMUNOME_BASELINES_CACHE,
+    gse231794_tar: Path = DEFAULT_GSE231794_TAR,
+    force_rebuild: bool = False,
+) -> tuple[dict[str, BaselineProfile], dict[str, dict[str, int]]]:
+    """Load or build the 28 Phase B GSE231794 immunome baselines with persistent JSON caching."""
+    expected_ids = [
+        f"gse231794_{grp}_lineage_{lin}" for grp in ("pv", "hc") for lin in IMMUNOME_LINEAGES
+    ] + [
+        f"gse231794_donor_{donor}_{comp}"
+        for donor in GSE231794_ALL_DONORS
+        for comp in ("pbmc", "cd8")
+    ]
+    if cache_path.is_file() and not force_rebuild:
+        payload = json.loads(cache_path.read_text(encoding="utf-8"))
+        cached_profiles = payload.get("profiles", {})
+        cached_counts = payload.get("donor_cell_counts", {})
+        if all(bid in cached_profiles for bid in expected_ids) and all(
+            d in cached_counts for d in GSE231794_ALL_DONORS
+        ):
+            return (
+                {k: BaselineProfile.from_dict(v) for k, v in cached_profiles.items()},
+                {
+                    str(d): {str(k): int(v) for k, v in row.items()}
+                    for d, row in cached_counts.items()
+                },
+            )
+
+    profiles, donor_cell_counts = load_gse231794_immunome_profiles(gse231794_tar)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(
+        json.dumps(
+            {
+                "profiles": {k: v.to_dict() for k, v in profiles.items()},
+                "donor_cell_counts": donor_cell_counts,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    logger.info("Cached %d immunome baseline profiles to %s", len(profiles), cache_path)
+    return profiles, donor_cell_counts
