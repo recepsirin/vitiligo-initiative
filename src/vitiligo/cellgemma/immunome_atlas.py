@@ -34,6 +34,7 @@ from vitiligo.cellgemma.baselines import (
     load_immunome_baselines,
 )
 from vitiligo.cellgemma.benchmark import IFN_JAK_MODULE
+from vitiligo.cellgemma.decoder import classify_sign_collapse
 from vitiligo.cellgemma.engine import CellGemmaRunner, PerturbationResult
 from vitiligo.cellgemma.immune_benchmark import score_immune_prediction
 from vitiligo.logging import get_logger
@@ -267,6 +268,7 @@ def score_immunome_prediction(
     cyt = res.perturbation_name.removeprefix("CYTOKINE:").strip()
     ifn_mod = base["ifn_jak_module"]
     trm_idx = base["trm_index"]
+    sc = classify_sign_collapse(res.raw_text)
     return {
         "track": track,
         "decoder": res.dataset,
@@ -279,6 +281,9 @@ def score_immunome_prediction(
         "mechanism_axis": CYTOKINE_MECHANISM_AXIS.get(cyt, "other"),
         "seed": res.seed,
         "cache_key": res.cache_key,
+        "sign_collapse_kind": sc["sign_collapse_kind"],
+        "has_sign_collapse": sc["has_sign_collapse"],
+        "first_break_word_idx": sc["first_break_word_idx"],
         "ifn_jak_lfc": round(float(ifn_mod["mean_lfc"]), 4),
         "ifn_jak_hits": int(ifn_mod["n_up_hits"]),
         "trm_score_ctrl": round(float(trm_idx["ctrl_trm_score"]), 4),
@@ -390,6 +395,8 @@ def evaluate_track4a_hypotheses(rows: list[dict[str, Any]]) -> dict[str, Any]:
     # H-I1: Cross-decoder concordance across all matched (disease, lineage, cytokine) pairs
     parse_vals: list[float] = []
     dong_vals: list[float] = []
+    parse_clean_vals: list[float] = []
+    dong_clean_vals: list[float] = []
     parse_myeloid: list[float] = []
     dong_myeloid: list[float] = []
     parse_treg: list[float] = []
@@ -408,6 +415,9 @@ def evaluate_track4a_hypotheses(rows: list[dict[str, Any]]) -> dict[str, Any]:
                 vd = float(rd["ifn_jak_lfc"])
                 parse_vals.append(vp)
                 dong_vals.append(vd)
+                if not rp.get("has_sign_collapse") and not rd.get("has_sign_collapse"):
+                    parse_clean_vals.append(vp)
+                    dong_clean_vals.append(vd)
                 parse_myeloid.append(float(rp["myeloid_inflammasome_lfc"]))
                 dong_myeloid.append(float(rd["myeloid_inflammasome_lfc"]))
                 parse_treg.append(float(rp["treg_identity_lfc"]))
@@ -424,10 +434,16 @@ def evaluate_track4a_hypotheses(rows: list[dict[str, Any]]) -> dict[str, Any]:
         return float(r_val), float(p_val)
 
     r_ifn, p_ifn = _safe_r(parse_vals, dong_vals)
+    r_ifn_clean, p_ifn_clean = _safe_r(parse_clean_vals, dong_clean_vals)
     r_mye, p_mye = _safe_r(parse_myeloid, dong_myeloid)
     r_treg, p_treg = _safe_r(parse_treg, dong_treg)
     sign_rate = (sign_agree / sign_total) if sign_total > 0 else 0.0
     hi1_pass = r_ifn >= 0.70 and p_ifn < 1e-6
+
+    qc_by_kind: dict[str, int] = {}
+    for r in rows:
+        k = str(r.get("sign_collapse_kind", "none"))
+        qc_by_kind[k] = qc_by_kind.get(k, 0) + 1
 
     # H-I2a: IL1B myeloid inflammasome specificity in mono_dc vs 5 lymphoid lineages
     lymphoid = ("cd8", "cd4", "treg", "nk", "bcell")
@@ -588,6 +604,9 @@ def evaluate_track4a_hypotheses(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "n_matched_pairs": len(parse_vals),
             "ifn_jak_pearson_r": round(r_ifn, 4),
             "ifn_jak_pearson_p": float(f"{p_ifn:.3e}"),
+            "balanced_only_n_pairs": len(parse_clean_vals),
+            "balanced_only_ifn_pearson_r": round(r_ifn_clean, 4),
+            "balanced_only_ifn_pearson_p": float(f"{p_ifn_clean:.3e}"),
             "myeloid_pearson_r": round(r_mye, 4),
             "myeloid_pearson_p": float(f"{p_mye:.3e}"),
             "treg_pearson_r": round(r_treg, 4),
@@ -595,6 +614,11 @@ def evaluate_track4a_hypotheses(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "active_sign_concordance": round(sign_rate, 4),
             "passed": hi1_pass,
             "verdict": "PASS" if hi1_pass else "FAIL",
+        },
+        "qc_sign_collapse": {
+            "n_total_runs": len(rows),
+            "n_collapsed_runs": sum(1 for r in rows if r.get("has_sign_collapse")),
+            "by_kind": qc_by_kind,
         },
         "h_i2a_il1b_myeloid_specificity": {
             "checks": il1b_checks,
@@ -733,7 +757,7 @@ def render_immunome_atlas_markdown(payload: dict[str, Any]) -> str:
         "| Hypothesis | Pre-Registered Question | Verdict | Key Metric |",
         "|---|---|---|---|",
         f"| **H-I1** | Dual-decoder (`parse` vs `dong`) cross-lineage concordance (N={hi1['n_matched_pairs']} pairs) | **{hi1['verdict']}** | "
-        f"IFN/JAK r={hi1['ifn_jak_pearson_r']:+.3f} (p={hi1['ifn_jak_pearson_p']:.2e}); Myeloid r={hi1['myeloid_pearson_r']:+.3f}; sign agreement={100 * hi1['active_sign_concordance']:.1f}% |",
+        f"IFN/JAK r={hi1['ifn_jak_pearson_r']:+.3f} (p={hi1['ifn_jak_pearson_p']:.2e}; balanced-only N={hi1['balanced_only_n_pairs']} r={hi1['balanced_only_ifn_pearson_r']:+.3f}); Myeloid r={hi1['myeloid_pearson_r']:+.3f}; sign agreement={100 * hi1['active_sign_concordance']:.1f}% |",
         f"| **H-I2a** | `IL1B` myeloid inflammasome specificity (`mono_dc` vs lymphoid margin >= +0.10 in both decoders) | **{hi2a['verdict']}** | "
         + "; ".join(
             f"{c['decoder']}/{c['disease_group'].upper()} {c['myeloid_margin']:+.3f}"

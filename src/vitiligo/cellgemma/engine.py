@@ -19,6 +19,7 @@ from vitiligo.cellgemma.decoder import (
     DEFAULT_MODEL_ID,
     build_prompt,
     canonicalize_smiles,
+    classify_sign_collapse,
     compute_mean_baseline,
     format_crispr_perturbation,
     format_cytokine_perturbation,
@@ -115,6 +116,7 @@ class PerturbationResult:
             for idx, g in enumerate(self.down_genes[:top_n])
             if g in g2i
         ]
+        sc = classify_sign_collapse(self.raw_text)
         return {
             "cache_key": self.cache_key,
             "dataset": self.dataset,
@@ -126,6 +128,9 @@ class PerturbationResult:
             "n_up": len(self.up_genes),
             "n_down": len(self.down_genes),
             "is_truncated": self.is_truncated,
+            "sign_collapse_kind": sc["sign_collapse_kind"],
+            "has_sign_collapse": sc["has_sign_collapse"],
+            "first_break_word_idx": sc["first_break_word_idx"],
             "output_tokens": self.output_tokens,
             "elapsed_s": round(self.elapsed_s, 2),
             "top_up": top_up,

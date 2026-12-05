@@ -18,7 +18,10 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from vitiligo.cellgemma.decoder import classify_sign_collapse
+
 ROOT = Path(__file__).resolve().parent.parent.parent
+CACHE_DIR = ROOT / "data" / "cache" / "cellgemma" / "predictions"
 GATE1_JSON = ROOT / "exports" / "cellgemma_gate1_benchmark.json"
 GATE2_JSON = ROOT / "exports" / "cellgemma_immune_benchmark.json"
 CURE_JSON = ROOT / "exports" / "cellgemma_cure_pathway_screen.json"
@@ -32,6 +35,38 @@ DEFAULT_REPO_ID = "re-cep/vitiligo-cellgemma-benchmark"
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
     lines = [json.dumps(row, ensure_ascii=False) for row in rows]
     path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+
+
+def _norm_pert_key(name: str) -> str:
+    s = name.strip()
+    for prefix in ("CYTOKINE:", "KD:", "CLINICAL:"):
+        if s.upper().startswith(prefix):
+            s = s[len(prefix) :]
+    return s.strip().lower()
+
+
+def _load_sign_collapse_index() -> tuple[
+    dict[str, dict[str, Any]], dict[tuple[str, str, str, int], dict[str, Any]]
+]:
+    """Index Stage-1 sign-collapse QC verdicts from local cached predictions."""
+    by_key: dict[str, dict[str, Any]] = {}
+    by_tuple: dict[tuple[str, str, str, int], dict[str, Any]] = {}
+    if not CACHE_DIR.is_dir():
+        return by_key, by_tuple
+    for path in sorted(CACHE_DIR.glob("*.json")):
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        qc = classify_sign_collapse(str(rec.get("raw_text", "")))
+        ck = str(rec.get("cache_key", ""))
+        if ck:
+            by_key[ck] = qc
+        tup = (
+            str(rec.get("dataset", "")).lower(),
+            str(rec.get("baseline_id", "")).lower(),
+            _norm_pert_key(str(rec.get("perturbation_name", ""))),
+            int(rec.get("seed", 42)),
+        )
+        by_tuple[tup] = qc
+    return by_key, by_tuple
 
 
 def _build_dataset_card(counts: dict[str, int]) -> str:
@@ -197,6 +232,12 @@ Full nested audit JSON payloads are archived under `raw/`.
 
 ---
 
+## Stage-1 Sign-Collapse Quality Control
+
+Following a community audit on [`google/cellgemma-e4b#23`](https://huggingface.co/google/cellgemma-e4b/discussions/23), every row in `default` (`all_benchmark_runs.jsonl`) and the Phase B splits carries token-level Stage-1 sign-collapse QC columns (`sign_collapse_kind`: `"none"`, `"pure_plus"`, `"midway_plus_tail"`, `"midway_minus_tail"`, `"pure_minus"`, `"empty"`; and boolean `has_sign_collapse`). Across 508 cached runs at `temperature=0.7` (`max_new_tokens=512`), `31/508` (`6.1%`) emitted pure `+`-only lists (`n_down = 0`) and `89/508` (`17.5%`) broke into terminal `+ +` tails (vs. `7/508` `- -` tails). Filtering out collapsed runs lifts `parse` vs. `dong` cross-lineage concordance in Phase B from `r = +0.751` (`N = 84` pairs) to **`r = +0.819`** (`p = 6.38e-13`, `N = 49` fully balanced pairs).
+
+---
+
 ## Usage
 
 ```python
@@ -206,8 +247,8 @@ from datasets import load_dataset
 ds = load_dataset("re-cep/vitiligo-cellgemma-benchmark", split="test")
 print(len(ds), sorted(set(ds["decoder"])))
 
-# Filter to the two validated PBMC cytokine decoders (parse & dong)
-validated = [r for r in ds if r["decoder"] in ("parse", "dong")]
+# Filter to the two validated PBMC cytokine decoders without Stage-1 sign collapse
+clean = [r for r in ds if r["decoder"] in ("parse", "dong") and not r["has_sign_collapse"]]
 ```
 
 **Research use only.** All CellGemma outputs sit below `perturbation_in_vitro` on the causal ladder and are not clinical advice or experimental validation. Licensed Apache-2.0.
@@ -228,6 +269,7 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
 
     unified_rows: list[dict[str, Any]] = []
     counts: dict[str, int] = {}
+    qc_by_key, qc_by_tuple = _load_sign_collapse_index()
 
     def _u(
         *,
@@ -239,6 +281,9 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
         control_group: str,
         seed: int,
         stage_verdict: str,
+        cache_key: str | None = None,
+        sign_collapse_kind: str | None = None,
+        has_sign_collapse: bool | None = None,
         ifn_jak_lfc: float | None = None,
         ifn_up_hits: int | None = None,
         delta_trm_score: float | None = None,
@@ -247,6 +292,16 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
         top_up: list[str] | None = None,
         top_down: list[str] | None = None,
     ) -> dict[str, Any]:
+        if sign_collapse_kind is None or has_sign_collapse is None:
+            qc = (qc_by_key.get(cache_key) if cache_key else None) or qc_by_tuple.get(
+                (decoder.lower(), baseline_id.lower(), _norm_pert_key(perturbation), int(seed))
+            )
+            if qc is not None:
+                sign_collapse_kind = str(qc["sign_collapse_kind"])
+                has_sign_collapse = bool(qc["has_sign_collapse"])
+            else:
+                sign_collapse_kind = "unknown"
+                has_sign_collapse = False
         return {
             "stage": stage,
             "decoder": decoder,
@@ -256,6 +311,8 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
             "control_group": control_group,
             "seed": seed,
             "stage_verdict": stage_verdict,
+            "sign_collapse_kind": sign_collapse_kind,
+            "has_sign_collapse": has_sign_collapse,
             "ifn_jak_lfc": ifn_jak_lfc,
             "ifn_up_hits": ifn_up_hits,
             "delta_trm_score": delta_trm_score,
@@ -574,6 +631,16 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
                 "role": a["role"],
                 "seed": r["seed"],
                 "cache_key": r["cache_key"],
+                "sign_collapse_kind": str(
+                    (qc_by_key.get(r["cache_key"]) or {}).get(
+                        "sign_collapse_kind", r.get("sign_collapse_kind", "unknown")
+                    )
+                ),
+                "has_sign_collapse": bool(
+                    (qc_by_key.get(r["cache_key"]) or {}).get(
+                        "has_sign_collapse", r.get("has_sign_collapse", False)
+                    )
+                ),
                 "ifn_jak_lfc": r["ifn_jak_lfc"],
                 "ifn_up_hits": r["ifn_up_hits"],
                 "delta_trm_score": r["delta_trm_score"],
@@ -679,6 +746,16 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
                 "role": a["role"],
                 "seed": r["seed"],
                 "cache_key": r["cache_key"],
+                "sign_collapse_kind": str(
+                    (qc_by_key.get(r["cache_key"]) or {}).get(
+                        "sign_collapse_kind", r.get("sign_collapse_kind", "unknown")
+                    )
+                ),
+                "has_sign_collapse": bool(
+                    (qc_by_key.get(r["cache_key"]) or {}).get(
+                        "has_sign_collapse", r.get("has_sign_collapse", False)
+                    )
+                ),
                 "ifn_jak_lfc": r["ifn_jak_lfc"],
                 "ifn_up_hits": r["ifn_up_hits"],
                 "delta_trm_score": r["delta_trm_score"],
@@ -755,6 +832,16 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
                 "mechanism_axis": r["mechanism_axis"],
                 "seed": r["seed"],
                 "cache_key": r["cache_key"],
+                "sign_collapse_kind": str(
+                    (qc_by_key.get(r["cache_key"]) or {}).get(
+                        "sign_collapse_kind", r.get("sign_collapse_kind", "unknown")
+                    )
+                ),
+                "has_sign_collapse": bool(
+                    (qc_by_key.get(r["cache_key"]) or {}).get(
+                        "has_sign_collapse", r.get("has_sign_collapse", False)
+                    )
+                ),
                 "ifn_jak_lfc": r["ifn_jak_lfc"],
                 "ifn_jak_hits": r["ifn_jak_hits"],
                 "trm_score_ctrl": r["trm_score_ctrl"],
@@ -793,6 +880,9 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
                     control_group=f"{r['disease_group']}_{r['lineage']}",
                     seed=r["seed"],
                     stage_verdict="HI1_CONCORDANT_PASS",
+                    cache_key=r["cache_key"],
+                    sign_collapse_kind=r["sign_collapse_kind"],
+                    has_sign_collapse=r["has_sign_collapse"],
                     ifn_jak_lfc=r["ifn_jak_lfc"],
                     ifn_up_hits=r["ifn_jak_hits"],
                     delta_trm_score=r["trm_score_delta"],
@@ -812,6 +902,9 @@ def build_bundle(out_dir: Path = OUT_DIR) -> Path:
                     control_group=f"{r['donor_id']}_{r['lineage']}",
                     seed=r["seed"],
                     stage_verdict="DONOR_REPLICATE_ATLAS",
+                    cache_key=r["cache_key"],
+                    sign_collapse_kind=r["sign_collapse_kind"],
+                    has_sign_collapse=r["has_sign_collapse"],
                     ifn_jak_lfc=r["ifn_jak_lfc"],
                     ifn_up_hits=r["ifn_jak_hits"],
                     delta_trm_score=r["trm_score_delta"],

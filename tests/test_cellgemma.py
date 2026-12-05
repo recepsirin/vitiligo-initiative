@@ -690,3 +690,34 @@ def test_score_immunome_prediction_real_dataclass() -> None:
     assert scored["foxp3_direction"] == "up"
     assert scored["treg_identity_up_hits"] == 2
     assert scored["ifn_jak_hits"] == 1
+    assert scored["sign_collapse_kind"] == "pure_plus"
+    assert scored["has_sign_collapse"] is True
+
+
+def test_classify_sign_collapse_variants() -> None:
+    from vitiligo.cellgemma.decoder import classify_sign_collapse
+
+    assert classify_sign_collapse("+STAT1 -FOS +IRF1 -S100A8")["sign_collapse_kind"] == "none"
+    assert classify_sign_collapse("+STAT1 -FOS +IRF1 -S100A8")["has_sign_collapse"] is False
+
+    pure_p = classify_sign_collapse("+CD69 +IL18RAP +GEM")
+    assert pure_p["sign_collapse_kind"] == "pure_plus"
+    assert pure_p["has_sign_collapse"] is True
+    assert pure_p["n_down_tokens"] == 0
+
+    mid_p = classify_sign_collapse("+STAT1 -FOS +IRF1 +CXCL9 +CXCL10")
+    assert mid_p["sign_collapse_kind"] == "midway_plus_tail"
+    assert mid_p["has_sign_collapse"] is True
+    assert mid_p["first_break_word_idx"] == 2
+
+    mid_m = classify_sign_collapse("+STAT1 -FOS -S100A8 -S100A9")
+    assert mid_m["sign_collapse_kind"] == "midway_minus_tail"
+    assert mid_m["has_sign_collapse"] is True
+    assert mid_m["first_break_word_idx"] == 1
+
+    # Non-terminal + + followed later by a - gene is NOT a terminal sign collapse
+    non_term = classify_sign_collapse("+STAT1 +IRF1 -FOS +CXCL9 -S100A8")
+    assert non_term["sign_collapse_kind"] == "none"
+    assert non_term["has_sign_collapse"] is False
+
+    assert classify_sign_collapse("")["sign_collapse_kind"] == "empty"

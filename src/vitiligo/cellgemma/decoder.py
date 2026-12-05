@@ -197,6 +197,79 @@ def parse_residual_tokens(
     return up, down
 
 
+def classify_sign_collapse(text: str) -> dict[str, Any]:
+    """Detect Stage-1 sign-pattern collapse (`+`-only or terminal `+ +` / `- -` tails).
+
+    Classifies a Stage-1 prediction string into one of:
+    - ``"none"``: balanced alternating tokens without a terminal single-sign tail
+    - ``"pure_plus"``: ``n_down == 0`` and ``n_up > 0`` (only ``+`` genes emitted)
+    - ``"pure_minus"``: ``n_up == 0`` and ``n_down > 0``
+    - ``"midway_plus_tail"``: ``n_down > 0``, hits a ``+ +`` break with no ``-`` afterward
+    - ``"midway_minus_tail"``: ``n_up > 0``, hits a ``- -`` break with no ``+`` afterward
+    - ``"empty"``: no valid signed tokens found
+    """
+    signed = [tok for tok in text.split() if len(tok) >= 2 and tok[0] in ("+", "-")]
+    n_up_raw = sum(1 for t in signed if t[0] == "+")
+    n_down_raw = len(signed) - n_up_raw
+
+    if not signed:
+        return {
+            "sign_collapse_kind": "empty",
+            "has_sign_collapse": True,
+            "first_break_word_idx": 0,
+            "n_up_tokens": 0,
+            "n_down_tokens": 0,
+        }
+    if n_down_raw == 0:
+        return {
+            "sign_collapse_kind": "pure_plus",
+            "has_sign_collapse": True,
+            "first_break_word_idx": 0,
+            "n_up_tokens": n_up_raw,
+            "n_down_tokens": 0,
+        }
+    if n_up_raw == 0:
+        return {
+            "sign_collapse_kind": "pure_minus",
+            "has_sign_collapse": True,
+            "first_break_word_idx": 0,
+            "n_up_tokens": 0,
+            "n_down_tokens": n_down_raw,
+        }
+
+    for i in range(len(signed) - 1):
+        if signed[i][0] == "+" and signed[i + 1][0] == "+":
+            if not any(t[0] == "-" for t in signed[i + 2 :]):
+                return {
+                    "sign_collapse_kind": "midway_plus_tail",
+                    "has_sign_collapse": True,
+                    "first_break_word_idx": i,
+                    "n_up_tokens": n_up_raw,
+                    "n_down_tokens": n_down_raw,
+                }
+            break
+
+    for i in range(len(signed) - 1):
+        if signed[i][0] == "-" and signed[i + 1][0] == "-":
+            if not any(t[0] == "+" for t in signed[i + 2 :]):
+                return {
+                    "sign_collapse_kind": "midway_minus_tail",
+                    "has_sign_collapse": True,
+                    "first_break_word_idx": i,
+                    "n_up_tokens": n_up_raw,
+                    "n_down_tokens": n_down_raw,
+                }
+            break
+
+    return {
+        "sign_collapse_kind": "none",
+        "has_sign_collapse": False,
+        "first_break_word_idx": None,
+        "n_up_tokens": n_up_raw,
+        "n_down_tokens": n_down_raw,
+    }
+
+
 def build_decoder_features(
     up: list[str],
     down: list[str],
