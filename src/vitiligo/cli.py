@@ -3037,6 +3037,48 @@ def report_jak_arms_cmd(
         console.print(f"[green]Wrote[/green] {json_path}")
 
 
+@report_app.command("baseline-severity")
+def report_baseline_severity_cmd(
+    csv_out: str = typer.Option(
+        "exports/baseline-severity.csv",
+        "--csv",
+        help="Arm-level baseline severity table (CSV).",
+    ),
+    json_out: str | None = typer.Option(None, "--json", help="Also write rows + summary as JSON."),
+    include_total: bool = typer.Option(
+        False, "--include-total", help="Include trial-level Total summary rows."
+    ),
+) -> None:
+    """Extract arm-level baseline VASI and BSA severity from posted CT.gov results."""
+    from vitiligo.reports.baseline_severity import (
+        extract_baseline_severity,
+        summarize_baseline_severity,
+        write_baseline_severity_csv,
+    )
+
+    init_db()
+    console.rule("[bold]Baseline severity[/bold] — CT.gov arm-level VASI / BSA")
+    records = extract_baseline_severity(include_total=include_total)
+    summary = summarize_baseline_severity(records)
+    console.print(
+        f"[cyan]{summary['records']}[/cyan] arm-metric rows across "
+        f"[cyan]{len(summary['trials'])}[/cyan] vitiligo trials: {', '.join(summary['trials'])}"
+    )
+    for metric, info in summary["by_metric"].items():
+        console.print(
+            f"  [bold]{metric}[/bold]: {info['arms']} arms across {len(info['trials'])} trials "
+            f"(range {info['min']:.3g}-{info['max']:.3g}; sources={info['sources']})"
+        )
+    write_baseline_severity_csv(records, Path(csv_out))
+    console.print(f"\n[green]Wrote[/green] {csv_out}")
+    if json_out:
+        json_path = Path(json_out)
+        json_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {"summary": summary, "rows": [asdict(r) for r in records]}
+        json_path.write_text(json.dumps(payload, indent=2) + "\n")
+        console.print(f"[green]Wrote[/green] {json_path}")
+
+
 def _paper_tables(pmcids: list[str]) -> dict[str, Any]:
     from vitiligo.reports.paper_results import parse_tables
     from vitiligo.sources.pmc import PMCClient

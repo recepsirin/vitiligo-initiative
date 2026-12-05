@@ -1,0 +1,19 @@
+{
+  "decided_at": "2026-12-05T23:50:07.130615+00:00",
+  "preregistration": "docs/model-v0.6-preregistration.md",
+  "criteria": {
+    "a_e1_beats_v02_both_instruments_and_gain_ge_2_nats": false,
+    "b_e2_cov80_ge_0.75_and_non_degradation": true,
+    "c_all_v06_fits_converged": false
+  },
+  "adopt_v06": false,
+  "summary": {
+    "e1_log_score_delta_fvasi": -0.5893,
+    "e1_log_score_delta_tvasi": -2.2011,
+    "e1_log_score_delta_combined": -2.7904,
+    "e2_mae_delta_pp_fvasi": 0.25,
+    "e2_mae_delta_pp_tvasi": 0.49,
+    "e2_log_score_delta_fvasi": -0.8951,
+    "e2_log_score_delta_tvasi": 3.4087
+  }
+}

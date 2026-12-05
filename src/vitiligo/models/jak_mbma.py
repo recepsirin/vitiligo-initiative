@@ -51,9 +51,28 @@ from typing import Any
 
 import numpy as np
 
+from vitiligo.reports.baseline_severity import ArmBaselineSeverity, resolve_baseline_severity
 from vitiligo.reports.jak_arms import SUBGROUP, ArmEndpointRow
 
 REFERENCE_WEEK = 24
+
+# Fixed clinical reference values for v0.6 baseline-severity log2 scaling:
+# 1.0 unit of x_a = log2(s_a / s_ref) represents one doubling of baseline severity.
+BASELINE_SEVERITY_REFERENCE: dict[str, float] = {
+    "F-VASI": 1.0,
+    "T-VASI": 10.0,
+}
+
+
+def severity_covariate(value: float | None, instrument: str) -> float:
+    """Clinically anchored log2 baseline severity covariate (0.0 when missing)."""
+    if value is None or value <= 0.0:
+        return 0.0
+    ref = BASELINE_SEVERITY_REFERENCE.get(instrument)
+    if ref is None or ref <= 0.0:
+        return 0.0
+    return math.log2(value / ref)
+
 
 # Expert-reviewable design annotations the registry fields cannot express.
 # Each caps a trial's usable weeks; the reason is reported with every fit.
@@ -187,6 +206,7 @@ class ArmInfo:
     loading: bool
     phototherapy: bool
     loading_dose: float | None = None
+    baseline_severity: float | None = None
 
 
 @dataclass(frozen=True)
@@ -249,6 +269,7 @@ def build_dataset(
     drop: Sequence[tuple[str, bool]] = (),
     agent_routes: dict[str, str] | None = None,
     trial_phase3: dict[str, bool] | None = None,
+    arm_baseline_severity: Sequence[ArmBaselineSeverity] | None = None,
 ) -> MBMAData:
     """Select and shape model-ready rows for one instrument (F-VASI or T-VASI).
 
@@ -329,6 +350,22 @@ def build_dataset(
         )
         if key not in arm_index:
             arm_index[key] = len(arms)
+            baseline_sev = (
+                resolve_baseline_severity(
+                    arm_baseline_severity,
+                    instrument,
+                    source_id=r.source_id,
+                    arm_label=r.arm_label,
+                    active=active,
+                    agent=r.arm_agent if active else None,
+                    daily_dose=dose,
+                    dose_unit=r.dose_unit if active else None,
+                    loading_dose=r.loading_dose_value if active else None,
+                    phototherapy=r.phototherapy,
+                )
+                if arm_baseline_severity is not None
+                else None
+            )
             arms.append(
                 ArmInfo(
                     source_id=r.source_id,
@@ -340,6 +377,7 @@ def build_dataset(
                     loading=loading,
                     phototherapy=r.phototherapy,
                     loading_dose=r.loading_dose_value,
+                    baseline_severity=baseline_sev,
                 )
             )
         assert r.threshold is not None and r.week is not None and r.n_analyzed is not None
@@ -403,9 +441,7 @@ class FitSettings:
     chains: int = 4
     target_accept: float = 0.99  # 0.95 left a few divergences in the hierarchy
     random_seed: int = 20261014
-    version: str = (
-        "v0.2"  # "v0.3": trial-by-treatment and phase 3 effects; "v0.5": also per-route baselines
-    )
+    version: str = "v0.2"  # "v0.3": trial+phase3; "v0.5": per-route baselines; "v0.6": v0.2 + baseline severity
 
 
 @dataclass
@@ -473,8 +509,12 @@ def fit(data: MBMAData, settings: FitSettings | None = None) -> Posterior:
     trial_phase3 = np.array([float(data.trial_phase3.get(t, False)) for t in data.trials])
     v03 = settings.version in ("v0.3", "v0.5")
     route_baseline = settings.version == "v0.5"
-    if settings.version not in ("v0.2", "v0.3", "v0.5"):
+    v06 = settings.version == "v0.6"
+    if settings.version not in ("v0.2", "v0.3", "v0.5", "v0.6"):
         raise ValueError(f"unknown model version {settings.version!r}")
+    arm_sev = np.array(
+        [severity_covariate(a.baseline_severity, data.instrument) for a in data.arms]
+    )
 
     # Flatten the conditional-binomial chain: one step per (observation, threshold).
     step_obs, step_thr, step_prev, step_n, step_r = [], [], [], [], []
@@ -553,9 +593,17 @@ def fit(data: MBMAData, settings: FitSettings | None = None) -> Posterior:
                 + gamma[arm_trial]
                 + kappa[trial_route[arm_trial]] * trial_phase3[arm_trial]
             )
+        if v06:
+            # v0.6: arm-level baseline severity (log2 vs clinical reference) enters both
+            # the prognostic baseline response (psi_base) and drug effect (psi_tx).
+            psi_base = pm.Normal("psi_base", 0.0, 0.5)
+            psi_tx = pm.Normal("psi_tx", 0.0, 0.5)
+            arm_term = arm_term + psi_tx * arm_sev
         effect = arm_term * arm_active
         h = _h(obs_week, t50[trial_route[arm_trial[obs_arm]]])
         eta = mu[arm_trial[obs_arm]] + drift * (h - 1.0) + effect[obs_arm] * h
+        if v06:
+            eta = eta + psi_base * arm_sev[obs_arm]
         std = pm.Normal.dist(0.0, 1.0)
         log_p = pm.logcdf(std, eta[s_obs] - cut[s_thr])
         log_prev = pm.logcdf(std, eta[s_obs] - cut[np.where(has_prev, s_prev, 0)])
@@ -581,6 +629,8 @@ def fit(data: MBMAData, settings: FitSettings | None = None) -> Posterior:
         names += ["sigma_gamma", "gamma", "kappa"]
     if route_baseline:
         names += ["mu0_route"]
+    if v06:
+        names += ["psi_base", "psi_tx"]
     draws: dict[str, np.ndarray] = {}
     for name in names:
         values = np.asarray(idata.posterior[name])
@@ -638,6 +688,8 @@ class Scenario:
     phototherapy: bool = False
     route: str | None = None  # needed only for agents the model has not seen
     phase3: bool = False  # v0.3: the trial is phase 3
+    baseline_severity: float | None = None  # v0.6: arm baseline VASI (matched to instrument)
+    control_baseline_severity: float | None = None  # v0.6: control arm baseline VASI if distinct
 
 
 @dataclass
@@ -692,13 +744,18 @@ def _regimen_effect(
         eps = d["tau"] * d["eps_z"][:, position]  # this arm's fitted deviation
     else:
         eps = d["tau"] * rng.standard_normal(d["mu0"].shape[0])  # a new arm
-    return np.asarray(
+    term = (
         alpha
         + beta * math.log(dose / reference)
         + d["lambda"] * float(scenario.loading_dose)
         + d["phi"] * float(scenario.phototherapy)
         + eps
     )
+    if "psi_tx" in d:
+        term = term + d["psi_tx"] * severity_covariate(
+            scenario.baseline_severity, posterior.data.instrument
+        )
+    return np.asarray(term)
 
 
 def _effect(
@@ -726,10 +783,22 @@ def _draws(
     week = float(scenario.week)
     h = _h(week, _scenario_t50(posterior, scenario, trial, rng))
     base = baseline + d["pi"] * (h - 1.0) - posterior.cutpoint(scenario.threshold)
+    base_active = base
+    base_control = base
+    if "psi_base" in d:
+        x_active = severity_covariate(scenario.baseline_severity, posterior.data.instrument)
+        ctrl_sev = (
+            scenario.control_baseline_severity
+            if scenario.control_baseline_severity is not None
+            else scenario.baseline_severity
+        )
+        x_control = severity_covariate(ctrl_sev, posterior.data.instrument)
+        base_active = base + d["psi_base"] * x_active
+        base_control = base + d["psi_base"] * x_control
     effect = (
         _effect(posterior, scenario, rng, arm) + _trial_effect(posterior, scenario, trial, rng)
     ) * h
-    return _phi(base + effect), _phi(base)
+    return _phi(base_active + effect), _phi(base_control)
 
 
 def _new_baseline(posterior: Posterior, scenario: Scenario, rng: np.random.Generator) -> np.ndarray:
@@ -812,11 +881,20 @@ def predict_pair_draws(
     baseline = _new_baseline(posterior, first, rng)
     h = _h(float(first.week), _scenario_t50(posterior, first, None, rng))
     base = baseline + d["pi"] * (h - 1.0) - posterior.cutpoint(first.threshold)
+    base_first = base
+    base_second = base
+    if "psi_base" in d:
+        base_first = base + d["psi_base"] * severity_covariate(
+            first.baseline_severity, posterior.data.instrument
+        )
+        base_second = base + d["psi_base"] * severity_covariate(
+            second.baseline_severity, posterior.data.instrument
+        )
     params = _agent_params(posterior, first, rng)
     shared = _trial_effect(posterior, first, None, rng)  # one trial: one trial effect
     effect_first = (_regimen_effect(posterior, first, params, rng) + shared) * h
     effect_second = (_regimen_effect(posterior, second, params, rng) + shared) * h
-    return _phi(base + effect_first), _phi(base + effect_second)
+    return _phi(base_first + effect_first), _phi(base_second + effect_second)
 
 
 def predict_trial_draws(
@@ -851,11 +929,28 @@ def predict_trial_draws(
     base = baseline + d["pi"] * (h - 1.0) - posterior.cutpoint(first.threshold)
     params = _agent_params(posterior, first, rng)
     shared = _trial_effect(posterior, first, None, rng)  # one trial: one trial effect
+    ctrl_base = base
+    if "psi_base" in d:
+        ctrl_sev = (
+            first.control_baseline_severity
+            if first.control_baseline_severity is not None
+            else first.baseline_severity
+        )
+        ctrl_base = base + d["psi_base"] * severity_covariate(ctrl_sev, posterior.data.instrument)
     arms = [
-        _phi(base + (_regimen_effect(posterior, regimen, params, rng) + shared) * h)
+        _phi(
+            (
+                base
+                + d["psi_base"]
+                * severity_covariate(regimen.baseline_severity, posterior.data.instrument)
+                if "psi_base" in d
+                else base
+            )
+            + (_regimen_effect(posterior, regimen, params, rng) + shared) * h
+        )
         for regimen in regimens
     ]
-    return _phi(base), arms
+    return _phi(ctrl_base), arms
 
 
 def predict(
@@ -1067,6 +1162,8 @@ def check_against_bounds(
         bounds = bound_rate(r.responders, r.n_analyzed, reference.get(key))
         if bounds is None or bounds.identified:
             continue
+        arm_idx = _find_arm(data, r)
+        arm_sev = data.arms[arm_idx].baseline_severity if arm_idx is not None else None
         scenario = Scenario(
             agent=r.arm_agent,
             dose=r.dose_value,
@@ -1077,6 +1174,7 @@ def check_against_bounds(
             loading_dose=r.loading_dose_value is not None,
             phototherapy=bool(r.phototherapy),
             route=r.route,
+            baseline_severity=arm_sev,
         )
         active, _ = predict_draws(posterior, scenario, trial=r.source_id)
         interval = Interval.of(active * 100.0)
@@ -1116,7 +1214,11 @@ class BacktestPoint:
 
 
 def _held_out_points(
-    rows: Sequence[ArmEndpointRow], instrument: str, keep: Any
+    rows: Sequence[ArmEndpointRow],
+    instrument: str,
+    keep: Any,
+    *,
+    arm_baseline_severity: Sequence[ArmBaselineSeverity] | None = None,
 ) -> list[tuple[ArmEndpointRow, Scenario]]:
     """Active-arm rows selected by ``keep``, with the same filters as ``build_dataset``."""
     central = {r.source_id for r in rows if r.instrument == instrument and r.assessor == "central"}
@@ -1142,6 +1244,22 @@ def _held_out_points(
         if key in seen:
             continue
         seen.add(key)
+        sev = (
+            resolve_baseline_severity(
+                arm_baseline_severity,
+                instrument,
+                source_id=r.source_id,
+                arm_label=r.arm_label,
+                active=True,
+                agent=r.arm_agent,
+                daily_dose=daily_dose(r.dose_value, r.frequency),
+                dose_unit=r.dose_unit,
+                loading_dose=r.loading_dose_value,
+                phototherapy=r.phototherapy,
+            )
+            if arm_baseline_severity is not None
+            else None
+        )
         scenario = Scenario(
             agent=r.arm_agent,
             dose=r.dose_value,
@@ -1151,9 +1269,93 @@ def _held_out_points(
             threshold=r.threshold,
             loading_dose=r.loading_dose_value is not None,
             phototherapy=r.phototherapy,
+            baseline_severity=sev,
         )
         points.append((r, scenario))
     return points
+
+
+def _log_binom(r: int, n: int, p: np.ndarray) -> np.ndarray:
+    """Elementwise log Binomial(r | n, p) with numerically safe probability clipping."""
+    clipped = np.clip(np.asarray(p, dtype=float), 1e-12, 1.0 - 1e-12)
+    const = math.lgamma(n + 1) - math.lgamma(r + 1) - math.lgamma(n - r + 1)
+    return np.asarray(const + r * np.log(clipped) + (n - r) * np.log1p(-clipped))
+
+
+def observation_log_score(
+    n: int,
+    responders: Sequence[int],
+    p_thresholds: np.ndarray,
+) -> float:
+    """Exact conditional-binomial log predictive score across nested thresholds.
+
+    ``p_thresholds`` has shape ``(n_draws, len(responders))`` for strictly
+    increasing thresholds sharing the same latent draw per row.
+    """
+    probs = np.asarray(p_thresholds, dtype=float)
+    if probs.ndim != 2 or probs.shape[1] != len(responders):
+        raise ValueError("p_thresholds must have shape (n_draws, len(responders))")
+    log_lik = np.zeros(probs.shape[0], dtype=float)
+    prev_r = n
+    prev_p = np.ones(probs.shape[0], dtype=float)
+    for j, r_k in enumerate(responders):
+        cond_p = np.where(prev_p > 1e-15, probs[:, j] / np.maximum(prev_p, 1e-15), 1e-12)
+        log_lik = log_lik + _log_binom(r_k, prev_r, cond_p)
+        prev_r = r_k
+        prev_p = probs[:, j]
+    peak = float(np.max(log_lik))
+    return peak + math.log(float(np.mean(np.exp(log_lik - peak))))
+
+
+def predict_observation_draws(
+    posterior: Posterior,
+    arm_info: ArmInfo,
+    week: int,
+    thresholds: Sequence[int],
+    *,
+    trial: str | None = None,
+    arm: int | None = None,
+    route: str | None = None,
+    phase3: bool = False,
+    seed: int = 7,
+) -> np.ndarray:
+    """Posterior predictive response probabilities of shape ``(n_draws, len(thresholds))``.
+
+    All nested thresholds share the same latent probit linear predictor draw ``eta``.
+    Works for both active and control (placebo/vehicle) arms.
+    """
+    rng = np.random.default_rng(seed)
+    d = posterior.draws
+    scenario = Scenario(
+        agent=arm_info.agent or "",
+        dose=arm_info.daily_dose if arm_info.daily_dose is not None else 1.0,
+        dose_unit=arm_info.dose_unit or "",
+        frequency="QD",
+        week=week,
+        threshold=thresholds[0],
+        loading_dose=arm_info.loading,
+        phototherapy=arm_info.phototherapy,
+        route=route,
+        phase3=phase3,
+        baseline_severity=arm_info.baseline_severity,
+    )
+    if trial is not None:
+        baseline = d["mu"][:, posterior.data.trials.index(trial)]
+    else:
+        baseline = _new_baseline(posterior, scenario, rng)
+    h = _h(float(week), _scenario_t50(posterior, scenario, trial, rng))
+    eta = baseline + d["pi"] * (h - 1.0)
+    if "psi_base" in d:
+        eta = eta + d["psi_base"] * severity_covariate(
+            arm_info.baseline_severity, posterior.data.instrument
+        )
+    if arm_info.active:
+        effect = (
+            _effect(posterior, scenario, rng, arm) + _trial_effect(posterior, scenario, trial, rng)
+        ) * h
+        eta = eta + effect
+    cols = [_phi(eta - posterior.cutpoint(k)) for k in thresholds]
+    return np.column_stack(cols)
 
 
 def _find_arm(data: MBMAData, row: ArmEndpointRow) -> int | None:
@@ -1214,15 +1416,94 @@ def _metrics(points: list[BacktestPoint]) -> dict[str, Any]:
     }
 
 
+def _score_trial_observations(
+    posterior: Posterior,
+    full: MBMAData,
+    trial: str,
+    *,
+    conditioned: bool,
+    active_only: bool,
+    seed: int = 7,
+) -> tuple[list[dict[str, Any]], list[BacktestPoint]]:
+    """Score held-out nested observations of ``trial`` via exact conditional-binomial log score."""
+    routes = list(posterior.draws["routes"])
+    trial_route = _trial_route(full, trial, routes)
+    is_phase3 = bool(full.trial_phase3.get(trial, False))
+    trial_arg = trial if conditioned and trial in posterior.data.trials else None
+    obs_records: list[dict[str, Any]] = []
+    points: list[BacktestPoint] = []
+    for obs in full.observations:
+        arm_info = full.arms[obs.arm]
+        if arm_info.source_id != trial:
+            continue
+        if active_only and not arm_info.active:
+            continue
+        kept = [j for j, k in enumerate(obs.thresholds) if k in posterior.data.thresholds]
+        if not kept:
+            continue
+        thresholds = tuple(obs.thresholds[j] for j in kept)
+        responders = tuple(obs.responders[j] for j in kept)
+        p_mat = predict_observation_draws(
+            posterior,
+            arm_info,
+            obs.week,
+            thresholds,
+            trial=trial_arg,
+            arm=None,
+            route=trial_route,
+            phase3=is_phase3,
+            seed=seed,
+        )
+        score = observation_log_score(obs.n, responders, p_mat)
+        obs_records.append(
+            {
+                "source_id": trial,
+                "arm_label": arm_info.label,
+                "active": arm_info.active,
+                "baseline_severity": arm_info.baseline_severity,
+                "week": obs.week,
+                "n": obs.n,
+                "thresholds": list(thresholds),
+                "responders": list(responders),
+                "log_score": score,
+            }
+        )
+        rng = np.random.default_rng(seed)
+        for j, (k, r_k) in enumerate(zip(thresholds, responders, strict=True)):
+            obs_rate = r_k / obs.n
+            pred_interval = Interval.of(rng.binomial(obs.n, p_mat[:, j]) / obs.n)
+            points.append(
+                BacktestPoint(
+                    source_id=trial,
+                    arm_label=arm_info.label,
+                    week=obs.week,
+                    threshold=k,
+                    n=obs.n,
+                    observed=obs_rate,
+                    predicted=pred_interval,
+                    in80=pred_interval.lo80 <= obs_rate <= pred_interval.hi80,
+                    in95=pred_interval.lo95 <= obs_rate <= pred_interval.hi95,
+                )
+            )
+    return obs_records, points
+
+
 def backtest_leave_one_trial_out(
     rows: Sequence[ArmEndpointRow],
     instrument: str = "F-VASI",
     settings: FitSettings | None = None,
     agent_routes: dict[str, str] | None = None,
     trial_phase3: dict[str, bool] | None = None,
+    arm_baseline_severity: Sequence[ArmBaselineSeverity] | None = None,
 ) -> dict[str, Any]:
     """Hold out each controlled trial's active arms, keep its control arm, predict them."""
-    full = build_dataset(rows, instrument, agent_routes=agent_routes, trial_phase3=trial_phase3)
+    full = build_dataset(
+        rows,
+        instrument,
+        agent_routes=agent_routes,
+        trial_phase3=trial_phase3,
+        arm_baseline_severity=arm_baseline_severity,
+    )
     controlled = sorted(
         {
             t
@@ -1233,6 +1514,7 @@ def backtest_leave_one_trial_out(
     )
     folds: dict[str, Any] = {}
     all_points: list[BacktestPoint] = []
+    all_obs_scores: list[dict[str, Any]] = []
     for trial in controlled:
         data = build_dataset(
             rows,
@@ -1240,23 +1522,132 @@ def backtest_leave_one_trial_out(
             drop=[(trial, True)],
             agent_routes=agent_routes,
             trial_phase3=trial_phase3,
+            arm_baseline_severity=arm_baseline_severity,
         )
         posterior = fit(data, settings)
         points = _score(
             posterior,
-            _held_out_points(rows, instrument, lambda r, t=trial: r.source_id == t),
+            _held_out_points(
+                rows,
+                instrument,
+                lambda r, t=trial: r.source_id == t,
+                arm_baseline_severity=arm_baseline_severity,
+            ),
             conditioned=True,
         )
+        obs_scores, _ = _score_trial_observations(
+            posterior, full, trial, conditioned=True, active_only=True
+        )
         all_points.extend(points)
+        all_obs_scores.extend(obs_scores)
+        fold_metrics = _metrics(points)
+        fold_metrics["observations"] = len(obs_scores)
+        fold_metrics["log_score_sum"] = round(sum(o["log_score"] for o in obs_scores), 4)
         folds[trial] = {
-            "metrics": _metrics(points),
+            "metrics": fold_metrics,
             "converged": converged(posterior),
             "diagnostics": posterior.diagnostics,
             "points": [asdict(p) for p in points],
+            "observations": obs_scores,
         }
+    overall = _metrics(all_points)
+    overall["observations"] = len(all_obs_scores)
+    overall["log_score_sum"] = round(sum(o["log_score"] for o in all_obs_scores), 4)
     return {
         "design": "leave-one-trial-out, control arm kept",
-        "overall": _metrics(all_points),
+        "overall": overall,
+        "all_folds_converged": all(f["converged"] for f in folds.values()),
+        "folds": folds,
+    }
+
+
+def backtest_leave_one_trial_out_unseen(
+    rows: Sequence[ArmEndpointRow],
+    instrument: str = "F-VASI",
+    settings: FitSettings | None = None,
+    agent_routes: dict[str, str] | None = None,
+    trial_phase3: dict[str, bool] | None = None,
+    arm_baseline_severity: Sequence[ArmBaselineSeverity] | None = None,
+    trials: Sequence[str] | None = None,
+) -> dict[str, Any]:
+    """Hold out BOTH active and control arms of each controlled trial; predict as a new trial."""
+    full = build_dataset(
+        rows,
+        instrument,
+        agent_routes=agent_routes,
+        trial_phase3=trial_phase3,
+        arm_baseline_severity=arm_baseline_severity,
+    )
+    controlled = sorted(
+        {
+            t
+            for t in full.trials
+            if any(a.source_id == t and not a.active for a in full.arms)
+            and any(a.source_id == t and a.active for a in full.arms)
+        }
+    )
+    if trials is not None:
+        target_trials = [t for t in controlled if t in set(trials)]
+    else:
+        target_trials = [
+            t
+            for t in controlled
+            if any(a.source_id == t and a.baseline_severity is not None for a in full.arms)
+        ]
+
+    folds: dict[str, Any] = {}
+    all_points: list[BacktestPoint] = []
+    all_obs_scores: list[dict[str, Any]] = []
+    for trial in target_trials:
+        data = build_dataset(
+            rows,
+            instrument,
+            drop=[(trial, True), (trial, False)],
+            agent_routes=agent_routes,
+            trial_phase3=trial_phase3,
+            arm_baseline_severity=arm_baseline_severity,
+        )
+        posterior = fit(data, settings)
+        obs_scores, points = _score_trial_observations(
+            posterior, full, trial, conditioned=False, active_only=False
+        )
+        all_points.extend(points)
+        all_obs_scores.extend(obs_scores)
+        active_log = sum(o["log_score"] for o in obs_scores if o["active"])
+        control_log = sum(o["log_score"] for o in obs_scores if not o["active"])
+        fold_metrics = _metrics(points)
+        fold_metrics["observations"] = len(obs_scores)
+        fold_metrics["log_score_sum"] = round(active_log + control_log, 4)
+        fold_metrics["active_log_score_sum"] = round(active_log, 4)
+        fold_metrics["control_log_score_sum"] = round(control_log, 4)
+        folds[trial] = {
+            "metrics": fold_metrics,
+            "converged": converged(posterior),
+            "diagnostics": posterior.diagnostics,
+            "points": [asdict(p) for p in points],
+            "observations": obs_scores,
+        }
+    overall = _metrics(all_points)
+    overall["trials"] = len(target_trials)
+    overall["observations"] = len(all_obs_scores)
+    overall["log_score_sum"] = round(sum(o["log_score"] for o in all_obs_scores), 4)
+    overall["active_log_score_sum"] = round(
+        sum(o["log_score"] for o in all_obs_scores if o["active"]), 4
+    )
+    overall["control_log_score_sum"] = round(
+        sum(o["log_score"] for o in all_obs_scores if not o["active"]), 4
+    )
+    overall["mean_trial_log_score"] = (
+        round(
+            float(np.mean([f["metrics"]["log_score_sum"] for f in folds.values()])),
+            4,
+        )
+        if folds
+        else 0.0
+    )
+    return {
+        "design": "leave-one-trial-out unseen (active and control arms dropped)",
+        "overall": overall,
         "all_folds_converged": all(f["converged"] for f in folds.values()),
         "folds": folds,
     }
@@ -1268,6 +1659,7 @@ def backtest_time_extrapolation(
     settings: FitSettings | None = None,
     agent_routes: dict[str, str] | None = None,
     trial_phase3: dict[str, bool] | None = None,
+    arm_baseline_severity: Sequence[ArmBaselineSeverity] | None = None,
 ) -> dict[str, Any]:
     """Fit on data up to week 24 only; predict the later weeks of the same arms."""
     data = build_dataset(
@@ -1276,12 +1668,16 @@ def backtest_time_extrapolation(
         max_week=REFERENCE_WEEK,
         agent_routes=agent_routes,
         trial_phase3=trial_phase3,
+        arm_baseline_severity=arm_baseline_severity,
     )
     posterior = fit(data, settings)
     points = _score(
         posterior,
         _held_out_points(
-            rows, instrument, lambda r: r.week is not None and r.week > REFERENCE_WEEK
+            rows,
+            instrument,
+            lambda r: r.week is not None and r.week > REFERENCE_WEEK,
+            arm_baseline_severity=arm_baseline_severity,
         ),
         conditioned=True,
     )

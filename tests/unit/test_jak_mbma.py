@@ -516,3 +516,148 @@ def test_bounds_check_skips_rows_the_model_does_fit() -> None:
     posterior = model.Posterior.__new__(model.Posterior)
     posterior.data = data
     assert model.check_against_bounds(posterior, rows, "F-VASI") == []
+
+
+# ----------------------------------------------------------------- v0.6
+
+
+def test_v06_severity_covariate_and_dataset_attachment() -> None:
+    from vitiligo.models.jak_mbma import severity_covariate
+    from vitiligo.reports.baseline_severity import ArmBaselineSeverity
+
+    assert severity_covariate(None, "F-VASI") == 0.0
+    assert severity_covariate(0.0, "F-VASI") == 0.0
+    assert severity_covariate(1.0, "F-VASI") == pytest.approx(0.0)
+    assert severity_covariate(2.0, "F-VASI") == pytest.approx(1.0)
+    assert severity_covariate(10.0, "T-VASI") == pytest.approx(0.0)
+    assert severity_covariate(20.0, "T-VASI") == pytest.approx(1.0)
+
+    sev = [
+        ArmBaselineSeverity(
+            source_id="NCT1",
+            group_id="BG000",
+            arm_label="Ritlecitinib 50 mg QD",
+            arm_role="active",
+            arm_agent="ritlecitinib",
+            daily_dose=50.0,
+            dose_unit="mg",
+            loading_dose_value=None,
+            phototherapy=False,
+            metric="F-VASI",
+            value=1.25,
+            param_type="MEAN",
+            spread=0.5,
+            dispersion_type="STANDARD_DEVIATION",
+            n_analyzed=100,
+            unit="scores",
+            measure_title="F-VASI",
+            source="baseline_module",
+        ),
+        ArmBaselineSeverity(
+            source_id="NCT1",
+            group_id="BG001",
+            arm_label="Placebo",
+            arm_role="placebo",
+            arm_agent=None,
+            daily_dose=None,
+            dose_unit=None,
+            loading_dose_value=None,
+            phototherapy=False,
+            metric="F-VASI",
+            value=1.05,
+            param_type="MEAN",
+            spread=0.4,
+            dispersion_type="STANDARD_DEVIATION",
+            n_analyzed=100,
+            unit="scores",
+            measure_title="F-VASI",
+            source="baseline_module",
+        ),
+    ]
+    data = build_dataset([_row(), _placebo()], "F-VASI", arm_baseline_severity=sev)
+    active = next(a for a in data.arms if a.active)
+    placebo = next(a for a in data.arms if not a.active)
+    assert active.baseline_severity == pytest.approx(1.25)
+    assert placebo.baseline_severity == pytest.approx(1.05)
+
+
+def test_v06_prediction_shifts_with_baseline_severity_and_preserves_v02() -> None:
+    from scipy.special import ndtr
+
+    from vitiligo.models.jak_mbma import ArmInfo, predict_draws, predict_observation_draws
+
+    v02 = _v03_posterior(version="v0.2")
+    sc_ref = Scenario(agent="nib", dose=50, dose_unit="mg", week=24, threshold=50)
+    sc_high = Scenario(
+        agent="nib",
+        dose=50,
+        dose_unit="mg",
+        week=24,
+        threshold=50,
+        baseline_severity=2.0,
+        control_baseline_severity=0.5,
+    )
+    # v0.2 ignores baseline_severity identically
+    a0, c0 = predict_draws(v02, sc_ref, seed=11)
+    a1, c1 = predict_draws(v02, sc_high, seed=11)
+    assert np.allclose(a0, a1) and np.allclose(c0, c1)
+
+    # v0.6 shifts active by (psi_base + psi_tx) * log2(2/1) and control by psi_base * log2(0.5/1)
+    v06 = _v03_posterior(version="v0.2")
+    n = v06.draws["mu0"].shape[0]
+    v06.draws["psi_base"] = np.full(n, 0.3)
+    v06.draws["psi_tx"] = np.full(n, -0.4)
+    pa, pc = predict_draws(v06, sc_high, seed=11)
+    assert np.allclose(pa, ndtr(-1.5 + 0.3 * 1.0 + (1.0 - 0.4 * 1.0)))
+    assert np.allclose(pc, ndtr(-1.5 + 0.3 * (-1.0)))
+
+    # predict_observation_draws agrees exactly with predict_draws for active & control arms
+    active_arm = ArmInfo(
+        source_id="NEW",
+        label="nib 50",
+        active=True,
+        agent="nib",
+        daily_dose=50.0,
+        dose_unit="mg",
+        loading=False,
+        phototherapy=False,
+        baseline_severity=2.0,
+    )
+    ctrl_arm = ArmInfo(
+        source_id="NEW",
+        label="Placebo",
+        active=False,
+        agent=None,
+        daily_dose=None,
+        dose_unit=None,
+        loading=False,
+        phototherapy=False,
+        baseline_severity=0.5,
+    )
+    obs_a = predict_observation_draws(v06, active_arm, 24, (50,), route="oral", seed=11)
+    obs_c = predict_observation_draws(v06, ctrl_arm, 24, (50,), route="oral", seed=11)
+    assert np.allclose(obs_a[:, 0], pa)
+    assert np.allclose(obs_c[:, 0], pc)
+
+
+def test_observation_log_score_exact_nested_multinomial() -> None:
+    import math
+
+    from vitiligo.models.jak_mbma import observation_log_score
+
+    # 10 patients: 6 >= 50, 3 >= 75, 1 >= 90 -> band counts (4, 3, 2, 1)
+    # Fixed probabilities p50=0.6, p75=0.3, p90=0.1 -> band probs (0.4, 0.3, 0.2, 0.1)
+    p = np.tile([0.6, 0.3, 0.1], (50, 1))
+    got = observation_log_score(10, (6, 3, 1), p)
+    expected = (
+        math.lgamma(11)
+        - math.lgamma(5)
+        - math.lgamma(4)
+        - math.lgamma(3)
+        - math.lgamma(2)
+        + 4 * math.log(0.4)
+        + 3 * math.log(0.3)
+        + 2 * math.log(0.2)
+        + 1 * math.log(0.1)
+    )
+    assert got == pytest.approx(expected, abs=1e-10)
