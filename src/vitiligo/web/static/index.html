@@ -111,10 +111,15 @@
 
     <!-- SEARCH -->
     <section class="panel hidden" id="panel-search">
-      <h2>Semantic search over the corpus</h2>
-      <p class="hint">Search by meaning, not keywords. Returns the most relevant papers from PubMed and PMC Open Access.</p>
+      <h2>Hybrid &amp; semantic search over the corpus</h2>
+      <p class="hint">Combine biomedical Okapi BM25 lexical precision (drug codes, gene symbols, NCT/GEO IDs) with BGE dense semantic embeddings via IDF-adaptive Reciprocal Rank Fusion, or query either engine alone.</p>
       <form id="form-search" class="row">
-        <input type="text" id="search-query" placeholder="e.g. JAK inhibitors and repigmentation in segmental vitiligo" required />
+        <input type="text" id="search-query" placeholder="e.g. PF-06651600, NCT04052425, or JAK inhibitors in segmental vitiligo" required />
+        <select id="search-mode" aria-label="Retrieval mode">
+          <option value="hybrid" selected>Hybrid (BM25 + Semantic RRF)</option>
+          <option value="dense">Semantic (Dense BGE)</option>
+          <option value="bm25">Lexical (BM25 Exact)</option>
+        </select>
         <select id="search-topk">
           <option value="5">5 results</option>
           <option value="10" selected>10 results</option>

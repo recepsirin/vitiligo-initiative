@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
         ("/api/search", {}),
         ("/api/search", {"query": ""}),
         ("/api/search", {"query": "vitiligo", "top_k": 0}),
+        ("/api/search", {"query": "vitiligo", "mode": "unknown"}),
         ("/api/trials/search", {"limit": 0}),
         ("/api/trials/search", {"offset": -1}),
     ],
@@ -92,7 +93,37 @@ def test_search_returns_empty_results_when_corpus_not_indexed(api_client: TestCl
     assert resp.status_code == 200
     data = resp.json()
     assert data["query"] == "vitiligo JAK"
+    assert data["mode"] == "dense"
     assert data["results"] == []
+
+
+@pytest.mark.parametrize("mode", ["bm25", "hybrid"])
+def test_search_supports_bm25_and_hybrid_modes_without_embeddings(
+    api_client: TestClient,
+    mode: str,
+) -> None:
+    """BM25 and hybrid modes return exact identifier matches even when embeddings are absent."""
+    from vitiligo.storage import Document, SourceKind, session_scope
+
+    with session_scope() as session:
+        session.add(
+            Document(
+                source=SourceKind.PUBMED,
+                source_id="99900001",
+                title="Phase 2b study of PF-06651600 in active vitiligo",
+                abstract="Ritlecitinib (PF-06651600) clinical trial NCT03715829.",
+                publication_types=["Randomized Controlled Trial"],
+                mesh_terms=["Humans", "Vitiligo"],
+            )
+        )
+        session.commit()
+
+    resp = api_client.post("/api/search", json={"query": "PF-06651600", "top_k": 5, "mode": mode})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["mode"] == mode
+    assert body["results"]
+    assert body["results"][0]["source_id"] == "99900001"
 
 
 def test_evidence_endpoint_serves_week_24_results(api_client_seeded: TestClient) -> None:

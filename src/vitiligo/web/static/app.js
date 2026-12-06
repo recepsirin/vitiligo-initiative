@@ -110,21 +110,30 @@ document.getElementById('form-search').addEventListener('submit', async (e) => {
   e.preventDefault();
   const query = document.getElementById('search-query').value.trim();
   const topK = parseInt(document.getElementById('search-topk').value, 10);
+  const modeEl = document.getElementById('search-mode');
+  const mode = modeEl ? modeEl.value : 'hybrid';
   const out = document.getElementById('search-results');
   if (!query) return;
 
-  showLoading(out, `Searching for "${query}"…`);
+  const scoreHints = {
+    hybrid: 'IDF-adaptive Reciprocal Rank Fusion (BM25 + BGE dense, evidence-weighted)',
+    dense: 'Evidence-adjusted cosine similarity (mouse −0.08, in vitro −0.05)',
+    bm25: 'Evidence-weighted biomedical Okapi BM25 score',
+  };
+
+  showLoading(out, `Searching (${mode}) for "${query}"…`);
   try {
-    const data = await postJson('/api/search', { query, top_k: topK });
+    const data = await postJson('/api/search', { query, top_k: topK, mode });
     if (!data.results.length) {
       out.innerHTML = '<div class="empty">No results.</div>';
       return;
     }
+    const hint = scoreHints[data.mode || mode] || scoreHints.dense;
     out.innerHTML = data.results.map(r => `
       <article class="hit">
         <div class="hit-header">
           <span class="hit-rank">#${r.rank}</span>
-          <span class="hit-score" title="Evidence-adjusted cosine similarity (mouse −0.08, in vitro −0.05)">score ${r.score.toFixed(3)}</span>
+          <span class="hit-score" title="${escapeHtml(hint)}">score ${r.score.toFixed(4)}</span>
           <span class="hit-source">${escapeHtml(r.source)}:${escapeHtml(r.source_id)}</span>
         </div>
         <div class="hit-title">${escapeHtml(r.title || '(no title)')}</div>
