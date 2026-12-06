@@ -97,9 +97,12 @@ cp docs/durability/README.md docs/durability/maintenance-trial-concept.md \
   docs/durability/trm-cross-cohort-preregistration.md \
   docs/durability/trm-cross-cohort-result.md \
   docs/durability/trm-singlecell-deconvolution-preregistration.md \
-  docs/durability/trm-singlecell-deconvolution-result.md "$OUT/jak/docs/durability/"
+  docs/durability/trm-singlecell-deconvolution-result.md \
+  docs/durability/spatial-visium-preregistration.md \
+  docs/durability/spatial-visium-result.md "$OUT/jak/docs/durability/"
 cp docs/durability/data/trm-cross-cohort-validation.json \
-  docs/durability/data/trm-singlecell-deconvolution.json "$OUT/jak/docs/durability/data/"
+  docs/durability/data/trm-singlecell-deconvolution.json \
+  docs/durability/data/spatial-visium-validation.json "$OUT/jak/docs/durability/data/"
 cp docs/repigmentation/README.md \
   docs/repigmentation/follicular-reservoir-preregistration.md \
   docs/repigmentation/follicular-reservoir-result.md "$OUT/jak/docs/repigmentation/"
@@ -138,11 +141,11 @@ Contents:
   jak/forecasts/            — sealed forecasts and scoreboard (README.md), topline check,
                               model evaluations, povorcitinib check, evidence ranking (voi/),
                               watch triage
-  jak/docs/methods-preprint-draft.md — methods manuscript draft v0.6 (+ 3 vector SVG figures)
+  jak/docs/methods-preprint-draft.md — methods manuscript draft v0.7 (+ 4 vector SVG figures)
   jak/docs/forecasting-preprint-draft.md — forecasting manuscript draft v0.3 (+ 3 vector SVG figures)
   jak/docs/*preregistration.md — every pre-registration, sealed before its first result
-  jak/docs/durability/      — sealed S_TRM pre-registration, 4-cohort 1 mm biopsy feasibility & GSE298871 scRNA-seq S1PR1 proof
-  jak/docs/repigmentation/  — repigmentation map & sealed 12-gene S_McSC follicular reservoir validation (5/5 cohorts)
+  jak/docs/durability/      — sealed S_TRM feasibility, GSE298871 scRNA-seq & GSE326094 8 um Visium HD spatial S1PR1 proofs
+  jak/docs/repigmentation/  — repigmentation map & sealed 12-gene S_McSC follicular reservoir validation (6/6 cohorts)
   jak/docs/spread/          — Outcome 1 activity-endpoint audit (83/857 trials), arrest definition & 4-cohort blood biomarker audit
   jak/docs/safety-access/   — Outcome 4 30-trial CT.gov safety audit (SAEs, AESIs, MK-6194) & global access map
   jak/docs/hybrid-retrieval-benchmark.json — dense vs BM25 vs hybrid RRF retrieval benchmark (14,914 docs)

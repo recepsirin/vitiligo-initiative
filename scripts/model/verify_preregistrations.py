@@ -26,6 +26,7 @@ SEALS = {
     "docs/durability-forecast-preregistration.md": "forecasts/durability-forecast-preregistration.sha256",
     "docs/durability/trm-cross-cohort-preregistration.md": "forecasts/trm-cross-cohort-preregistration.sha256",
     "docs/durability/trm-singlecell-deconvolution-preregistration.md": "forecasts/trm-singlecell-deconvolution-preregistration.sha256",
+    "docs/durability/spatial-visium-preregistration.md": "forecasts/spatial-visium-preregistration.sha256",
     "docs/repigmentation/follicular-reservoir-preregistration.md": "forecasts/follicular-reservoir-preregistration.sha256",
     "docs/spread/blood-biomarker-preregistration.md": "forecasts/blood-biomarker-preregistration.sha256",
     "docs/baseline-prospective-preregistration.md": "forecasts/baseline-prospective-preregistration.sha256",

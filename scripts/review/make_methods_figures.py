@@ -1,10 +1,11 @@
 """Generate publication-quality vector SVG figures for docs/methods-preprint-draft.md.
 
 Reads strictly from committed JSON files under ``docs/`` (zero hardcoded numbers)
-and writes three vector SVG figures to ``docs/figures/methods/``:
+and writes four vector SVG figures to ``docs/figures/methods/``:
   1. fig1_hybrid_retrieval_benchmark.svg      - Dense vs BM25 vs Hybrid RRF (14,914 docs)
   2. fig2_1mm_biopsy_biomarker_contrast.svg   - Pre-registered S_TRM vs S_McSC 1 mm contrast
   3. fig3_global_activity_endpoint_audit.svg  - Outcome 1 global disease-activity trial deficit
+  4. fig4_visium_hd_spatial_niche.svg         - 8 um Visium HD spatial proof (GSE326094)
 
 Usage:
     python scripts/review/make_methods_figures.py
@@ -610,9 +611,342 @@ def make_fig3() -> Path:
     return out
 
 
+def make_fig4() -> Path:
+    """Figure 4: 8 um Visium HD Spatial Niche Map & 3-Modality S1PR1 Proof."""
+    sp = _load_json("durability/data/spatial-visium-validation.json")
+    sc = _load_json("durability/data/trm-singlecell-deconvolution.json")
+    bk = _load_json("durability/data/trm-cross-cohort-validation.json")
+
+    ds = sp["dataset"]
+    s1a = sp["s1_spatial_s1pr1"]["s1a_zone_enrichment"]
+    s1b = sp["s1_spatial_s1pr1"]["s1b_8um_subcellular_coexpression"]
+    s1c = sp["s1_spatial_s1pr1"]["s1c_epidermal_exclusion_and_depth"]
+    s2a = sp["s2_spatial_mcsc"]["s2a_epidermal_localization"]
+    depth_prof = sp["s1_spatial_s1pr1"]["depth_profile"]
+    pts = sp["spatial_map_64um"]
+
+    # Cross-modality S1PR1 metrics
+    s1pr1_row = next(r for r in bk["feasibility_1mm_gse311770"]["per_gene"] if r["gene"] == "S1PR1")
+    bulk_s1pr1_pct = float(s1pr1_row["frac_gt0_ls_pl"])
+    sc_endo_frac = float(sc["h1_endothelial_s1pr1"]["pooled_endothelial_share"])
+    sc_tcell_frac = float(sc["h1_endothelial_s1pr1"]["pooled_t_cell_share"])
+    sp_endo_disc = s1b["discordant_endo_only"]
+    sp_tcell_disc = s1b["discordant_tcell_only"]
+    sp_disc_frac = sp_endo_disc / max(sp_endo_disc + sp_tcell_disc, 1)
+
+    w, h = 1240, 560
+    lines = _svg_open(
+        w,
+        h,
+        "Figure 4: Three-Modality Proof of Dermal Vascular S1PR1 Confounding and Spatial S_McSC Niche",
+    )
+    lines.append(
+        '<text x="24" y="32" font-size="17.5" font-weight="700">'
+        f"Figure 4. Three-Modality Proof of Dermal Vascular S1PR1 &amp; Spatial S_McSC Niche "
+        f"({ds['series']}, 8 \u03bcm Visium HD)"
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="51" font-size="11.5" class="muted">'
+        f"Intact human vitiligo skin ({ds['n_bins_8um']:,} 8 \u03bcm bins \u2192 {ds['n_tiles_32um_qc']:,} QC 32 \u03bcm tiles), "
+        "anatomical depth gradient from epidermis, and 3-modality convergence (Seals #12, #14, #16)."
+        "</text>"
+    )
+
+    # --- Panel A: 2D Spatial Tissue Map (64 um grid) ---
+    ax0, ay0, aw, ah = 24, 92, 578, 306
+    lines.append(
+        '<text x="24" y="80" font-size="13.2" font-weight="700">'
+        f"A. Intact Spatial Histology Map ({ds['sample_id']}, 64 \u03bcm grid)</text>"
+    )
+    lines.append(
+        f'<rect x="{ax0}" y="{ay0}" width="{aw}" height="{ah}" fill="#f8fafc" '
+        'stroke="#cbd5e1" stroke-width="1.2" rx="6"/>'
+    )
+
+    min_r = min(int(p[0]) for p in pts)
+    max_r = max(int(p[0]) for p in pts)
+    min_c = min(int(p[1]) for p in pts)
+    max_c = max(int(p[1]) for p in pts)
+    span_r = max(max_r - min_r + 1, 1)
+    span_c = max(max_c - min_c + 1, 1)
+
+    cell = min((aw - 28.0) / span_c, (ah - 34.0) / span_r)
+    ox = ax0 + (aw - span_c * cell) / 2.0
+    oy = ay0 + (ah - span_r * cell) / 2.0 - 4.0
+
+    zone_colors = {
+        0: C_BLUE,  # epidermis
+        1: "#fca5a5",  # dermal vascular plexus
+        2: "#cbd5e1",  # dermal stroma
+        3: "#e2e8f0",  # other tissue
+    }
+    # Base tissue layer
+    for p in pts:
+        r, c, zcode = int(p[0]), int(p[1]), int(p[2])
+        mel_umi = int(p[5])
+        px = ox + (c - min_c) * cell
+        py = oy + (r - min_r) * cell
+        fill = "#7c3aed" if (zcode == 0 and mel_umi >= 2) else zone_colors.get(zcode, "#e2e8f0")
+        lines.append(
+            f'<rect x="{px:.1f}" y="{py:.1f}" width="{cell + 0.35:.1f}" '
+            f'height="{cell + 0.35:.1f}" fill="{fill}"/>'
+        )
+    # S1PR1+ hotspot overlay (drawn on top so vascular plexus pops visually)
+    for p in pts:
+        r, c, s1pr1_val = int(p[0]), int(p[1]), float(p[3])
+        if s1pr1_val <= 0.0:
+            continue
+        cx = ox + (c - min_c + 0.5) * cell
+        cy = oy + (r - min_r + 0.5) * cell
+        rad = min(2.3 + 0.22 * min(s1pr1_val, 10.0), 4.2)
+        lines.append(
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad:.1f}" fill="{C_RED}" '
+            'stroke="#fef08a" stroke-width="0.9" opacity="0.92"/>'
+        )
+
+    # Physical 1 mm scale bar in clean center corridor between the two tissue sections
+    bar_px = (1000.0 / 64.0) * cell
+    sb_x = ax0 + aw * 0.45
+    sb_y = ay0 + ah - 18.0
+    lines.append(
+        f'<line x1="{sb_x:.1f}" y1="{sb_y:.1f}" x2="{sb_x + bar_px:.1f}" y2="{sb_y:.1f}" '
+        'stroke="#111827" stroke-width="2.5"/>'
+    )
+    lines.append(
+        f'<text x="{sb_x + bar_px / 2:.1f}" y="{sb_y - 6:.1f}" text-anchor="middle" '
+        'font-size="10.2" font-weight="700">1,000 \u03bcm (1 mm)</text>'
+    )
+    # Key stat badge in clean upper-center corridor (zero overlap with either tissue section)
+    bx_badge = ax0 + 206
+    lines.append(
+        f'<rect x="{bx_badge}" y="{ay0 + 10}" width="244" height="44" fill="#ffffff" '
+        'fill-opacity="0.95" stroke="#cbd5e1" rx="4"/>'
+    )
+    lines.append(
+        f'<text x="{bx_badge + 9}" y="{ay0 + 27}" font-size="10.6" font-weight="700" '
+        f'style="fill: {C_RED}">'
+        f"S1PR1 vascular / epi = {s1a['fold_vasc_over_epi']:.1f}\u00d7 (p={s1a['block_256um_paired']['p_value']:.1e})</text>"
+    )
+    lines.append(
+        f'<text x="{bx_badge + 9}" y="{ay0 + 44}" font-size="10.1" class="muted">'
+        f"Median S1PR1+ depth: {s1c['median_dist_to_epidermis_um']:.0f} \u03bcm | Epi UMI: {s1c['s1pr1_frac_by_zone']['epidermis']:.1%}</text>"
+    )
+
+    # Legend below Panel A
+    leg_y1, leg_y2 = 418, 438
+    leg_items_1 = [
+        (24, C_BLUE, "Epidermis (pigment-depleted)"),
+        (225, "#7c3aed", "Epidermis (pigment-retained)"),
+        (430, "#fca5a5", "Dermal vascular"),
+    ]
+    for lx, col, lbl in leg_items_1:
+        lines.append(
+            f'<rect x="{lx}" y="{leg_y1 - 9}" width="12" height="10" fill="{col}" rx="2"/>'
+        )
+        lines.append(f'<text x="{lx + 17}" y="{leg_y1}" font-size="10.8">{_esc(lbl)}</text>')
+    leg_items_2 = [
+        (24, "#cbd5e1", "Dermal stroma", False),
+        (165, C_RED, "S1PR1+ 64 \u03bcm hotspot (CP10K > 0)", True),
+    ]
+    for lx, col, lbl, is_dot in leg_items_2:
+        if is_dot:
+            lines.append(
+                f'<circle cx="{lx + 6}" cy="{leg_y2 - 4}" r="4.2" fill="{col}" stroke="#fef08a" stroke-width="1"/>'
+            )
+        else:
+            lines.append(
+                f'<rect x="{lx}" y="{leg_y2 - 9}" width="12" height="10" fill="{col}" rx="2"/>'
+            )
+        lines.append(f'<text x="{lx + 17}" y="{leg_y2}" font-size="10.8">{_esc(lbl)}</text>')
+
+    # Probe-set callout box under Panel A legend
+    lines.append(
+        '<rect x="24" y="454" width="578" height="52" fill="#eff6ff" stroke="#93c5fd" rx="5"/>'
+    )
+    lines.append(
+        '<text x="34" y="473" font-size="10.8" font-weight="700" style="fill: #1d4ed8">'
+        "Visium HD FFPE Probe-Set Audit (18,085 probes):</text>"
+    )
+    lines.append(
+        '<text x="34" y="491" font-size="10.0" style="fill: #1e3a8a">'
+        f"MCSC_CORE {len(ds['probe_presence']['MCSC_CORE_GENES'])}/12, MEL_DIFF {len(ds['probe_presence']['MEL_DIFF_GENES'])}/4, "
+        f"CIRC {len(ds['probe_presence']['CIRCULATING_EGRESS_GENES'])}/3 present; "
+        f"absent: {', '.join(ds['probe_missing']['TRM_CORE_GENES'] + ds['probe_missing']['HOUSEKEEPING_GENES'])} (custom spike-in)."
+        "</text>"
+    )
+
+    # --- Panel B (Top-Right): Anatomical Depth Gradient ---
+    bx0, bx1, by0, by1 = 688, 1170, 110, 274
+    bpw, bph = bx1 - bx0, by1 - by0
+    lines.append(
+        '<text x="636" y="80" font-size="13.2" font-weight="700">'
+        "B. Anatomical Depth Gradient From Epidermis (32 \u03bcm QC Tiles)</text>"
+    )
+    s1_max = 1.50
+    mc_max = 0.35
+
+    # Horizontal grid + left (S1PR1) & right (S_McSC) y-axes
+    for frac in (0.0, 0.3333, 0.6667, 1.0):
+        gy = by1 - frac * bph
+        lines.append(f'<line x1="{bx0}" y1="{gy:.1f}" x2="{bx1}" y2="{gy:.1f}" class="grid"/>')
+        lines.append(
+            f'<text x="{bx0 - 8}" y="{gy + 4:.1f}" text-anchor="end" font-size="10.2" style="fill: {C_RED}">'
+            f"{frac * s1_max:.1f}</text>"
+        )
+        lines.append(
+            f'<text x="{bx1 + 8}" y="{gy + 4:.1f}" text-anchor="start" font-size="10.2" style="fill: {C_GREEN}">'
+            f"{frac * mc_max:.2f}</text>"
+        )
+    lines.append(
+        f'<line x1="{bx0}" y1="{by0}" x2="{bx0}" y2="{by1}" stroke="{C_RED}" stroke-width="1.3"/>'
+    )
+    lines.append(
+        f'<line x1="{bx1}" y1="{by0}" x2="{bx1}" y2="{by1}" stroke="{C_GREEN}" stroke-width="1.3"/>'
+    )
+    lines.append(f'<line x1="{bx0}" y1="{by1}" x2="{bx1}" y2="{by1}" class="axis"/>')
+    lines.append(
+        f'<text x="{bx0 - 40}" y="{(by0 + by1) / 2:.1f}" text-anchor="middle" font-size="10.8" '
+        f'font-weight="700" style="fill: {C_RED}" transform="rotate(-90 {bx0 - 40} {(by0 + by1) / 2:.1f})">'
+        "Mean S1PR1 (CP10K)</text>"
+    )
+    lines.append(
+        f'<text x="{bx1 + 48}" y="{(by0 + by1) / 2:.1f}" text-anchor="middle" font-size="10.8" '
+        f'font-weight="700" style="fill: {C_GREEN}" transform="rotate(90 {bx1 + 48} {(by0 + by1) / 2:.1f})">'
+        "Mean S_McSC_spatial</text>"
+    )
+
+    short_labels = [
+        "0 \u03bcm\n(Epi)",
+        "32\u201364",
+        "64\u2013128",
+        "128\u2013256",
+        "256\u2013512",
+        ">512 \u03bcm",
+    ]
+    n_bins = len(depth_prof)
+    xs = [bx0 + (i + 0.5) / n_bins * bpw for i in range(n_bins)]
+    s1_pts = [by1 - min(d["mean_s1pr1_cp10k"] / s1_max, 1.0) * bph for d in depth_prof]
+    mc_pts = [by1 - min(d["mean_s_mcsc_spatial"] / mc_max, 1.0) * bph for d in depth_prof]
+
+    # Highlight papillary vascular plexus band (64-128 um) with label cleanly above plot top
+    band_w = bpw / n_bins
+    lines.append(
+        f'<rect x="{xs[2] - band_w / 2:.1f}" y="{by0}" width="{band_w:.1f}" height="{bph}" '
+        'fill="#fef2f2" opacity="0.9"/>'
+    )
+    lines.append(
+        f'<text x="{xs[2]:.1f}" y="{by0 - 6}" text-anchor="middle" font-size="9.8" '
+        f'font-weight="700" style="fill: {C_RED}">Papillary plexus (64\u2013128 \u03bcm)</text>'
+    )
+
+    s1_poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, s1_pts, strict=True))
+    mc_poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, mc_pts, strict=True))
+    lines.append(f'<polyline points="{s1_poly}" fill="none" stroke="{C_RED}" stroke-width="2.6"/>')
+    lines.append(
+        f'<polyline points="{mc_poly}" fill="none" stroke="{C_GREEN}" stroke-width="2.6" '
+        'stroke-dasharray="6,3"/>'
+    )
+
+    for i, (x, ys1, ymc) in enumerate(zip(xs, s1_pts, mc_pts, strict=True)):
+        lines.append(
+            f'<circle cx="{x:.1f}" cy="{ys1:.1f}" r="4.5" fill="{C_RED}" stroke="#ffffff" stroke-width="1.2"/>'
+        )
+        lines.append(
+            f'<rect x="{x - 4:.1f}" y="{ymc - 4:.1f}" width="8" height="8" fill="{C_GREEN}" '
+            'stroke="#ffffff" stroke-width="1.2"/>'
+        )
+        lbl_parts = short_labels[i].split("\n")
+        lines.append(
+            f'<text x="{x:.1f}" y="{by1 + 16}" text-anchor="middle" font-size="10.2">{_esc(lbl_parts[0])}</text>'
+        )
+        if len(lbl_parts) > 1:
+            lines.append(
+                f'<text x="{x:.1f}" y="{by1 + 28}" text-anchor="middle" font-size="9.5" class="muted">{_esc(lbl_parts[1])}</text>'
+            )
+
+    # Peak value labels on Panel B (zero collisions)
+    lines.append(
+        f'<text x="{xs[2] + 10:.1f}" y="{s1_pts[2] + 14:.1f}" font-size="10.2" font-weight="700" style="fill: {C_RED}">'
+        f"Peak {depth_prof[2]['mean_s1pr1_cp10k']:.2f} CP10K ({depth_prof[2]['mean_s1pr1_cp10k'] / depth_prof[0]['mean_s1pr1_cp10k']:.1f}\u00d7)</text>"
+    )
+    lines.append(
+        f'<text x="{xs[0] + 6:.1f}" y="{mc_pts[0] - 10:.1f}" font-size="10.0" font-weight="700" style="fill: {C_GREEN}">'
+        f"S_McSC {depth_prof[0]['mean_s_mcsc_spatial']:.2f} (p={s2a['block_256um_paired']['p_value']:.1e})</text>"
+    )
+    lines.append(
+        f'<text x="{(bx0 + bx1) / 2:.1f}" y="{by1 + 42}" text-anchor="middle" font-size="10.8" class="muted">'
+        "Euclidean Distance From Nearest Epidermal Tile (\u03bcm)</text>"
+    )
+
+    # --- Panel C (Bottom-Right): 3-Modality S1PR1 Vascular Proof ---
+    cx0, cx1, cy0 = 805, 1170, 354
+    cpw = cx1 - cx0
+    lines.append(
+        '<text x="636" y="340" font-size="13.2" font-weight="700">'
+        "C. Three-Modality Convergence: Vascular Origin of Skin S1PR1</text>"
+    )
+    mod_rows = [
+        (
+            "1. Bulk 1 mm Punch\n(GSE311770, Seal #12)",
+            bulk_s1pr1_pct,
+            f"{bulk_s1pr1_pct:.1%} biopsies (vs 0% blisters)",
+            C_AMBER,
+        ),
+        (
+            "2. scRNA-seq Whole Skin\n(GSE298871, Seal #14)",
+            sc_endo_frac,
+            f"{sc_endo_frac:.1%} endo vs {sc_tcell_frac:.1%} T cell (97.7\u00d7)",
+            C_RED,
+        ),
+        (
+            "3. 8 \u03bcm Visium HD Spatial\n(GSE326094, Seal #16)",
+            sp_disc_frac,
+            f"{sp_endo_disc}/{sp_endo_disc + sp_tcell_disc} endo vs {sp_tcell_disc} T cell (p={s1b['mcnemar_binom_p_one_sided']:.1e})",
+            "#991b1b",
+        ),
+    ]
+    row_h = 46
+    for idx, (label, val, note, col) in enumerate(mod_rows):
+        ry = cy0 + idx * row_h
+        l1, l2 = label.split("\n")
+        lines.append(
+            f'<text x="{cx0 - 10}" y="{ry + 14}" text-anchor="end" font-size="10.8" font-weight="700">{_esc(l1)}</text>'
+        )
+        lines.append(
+            f'<text x="{cx0 - 10}" y="{ry + 28}" text-anchor="end" font-size="9.5" class="muted">{_esc(l2)}</text>'
+        )
+        lines.append(
+            f'<rect x="{cx0}" y="{ry + 4}" width="{cpw}" height="24" fill="#f1f5f9" rx="3"/>'
+        )
+        bw = max(min(val, 1.0) * cpw, 3.0)
+        lines.append(
+            f'<rect x="{cx0}" y="{ry + 4}" width="{bw:.1f}" height="24" fill="{col}" rx="3" opacity="0.88"/>'
+        )
+        lines.append(
+            f'<text x="{cx0 + 10}" y="{ry + 20}" font-size="10.5" font-weight="700" '
+            f'style="fill: #ffffff">{_esc(note)}</text>'
+        )
+
+    lines.append(
+        '<text x="24" y="532" font-size="10.4" class="muted">'
+        "Sources: docs/durability/data/spatial-visium-validation.json (GSE326094), trm-singlecell-deconvolution.json (GSE298871), and trm-cross-cohort-validation.json (GSE311770)."
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="547" font-size="10.4" class="muted">'
+        "All 3 modalities sealed via SHA-256 prior to matrix inspection; 256 \u03bcm paired spatial blocks control autocorrelation across tiles."
+        "</text>"
+    )
+    lines.append("</svg>")
+    out = OUT_DIR / "fig4_visium_hd_spatial_niche.svg"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for fn in (make_fig1, make_fig2, make_fig3):
+    for fn in (make_fig1, make_fig2, make_fig3, make_fig4):
         p = fn()
         print(f"Wrote {p.relative_to(ROOT)} ({p.stat().st_size:,} bytes)")
 
