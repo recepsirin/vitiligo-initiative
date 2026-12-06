@@ -111,8 +111,11 @@ cp docs/durability/data/trm-cross-cohort-validation.json \
   docs/durability/data/multi-context-human-validation.json "$OUT/jak/docs/durability/data/"
 cp docs/repigmentation/README.md \
   docs/repigmentation/follicular-reservoir-preregistration.md \
-  docs/repigmentation/follicular-reservoir-result.md "$OUT/jak/docs/repigmentation/"
-cp docs/repigmentation/data/follicular-reservoir-validation.json "$OUT/jak/docs/repigmentation/data/"
+  docs/repigmentation/follicular-reservoir-result.md \
+  docs/repigmentation/melanocyte-staging-phenol-preregistration.md \
+  docs/repigmentation/melanocyte-staging-phenol-result.md "$OUT/jak/docs/repigmentation/"
+cp docs/repigmentation/data/follicular-reservoir-validation.json \
+  docs/repigmentation/data/melanocyte-staging-phenol-validation.json "$OUT/jak/docs/repigmentation/data/"
 cp docs/spread/README.md docs/spread/arrest-definition-draft.md \
   docs/spread/blood-biomarker-preregistration.md \
   docs/spread/blood-biomarker-result.md "$OUT/jak/docs/spread/"
@@ -149,9 +152,9 @@ Contents:
                               watch triage
   jak/docs/methods-preprint-draft.md — methods manuscript draft v1.0 (+ 6 vector SVG figures)
   jak/docs/forecasting-preprint-draft.md — forecasting manuscript draft v0.3 (+ 3 vector SVG figures)
-  jak/docs/*preregistration.md — every pre-registration, sealed before its first result (18 SHA-256 seals)
+  jak/docs/*preregistration.md — every pre-registration, sealed before its first result (19 SHA-256 seals)
   jak/docs/durability/      — sealed S_TRM feasibility, scRNA-seq, 8 um Visium HD spatial, causal perturbations & multi-context TCR/neutrophil/HCQ/skin validations
-  jak/docs/repigmentation/  — repigmentation map & sealed 12-gene S_McSC follicular reservoir validation (6/6 cohorts)
+  jak/docs/repigmentation/  — repigmentation map, sealed 12-gene S_McSC validation (6/6 cohorts) & GSE45226 staging / GSE31641 phenolic-stress validation
   jak/docs/spread/          — Outcome 1 activity-endpoint audit (83/857 trials), arrest definition & 4-cohort blood biomarker audit
   jak/docs/safety-access/   — Outcome 4 30-trial CT.gov safety audit (SAEs, AESIs, MK-6194) & global access map
   jak/docs/hybrid-retrieval-benchmark.json — dense vs BM25 vs hybrid RRF retrieval benchmark (14,914 docs)

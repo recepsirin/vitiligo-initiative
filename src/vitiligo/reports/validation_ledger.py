@@ -107,6 +107,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "12-gene follicular S_McSC 1 mm & 4-cohort bulk validation",
     ),
     (
+        "docs/repigmentation/melanocyte-staging-phenol-preregistration.md",
+        "forecasts/melanocyte-staging-phenol-preregistration.sha256",
+        "GSE45226 hPSC melanocyte staging & GSE31641 4-TBP/MBEH phenolic stress",
+    ),
+    (
         "docs/spread/blood-biomarker-preregistration.md",
         "forecasts/blood-biomarker-preregistration.sha256",
         "4-cohort peripheral blood / PBMC biomarker replication",
@@ -356,6 +361,37 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"GSE295344 neutrophils PDE4B={float(b2.get('genes', {}).get('PDE4B', {}).get('log2fc', 0.0)):+.2f}, "
                     f"S1PR1={float(b2.get('genes', {}).get('S1PR1', {}).get('log2fc', 0.0)):+.2f}; "
                     f"GSE188603 HCQ neutral; GSE168325 n=1 S_McSC {float(d2.get('delta_s_mcsc', 0.0)):+.3f}"
+                ),
+            }
+        )
+
+    mel_phen = _read_json_optional(
+        root / "docs/repigmentation/data/melanocyte-staging-phenol-validation.json"
+    )
+    if mel_phen:
+        m1a = mel_phen.get("arm_m_gse45226_staging", {}).get("m1a_progenitor_activation", {})
+        m1b = mel_phen.get("arm_m_gse45226_staging", {}).get("m1b_terminal_pigment_specificity", {})
+        c1 = mel_phen.get("arm_c_gse31641_phenol", {}).get("c1_upr_stress_positive_control", {})
+        c2 = mel_phen.get("arm_c_gse31641_phenol", {}).get("c2_mechanistic_comparison_vs_ifng", {})
+        audits.append(
+            {
+                "id": mel_phen.get("preregistration_id"),
+                "domain": "Outcome 2 · Melanocyte Staging (GSE45226) & Phenols (GSE31641)",
+                "verdict": (
+                    f"{mel_phen.get('decision', {}).get('arm_m_staging_verdict')} / "
+                    f"{mel_phen.get('decision', {}).get('arm_c_ifn_verdict')}"
+                ),
+                "passed": bool(m1a.get("pass") and m1b.get("pass") and c1.get("pass")),
+                "summary": (
+                    f"GSE45226 Progenitor-ESC MCSC={float(m1a.get('delta_mcsc_prog_vs_esc', 0.0)):+.2f} "
+                    f"(p={float(m1a.get('gene_level_mcsc_wilcoxon_p', 1.0)):.4f}), "
+                    f"Mature-Prog MEL_DIFF={float(m1b.get('delta_mel_mature_vs_prog', 0.0)):+.2f} "
+                    f"(AUROC={float(m1b.get('mature_all_vs_prog_auroc', 0.0)):.3f}); "
+                    f"GSE31641 4-TBP/MBEH UPR r={float(c1.get('cross_agent_pearson_r', 0.0)):+.2f}, "
+                    f"CXCL8={float(c2.get('mechanism_targets', {}).get('CXCL8', {}).get('tbp_late_mean_lfc', 0.0)):+.1f}/"
+                    f"{float(c2.get('mechanism_targets', {}).get('CXCL8', {}).get('mbeh_late_mean_lfc', 0.0)):+.1f}, "
+                    f"IFN_JAK flat ({float(c2.get('ifn_jak_module', {}).get('tbp_late_mean_lfc', 0.0)):+.2f}/"
+                    f"{float(c2.get('ifn_jak_module', {}).get('mbeh_late_mean_lfc', 0.0)):+.2f})"
                 ),
             }
         )
