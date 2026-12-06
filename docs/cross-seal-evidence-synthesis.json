@@ -1,0 +1,748 @@
+{
+  "schema_version": "1.2.0",
+  "preregistration_seals": {
+    "total": 23,
+    "verified": 23,
+    "all_verified": true
+  },
+  "corpus_completion": {
+    "n_omics_proteomics_seals": 12,
+    "n_unique_geos_in_seals_12_to_23": 37,
+    "n_foundational_derivation_only_geos": 3,
+    "n_total_audited_viable_geos": 40,
+    "n_excluded_or_wrapper_geos": 17,
+    "n_total_corpus_geos_accounted": 57,
+    "viable_expression_completion_pct": 100.0,
+    "mammalian_species": [
+      "Canis lupus familiaris",
+      "Homo sapiens",
+      "Mus musculus"
+    ],
+    "audited_geos": [
+      "GSE102271",
+      "GSE129921",
+      "GSE150954",
+      "GSE154024",
+      "GSE168325",
+      "GSE169237",
+      "GSE169238",
+      "GSE171161",
+      "GSE171221",
+      "GSE176487",
+      "GSE180647",
+      "GSE182301",
+      "GSE186928",
+      "GSE188603",
+      "GSE203262",
+      "GSE205751",
+      "GSE229557",
+      "GSE231794",
+      "GSE234070",
+      "GSE247532",
+      "GSE247694",
+      "GSE256271",
+      "GSE272551",
+      "GSE273242",
+      "GSE282793",
+      "GSE295344",
+      "GSE298871",
+      "GSE302067",
+      "GSE311770",
+      "GSE31641",
+      "GSE326094",
+      "GSE344141",
+      "GSE45223",
+      "GSE45226",
+      "GSE53146",
+      "GSE53147",
+      "GSE65127",
+      "GSE75819",
+      "GSE80009",
+      "GSE90880"
+    ],
+    "foundational_derivation_geos": [
+      {
+        "accession": "GSE203262",
+        "species": "Homo sapiens",
+        "role": "Suction-blister scRNA-seq S_TRM derivation (2c102804)"
+      },
+      {
+        "accession": "GSE169238",
+        "species": "Mus musculus",
+        "role": "MAV skin/LN scRNA+TCR reference (2c102804)"
+      },
+      {
+        "accession": "GSE272551",
+        "species": "Homo sapiens",
+        "role": "3D pigmented skin CellGemma Gate 1 / V5 benchmark"
+      }
+    ],
+    "excluded_or_wrapper_geos": [
+      {
+        "accession": "GSE160306",
+        "reason": "Non-vitiligo diabetic retinopathy"
+      },
+      {
+        "accession": "GSE160308",
+        "reason": "Non-vitiligo diabetic retinopathy"
+      },
+      {
+        "accession": "GSE160310",
+        "reason": "Non-vitiligo diabetic retinopathy"
+      },
+      {
+        "accession": "GSE141655",
+        "reason": "miRNA/ncRNA profiling (no mRNA matrix)"
+      },
+      {
+        "accession": "GSE197415",
+        "reason": "Exosomal circRNA/miRNA profiling"
+      },
+      {
+        "accession": "GSE198956",
+        "reason": "Exosomal miRNA profiling"
+      },
+      {
+        "accession": "GSE211008",
+        "reason": "Exosomal miRNA profiling"
+      },
+      {
+        "accession": "GSE245757",
+        "reason": "Serum exosomal miRNA profiling"
+      },
+      {
+        "accession": "GSE109563",
+        "reason": "ChIP-seq (not expression matrix)"
+      },
+      {
+        "accession": "GSE268076",
+        "reason": "Non-mammalian Danio rerio (zebrafish)"
+      },
+      {
+        "accession": "GSE234691",
+        "reason": "Cavia porcellus CO2 laser injury (non-autoimmune)"
+      },
+      {
+        "accession": "GSE182300",
+        "reason": "Olink Neurology half of GSE182301 blister cohort"
+      },
+      {
+        "accession": "GSE42598",
+        "reason": "Bach2 thymocyte differentiation (non-vitiligo)"
+      },
+      {
+        "accession": "GSE226869",
+        "reason": "Underpowered n=2 atezolizumab MOS ex vivo slice"
+      },
+      {
+        "accession": "GSE169239",
+        "reason": "SuperSeries wrapper (subseries GSE169237 & GSE169238 audited)"
+      },
+      {
+        "accession": "GSE182302",
+        "reason": "SuperSeries wrapper (subseries GSE182301 audited)"
+      },
+      {
+        "accession": "GSE53148",
+        "reason": "SuperSeries wrapper (subseries GSE53146 & GSE53147 audited)"
+      }
+    ]
+  },
+  "verdict_accounting": {
+    "total_mechanical_verdicts_across_12_seals": 52,
+    "seals": [
+      {
+        "seal_number": 12,
+        "prereg_id": "PREREG-TRM-CROSSCOHORT-2026-V1",
+        "modality": "1 mm punch & bulk skin transcriptomics",
+        "species": [
+          "Homo sapiens"
+        ],
+        "geos": [
+          "GSE311770",
+          "GSE65127",
+          "GSE75819",
+          "GSE53146"
+        ],
+        "result_doc": "docs/durability/trm-cross-cohort-result.md",
+        "json_artifact": "docs/durability/data/trm-cross-cohort-validation.json",
+        "verdicts": {
+          "verdict": "ASSAY_DETECTION_FAILURE_1MM"
+        },
+        "n_verdicts": 1
+      },
+      {
+        "seal_number": 13,
+        "prereg_id": "PREREG-MCSC-2026-V1",
+        "modality": "Laser-capture bulge + 1 mm & bulk skin",
+        "species": [
+          "Homo sapiens"
+        ],
+        "geos": [
+          "GSE150954",
+          "GSE311770",
+          "GSE65127",
+          "GSE75819",
+          "GSE53146",
+          "GSE256271"
+        ],
+        "result_doc": "docs/repigmentation/follicular-reservoir-result.md",
+        "json_artifact": "docs/repigmentation/data/follicular-reservoir-validation.json",
+        "verdicts": {
+          "verdict": "MCSC_1MM_BULK_READY"
+        },
+        "n_verdicts": 1
+      },
+      {
+        "seal_number": 14,
+        "prereg_id": "PREREG-TRM-SC-DECONV-2026-V1",
+        "modality": "Whole-skin 10x scRNA-seq (24,634 QC cells)",
+        "species": [
+          "Homo sapiens"
+        ],
+        "geos": [
+          "GSE298871"
+        ],
+        "result_doc": "docs/durability/trm-singlecell-deconvolution-result.md",
+        "json_artifact": "docs/durability/data/trm-singlecell-deconvolution.json",
+        "verdicts": {
+          "trm_deconvolution_verdict": "ENDOTHELIAL_CONFOUNDING_CONFIRMED_NO_RESCUE",
+          "mcsc_replication_verdict": "MCSC_SC_REPLICATED"
+        },
+        "n_verdicts": 2
+      },
+      {
+        "seal_number": 15,
+        "prereg_id": "PREREG-BLOOD-ACTIVITY-2026-V1",
+        "modality": "Peripheral blood bulk RNA-seq/arrays & scRNA-seq/Multiome",
+        "species": [
+          "Homo sapiens"
+        ],
+        "geos": [
+          "GSE186928",
+          "GSE205751",
+          "GSE282793",
+          "GSE231794",
+          "GSE80009",
+          "GSE90880"
+        ],
+        "result_doc": "docs/spread/blood-biomarker-result.md",
+        "json_artifact": "docs/spread/data/blood-biomarker-validation.json",
+        "verdicts": {
+          "outcome1_blood_verdict": "KEEP_BLOOD_EXPLORATORY_IN_OUTCOME1",
+          "treg_depletion_verdict": "BLOOD_TREG_DEPLETION_NOT_REPLICATED",
+          "sc_lineage_verdict": "SC_CD4_DEPLETION_INCONSISTENT_OR_BATCH_CONFOUNDED"
+        },
+        "n_verdicts": 3
+      },
+      {
+        "seal_number": 16,
+        "prereg_id": "PREREG-SPATIAL-NICHE-2026-V1",
+        "modality": "8 um Visium HD FFPE spatial transcriptomics (117,559 bins)",
+        "species": [
+          "Homo sapiens"
+        ],
+        "geos": [
+          "GSE326094"
+        ],
+        "result_doc": "docs/durability/spatial-visium-result.md",
+        "json_artifact": "docs/durability/data/spatial-visium-validation.json",
+        "verdicts": {
+          "s1_spatial_s1pr1_verdict": "SPATIAL_DERMAL_VASCULAR_S1PR1_PROVEN",
+          "s2_spatial_mcsc_verdict": "SPATIAL_MCSC_NICHE_CONFIRMED",
+          "s3_spatial_interface_verdict": "SPATIAL_IMMUNE_DIFFUSE_OR_SPARSE"
+        },
+        "n_verdicts": 3
+      },
+      {
+        "seal_number": 17,
+        "prereg_id": "PREREG-HUMAN-PERTURBATION-2026-V1",
+        "modality": "Causal ex vivo human skin explants & primary human melanocytes",
+        "species": [
+          "Homo sapiens"
+        ],
+        "geos": [
+          "GSE234070",
+          "GSE129921"
+        ],
+        "result_doc": "docs/durability/human-perturbation-result.md",
+        "json_artifact": "docs/durability/data/human-perturbation-validation.json",
+        "verdicts": {
+          "jak1_pd_verdict": "JAK1_SIRNA_PD_INCOMPLETE",
+          "il1b_escape_verdict": "IL1B_SUPPRESSED_BY_JAK1_SIRNA",
+          "melanocyte_verdict": "MELANOCYTE_AUTONOMOUS_IFN_DEDIFFERENTIATION"
+        },
+        "n_verdicts": 3
+      },
+      {
+        "seal_number": 18,
+        "prereg_id": "PREREG-MULTI-CONTEXT-HUMAN-2026-V1",
+        "modality": "Multi-tissue human TCRbeta, neutrophils, PIG3V HCQ, n=1 skin",
+        "species": [
+          "Homo sapiens"
+        ],
+        "geos": [
+          "GSE229557",
+          "GSE295344",
+          "GSE188603",
+          "GSE168325"
+        ],
+        "result_doc": "docs/durability/multi-context-human-result.md",
+        "json_artifact": "docs/durability/data/multi-context-human-validation.json",
+        "verdicts": {
+          "arm_a_tcr_compartment_verdict": "TCR_SKIN_COMPARTMENTALIZATION_CONFIRMED",
+          "arm_a_tcr_similarity_verdict": "TCR_COMPARTMENT_SIMILARITY_EQUIVALENT",
+          "arm_a_tcr_privacy_verdict": "TCR_REPERTOIRE_PREDOMINANTLY_PRIVATE",
+          "arm_b_neutrophil_ifn_verdict": "NEUTROPHIL_IFN_CONTROL_FAILED",
+          "arm_c_hcq_verdict": "HCQ_BASAL_PIG3V_NEUTRAL_OR_UNDERPOWERED",
+          "arm_d_n1_skin_verdict": "GSE168325_N1_MCSC_DIRECTIONAL_CONFIRMED"
+        },
+        "n_verdicts": 6
+      },
+      {
+        "seal_number": 19,
+        "prereg_id": "PREREG-MELANOCYTE-STAGING-PHENOL-2026-V1",
+        "modality": "hPSC melanocyte staging & 4-TBP/MBEH phenolic stress",
+        "species": [
+          "Homo sapiens"
+        ],
+        "geos": [
+          "GSE45226",
+          "GSE31641"
+        ],
+        "result_doc": "docs/repigmentation/melanocyte-staging-phenol-result.md",
+        "json_artifact": "docs/repigmentation/data/melanocyte-staging-phenol-validation.json",
+        "verdicts": {
+          "arm_m_staging_verdict": "MCSC_PROGENITOR_VS_MELDIFF_MATURE_CONFIRMED",
+          "arm_c_upr_control_verdict": "PHENOL_UPR_POSITIVE_CONTROL_CONFIRMED",
+          "arm_c_pde4b_verdict": "PDE4B_IFN_SPECIFIC_NOT_PHENOL_DRIVEN",
+          "arm_c_ifn_verdict": "PHENOL_UPR_INDEPENDENT_OF_IFN_JAK"
+        },
+        "n_verdicts": 4
+      },
+      {
+        "seal_number": 20,
+        "prereg_id": "PREREG-LINEAGE-BLISTER-TRM-SPECIFICITY-2026-V1",
+        "modality": "hESC ectoderm lineage, suction-blister Olink proteomics, FACS Pmel TRM",
+        "species": [
+          "Homo sapiens",
+          "Mus musculus"
+        ],
+        "geos": [
+          "GSE45223",
+          "GSE182301",
+          "GSE169237"
+        ],
+        "result_doc": "docs/durability/lineage-blister-trm-specificity-result.md",
+        "json_artifact": "docs/durability/data/lineage-blister-trm-specificity-validation.json",
+        "verdicts": {
+          "arm_l_mcsc_verdict": "MCSC_MELANOCYTE_LINEAGE_SPECIFIC",
+          "arm_l_meldiff_verdict": "MELDIFF_EARLY_OR_SHARED_NC",
+          "arm_p_blister_ifn_verdict": "BLISTER_IFN_PROTEIN_CONFIRMED",
+          "arm_p_vb127_n1_verdict": "VB127_N1_VITILIGO_BLISTER_FLAT",
+          "arm_t_double_dissociation_verdict": "ENDOTHELIUM_FREE_STRM_FAILED",
+          "arm_t_visceral_verdict": "STRM_SKIN_SPECIFIC_OVER_VISCERAL"
+        },
+        "n_verdicts": 6
+      },
+      {
+        "seal_number": 21,
+        "prereg_id": "PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1",
+        "modality": "FACS Mitf+/- McSCs, skin myeloid-CD8 subsets, 3x UVB, hairless vitiligo",
+        "species": [
+          "Mus musculus"
+        ],
+        "geos": [
+          "GSE102271",
+          "GSE180647",
+          "GSE247532",
+          "GSE302067"
+        ],
+        "result_doc": "docs/repigmentation/mitf-niche-uvb-vitiligo-result.md",
+        "json_artifact": "docs/repigmentation/data/mitf-niche-uvb-vitiligo-validation.json",
+        "verdicts": {
+          "M1_mitf_isg": "MITF_LOSS_DEREPRESSES_MCSC_ISGS",
+          "M2_mitf_pde4b": "PDE4B_NOT_TRIGGERED_BY_MITF_LOSS_ALONE",
+          "M3_s1pr1_context9": "S1PR1_MCSC_NEGATIVE_CONTROL_FAIL",
+          "D1_cd8_strm": "SKIN_CD8_TRM_COMPARTMENT_CONFIRMED",
+          "D2_myeloid_niche": "MYELOID_NICHE_IL1B_CXCL16_PROVEN",
+          "U1_uvb_mcsc": "UVB_NO_BULK_MCSC_SIGNAL",
+          "U3_s1pr1_context10": "S1PR1_UVB_WHOLE_SKIN_CONSTANT",
+          "V1_hairless_vitiligo": "HAIRLESS_VITILIGO_CONSERVATION_CONFIRMED",
+          "V2_s1pr1_context11": "S1PR1_HAIRLESS_WHOLE_SKIN_CONSTANT"
+        },
+        "n_verdicts": 9
+      },
+      {
+        "seal_number": 22,
+        "prereg_id": "PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1",
+        "modality": "Human 4-tissue CD8+ scRNA+scTCR, fluoxetine vs NB-UVB, microbiome, ear skin",
+        "species": [
+          "Homo sapiens",
+          "Mus musculus"
+        ],
+        "geos": [
+          "GSE176487",
+          "GSE344141",
+          "GSE273242",
+          "GSE53147"
+        ],
+        "result_doc": "docs/durability/human-trm-fluoxetine-microbiome-result.md",
+        "json_artifact": "docs/durability/data/human-trm-fluoxetine-microbiome-validation.json",
+        "verdicts": {
+          "H1_human_cd8_strm": "HUMAN_FACS_CD8_STRM_NOT_CONFIRMED",
+          "H2_human_sctcr_residency": "HUMAN_SCTCR_SKIN_RESIDENCY_COUPLED",
+          "F1_fluoxetine_mcsc_wnt": "FLUOXETINE_NO_BULK_MCSC_WNT_SIGNAL",
+          "F2_s1pr1_context12": "S1PR1_FLU_UVB_SHIFTED",
+          "G1_tail_vitiligo": "TAIL_VITILIGO_DIVERGENT",
+          "G2_abx_rescue": "ABX_ATTENUATES_VITILIGO_SIGNATURE",
+          "G3_hippuric_acid": "HIPPURIC_ACID_BULK_NEUTRAL",
+          "G4_s1pr1_context13": "S1PR1_TAIL_VITILIGO_CONSTANT",
+          "E1_ear_vitiligo": "EAR_VITILIGO_IFN_CONFIRMED",
+          "E2_s1pr1_context14": "S1PR1_EAR_VITILIGO_CONSTANT"
+        },
+        "n_verdicts": 10
+      },
+      {
+        "seal_number": 23,
+        "prereg_id": "PREREG-PMEL-SCTRM-TOLERANCE-UVB-CANINE-2026-V1",
+        "modality": "Multi-organ Pmel scTRM, splenic tolerance, UVB scMyeloid, canine NanoString",
+        "species": [
+          "Mus musculus",
+          "Canis lupus familiaris"
+        ],
+        "geos": [
+          "GSE171161",
+          "GSE171221",
+          "GSE247694",
+          "GSE154024"
+        ],
+        "result_doc": "docs/durability/pmel-sctrm-tolerance-uvb-canine-result.md",
+        "json_artifact": "docs/durability/data/pmel-sctrm-tolerance-uvb-canine-validation.json",
+        "verdicts": {
+          "P1_sc_pmel_strm_s1pr1": "SC_PMEL_SKIN_STRM_NOT_CONFIRMED",
+          "T1_splenic_tolerance_distinct": "SPLENIC_TOLERANCE_DISTINCT_FROM_SKIN_TRM",
+          "S1_sc_uvb_myeloid_il1b": "SC_UVB_MYELOID_IL1B_COMPARTMENT_CONFIRMED",
+          "C1_canine_autoimmune_ifn": "CANINE_AUTOIMMUNE_IFN_CONSERVATION_CONFIRMED"
+        },
+        "n_verdicts": 4
+      }
+    ]
+  },
+  "s1pr1_16_context_ledger": [
+    {
+      "context": 1,
+      "seal": 12,
+      "accession": "GSE311770",
+      "species": "Homo sapiens",
+      "compartment": "1 mm whole-skin bulk punch (105 biopsies)",
+      "metric": "frac_gt0=96.1%",
+      "role": "Vascular confounding exposed (96.1% in 1 mm vs 0% in suction blisters)"
+    },
+    {
+      "context": 2,
+      "seal": 14,
+      "accession": "GSE298871",
+      "species": "Homo sapiens",
+      "compartment": "Whole-skin scRNA-seq (24,634 QC cells, 17 biopsies)",
+      "metric": "endo=90.7% vs T-cell=0.9%",
+      "role": "Single-cell proof: 90.7% of skin S1PR1 UMIs are vascular endothelial"
+    },
+    {
+      "context": 3,
+      "seal": 16,
+      "accession": "GSE326094",
+      "species": "Homo sapiens",
+      "compartment": "Intact 8 um Visium HD FFPE skin (117,559 bins)",
+      "metric": "19.39x vasc/epi; 46:0 bins; depth=115.4 um",
+      "role": "Spatial proof: papillary vascular plexus (115 um depth), 0 T-cell bins"
+    },
+    {
+      "context": 4,
+      "seal": 17,
+      "accession": "GSE234070",
+      "species": "Homo sapiens",
+      "compartment": "Ex vivo human skin explants (+/- IFN-gamma, n=28)",
+      "metric": "LFC=-0.05",
+      "role": "Invariant under 1,720x CXCL10 induction (PASS)"
+    },
+    {
+      "context": 5,
+      "seal": 18,
+      "accession": "GSE295344",
+      "species": "Homo sapiens",
+      "compartment": "Primary human neutrophils (+/- IFN-gamma, n=6)",
+      "metric": "LFC=-1.40",
+      "role": "Non-induced / suppressed under IFN-gamma (PASS)"
+    },
+    {
+      "context": 6,
+      "seal": 19,
+      "accession": "GSE45226",
+      "species": "Homo sapiens",
+      "compartment": "hPSC melanocyte developmental staging (n=24)",
+      "metric": "ESC=6.50 -> Prog=6.64 -> Mat=6.57",
+      "role": "Invariant across melanocyte differentiation (PASS)"
+    },
+    {
+      "context": 7,
+      "seal": 19,
+      "accession": "GSE31641",
+      "species": "Homo sapiens",
+      "compartment": "Primary human melanocytes + 4-TBP / MBEH phenols (n=7)",
+      "metric": "4-TBP=+0.08, MBEH=+0.88",
+      "role": "Non-induced near floor under chemical phenolic UPR stress (PASS)"
+    },
+    {
+      "context": 8,
+      "seal": 20,
+      "accession": "GSE45223",
+      "species": "Homo sapiens",
+      "compartment": "WA09 hESC ectodermal lineage timecourse (n=36)",
+      "metric": "BE11-ESC0=+0.14",
+      "role": "Invariant across CNS/NC/melanocyte specification (PASS)"
+    },
+    {
+      "context": 9,
+      "seal": 21,
+      "accession": "GSE102271",
+      "species": "Mus musculus",
+      "compartment": "FACS hair-follicle McSCs (Mitf+/- vs WT, n=6)",
+      "metric": "WT=5.49, delta=+0.44",
+      "role": "M3 FAIL (>2.0 floor): endogenous baseline McSC S1pr1, flat to Mitf loss"
+    },
+    {
+      "context": 10,
+      "seal": 21,
+      "accession": "GSE247532",
+      "species": "Mus musculus",
+      "compartment": "3x UVB telogen dorsal whole skin (n=16)",
+      "metric": "delta=-0.14",
+      "role": "Invariant whole-skin S1pr1 under 3x UVB (PASS)"
+    },
+    {
+      "context": 11,
+      "seal": 21,
+      "accession": "GSE302067",
+      "species": "Mus musculus",
+      "compartment": "Hairless hk14SCF/HRM vitiligo whole skin (n=7)",
+      "metric": "delta=-0.04",
+      "role": "Invariant whole-skin S1pr1 despite 6.0x MEL_DIFF loss (PASS)"
+    },
+    {
+      "context": 12,
+      "seal": 22,
+      "accession": "GSE344141",
+      "species": "Mus musculus",
+      "compartment": "Day-3 topical fluoxetine vs NB-UVB dorsal skin (n=12)",
+      "metric": "Flu-RPT=-0.53, UVB-RPT=+0.43",
+      "role": "F2 borderline FAIL (-0.53 vs RPT; Flu-Ctrl=-0.07)"
+    },
+    {
+      "context": 13,
+      "seal": 22,
+      "accession": "GSE273242",
+      "species": "Mus musculus",
+      "compartment": "Tail-skin vitiligo +/- ABX / hippuric acid (n=38)",
+      "metric": "Vit-WT=+0.49",
+      "role": "Invariant below 0.50 cutoff in tail vitiligo (PASS)"
+    },
+    {
+      "context": 14,
+      "seal": 22,
+      "accession": "GSE53147",
+      "species": "Mus musculus",
+      "compartment": "Ear-skin vitiligo microarrays (n=6)",
+      "metric": "delta=+0.00 (below floor)",
+      "role": "Below detection floor in all 6 ear arrays (PASS)"
+    },
+    {
+      "context": 15,
+      "seal": 23,
+      "accession": "GSE171221",
+      "species": "Mus musculus",
+      "compartment": "Splenic Trp2 CD8+ T cells (WT tolerant vs Dct-/-, n=6)",
+      "metric": "WT=6.06, KO=5.71, delta=+0.34",
+      "role": "High invariant splenic S1pr1 regardless of self-tolerance (PASS)"
+    },
+    {
+      "context": 16,
+      "seal": 23,
+      "accession": "GSE247694",
+      "species": "Mus musculus",
+      "compartment": "10x immune-enriched UVB +/- COX-2 dorsal skin (18,065 cells)",
+      "metric": "WTctrl=0.19 -> WTUV=0.24 -> RPUV=0.30 CP10K",
+      "role": "Low & flat across single-cell UVB +/- COX-2 libraries"
+    }
+  ],
+  "endothelium_free_strm_proofs": [
+    {
+      "seal": 20,
+      "accession": "GSE169237",
+      "species": "Mus musculus",
+      "design": "FACS Pmel CD8+ across 8 organs (n=32 bulk)",
+      "skin_s_trm": 0.57151,
+      "comparator_s_trm": 0.14143,
+      "s_trm_auroc": 1.0,
+      "s1pr1_collapse": "-4.69 log2 (25.8x down)",
+      "note": "Visceral AUROC=0.875; T1 log_trm mech. fail via pan-CD8 Cd8b1"
+    },
+    {
+      "seal": 21,
+      "accession": "GSE180647",
+      "species": "Mus musculus",
+      "design": "FACS vitiligo skin CD8+ TRM vs CD11c+ myeloid (n=9)",
+      "skin_s_trm": 0.3971,
+      "comparator_s_trm": -0.0271,
+      "s_trm_auroc": 1.0,
+      "s1pr1_collapse": "Compartment-pure CD8+ vs CD11c+ myeloid",
+      "note": "D1 PASS (AUROC=1.000, p=0.0119); Cxcr6 97.5x in CD8+"
+    },
+    {
+      "seal": 22,
+      "accession": "GSE176487",
+      "species": "Homo sapiens (PT649, strictly n=1 donor)",
+      "design": "4-tissue sorted CD8+ scRNA+scTCR (8,351 QC CD8+ cells)",
+      "skin_s_trm": 0.2566,
+      "comparator_s_trm": 0.1037,
+      "s_trm_auroc": 0.8939,
+      "s1pr1_collapse": "9.9x vs Blood / 14.9x vs LN (linear CP10K; sc p=8.1e-13)",
+      "note": "H2 scTCR PASS (78.4% Skin clones absent in Blood); H1 +1 floor mech. fail"
+    },
+    {
+      "seal": 23,
+      "accession": "GSE171161",
+      "species": "Mus musculus",
+      "design": "4-organ MAV Pmel CD8+ scRNA-seq (5,727 QC cells)",
+      "skin_s_trm": 0.4811,
+      "comparator_s_trm": 0.5392,
+      "s_trm_auroc": 0.6669,
+      "s1pr1_collapse": "2.82x vs LN / 18.2x Lung / 26.3x Liver",
+      "note": "P1 FAIL: D45.ln2 is LN-TRM (+0.539) & Il7r-high (64%); SC_RESIDENCY_6 Skin>all p=5.6e-53"
+    }
+  ],
+  "mcsc_validation_ladder": [
+    {
+      "seal": 13,
+      "cohorts": "GSE150954 + 4 bulk cohorts (GSE311770 1mm, GSE65127, GSE75819, GSE53146)",
+      "species": "Homo sapiens",
+      "result": "12/12 genes >=1 CPM in 1 mm punches; 4/4 bulk cohorts depleted, Stouffer Z=+6.17 (p=3.50e-10)"
+    },
+    {
+      "seal": 14,
+      "cohorts": "GSE298871 (5th human tissue cohort, whole-skin scRNA-seq, n=17)",
+      "species": "Homo sapiens",
+      "result": "AUROC=0.944 whole-skin / 0.972 epi proxy; 5/5 paired LS < NL"
+    },
+    {
+      "seal": 16,
+      "cohorts": "GSE326094 (6th human tissue cohort, 8 um Visium HD spatial)",
+      "species": "Homo sapiens",
+      "result": "Epidermal median=0.273 vs stroma 0.000 (256 um block p=1.62e-06)"
+    },
+    {
+      "seal": 17,
+      "cohorts": "GSE129921 (causal primary human melanocytes + IFN-gamma, n=4 donors)",
+      "species": "Homo sapiens",
+      "result": "Cell-autonomous MCSC_CORE=-0.64 & MEL_DIFF=-1.35 log2"
+    },
+    {
+      "seal": 19,
+      "cohorts": "GSE45226 (hPSC ESC -> Progenitor -> Mature staging, n=24)",
+      "species": "Homo sapiens",
+      "result": "Progenitor MCSC_CORE=+1.59 (12/12 up) vs Mature MEL_DIFF=+2.15 (AUROC=1.000)"
+    },
+    {
+      "seal": 20,
+      "cohorts": "GSE45223 (WA09 hESC ectoderm lineage specificity, n=36)",
+      "species": "Homo sapiens",
+      "result": "BE vs CNS DSi=+0.96 log2 (AUROC=1.000, p=0.0011)"
+    },
+    {
+      "seal": 21,
+      "cohorts": "GSE302067 (hairless hk14SCF/HRM epidermal vitiligo, n=7)",
+      "species": "Mus musculus",
+      "result": "MEL_DIFF=-2.59 vs MCSC_CORE=-0.46 (5.7x relative preservation)"
+    },
+    {
+      "seal": 22,
+      "cohorts": "GSE273242 (tail-skin vitiligo +/- antibiotic rescue, n=38)",
+      "species": "Mus musculus",
+      "result": "Vit+ABX rescues MEL_DIFF=+1.51 & MCSC_CORE=+0.70 (AUROC=1.000)"
+    }
+  ],
+  "causal_target_specificity_matrix": [
+    {
+      "context": "Primary human melanocytes + IFN-gamma (GSE129921, Seal #17)",
+      "PDE4B": 2.54,
+      "ITGA6": 1.51,
+      "LAMC2": -0.01,
+      "IL1B": null,
+      "takeaway": "Melanocyte-autonomous IFN-gamma induces PDE4B (5.6x) & ITGA6 (6.2x)"
+    },
+    {
+      "context": "Ex vivo human skin explants + IFN-gamma (GSE234070, Seal #17)",
+      "PDE4B": 0.28,
+      "ITGA6": 0.38,
+      "LAMC2": 1.23,
+      "IL1B": 2.27,
+      "takeaway": "IFN-gamma induces LAMC2 (+1.23) & IL1B (+2.27); 68% JAK1 KD leaves both unreversed"
+    },
+    {
+      "context": "Primary human neutrophils + IFN-gamma (GSE295344, Seal #18)",
+      "PDE4B": -1.1,
+      "ITGA6": -0.09,
+      "LAMC2": -3.29,
+      "IL1B": 1.97,
+      "takeaway": "Opposite PDE4B (-1.10) & LAMC2 (-3.29) proves lineage specificity"
+    },
+    {
+      "context": "Primary human melanocytes + 4-TBP / MBEH phenols (GSE31641, Seal #19)",
+      "PDE4B": 0.24,
+      "ITGA6": -0.66,
+      "LAMC2": 0.07,
+      "IL1B": 0.85,
+      "takeaway": "Chemical UPR induces innate IL1B/CXCL8 without IFN_JAK or ITGA6"
+    },
+    {
+      "context": "FACS mouse Mitf+/- vs WT McSCs (GSE102271, Seal #21)",
+      "PDE4B": 0.09,
+      "ITGA6": 0.23,
+      "LAMC2": 0.28,
+      "IL1B": 0.37,
+      "takeaway": "Mitf loss derepresses 12/12 ISGs (+1.15) without triggering Pde4b/Itga6"
+    },
+    {
+      "context": "FACS vitiligo skin CD11c+ myeloid vs CD8+ TRM (GSE180647, Seal #21)",
+      "PDE4B": null,
+      "ITGA6": null,
+      "LAMC2": null,
+      "IL1B": 7.48,
+      "takeaway": "Myeloid cells exclusively supply skin Il1b (179x) & Cxcl16 (53.9x); Pde4b pan-immune"
+    },
+    {
+      "context": "Day-3 NB-UVB vs RPT dorsal skin (GSE344141, Seal #22)",
+      "PDE4B": 0.27,
+      "ITGA6": 1.3,
+      "LAMC2": 2.53,
+      "IL1B": 4.63,
+      "takeaway": "Acute NB-UVB phototoxicity spikes Il1b (+4.63) & Lamc2 (+2.53), spared by fluoxetine"
+    },
+    {
+      "context": "Single-cell UVB skin Myeloid vs T cells (GSE247694, Seal #23)",
+      "PDE4B": null,
+      "ITGA6": null,
+      "LAMC2": null,
+      "IL1B": 10.79,
+      "takeaway": "Single-cell proof: Myeloid Il1b 10.8x T cells (p=5.9e-50; 16.1 CP10K in COX-2+UVB)"
+    },
+    {
+      "context": "3rd-species spontaneous canine vitiligo/VKH (GSE154024, Seal #23)",
+      "PDE4B": null,
+      "ITGA6": null,
+      "LAMC2": null,
+      "IL1B": -0.87,
+      "takeaway": "Type-1 IFN_ISG_4 (+2.03, CXCL10 +5.21, AUROC=1.00) conserved; innate IL1/IL6 down"
+    }
+  ]
+}

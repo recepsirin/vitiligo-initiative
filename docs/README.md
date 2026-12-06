@@ -57,7 +57,7 @@ To keep the repository clean and developer-focused, the computational pharmacolo
 
 ### 3. Pre-registrations & Cryptographic Seals
 
-To eliminate post-hoc data fitting, all model priors, forecast evaluation rules, and omics/proteomics/perturbation analyses are pre-registered and cryptographically hashed before outcome unblinding (`scripts/model/verify_preregistrations.py`: **`23/23` verified SHA-256 seals**, completing **100%** of all `40` viable vitiligo/melanocyte/$T_{\text{RM}}$ expression GEO cohorts across `12` omics/proteomics seals):
+To eliminate post-hoc data fitting, all model priors, forecast evaluation rules, and omics/proteomics/perturbation analyses are pre-registered and cryptographically hashed before outcome unblinding (`scripts/model/verify_preregistrations.py`: **`23/23` verified SHA-256 seals**, completing **100%** of all `40` viable vitiligo/melanocyte/$T_{\text{RM}}$ expression GEO cohorts across `12` omics/proteomics seals; see unified deterministic master ledger in [`cross-seal-evidence-synthesis.md`](cross-seal-evidence-synthesis.md) / [`cross-seal-evidence-synthesis.json`](cross-seal-evidence-synthesis.json)):
 
 | Pre-registration | Registered Scope | Cryptographic Verification |
 |---|---|---|

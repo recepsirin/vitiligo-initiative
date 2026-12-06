@@ -279,3 +279,15 @@ def test_validations_endpoint_serves_verified_seals_and_audits(api_client: TestC
     assert len(body["biomarker_and_perturbation_audits"]) == 12
     assert body["outcome1_activity_audit"]["all_registries"]["activity_trials_interventional"] == 83
     assert body["outcome4_safety_audit"]["n_trials_with_posted_ae"] == 30
+
+
+def test_synthesis_endpoint_serves_cross_seal_evidence_ledger(api_client: TestClient) -> None:
+    """GET /api/synthesis serves deterministic 57-GEO, 16-S1PR1-context cross-seal synthesis."""
+    resp = api_client.get("/api/synthesis")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["preregistration_seals"]["verified"] == 23
+    assert body["corpus_completion"]["n_total_audited_viable_geos"] == 40
+    assert body["corpus_completion"]["n_total_corpus_geos_accounted"] == 57
+    assert len(body["s1pr1_16_context_ledger"]) == 16
+    assert len(body["endothelium_free_strm_proofs"]) == 4

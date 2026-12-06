@@ -39,6 +39,7 @@ from vitiligo.graph import export_graph_snapshot, get_neighbors, search_entities
 from vitiligo.reports import build_candidate_report
 from vitiligo.reports import report_to_dict as candidate_report_to_dict
 from vitiligo.reports.clinical import build_evidence_rows, evidence_to_dict
+from vitiligo.reports.cross_seal_synthesis import build_cross_seal_synthesis
 from vitiligo.reports.validation_ledger import build_validation_ledger
 from vitiligo.storage import TrialSourceKind, init_db
 from vitiligo.trials import TrialFilter, list_trials, summarize_trials
@@ -534,6 +535,11 @@ def create_app() -> FastAPI:
     def validations_endpoint() -> dict[str, Any]:
         """Return live SHA-256 pre-registration seals, mechanisms, biomarker, and safety audits."""
         return build_validation_ledger()
+
+    @app.get("/api/synthesis")
+    def synthesis_endpoint() -> dict[str, Any]:
+        """Return deterministic cross-seal synthesis across all 12 omics/proteomics seals (57 GEOs)."""
+        return build_cross_seal_synthesis()
 
     app.mount(
         "/static",

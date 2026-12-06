@@ -129,6 +129,8 @@ def build_snapshot(
         "jak-scenario-model.md",
         "hybrid-retrieval-benchmark.json",
         "pipeline-runtime-benchmark.json",
+        "cross-seal-evidence-synthesis.json",
+        "cross-seal-evidence-synthesis.md",
     ):
         for p in sorted((ROOT / "docs").glob(pattern)):
             _copy_if_exists(p, docs_out / p.name)

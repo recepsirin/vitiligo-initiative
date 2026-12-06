@@ -14,6 +14,11 @@ What we decided about each lead from `vitiligo discover watch`, so that a lead t
 - **Tranquillo 2 Part Ia (NCT06072183), 50 vs 100 mg.** When public, and before Part Ib results: pre-register and seal durability forecast 2 (tapering).
 - **Evidence ranking items** (the watch marks them). When one's result is public: curate it into [`voi/ranking/resolved.json`](voi/ranking/README.md#prospective-test) and run `python scripts/model/voi_core.py rank-score`.
 
+## 2026-12-06 (live verification sweep — `v1.2.0` release check)
+
+- **Sealed forecast registry check (`vitiligo discover check-forecasts forecasts`):** **`0 of 59`** sealed response-rate forecasts have posted results on ClinicalTrials.gov; all seals pass integrity checks.
+- **Evidence watch (`vitiligo discover watch --days 14`):** Zero new vitiligo trials, Europe PMC papers, or NCBI GEO series beyond the `2026-12-02` items already triaged below (`NCT06072183`, `NCT07968519`, `10.1007/s13555-026-02006-3`). Across all 5 sealed models (`v0.2`, `v0.4`, `v0.5`, `baseline-pooled`, `baseline-effect`), **Tranquillo 2 (`NCT06072183`) F-VASI75 wk 52 (50 mg)** leads pending model discrimination at `0.41 / 1.61` nats, followed by Tranquillo (`NCT05583526`) F-VASI75 wk 24 (`0.35 / 1.39` nats) and pediatric ruxolitinib `NCT06548360` (`0.32 / 1.61` nats).
+
 ## 2026-12-04 (leads since 2026-11-20)
 
 ### Trials (ClinicalTrials.gov)
