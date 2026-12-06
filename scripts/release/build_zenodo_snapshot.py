@@ -148,6 +148,8 @@ def build_snapshot(
         "spread/README.md",
         "spread/arrest-definition-draft.md",
         "spread/data/activity-endpoints.json",
+        "safety-access/README.md",
+        "safety-access/data/trial-safety-audit.json",
     ):
         _copy_if_exists(ROOT / "docs" / rel, docs_out / rel)
 

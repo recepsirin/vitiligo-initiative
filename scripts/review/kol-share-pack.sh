@@ -84,7 +84,8 @@ vitiligo_run report jak-arms --with-papers --csv "$OUT/jak/jak-arms.csv" --json 
 vitiligo_run report baseline-severity --csv "$OUT/jak/baseline-severity.csv" --json "$OUT/jak/baseline-severity.json"
 # Same layout as the repository, so the documents' relative links work in the pack.
 mkdir -p "$OUT/jak/docs/durability/data" "$OUT/jak/docs/repigmentation/data" \
-  "$OUT/jak/docs/spread/data" "$OUT/jak/docs/figures/forecasting" "$OUT/jak/docs/figures/methods"
+  "$OUT/jak/docs/spread/data" "$OUT/jak/docs/safety-access/data" \
+  "$OUT/jak/docs/figures/forecasting" "$OUT/jak/docs/figures/methods"
 cp docs/findings.md docs/jak-scenario-model.md docs/discovery-loop-plan.md \
   docs/methods-preprint-draft.md docs/forecasting-preprint-draft.md \
   docs/*preregistration.md docs/model-v*-result.md \
@@ -102,6 +103,8 @@ cp docs/repigmentation/README.md \
 cp docs/repigmentation/data/follicular-reservoir-validation.json "$OUT/jak/docs/repigmentation/data/"
 cp docs/spread/README.md docs/spread/arrest-definition-draft.md "$OUT/jak/docs/spread/"
 cp docs/spread/data/activity-endpoints.json "$OUT/jak/docs/spread/data/"
+cp docs/safety-access/README.md "$OUT/jak/docs/safety-access/"
+cp docs/safety-access/data/trial-safety-audit.json "$OUT/jak/docs/safety-access/data/"
 cp -R forecasts curation "$OUT/jak/"
 mkdir -p "$OUT/jak/lab/simulator"
 cp -R lab/simulator/README.md lab/simulator/PREREGISTRATION.md lab/simulator/results \
@@ -135,6 +138,7 @@ Contents:
   jak/docs/durability/      — sealed S_TRM pre-registration & 4-cohort 1 mm biopsy feasibility validation
   jak/docs/repigmentation/  — repigmentation map & sealed 12-gene S_McSC follicular reservoir validation
   jak/docs/spread/          — Outcome 1 activity-endpoint audit (83/857 trials) & draft arrest definition
+  jak/docs/safety-access/   — Outcome 4 30-trial CT.gov safety audit (SAEs, AESIs, MK-6194) & global access map
   jak/docs/hybrid-retrieval-benchmark.json — dense vs BM25 vs hybrid RRF retrieval benchmark (14,914 docs)
   jak/curation/             — results taken from papers and toplines, with sources
   jak/lab/simulator/        — the simulator trial run: plan, results, why it stopped

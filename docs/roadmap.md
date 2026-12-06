@@ -132,7 +132,7 @@ Estimated dates are the sponsors' registry estimates; results usually post month
 
 ## Outcome 4: Safe and reachable
 
-Keep the [map](safety-access/README.md) current, at minimum effort. One item serves durability directly: **4.1**, the cost of a twice-weekly tacrolimus maintenance regimen against continuous ruxolitinib cream, for the trial synopsis in 3.5 (**Done**: evaluated in the [Translational Discovery Suite](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#economics): 99.7% lower drug cost, and $166–$340 against $47,747–$100,271 per relapse prevented, the tacrolimus effect resting on one small trial).
+Keep the [map](safety-access/README.md) current, at minimum effort. **Done (`2026-12-06`):** built a deterministic CT.gov clinical trial safety audit across all **30 posted vitiligo trials** ([`src/vitiligo/reports/safety_audit.py`](../src/vitiligo/reports/safety_audit.py), [`docs/safety-access/data/trial-safety-audit.json`](safety-access/data/trial-safety-audit.json), covering 10 topical JAK, 3 oral JAK, and 2 biologic trials including terminated `NCT06113328` MK-6194) and mapped global ruxolitinib cream regulatory/reimbursement access across the US, EU, UK, Canada, Japan, Australia, and LMICs. One item serves durability directly: **4.1**, the cost of a twice-weekly tacrolimus maintenance regimen against continuous ruxolitinib cream, for the trial synopsis in 3.5 (**Done**: evaluated in the [Translational Discovery Suite](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#economics): 99.7% lower drug cost, and $166–$340 against $47,747–$100,271 per relapse prevented, the tacrolimus effect resting on one small trial).
 
 ## Omics: where the public datasets fit
 
