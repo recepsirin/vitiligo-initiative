@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T21:08:36.440802+00:00",
+  "generated_at": "2026-12-06T21:31:45.074206+00:00",
   "environment": {
     "os": "Darwin 25.1.0",
     "machine": "arm64",
@@ -191,41 +191,41 @@
   "offline_stage_timings": [
     {
       "stage": "BM25 lexical index cold build (14,914 docs)",
-      "seconds": 2.103,
+      "seconds": 1.996,
       "detail": "14,914 docs, 81,469 unique terms"
     },
     {
-      "stage": "Validation ledger & 21 SHA-256 pre-registration seals",
-      "seconds": 0.006,
-      "detail": "21/21 seals, 6 mechanisms, 10 omics/proteomics audits"
+      "stage": "Validation ledger & 22 SHA-256 pre-registration seals",
+      "seconds": 0.007,
+      "detail": "22/22 seals, 6 mechanisms, 11 omics/proteomics audits"
     },
     {
       "stage": "Outcome 1 global disease-activity trial audit",
-      "seconds": 1.5,
+      "seconds": 1.496,
       "detail": "1,050 registered trials (857 interventional)"
     },
     {
       "stage": "Outcome 4 CT.gov adverse-event safety audit",
-      "seconds": 0.53,
+      "seconds": 0.537,
       "detail": "30 trials with posted AE tables"
     },
     {
       "stage": "Mechanistic hypothesis verification (6/6 hypotheses)",
-      "seconds": 0.467,
+      "seconds": 0.445,
       "ok": true,
       "detail": "Corpus citation resolution + schema + seal verification"
     },
     {
       "stage": "Knowledge graph full export (18,309 entities, 95,238 edges)",
-      "seconds": 3.756,
+      "seconds": 3.636,
       "ok": true,
       "detail": "119.5 MB exported JSON"
     },
     {
-      "stage": "Methods vector SVG generator (9 figures)",
+      "stage": "Methods vector SVG generator (10 figures)",
       "seconds": 0.055,
       "ok": true,
-      "detail": "9 zero-dependency pure-Python SVGs from committed JSON"
+      "detail": "10 zero-dependency pure-Python SVGs from committed JSON"
     },
     {
       "stage": "Forecasting vector SVG generator (3 figures)",
@@ -235,9 +235,9 @@
     },
     {
       "stage": "Offline preprint HTML + PDF export (2 manuscripts)",
-      "seconds": 3.097,
+      "seconds": 3.24,
       "ok": true,
-      "detail": "Offline LaTeX math + 12 inlined SVGs + headless Chrome PDF"
+      "detail": "Offline LaTeX math + 13 inlined SVGs + headless Chrome PDF"
     }
   ],
   "retrieval_latency_ms": {

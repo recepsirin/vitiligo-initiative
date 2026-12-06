@@ -2744,6 +2744,377 @@ def make_fig9() -> Path:
     return out
 
 
+def make_fig10() -> Path:
+    """Figure 10: Human 4-Tissue CD8+ scRNA+scTCR, Fluoxetine vs NB-UVB, and Microbiome/HA (Seal #22)."""
+    d = _load_json("durability/data/human-trm-fluoxetine-microbiome-validation.json")
+    arm_h = d["arm_h_gse176487"]
+    arm_f = d["arm_f_gse344141"]
+    arm_g = d["arm_g_gse273242"]
+    arm_e = d["arm_e_gse53147"]
+
+    w, h = 1260, 588
+    c_purple = "#7c3aed"
+    lines = _svg_open(
+        w,
+        h,
+        "Figure 10: Human 4-Tissue CD8+ T_RM scRNA+scTCR, Fluoxetine vs NB-UVB, and Microbiome Vitiligo Rescue",
+    )
+    lines.append(
+        '<text x="24" y="32" font-size="16.2" font-weight="700">'
+        "Figure 10. Human 4-Tissue CD8+ T_RM scRNA+scTCR, Fluoxetine vs. NB-UVB, and Microbiome/Metabolite Axis (Seal #22)"
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="51" font-size="11.0" class="muted">'
+        "Pre-registered validation across 4 untouched GEO cohorts (64 libraries/samples; PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, SHA-256 a0e5f1b4aa90)."
+        "</text>"
+    )
+
+    # --- Panel A (Left): Human PT649 4-tissue CD8+ S_TRM, linear S1PR1, & paired scTCR residency ---
+    lines.append(
+        '<text x="24" y="82" font-size="12.0" font-weight="700">'
+        "A. Human CD8+ T_RM &amp; scTCR (GSE176487, n=1, 8,351 cells)</text>"
+    )
+    # Top sub-chart: Sealed S_TRM (left bars) & linear S1PR1 CP10K (right bars) across 4 human tissues
+    t_order = ("Skin", "Blood", "LN", "Tumor")
+    t_info = arm_h["tissues"]
+    al0, al1 = 92, 234
+    ar0, ar1 = 278, 392
+    ay0 = 114
+    arow_h = 34
+    ay1 = ay0 + len(t_order) * arow_h
+
+    def sx_al(v: float) -> float:
+        return al0 + (min(max(v, -0.10), 0.32) - (-0.10)) / 0.42 * (al1 - al0)
+
+    def sx_ar(v: float) -> float:
+        return ar0 + min(max(v, 0.0), 0.85) / 0.85 * (ar1 - ar0)
+
+    zal = sx_al(0.0)
+    lines.append(
+        f'<text x="{(al0 + al1) / 2:.1f}" y="{ay0 - 9}" text-anchor="middle" font-size="9.2" font-weight="700" style="fill: {C_BLUE}">Sealed S_TRM</text>'
+    )
+    lines.append(
+        f'<text x="{(ar0 + ar1) / 2:.1f}" y="{ay0 - 9}" text-anchor="middle" font-size="9.2" font-weight="700" style="fill: {C_RED}">S1PR1 (CP10K)</text>'
+    )
+    for i, tname in enumerate(t_order):
+        ry = ay0 + i * arow_h
+        is_skin = tname == "Skin"
+        if is_skin:
+            lines.append(
+                f'<rect x="24" y="{ry + 2:.1f}" width="376" height="{arow_h - 4:.1f}" fill="#ecfdf5" rx="2"/>'
+            )
+        strm = float(t_info[tname]["s_trm"])
+        s1 = float(t_info[tname]["s1pr1_pb_cp10k"])
+        lines.append(
+            f'<text x="{al0 - 8}" y="{ry + 20:.1f}" text-anchor="end" font-size="9.6" '
+            f'font-weight="{"700" if is_skin else "500"}">{tname}</text>'
+        )
+        vx = sx_al(strm)
+        bx = min(vx, zal)
+        bw = max(abs(vx - zal), 2.0)
+        col_l = C_GREEN if is_skin else (C_BLUE if strm > 0 else C_SLATE)
+        lines.append(
+            f'<rect x="{bx:.1f}" y="{ry + 8:.1f}" width="{bw:.1f}" height="16" fill="{col_l}" rx="2" opacity="0.90"/>'
+        )
+        tx = vx + 4 if strm >= 0 else zal + 4
+        lines.append(
+            f'<text x="{tx:.1f}" y="{ry + 20:.1f}" font-size="8.6" font-weight="600" style="fill: {col_l}">{strm:+.2f}</text>'
+        )
+        vr = sx_ar(s1)
+        col_r = C_GREEN if is_skin else C_RED
+        lines.append(
+            f'<rect x="{ar0}" y="{ry + 8:.1f}" width="{max(vr - ar0, 2.5):.1f}" height="16" fill="{col_r}" rx="2" opacity="0.85"/>'
+        )
+        lines.append(
+            f'<text x="{vr + 4:.1f}" y="{ry + 20:.1f}" font-size="8.6" font-weight="600" style="fill: {col_r}">{s1:.2f}</text>'
+        )
+    lines.append(f'<line x1="{zal:.1f}" y1="{ay0}" x2="{zal:.1f}" y2="{ay1}" class="axis"/>')
+    lines.append(f'<line x1="{ar0}" y1="{ay0}" x2="{ar0}" y2="{ay1}" class="axis"/>')
+
+    # Bottom sub-chart of Panel A: Paired scTCR Residency Gradient (H2 PASS)
+    h2 = arm_h["h2_paired_sctcr_residency"]
+    by_sub = 282
+    lines.append(
+        f'<text x="24" y="{by_sub}" font-size="10.2" font-weight="700">'
+        "Paired scTCR Residency Gradient (SC_RESIDENCY_6, H2 PASS)</text>"
+    )
+    tcr_rows = [
+        ("Skin-excl (n=158)", float(h2["skin_exclusive_mean_residency"]), C_GREEN),
+        ("Shared in Skin (51)", float(h2["skin_shared_in_skin_mean_residency"]), "#059669"),
+        ("Shared in Blood", float(h2["blood_shared_in_blood_mean_residency"]), C_SLATE),
+        ("Blood-excl (1,994)", float(h2["blood_exclusive_mean_residency"]), C_RED),
+    ]
+    tx0, tx1 = 136, 392
+    tz = tx0 + (0.0 - (-0.75)) / 1.65 * (tx1 - tx0)
+    ty0 = by_sub + 14
+    trow_h = 31
+    ty1 = ty0 + len(tcr_rows) * trow_h
+    for i, (lbl, val, col) in enumerate(tcr_rows):
+        ry = ty0 + i * trow_h
+        lines.append(
+            f'<text x="{tx0 - 6}" y="{ry + 18:.1f}" text-anchor="end" font-size="9.0" font-weight="600">{_esc(lbl)}</text>'
+        )
+        vx = tx0 + (min(max(val, -0.75), 0.90) - (-0.75)) / 1.65 * (tx1 - tx0)
+        bx = min(vx, tz)
+        bw = max(abs(vx - tz), 2.5)
+        lines.append(
+            f'<rect x="{bx:.1f}" y="{ry + 6:.1f}" width="{bw:.1f}" height="16" fill="{col}" rx="2" opacity="0.88"/>'
+        )
+        lx = vx + 4 if val >= 0 else tz + 4
+        lines.append(
+            f'<text x="{lx:.1f}" y="{ry + 18:.1f}" font-size="8.6" font-weight="700" style="fill: {col}">{val:+.2f}</text>'
+        )
+    lines.append(f'<line x1="{tz:.1f}" y1="{ty0}" x2="{tz:.1f}" y2="{ty1}" class="axis"/>')
+    lines.append(f'<line x1="{tx0}" y1="{ty1}" x2="{tx1}" y2="{ty1}" class="axis"/>')
+    lines.append(
+        f'<text x="{(tx0 + tx1) / 2:.1f}" y="{ty1 + 17}" text-anchor="middle" font-size="9.0" class="muted">'
+        f"78.4% Skin clones absent in Blood; AUROC={float(h2['auroc_skin_excl_vs_blood_excl']):.3f}, p=2.5e-62</text>"
+    )
+
+    lines.append(
+        '<rect x="24" y="476" width="376" height="54" fill="#ecfdf5" stroke="#86efac" rx="4"/>'
+    )
+    lines.append(
+        '<text x="33" y="495" font-size="9.3" font-weight="700" style="fill: #14532d">'
+        "H2 PASS; H1 linear S1PR1 9.9x/14.9x down (+1 floor fail)</text>"
+    )
+    lines.append(
+        '<text x="33" y="512" font-size="8.8" style="fill: #14532d">'
+        "Skin CD8+ express IL7R (77.5%, 21x IL2RB) &amp; PDE4B (37.9%, 8.2x Blood).</text>"
+    )
+
+    # --- Panel B (Center): Arm F GSE344141 Day-3 Fluoxetine vs NB-UVB (both minus RPT) ---
+    bx0, bx1, by0 = 514, 814, 114
+    bpw = bx1 - bx0
+    bmin, bmax = -2.0, 5.2
+
+    def sx_b(v: float) -> float:
+        return bx0 + (min(max(v, bmin), bmax) - bmin) / (bmax - bmin) * bpw
+
+    lines.append(
+        '<text x="424" y="82" font-size="12.0" font-weight="700">'
+        "B. Fluoxetine vs. NB-UVB at Day 3 (GSE344141, n=12)</text>"
+    )
+    f_flu = arm_f["f1_flu_vs_rpt"]
+    f_uvb = arm_f["f1_uvb_vs_rpt"]
+    f_gen = arm_f["f2_gene_audit"]
+    b_pairs = [
+        (
+            "Il1b",
+            f_gen["IL1B"]["flu_vs_rpt"]["delta_mean"],
+            f_gen["IL1B"]["uvb_vs_rpt"]["delta_mean"],
+        ),
+        (
+            "Lamc2",
+            f_gen["LAMC2"]["flu_vs_rpt"]["delta_mean"],
+            f_gen["LAMC2"]["uvb_vs_rpt"]["delta_mean"],
+        ),
+        (
+            "Itga6",
+            f_gen["ITGA6"]["flu_vs_rpt"]["delta_mean"],
+            f_gen["ITGA6"]["uvb_vs_rpt"]["delta_mean"],
+        ),
+        ("UPR_8", f_flu["UPR_STRESS_8"]["delta_mean"], f_uvb["UPR_STRESS_8"]["delta_mean"]),
+        ("ISG_12", f_flu["ISG_INNATE_12"]["delta_mean"], f_uvb["ISG_INNATE_12"]["delta_mean"]),
+        (
+            "S1pr1",
+            f_gen["S1PR1"]["flu_vs_rpt"]["delta_mean"],
+            f_gen["S1PR1"]["uvb_vs_rpt"]["delta_mean"],
+        ),
+        ("MCSC_12", f_flu["MCSC_CORE"]["delta_mean"], f_uvb["MCSC_CORE"]["delta_mean"]),
+        ("WNT_8", f_flu["WNT_HTR1A_8"]["delta_mean"], f_uvb["WNT_HTR1A_8"]["delta_mean"]),
+        ("MEL_DIFF", f_flu["MEL_DIFF"]["delta_mean"], f_uvb["MEL_DIFF"]["delta_mean"]),
+    ]
+    brow_h = 35
+    by1 = by0 + len(b_pairs) * brow_h
+    zb = sx_b(0.0)
+    # Legend above Panel B
+    lines.append(
+        f'<rect x="514" y="94" width="10" height="8" fill="{C_GREEN}" rx="1.5"/>'
+        '<text x="528" y="102" font-size="9.0" font-weight="600">Flu \u2212 RPT</text>'
+        f'<rect x="606" y="94" width="10" height="8" fill="{C_AMBER}" rx="1.5"/>'
+        '<text x="620" y="102" font-size="9.0" font-weight="600">NB-UVB \u2212 RPT</text>'
+    )
+    for tick in (-1.5, 0.0, 1.5, 3.0, 4.5):
+        tx = sx_b(tick)
+        lines.append(f'<line x1="{tx:.1f}" y1="{by0 - 3}" x2="{tx:.1f}" y2="{by1}" class="grid"/>')
+        tlbl = "0" if tick == 0.0 else f"{tick:+.1f}"
+        lines.append(
+            f'<text x="{tx:.1f}" y="{by1 + 14}" text-anchor="middle" font-size="9.0" class="muted">{tlbl}</text>'
+        )
+    lines.append(f'<line x1="{zb:.1f}" y1="{by0 - 3}" x2="{zb:.1f}" y2="{by1}" class="axis"/>')
+    lines.append(f'<line x1="{bx0}" y1="{by1}" x2="{bx1}" y2="{by1}" class="axis"/>')
+
+    for i, (lbl, v_flu, v_uvb) in enumerate(b_pairs):
+        ry = by0 + i * brow_h
+        lines.append(
+            f'<text x="{bx0 - 7}" y="{ry + 19}" text-anchor="end" font-size="9.4" font-weight="600">{_esc(lbl)}</text>'
+        )
+        # Flu bar (top half)
+        vf = sx_b(v_flu)
+        lines.append(
+            f'<rect x="{min(vf, zb):.1f}" y="{ry + 5}" width="{max(abs(vf - zb), 2.0):.1f}" height="10" fill="{C_GREEN}" rx="1.5" opacity="0.90"/>'
+        )
+        # UVB bar (bottom half)
+        vu = sx_b(v_uvb)
+        lines.append(
+            f'<rect x="{min(vu, zb):.1f}" y="{ry + 17}" width="{max(abs(vu - zb), 2.0):.1f}" height="10" fill="{C_AMBER}" rx="1.5" opacity="0.90"/>'
+        )
+        if abs(v_uvb) >= 0.85:
+            ux = vu + 4 if v_uvb >= 0 else zb + 4
+            lines.append(
+                f'<text x="{ux:.1f}" y="{ry + 26}" font-size="8.2" font-weight="700" style="fill: #b45309">{v_uvb:+.2f}</text>'
+            )
+
+    lines.append(
+        f'<text x="{(bx0 + bx1) / 2:.1f}" y="{by1 + 30}" text-anchor="middle" font-size="9.3" class="muted">'
+        "log2(1+CPM) Delta vs. RPT Vehicle (Day 3 Dorsal Skin)</text>"
+    )
+    lines.append(
+        '<rect x="424" y="476" width="394" height="54" fill="#fffbeb" stroke="#fcd34d" rx="4"/>'
+    )
+    lines.append(
+        '<text x="433" y="495" font-size="9.3" font-weight="700" style="fill: #78350f">'
+        "F1 FAIL: Flu flat vs RPT (Htr1a ~0), but spares NB-UVB injury</text>"
+    )
+    lines.append(
+        '<text x="433" y="512" font-size="8.8" style="fill: #78350f">'
+        "Day-3 NB-UVB spikes Il1b (+4.63) &amp; Lamc2 (+2.53), crushing MEL/WNT.</text>"
+    )
+
+    # --- Panel C (Right): Arm G GSE273242 (38 tail skin) + Arm E GSE53147 (6 ear skin) ---
+    cx0, cx1, cy0 = 932, 1230, 114
+    cpw = cx1 - cx0
+    cmin, cmax = -1.6, 2.15
+
+    def sx_c(v: float) -> float:
+        return cx0 + (min(max(v, cmin), cmax) - cmin) / (cmax - cmin) * cpw
+
+    lines.append(
+        '<text x="844" y="82" font-size="12.0" font-weight="700">'
+        "C. Microbiome Rescue &amp; Hippuric Acid (GSE273242, n=38)</text>"
+    )
+    g1 = arm_g["g1_vitiligo_vs_wt"]
+    g2 = arm_g["g2_abx_rescue"]
+    g3 = arm_g["g3_hippuric_acid"]
+    g_gen = arm_g["gene_audit"]
+    c_triplets = [
+        (
+            "MEL_DIFF",
+            g1["MEL_DIFF"]["delta_mean"],
+            g2["MEL_DIFF"]["delta_mean"],
+            g3["MEL_DIFF"]["delta_mean"],
+        ),
+        (
+            "MCSC_12",
+            g1["MCSC_CORE"]["delta_mean"],
+            g2["MCSC_CORE"]["delta_mean"],
+            g3["MCSC_CORE"]["delta_mean"],
+        ),
+        (
+            "IFN_JAK",
+            g1["IFN_JAK_MODULE"]["delta_mean"],
+            g2["IFN_JAK_MODULE"]["delta_mean"],
+            g3["IFN_JAK_MODULE"]["delta_mean"],
+        ),
+        (
+            "ISG_12",
+            g1["ISG_INNATE_12"]["delta_mean"],
+            g2["ISG_INNATE_12"]["delta_mean"],
+            g3["ISG_INNATE_12"]["delta_mean"],
+        ),
+        (
+            "Cxcl9",
+            g_gen["CXCL9"]["vit_vs_wt"]["delta_mean"],
+            g_gen["CXCL9"]["vitabx_vs_vit"]["delta_mean"],
+            g_gen["CXCL9"]["ha_vs_veh"]["delta_mean"],
+        ),
+        (
+            "Il7",
+            g_gen["IL7"]["vit_vs_wt"]["delta_mean"],
+            g_gen["IL7"]["vitabx_vs_vit"]["delta_mean"],
+            g_gen["IL7"]["ha_vs_veh"]["delta_mean"],
+        ),
+        (
+            "UPR_8",
+            g1["UPR_STRESS_8"]["delta_mean"],
+            g2["UPR_STRESS_8"]["delta_mean"],
+            g3["UPR_STRESS_8"]["delta_mean"],
+        ),
+    ]
+    crow_h = 44.5
+    cy1 = cy0 + len(c_triplets) * crow_h
+    zc = sx_c(0.0)
+    lines.append(
+        f'<rect x="910" y="94" width="9" height="8" fill="{C_RED}" rx="1.5"/>'
+        '<text x="922" y="102" font-size="8.6" font-weight="600">Vit\u2212WT</text>'
+        f'<rect x="980" y="94" width="9" height="8" fill="{C_GREEN}" rx="1.5"/>'
+        '<text x="992" y="102" font-size="8.6" font-weight="600">VitABX\u2212Vit</text>'
+        f'<rect x="1076" y="94" width="9" height="8" fill="{c_purple}" rx="1.5"/>'
+        '<text x="1088" y="102" font-size="8.6" font-weight="600">HA\u2212Veh</text>'
+    )
+    for tick in (-1.5, -0.5, 0.0, 0.5, 1.5):
+        tx = sx_c(tick)
+        lines.append(
+            f'<line x1="{tx:.1f}" y1="{cy0 - 3}" x2="{tx:.1f}" y2="{cy1:.1f}" class="grid"/>'
+        )
+        tlbl = "0" if tick == 0.0 else f"{tick:+.1f}"
+        lines.append(
+            f'<text x="{tx:.1f}" y="{cy1 + 14:.1f}" text-anchor="middle" font-size="9.0" class="muted">{tlbl}</text>'
+        )
+    lines.append(f'<line x1="{zc:.1f}" y1="{cy0 - 3}" x2="{zc:.1f}" y2="{cy1:.1f}" class="axis"/>')
+    lines.append(f'<line x1="{cx0}" y1="{cy1:.1f}" x2="{cx1}" y2="{cy1:.1f}" class="axis"/>')
+
+    for i, (lbl, v_vit, v_abx, v_ha) in enumerate(c_triplets):
+        ry = cy0 + i * crow_h
+        lines.append(
+            f'<text x="{cx0 - 7}" y="{ry + 22:.1f}" text-anchor="end" font-size="9.4" font-weight="600">{_esc(lbl)}</text>'
+        )
+        for j, (val, col) in enumerate(((v_vit, C_RED), (v_abx, C_GREEN), (v_ha, c_purple))):
+            vx = sx_c(val)
+            by = ry + 4 + j * 11
+            lines.append(
+                f'<rect x="{min(vx, zc):.1f}" y="{by:.1f}" width="{max(abs(vx - zc), 2.0):.1f}" height="8.5" fill="{col}" rx="1.5" opacity="0.88"/>'
+            )
+            if abs(val) >= 0.95 or (lbl == "MCSC_12" and j == 1):
+                lx = vx + 3 if val >= 0 else zc + 3
+                lines.append(
+                    f'<text x="{lx:.1f}" y="{by + 7.5:.1f}" font-size="7.9" font-weight="700" style="fill: {col}">{val:+.2f}</text>'
+                )
+
+    lines.append(
+        f'<text x="{(cx0 + cx1) / 2:.1f}" y="{cy1 + 30:.1f}" text-anchor="middle" font-size="9.3" class="muted">'
+        "log2(1+CPM) Delta Across Tail-Skin Arms (9v9 / 6v9 / 5v3)</text>"
+    )
+    lines.append(
+        '<rect x="844" y="476" width="394" height="54" fill="#eff6ff" stroke="#93c5fd" rx="4"/>'
+    )
+    lines.append(
+        '<text x="853" y="495" font-size="9.3" font-weight="700" style="fill: #1e3a8a">'
+        "G2 PASS: ABX rescues MEL (+1.51) &amp; MCSC (+0.70); HA spikes ISG (+1.75)</text>"
+    )
+    lines.append(
+        '<text x="853" y="512" font-size="8.8" style="fill: #1e3a8a">'
+        f"Arm E (GSE53147, n=6): E1+E2 PASS (IFN {arm_e['e1_modules']['IFN_JAK_MODULE']['delta_mean']:+.2f}, MEL {arm_e['e1_modules']['MEL_DIFF']['delta_mean']:+.2f}, S_TRM AUROC=1.00).</text>"
+    )
+
+    lines.append(
+        '<text x="24" y="556" font-size="9.9" class="muted">'
+        "Source: docs/durability/data/human-trm-fluoxetine-microbiome-validation.json (PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, Seal #22, a0e5f1b4aa90)."
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="572" font-size="9.9" class="muted">'
+        "Panel A: PT649 strictly n=1 human donor (intra-donor cell/clonotype tests). Panel C: G1 IFN_JAK +0.447 (AUROC=0.951, p=2.5e-4; 0.053 shy of +0.50 cutoff)."
+        "</text>"
+    )
+    lines.append("</svg>")
+    out = OUT_DIR / "fig10_human_cd8_sctcr_fluoxetine_and_microbiome.svg"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for fn in (
@@ -2756,6 +3127,7 @@ def main() -> None:
         make_fig7,
         make_fig8,
         make_fig9,
+        make_fig10,
     ):
         p = fn()
         print(f"Wrote {p.relative_to(ROOT)} ({p.stat().st_size:,} bytes)")

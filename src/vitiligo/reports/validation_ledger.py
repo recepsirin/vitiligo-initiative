@@ -4,14 +4,15 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 21 pre-registration seals
+- Live SHA-256 verification of all 22 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
   8 um Visium HD spatial), causal human perturbations, multi-context human
   TCR/neutrophil/HCQ/skin validation, melanocyte staging & phenolic stress,
   lineage/suction-blister proteomics/endothelium-free S_TRM double dissociation,
-  and Mitf-ISG / vitiligo skin niche / UVB dimorphism / hairless-skin conservation
+  Mitf-ISG / vitiligo skin niche / UVB dimorphism / hairless-skin conservation,
+  and human 4-tissue CD8+ scRNA+scTCR / fluoxetine / microbiome / ear-skin validation
 - Outcome 4 deterministic 30-trial CT.gov safety audit
 - Hybrid sparse-dense retrieval benchmark summary
 """
@@ -108,6 +109,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/durability/lineage-blister-trm-specificity-preregistration.md",
         "forecasts/lineage-blister-trm-specificity-preregistration.sha256",
         "Lineage S_McSC (GSE45223), blister proteomics (GSE182301), & FACS Pmel S_TRM (GSE169237)",
+    ),
+    (
+        "docs/durability/human-trm-fluoxetine-microbiome-preregistration.md",
+        "forecasts/human-trm-fluoxetine-microbiome-preregistration.sha256",
+        "Human 4-tissue CD8+ scRNA+scTCR (GSE176487), Fluoxetine vs NB-UVB (GSE344141), microbiome/HA (GSE273242), & ear skin (GSE53147)",
     ),
     (
         "docs/repigmentation/follicular-reservoir-preregistration.md",
@@ -483,6 +489,46 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"GSE302067 hairless MEL_DIFF {float(v1.get('MEL_DIFF', {}).get('delta_mean', 0.0)):+.2f} & "
                     f"IFN_JAK +{float(v1.get('IFN_JAK_MODULE', {}).get('delta_mean', 0.0)):.2f} "
                     f"(AUROC=1.000, S1pr1 flat)"
+                ),
+            }
+        )
+
+    htfm = _read_json_optional(
+        root / "docs/durability/data/human-trm-fluoxetine-microbiome-validation.json"
+    )
+    if htfm:
+        dec = htfm.get("decision", {})
+        h1 = htfm.get("arm_h_gse176487", {}).get("h1_double_dissociation", {})
+        h2 = htfm.get("arm_h_gse176487", {}).get("h2_paired_sctcr_residency", {})
+        f1 = htfm.get("arm_f_gse344141", {}).get("f1_flu_vs_rpt", {})
+        g2 = htfm.get("arm_g_gse273242", {}).get("g2_abx_rescue", {})
+        g3 = htfm.get("arm_g_gse273242", {}).get("g3_hippuric_acid", {})
+        e1 = htfm.get("arm_e_gse53147", {}).get("e1_modules", {})
+        audits.append(
+            {
+                "id": htfm.get("seal", {}).get("prereg_id"),
+                "domain": "Outcome 2/3 · Human CD8+ scRNA+scTCR, Fluoxetine & Microbiome",
+                "verdict": (
+                    f"{dec.get('H2_human_sctcr_residency')} / "
+                    f"{dec.get('G2_abx_rescue')} / "
+                    f"{dec.get('E1_ear_vitiligo')}"
+                ),
+                "passed": bool(
+                    dec.get("H2_human_sctcr_residency") == "HUMAN_SCTCR_SKIN_RESIDENCY_COUPLED"
+                    and dec.get("G2_abx_rescue") == "ABX_ATTENUATES_VITILIGO_SIGNATURE"
+                    and dec.get("E1_ear_vitiligo") == "EAR_VITILIGO_IFN_CONFIRMED"
+                ),
+                "summary": (
+                    f"GSE176487 PT649 human CD8+ S_TRM Skin={float(h1.get('skin_s_trm', 0.0)):+.3f} "
+                    f"(S1PR1 9.9x/14.9x down, H1 +1 floor fail); scTCR "
+                    f"{float(h2.get('frac_skin_clones_absent_in_blood', 0.0)):.1%} absent in blood, "
+                    f"residency AUROC={float(h2.get('auroc_skin_excl_vs_blood_excl', 0.0)):.3f}; "
+                    f"GSE344141 Flu vs RPT bulk flat ({float(f1.get('MCSC_CORE', {}).get('delta_mean', 0.0)):+.2f}), "
+                    f"spares Day-3 NB-UVB Il1b/Lamc2 injury; "
+                    f"GSE273242 ABX rescues MEL +{float(g2.get('MEL_DIFF', {}).get('delta_mean', 0.0)):.2f} & "
+                    f"MCSC +{float(g2.get('MCSC_CORE', {}).get('delta_mean', 0.0)):.2f}, "
+                    f"HA ISG +{float(g3.get('ISG_INNATE_12', {}).get('delta_mean', 0.0)):.2f}; "
+                    f"GSE53147 ear IFN +{float(e1.get('IFN_JAK_MODULE', {}).get('delta_mean', 0.0)):.2f} (AUROC=1.000)"
                 ),
             }
         )

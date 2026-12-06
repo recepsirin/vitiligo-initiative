@@ -272,10 +272,10 @@ def test_validations_endpoint_serves_verified_seals_and_audits(api_client: TestC
     resp = api_client.get("/api/validations")
     assert resp.status_code == 200
     body = resp.json()
-    assert body["seals"]["total"] == 21
-    assert body["seals"]["verified"] == 21
+    assert body["seals"]["total"] == 22
+    assert body["seals"]["verified"] == 22
     assert body["seals"]["all_verified"] is True
     assert body["mechanisms"]["total"] == 6
-    assert len(body["biomarker_and_perturbation_audits"]) == 10
+    assert len(body["biomarker_and_perturbation_audits"]) == 11
     assert body["outcome1_activity_audit"]["all_registries"]["activity_trials_interventional"] == 83
     assert body["outcome4_safety_audit"]["n_trials_with_posted_ae"] == 30

@@ -69,7 +69,7 @@ def test_preprocess_preserves_currency_dollars(tmp_path: Path) -> None:
 def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     """Both medRxiv manuscripts inline all SVGs with zero leaked tokens or raw LaTeX."""
     expected_svgs = {
-        "vitiligo-methods-preprint-v1.3": 9,
+        "vitiligo-methods-preprint-v1.4": 10,
         "vitiligo-forecasting-preprint-v0.3": 3,
     }
     for slug, md_path in rp.DEFAULT_PREPRINTS:
@@ -89,21 +89,21 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
         raw_latex = re.findall(r"\\[A-Za-z]+", text_only)
         assert raw_latex == [], f"Unexpected raw LaTeX in {slug}: {raw_latex}"
 
-    # Verify Methods currency figures, runtime table, and Forecasting 21/21 seal sync survived rendering
+    # Verify Methods currency figures, runtime table, and Forecasting 22/22 seal sync survived rendering
     methods_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[0][1])
     assert "$45/year" in methods_html
     assert "$14,658/year" in methods_html
-    assert "21/21" in methods_html
+    assert "22/22" in methods_html
     assert "848.3 MB" in methods_html
 
     forecasting_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[1][1])
-    assert "21/21" in forecasting_html
+    assert "22/22" in forecasting_html
 
 
 def test_all_committed_figure_svgs_are_valid_xml() -> None:
     """Every committed preprint SVG parses strictly as well-formed XML."""
     svgs = sorted((ROOT / "docs" / "figures").rglob("*.svg"))
-    assert len(svgs) == 12
+    assert len(svgs) == 13
     for svg in svgs:
         root = ET.parse(svg).getroot()
         assert root.tag.endswith("svg"), f"Unexpected root tag in {svg}: {root.tag}"

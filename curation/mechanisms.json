@@ -197,6 +197,18 @@
      "stance": "bounds",
      "causal_level": "association",
      "shows": "In hairless hk14SCF/HRM mouse vitiligo skin retaining human-like interfollicular epidermal melanocytes (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 7), MEL_DIFF collapsed -2.59 log2 (6.0x; 10.1x by week 12, AUROC = 1.000, p = 0.0286) while MCSC_CORE dropped only -0.46 log2 (5.7x relative preservation alongside IFN_JAK +1.03, ISG_INNATE_12 +1.53, and flat S1pr1 -0.04), bounding cross-species epidermal-melanocyte vitiligo conservation."
+    },
+    {
+     "ref": "geo:GSE344141",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In 2026 mouse dorsal skin after repeated depilation McSC depletion (PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, n = 12), Day-3 topical fluoxetine did not raise bulk whole-skin MCSC_CORE (-0.05), MEL_DIFF (+0.08), or WNT_HTR1A_8 (+0.05; Htr1a ~0) relative to RPT vehicle (F1 fail), but completely spared skin from acute Day-3 NB-UVB phototoxicity (Il1b +4.63, Lamc2 +2.53, UPR +0.92, MEL_DIFF -1.41, WNT -0.94; Flu > NB-UVB AUROC = 1.000, p = 0.05)."
+    },
+    {
+     "ref": "geo:GSE273242",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In 38 mouse tail-skin RNA-seq profiles (PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, PMID 40329424), vitiligo (9 vs 9) depleted MEL_DIFF -1.18 log2 (p = 0.0028) while preserving MCSC_CORE (-0.17, 7.0x relative preservation), and antibiotic gut-microbiome depletion (Vitiligo+ABX, 6 vs 9) rescued MEL_DIFF +1.51 log2 (AUROC = 0.944, p = 0.0014) and MCSC_CORE +0.70 log2 (AUROC = 1.000, p = 4.0e-04)."
     }
    ],
    "competing": [
@@ -314,6 +326,12 @@
      "stance": "bounds",
      "causal_level": "association",
      "shows": "In FACS-sorted melanoma-associated vitiligo skin immune subsets (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 9), Pde4b is strongly expressed across all three cutaneous leukocyte compartments (CD8+ TRM 5.79, CD11c+CD11b- 5.21, CD11c+CD11b+ 5.84 log2 TPM), bounding PDE4 inhibition as acting across both skin immune niche cells and IFN-gamma-stressed melanocytes."
+    },
+    {
+     "ref": "geo:GSE176487",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In 8,351 QC human CD8+ T cells across 4 matched tissues from long-term survivor PT649 (PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, strictly n = 1 donor), human skin CD8+ TRM expressed PDE4B in 37.9% of cells (0.39 CP10K) vs 4.6% in matched blood CD8+ T cells (0.09 CP10K, 8.2x expressing-cell enrichment), bounding PDE4B as co-enriched in human skin-resident CD8+ T cells alongside IFN-gamma-stressed melanocytes."
     }
    ],
    "competing": [
@@ -437,6 +455,18 @@
      "stance": "supports",
      "causal_level": "association",
      "shows": "In hairless hk14SCF/HRM mouse vitiligo skin retaining interfollicular epidermal melanocytes (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 7), cutaneous Il1b showed directional elevation (+0.82 log2, AUROC = 0.917) concurrently with IFN_JAK induction (+1.03, AUROC = 1.000) and MEL_DIFF collapse (-2.59, AUROC = 1.000)."
+    },
+    {
+     "ref": "geo:GSE344141",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In 2026 repeated-depilation dorsal mouse skin (PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, n = 12), Day-3 NB-UVB spiked cutaneous Il1b +4.63 log2 (24.8x) alongside UPR_STRESS_8 (+0.92) without activating IFN_JAK (-0.19), whereas topical fluoxetine induced much smaller Il1b (+1.02) and suppressed ISG_INNATE_12 (-0.67), bounding acute UVB-induced sterile Il1b inflammation."
+    },
+    {
+     "ref": "geo:GSE53147",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In classic mouse ear-skin vitiligo microarrays (PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, n = 6, PMID 24523323), IFN_JAK (+1.58 log2, AUROC = 1.000; Cxcl9 +5.03, Cxcl10 +3.07) and ISG_INNATE_12 (+1.48) surged cleanly while bulk ear Il1b stayed flat (-0.22), bounding tissue-specific bulk detectability of cutaneous Il1b."
     }
    ],
    "competing": [
@@ -572,6 +602,18 @@
      "stance": "bounds",
      "causal_level": "association",
      "shows": "In hairless hk14SCF/HRM mouse vitiligo skin (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 7), Il7r (+0.77, AUROC = 0.833), Il7 (+0.57), and Il15 (+0.52) rose directionally alongside IFN_JAK (+1.03) and whole-skin sealed S_TRM (+0.084, AUROC = 1.000, p = 0.0286) while S1pr1 remained invariant (-0.043)."
+    },
+    {
+     "ref": "geo:GSE176487",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In 8,351 endothelium-free human CD8+ T cells across 4 matched tissues from long-term survivor PT649 (PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, strictly n = 1 donor), human skin CD8+ TRM peaked on unmodified sealed S_TRM (+0.257 vs Blood +0.104, LN -0.026, Tumor -0.051; linear S1PR1 9.9x lower vs Blood and 14.9x vs LN, sc p = 8.1e-13; 78.4% of Skin TRB clones absent in Blood, residency AUROC = 0.894, p = 2.5e-62) and expressed IL7R in 77.5% of cells (2.74 CP10K) alongside IL2RG (72.3%) vs IL2RB (19.0%, 0.13 CP10K; 21x IL7R/IL2RB ratio), directly supporting human cutaneous IL-7R survival dominance."
+    },
+    {
+     "ref": "geo:GSE273242",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In 38 mouse tail-skin profiles (PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, PMID 40329424), intraperitoneal hippuric acid (5 vs 3 Vehicle) strongly primed cutaneous ISG_INNATE_12 (+1.75 log2, AUROC = 1.000, p = 0.036) alongside Il7 (+1.00, p = 0.036) and Il7r (+0.91, p = 0.036), while antibiotic depletion lowered vitiligo Cxcl9 (-0.99, p = 0.036) and whole-skin S_TRM (-0.045, p = 0.044)."
     }
    ],
    "competing": [
@@ -665,6 +707,12 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_animal",
      "shows": "In 3x UVB-irradiated telogen dorsal skin (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 16), male UVB skin selectively elevated basement-membrane anchoring transcripts Lamc2 (+0.56 vs female UVB, AUROC = 1.000, p = 0.029) and Itga6 (+0.38, AUROC = 1.000, p = 0.029), bounding sex-dimorphic basement-membrane remodeling under UVB phototherapy."
+    },
+    {
+     "ref": "geo:GSE344141",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In 2026 repeated-depilation dorsal mouse skin (PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, n = 12), acute Day-3 NB-UVB strongly induced Lamc2 (+2.53 log2, 5.8x) and Itga6 (+1.30, 2.5x) alongside MEL_DIFF collapse (-1.41), whereas topical fluoxetine left Lamc2 (-0.03) and Itga6 (+0.23) intact, bounding non-autoimmune phototoxic induction of basement-membrane Laminin-332/integrin-alpha-6 remodeling."
     }
    ],
    "competing": [
