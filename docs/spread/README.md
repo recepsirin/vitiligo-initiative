@@ -1,11 +1,13 @@
 # Stopping spread: what is measured, and what is known
 
-Outcome 1 of [what success means](../success.md): no new or growing lesions in patients whose disease is active. This page maps the evidence (2026-10-23).
+Outcome 1 of [what success means](../success.md): no new or growing lesions in patients whose disease is active. This page maps the evidence (updated 2026-12-06).
 
 ## Trials rarely measure it
 
-**Registered outcomes.** Of 347 vitiligo trials in the ClinicalTrials.gov corpus, 275 interventional, **27 measure spread or disease activity directly**. That counts an outcome measure naming stabilization, arrest, halted progression, no new lesions, no increase in extent, or one of the activity instruments (VIDA, VSAS, VETF); extent-only scores, biomarker correlations and observational studies are left out. (An earlier count of 15, over a 320-trial corpus, used a narrower reading of VETF that is not recoverable; the rule above is stated so the number can be recomputed.)
-- **Posted results: 2, both score changes.** Both are ruxolitinib cream trials reporting VETF spreading or progression scores: the Incyte phase 2 (NCT03099304) and a Tufts pilot of 11 patients (NCT02809976).
+**Registered outcomes** (recomputed deterministically via [`scripts/spread/audit_activity_endpoints.py`](../../scripts/spread/audit_activity_endpoints.py); full JSON in [`data/activity-endpoints.json`](data/activity-endpoints.json)):
+- Across **1,050 registered vitiligo trials** (`857` interventional across ClinicalTrials.gov, EU CTIS, WHO ICTRP, and ISRCTN), only **83 interventional trials (`9.7%`)** measure spread or disease activity directly (`39` as primary, `51` as secondary; plus `22` observational studies). By instrument/wording across interventional trials: `VIDA` (`34`), `VETF` (`28`), stabilization/arrest/new-lesion outcomes (`28`), and `VSAS` (`13`).
+- On ClinicalTrials.gov specifically (`331` vitiligo trials, `266` interventional), **28 interventional trials (`10.5%`)** measure activity or spread (`8` primary, `21` secondary; `VETF` `16`, stabilization/arrest `9`, `VIDA` `6`, `VSAS` `4`).
+- **Posted results: 3 across all registries** (`NCT02809976`, `NCT03099304`, and `ISRCTN86347020`), with the two CT.gov trials reporting VETF spreading/progression score changes.
 - **None posted the share of patients whose disease stopped spreading.**
 
 **No common definition.** Measures in use include:
@@ -37,5 +39,5 @@ Not about spread, despite its name: the deucravacitinib trial's primary endpoint
 
 ## Gaps
 
-- **A shared, patient-relevant definition**, for example no new or enlarging lesions over 12 months, with VSAS at entry to confirm activity.
+- **A shared, patient-relevant definition:** drafted for clinical reviewer comment in [`arrest-definition-draft.md`](arrest-definition-draft.md) (Roadmap 1.2: mandatory active entry gate `VIDA >= +2` + `VSAS >= 2`, sustained zero-new-lesion / no-enlargement landmark arrest Week 12 → Week 52 under blinded photography, mandatory 24-week off-treatment durability follow-up, and NRI + Manski bounds).
 - **A placebo- or vehicle-controlled trial in active disease**, and a check on whether the arrest lasts after stopping.

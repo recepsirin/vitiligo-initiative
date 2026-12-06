@@ -1,0 +1,1354 @@
+{
+  "all_registries": {
+    "total_registered_vitiligo": 1050,
+    "total_interventional_vitiligo": 857,
+    "activity_trials_all": 105,
+    "activity_trials_interventional": 83,
+    "activity_trials_observational_or_other": 22,
+    "interventional_share_pct": 9.7,
+    "interventional_primary": 39,
+    "interventional_secondary": 51,
+    "interventional_with_posted_results": [
+      "NCT02809976",
+      "NCT03099304",
+      "ISRCTN86347020"
+    ],
+    "by_category_interventional": {
+      "stabilization_arrest": 28,
+      "VIDA": 34,
+      "VSAS": 13,
+      "VETF": 28
+    },
+    "by_category_all": {
+      "stabilization_arrest": 35,
+      "VIDA": 47,
+      "VSAS": 13,
+      "VETF": 32
+    }
+  },
+  "ctgov": {
+    "total_registered_vitiligo": 331,
+    "total_interventional_vitiligo": 266,
+    "activity_trials_all": 33,
+    "activity_trials_interventional": 28,
+    "activity_trials_observational_or_other": 5,
+    "interventional_share_pct": 10.5,
+    "interventional_primary": 8,
+    "interventional_secondary": 21,
+    "interventional_with_posted_results": [
+      "NCT02809976",
+      "NCT03099304"
+    ],
+    "by_category_interventional": {
+      "stabilization_arrest": 9,
+      "VIDA": 6,
+      "VSAS": 4,
+      "VETF": 16
+    },
+    "by_category_all": {
+      "stabilization_arrest": 14,
+      "VIDA": 8,
+      "VSAS": 4,
+      "VETF": 16
+    }
+  },
+  "interventional_records": [
+    {
+      "source_id": "NCT00907062",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Ginkgo Biloba for the Treatment of Vitiligo Vulgaris in Adolescents",
+      "primary_categories": [
+        "VETF"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "NCT01382589",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Afamelanotide and Narrow-Band Ultraviolet B (NB-UVB) Light in the Treatment of Nonsegmental Vitiligo",
+      "primary_categories": [
+        "VETF"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "NCT01430195",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Afamelanotide and Narrow-Band Ultraviolet B (NB-UVB) Light in the Treatment of Nonsegmental Vitiligo (NSV)",
+      "primary_categories": [
+        "VETF"
+      ],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "NCT02432534",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Atorvastatin in Active Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "NCT02809976",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": true,
+      "title": "Topical Ruxolitinib for the Treatment of Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF",
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "VETF",
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "NCT03036995",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Repigmentation Using Apremilast and Phototherapy In Diffuse VITILIGO",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "NCT03099304",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": true,
+      "title": "A Study of INCB018424 Phosphate Cream in Subjects With Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF",
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "VETF",
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "NCT03123016",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Combined Therapy With Narrow-Band Ultraviolet B Phototherapy and Apremilast for the Treatment of Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "NCT03199664",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Effectiveness of Narrow-band Ultraviolet B Combined With Topical Tacrolimus 0.03% in Treatment of Patients With Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VIDA",
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "VIDA",
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "NCT03358082",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Effectivness of Topical Tacrolimus Monotherapy in Patients With Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VIDA"
+      ],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "NCT03540966",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Effects of Camouflage on the Life Quality of Patients With Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "NCT04030988",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Contribution of Skin Color in Stabilization of Active Cases of Vitiligo by Narrow Band UVB",
+      "primary_categories": [
+        "stabilization_arrest"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "NCT04237103",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Combination of Methotrexate and Phototherapy Versus Phototherapy in Adults With Progressive Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "NCT04245319",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Combined Effect of Acitretin and Narrow Band Ultraviolet B on Vitiligo Repigmentation",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "NCT04822584",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Evaluation of Effect and Tolerance of the Association of Baricitinib and Phototherapy Versus Phototherapy in Adults With Progressive Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF",
+        "VSAS"
+      ],
+      "all_categories": [
+        "VETF",
+        "VSAS"
+      ]
+    },
+    {
+      "source_id": "NCT04872257",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Oral Vitamin D Supplementation Combined With Phototherapy as a Treatment for Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "NCT05293119",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Role of Tofacitinib in Vitiligo Patients",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "NCT05583526",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A 52-Week Study of Ritlecitinib Oral Capsules in Adults and Adolescents With Nonsegmental Vitiligo (Active and Stable) Tranquillo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "NCT05917561",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Efficacy and Tolerance of the Association of ANIFROLUMAB (300mg) IV Every Four Weeks and Phototherapy Versus Phototherapy in Adults With Progressive Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF",
+        "VSAS"
+      ],
+      "all_categories": [
+        "VETF",
+        "VSAS"
+      ]
+    },
+    {
+      "source_id": "NCT06072183",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A 104-Week Study of Ritlecitinib Oral Capsules in Adults With Nonsegmental Vitiligo (Active and Stable) Tranquillo 2",
+      "primary_categories": [],
+      "secondary_categories": [
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "NCT06163326",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A 52-Week Study to Learn About the Safety and Effects of Ritlecitinib in Participants With Nonsegmental Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "NCT06768840",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Vitiligo, New Treatment and Serum s100B",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "NCT06813027",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Use of Allogeneic Extracellular Secretomes (EV)Derived From Umbilical Cord Mesenchymal Stromal Cells: a Phase I Open-label Safety Trial.",
+      "primary_categories": [],
+      "secondary_categories": [
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "NCT07307534",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Nevus Removal vs. Conservative Treatment in Halo Nevus With Vitiligo: A Randomized Study",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF",
+        "VSAS"
+      ],
+      "all_categories": [
+        "VETF",
+        "VSAS"
+      ]
+    },
+    {
+      "source_id": "NCT07353801",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Oral Mini Pulse Dexamethasone in Pediatric Vitiligo",
+      "primary_categories": [
+        "VSAS"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VSAS"
+      ]
+    },
+    {
+      "source_id": "NCT07690501",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Adipose-derived Stem Cells Combined With Excimer Light in the Treatment of Stable Vitiligo",
+      "primary_categories": [
+        "VIDA",
+        "stabilization_arrest"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA",
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "NCT07796893",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Exosomal Markers CD63 and CD9 in Vitiligo Before and After NB-UVB Therapy",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VIDA"
+      ],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "NCT07820098",
+      "source": "ctgov",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Topical Delgocitinib for Facial Vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "2022-502518-98-00",
+      "source": "euctr",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "B7981080",
+      "primary_categories": [],
+      "secondary_categories": [
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "2023-505804-42-00",
+      "source": "euctr",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "B7981041",
+      "primary_categories": [],
+      "secondary_categories": [
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "2024-512041-17-00",
+      "source": "euctr",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "CHUBX 2022/03",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF",
+        "VSAS"
+      ],
+      "all_categories": [
+        "VETF",
+        "VSAS"
+      ]
+    },
+    {
+      "source_id": "2024-512766-34-00",
+      "source": "euctr",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "CHUBX 2017/44",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "2025-521504-22-00",
+      "source": "euctr",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "25-PP-03",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VSAS",
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "VSAS",
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "2025-523635-19-00",
+      "source": "euctr",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "DelVito",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "CTIS2025-521504-22-00",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Combination approach with ritlecitinib and nbUVB compared to ritlecitinib alone for treating vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VSAS",
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "VSAS",
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTIS2025-523635-19-00",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Topical delgocitinib for facial vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "CTIS2025-524709-34-00",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Mitochondrial network modulation approach using hyperbaric oxygen (HBO) therapy and NNbUVB for treating vitiligo",
+      "primary_categories": [
+        "VSAS"
+      ],
+      "secondary_categories": [
+        "VSAS"
+      ],
+      "all_categories": [
+        "VSAS"
+      ]
+    },
+    {
+      "source_id": "CTRI/2013/08/003879",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Homoeopathy in vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "CTRI/2013/10/004089",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A study to compare the effect of betamethasone oral mini-pulse therapy and oral azathioprine in progressive non-segmental vitiligo",
+      "primary_categories": [
+        "stabilization_arrest"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTRI/2014/09/005004",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Management of shvitra or vitiligo with the help of panchakarma",
+      "primary_categories": [],
+      "secondary_categories": [
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTRI/2014/11/005223",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Effect of antioxidants in vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VIDA"
+      ],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2017/06/008755",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Clinical evaluation of Venpulli (Vitiligo) in children",
+      "primary_categories": [],
+      "secondary_categories": [
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTRI/2017/12/010998",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Study for effectiveness of Unani drugs in white patches (vitiligo)",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2018/02/011664",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "To compare the efficacy and safety of oral dexamethasone and mycophenolate mofetil in the treatment of active vitiligo.",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2018/07/014732",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A study to compare oral cyclosporine and oral corticosteroids in treatment of actively spreading vitiligo.",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2018/07/014751",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Clinical evaluation of Venpulli (Vitiligo) in children",
+      "primary_categories": [],
+      "secondary_categories": [
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTRI/2019/04/018669",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Clinical study of Unani drug in comparison to conventional drug in the treatment of vitiligo (white patches)",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2019/04/018866",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A STUDY TO SHOW THE EFFECT OF DERMABRASION AND TOPICAL PLATELET RICH PLASMA FOLLOWED BY NARROW BAND UVB IN STABLE VITILIGO",
+      "primary_categories": [
+        "VETF"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "CTRI/2020/04/024814",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Comparison of apremilast versus betamethasone oral-mini pulse therapy in the treatment of progressive non-segmental vitiligo",
+      "primary_categories": [
+        "VIDA",
+        "stabilization_arrest"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA",
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTRI/2021/04/033026",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Effect of phototherapy on cellular infiltrate and cytokines in vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VIDA"
+      ],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2021/09/036825",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "efficacy between Gunjaphaladi Lepa and Avalgujbeejadi Lepa in Vitiligo",
+      "primary_categories": [
+        "VETF",
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VETF",
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2021/11/037998",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A study to compare the effect of whole body NB-UVB (phototherapy) versus targeted NB-UVB ( hand and foot phototherapy) in re-pigmentation of acral (hand and feet) vitiligo",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2022/02/040658",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Study to compare effect of oral drug in vitiligo (Tofacitinib) along with ultraviolet ray therapy versus only ultraviolet ray therapy in vitiligo patients",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VIDA"
+      ],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2023/01/048849",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Open labelled, single arm, retrospective study of oral tofacitinib in vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTRI/2023/03/050278",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Randomized, Clinical Study to Evaluate the Efficacy and Safety of Roghan-i-Baras in management of Baras(Vitiligo)",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2024/02/062634",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Comparison of Tofacitinib versus betamethasone oral mini pulse in progressive vitiligo",
+      "primary_categories": [
+        "stabilization_arrest"
+      ],
+      "secondary_categories": [
+        "VIDA",
+        "VSAS"
+      ],
+      "all_categories": [
+        "VIDA",
+        "VSAS",
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTRI/2024/04/065014",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A trial for comparing efficacy and safety of oral corticosteriod mini pulse versus oral tofacitinib in arresting disease progression and repigmentation of active vitiligo",
+      "primary_categories": [
+        "VSAS",
+        "stabilization_arrest"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VSAS",
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTRI/2024/12/078679",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "EFFECT OF PUTIKADI LEPA AND SHVITRAHARA VARTI ALONG WITH SHASHILEKHA VATI IN VITILIGO.",
+      "primary_categories": [
+        "VETF"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "CTRI/2025/02/080017",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Combined effect of markava rasayanam and kasisadi lepa in depigmentation skin disease in age group of 20-50 years irrespective of gender",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "CTRI/2025/03/083363",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A clinical study to evaluate the effect and safety of Topical Tacrolimus and Topical Tofacitinib ointments for treatment in patchy loss of skin pigmentation.",
+      "primary_categories": [
+        "stabilization_arrest"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTRI/2025/04/084044",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A study evaluating the role of tofacitinib tablet in treatment of vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VIDA"
+      ],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2025/06/088122",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Finding the Better Oral Treatment for Active Vitiligo: Tofacitinib vs. Mini-Pulse Steroid",
+      "primary_categories": [
+        "stabilization_arrest"
+      ],
+      "secondary_categories": [
+        "VIDA",
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "VIDA",
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTRI/2025/07/091687",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Effectiveness of Homoeopathic treatment in Vitiligo for change in area, stage and spread of depigmented patch after treatment for 1 year",
+      "primary_categories": [
+        "VETF"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "CTRI/2025/07/091998",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A clinical trial to study and compare the effect of two drugs, tofacitinib vs dexamethasone in patients with vitiligo",
+      "primary_categories": [
+        "VIDA",
+        "stabilization_arrest"
+      ],
+      "secondary_categories": [
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "VIDA",
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTRI/2025/11/097581",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Study of a topical product to help improve vitiligo (a long-term skin condition that results in pale white patches on the skin) in adults.",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "CTRI/2026/01/100792",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A study in adults testing a Unani formulation Habb and Tila to evaluate its safety and effectiveness in treating Bars (Vitiligo)",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2026/01/101955",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A clinical study to evaluate the effectiveness of Virechana Karma (a Panchakarma detoxification therapy), along with oral Kakoudumbarikadi Kashaya (50 ml twice daily) and external application of Avalgujabijadi Lepa, in the treatment of Shwitra (Vitiligo)",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "CTRI/2026/03/105670",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Topical treatment with and without oral betamethasone mini-pulse regimens in progressive vitiligo : a randomized clinical trial",
+      "primary_categories": [
+        "stabilization_arrest"
+      ],
+      "secondary_categories": [
+        "VIDA",
+        "VSAS"
+      ],
+      "all_categories": [
+        "VIDA",
+        "VSAS",
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "CTRI/2026/04/107556",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Compare tofacitinib ointment versus clobetasol ointment for vitiligo treatment",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VSAS"
+      ],
+      "all_categories": [
+        "VSAS"
+      ]
+    },
+    {
+      "source_id": "ChiCTR2200066883",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A cohort study on clinical diagnosis and treatment of important immune skin diseases in Xinjiang",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "ChiCTR2400086844",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Compound glycyrrhizin regulates macrophage polarization by inhibiting HMGB1 to resist abnormal immune response in vitiligo",
+      "primary_categories": [
+        "stabilization_arrest"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "EUCTR2015-003552-48-BE",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Pilot trial to determine the efficacy of secukinumab in active non-segmental vitiligo",
+      "primary_categories": [
+        "stabilization_arrest"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "IRCT2013122315246N2",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Comparison of therapeutic effects of minocycline versus light therapy in vitiligo treatment",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "IRCT20160627028664N3",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Investigation the effect of Falcaria vulgaris on vitiligo",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "IRCT20210125050139N1",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Efficacy of fractional co2 laser with PRP in patients with vitiligo",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "IRCT20221013056158N1",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Study of combined methotrexate and phototherapy in vitiligo.",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "IRCT20240604062002N2",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "The effect of using tofacitinib with phototherapy in patients with vitiligo",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "ISRCTN86347020",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": true,
+      "title": "Efficacy and safety of a topical test product in adults with vitiligo (a long-term skin condition that results in pale white patches on the skin)",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VETF"
+      ],
+      "all_categories": [
+        "VETF"
+      ]
+    },
+    {
+      "source_id": "ITMCTR2024000178",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Safety and efficacy of Qibai Granule in treatment of non-segmental vitiligo: a randomized, double-blind, placebo controlled clinical trial",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [
+        "VSAS"
+      ],
+      "all_categories": [
+        "VIDA",
+        "VSAS"
+      ]
+    },
+    {
+      "source_id": "ITMCTR2200005607",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Clinical Study of Fangbai Granule on Reducing Recurrence of Vitiligo",
+      "primary_categories": [
+        "VIDA"
+      ],
+      "secondary_categories": [],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "NL-OMON35887",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Autologous punch grafting in vitiligo patients: the effect of punchdepth and punchsize",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VIDA"
+      ],
+      "all_categories": [
+        "VIDA"
+      ]
+    },
+    {
+      "source_id": "RPCEC00000297",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "Melagenina Plus - Vitiligo \u2013 phase IV",
+      "primary_categories": [],
+      "secondary_categories": [
+        "stabilization_arrest"
+      ],
+      "all_categories": [
+        "stabilization_arrest"
+      ]
+    },
+    {
+      "source_id": "TCTR20210311002",
+      "source": "ictrp",
+      "study_type": "INTERVENTIONAL",
+      "interventional": true,
+      "has_results": false,
+      "title": "A Comparative study of efficacy and safety of combination treatment with oral minocycline and narrowband UV-B phototherapy versus narrowband UV-B alone in generalized vitiligo",
+      "primary_categories": [],
+      "secondary_categories": [
+        "VIDA"
+      ],
+      "all_categories": [
+        "VIDA"
+      ]
+    }
+  ],
+  "generated_at": "2026-12-06T09:59:30.941617+00:00"
+}

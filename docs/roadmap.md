@@ -128,7 +128,7 @@ Estimated dates are the sponsors' registry estimates; results usually post month
 | # | Deliverable | Needs | How we will know |
 |---|---|---|---|
 | 1.1 | Find how Tranquillo defines "stabilization" (EADV 2026 late-breaker LB-161, the protocol); if the definition is public, seal a forecast for Tranquillo 2's stabilization endpoint | Now | Sealed before results; scored when posted |
-| 1.2 | A draft shared definition of arrest in active disease (for example, no new or enlarging lesions over 12 months, with VSAS at entry), circulated for comment | Reviewer | Adopted or amended by clinicians |
+| 1.2 | A draft shared definition of arrest in active disease (for example, no new or enlarging lesions over 12 months, with VSAS at entry), circulated for comment | **Drafted** (awaiting Reviewer) | Drafted in [`docs/spread/arrest-definition-draft.md`](spread/arrest-definition-draft.md) alongside the 1,050-trial activity endpoint audit ([`activity-endpoints.json`](spread/data/activity-endpoints.json)); ready to adopt or amend with clinicians |
 
 ## Outcome 4: Safe and reachable
 
