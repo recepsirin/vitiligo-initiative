@@ -123,6 +123,7 @@ def build_snapshot(
         "cellgemma-*.md",
         "vitiligo-cure-pathway-synthesis.md",
         "methods-preprint-draft.md",
+        "forecasting-preprint-draft.md",
         "roadmap.md",
         "findings.md",
         "jak-scenario-model.md",
@@ -130,7 +131,10 @@ def build_snapshot(
     ):
         for p in sorted((ROOT / "docs").glob(pattern)):
             _copy_if_exists(p, docs_out / p.name)
+    _copy_if_exists(ROOT / "docs" / "figures" / "forecasting", docs_out / "figures" / "forecasting")
     for rel in (
+        "durability/README.md",
+        "durability/maintenance-trial-concept.md",
         "durability/trm-signature-preregistration.md",
         "durability/trm-cross-cohort-preregistration.md",
         "durability/trm-cross-cohort-result.md",
@@ -140,6 +144,9 @@ def build_snapshot(
         "repigmentation/follicular-reservoir-preregistration.md",
         "repigmentation/follicular-reservoir-result.md",
         "repigmentation/data/follicular-reservoir-validation.json",
+        "spread/README.md",
+        "spread/arrest-definition-draft.md",
+        "spread/data/activity-endpoints.json",
     ):
         _copy_if_exists(ROOT / "docs" / rel, docs_out / rel)
 
@@ -154,6 +161,10 @@ def build_snapshot(
         "cellgemma-cure-pathway-report.md",
         "cellgemma_robustness_validation.json",
         "cellgemma-robustness-report.md",
+        "cellgemma_multidecoder_benchmark.json",
+        "cellgemma-multidecoder-report.md",
+        "cellgemma_immunome_atlas.json",
+        "cellgemma-immunome-atlas-report.md",
     ):
         _copy_if_exists(ROOT / "exports" / fname, cg_out / fname)
 

@@ -83,10 +83,14 @@ vitiligo_run report jak --json "$OUT/jak/jak-atlas.json" --markdown "$OUT/jak/ja
 vitiligo_run report jak-arms --with-papers --csv "$OUT/jak/jak-arms.csv" --json "$OUT/jak/jak-arms.json"
 vitiligo_run report baseline-severity --csv "$OUT/jak/baseline-severity.csv" --json "$OUT/jak/baseline-severity.json"
 # Same layout as the repository, so the documents' relative links work in the pack.
-mkdir -p "$OUT/jak/docs/durability/data" "$OUT/jak/docs/repigmentation/data"
+mkdir -p "$OUT/jak/docs/durability/data" "$OUT/jak/docs/repigmentation/data" \
+  "$OUT/jak/docs/spread/data" "$OUT/jak/docs/figures/forecasting"
 cp docs/findings.md docs/jak-scenario-model.md docs/discovery-loop-plan.md \
-  docs/*preregistration.md docs/model-v*-result.md docs/hybrid-retrieval-benchmark.json "$OUT/jak/docs/"
-cp docs/durability/trm-signature-preregistration.md \
+  docs/forecasting-preprint-draft.md docs/*preregistration.md docs/model-v*-result.md \
+  docs/hybrid-retrieval-benchmark.json "$OUT/jak/docs/"
+cp docs/figures/forecasting/*.svg "$OUT/jak/docs/figures/forecasting/"
+cp docs/durability/README.md docs/durability/maintenance-trial-concept.md \
+  docs/durability/trm-signature-preregistration.md \
   docs/durability/trm-cross-cohort-preregistration.md \
   docs/durability/trm-cross-cohort-result.md "$OUT/jak/docs/durability/"
 cp docs/durability/data/trm-cross-cohort-validation.json "$OUT/jak/docs/durability/data/"
@@ -94,6 +98,8 @@ cp docs/repigmentation/README.md \
   docs/repigmentation/follicular-reservoir-preregistration.md \
   docs/repigmentation/follicular-reservoir-result.md "$OUT/jak/docs/repigmentation/"
 cp docs/repigmentation/data/follicular-reservoir-validation.json "$OUT/jak/docs/repigmentation/data/"
+cp docs/spread/README.md docs/spread/arrest-definition-draft.md "$OUT/jak/docs/spread/"
+cp docs/spread/data/activity-endpoints.json "$OUT/jak/docs/spread/data/"
 cp -R forecasts curation "$OUT/jak/"
 mkdir -p "$OUT/jak/lab/simulator"
 cp -R lab/simulator/README.md lab/simulator/PREREGISTRATION.md lab/simulator/results \
@@ -121,9 +127,11 @@ Contents:
   jak/forecasts/            — sealed forecasts and scoreboard (README.md), topline check,
                               model evaluations, povorcitinib check, evidence ranking (voi/),
                               watch triage
+  jak/docs/forecasting-preprint-draft.md — forecasting manuscript draft v0.3 (+ vector SVG figures)
   jak/docs/*preregistration.md — every pre-registration, sealed before its first result
   jak/docs/durability/      — sealed S_TRM pre-registration & 4-cohort 1 mm biopsy feasibility validation
   jak/docs/repigmentation/  — repigmentation map & sealed 12-gene S_McSC follicular reservoir validation
+  jak/docs/spread/          — Outcome 1 activity-endpoint audit (83/857 trials) & draft arrest definition
   jak/docs/hybrid-retrieval-benchmark.json — dense vs BM25 vs hybrid RRF retrieval benchmark (14,914 docs)
   jak/curation/             — results taken from papers and toplines, with sources
   jak/lab/simulator/        — the simulator trial run: plan, results, why it stopped
