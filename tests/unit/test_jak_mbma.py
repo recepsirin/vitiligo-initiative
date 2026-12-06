@@ -694,3 +694,51 @@ def test_v07_phototherapy_uses_separate_t50_and_preserves_v02() -> None:
     assert np.allclose(pc_mono, ndtr(-1.5 + 0.5 * (h_route - 1.0)))
     assert np.allclose(pa_photo, ndtr(-1.5 + 0.5 * (h_photo - 1.0) + 1.0 * h_photo))
     assert np.allclose(pc_photo, ndtr(-1.5 + 0.5 * (h_route - 1.0)))
+
+
+# ----------------------------------------------------------------- v0.8
+
+
+def test_v08_saturates_placebo_drift_at_week_24_and_separates_photo_t50() -> None:
+    from scipy.special import ndtr
+
+    from vitiligo.models.jak_mbma import ArmInfo, _h, predict_draws, predict_observation_draws
+
+    v08 = _v03_posterior(version="v0.2")
+    n = v08.draws["mu0"].shape[0]
+    v08.draws["T50_photo"] = np.full(n, 40.0)
+    v08.draws["pi"] = np.full(n, 1.5)
+    v08.draws["saturated_placebo_drift"] = np.array([1])
+
+    # Week 12 (< 24): placebo drift uses route T50=20 even for phototherapy active arm
+    sc12 = Scenario(agent="nib", dose=50, dose_unit="mg", week=12, threshold=50, phototherapy=True)
+    pa12, pc12 = predict_draws(v08, sc12, seed=3)
+    h_r12, h_p12 = _h(12.0, 20.0), _h(12.0, 40.0)
+    assert np.allclose(pa12, ndtr(-1.5 + 1.5 * (h_r12 - 1.0) + 1.0 * h_p12))
+    assert np.allclose(pc12, ndtr(-1.5 + 1.5 * (h_r12 - 1.0)))
+
+    # Week 52 (>= 24): placebo drift saturates at 0; active arm still grows via h(52, T50)
+    sc52_mono = Scenario(agent="nib", dose=50, dose_unit="mg", week=52, threshold=50)
+    sc52_photo = Scenario(
+        agent="nib", dose=50, dose_unit="mg", week=52, threshold=50, phototherapy=True
+    )
+    pa52_m, pc52_m = predict_draws(v08, sc52_mono, seed=3)
+    pa52_p, pc52_p = predict_draws(v08, sc52_photo, seed=3)
+    assert np.allclose(pc52_m, ndtr(-1.5))
+    assert np.allclose(pc52_p, ndtr(-1.5))
+    assert np.allclose(pa52_m, ndtr(-1.5 + 1.0 * _h(52.0, 20.0)))
+    assert np.allclose(pa52_p, ndtr(-1.5 + 1.0 * _h(52.0, 40.0)))
+
+    # predict_observation_draws agrees identically
+    arm_photo = ArmInfo(
+        source_id="NEW",
+        label="nib + UVB",
+        active=True,
+        agent="nib",
+        daily_dose=50.0,
+        dose_unit="mg",
+        loading=False,
+        phototherapy=True,
+    )
+    obs52 = predict_observation_draws(v08, arm_photo, 52, (50,), route="oral", seed=3)
+    assert np.allclose(obs52[:, 0], pa52_p)

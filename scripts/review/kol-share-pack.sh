@@ -81,10 +81,11 @@ mkdir -p "$OUT/jak"
 vitiligo_run report jak --json "$OUT/jak/jak-atlas.json" --markdown "$OUT/jak/jak-atlas.md" \
   --csv-dir "$OUT/jak/atlas-csv"
 vitiligo_run report jak-arms --with-papers --csv "$OUT/jak/jak-arms.csv" --json "$OUT/jak/jak-arms.json"
+vitiligo_run report baseline-severity --csv "$OUT/jak/baseline-severity.csv" --json "$OUT/jak/baseline-severity.json"
 # Same layout as the repository, so the documents' relative links work in the pack.
 mkdir -p "$OUT/jak/docs"
 cp docs/findings.md docs/jak-scenario-model.md docs/discovery-loop-plan.md \
-  docs/*preregistration.md "$OUT/jak/docs/"
+  docs/*preregistration.md docs/model-v*-result.md "$OUT/jak/docs/"
 cp -R forecasts curation "$OUT/jak/"
 mkdir -p "$OUT/jak/lab/simulator"
 cp -R lab/simulator/README.md lab/simulator/PREREGISTRATION.md lab/simulator/results \

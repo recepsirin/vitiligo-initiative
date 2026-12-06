@@ -441,7 +441,7 @@ class FitSettings:
     chains: int = 4
     target_accept: float = 0.99  # 0.95 left a few divergences in the hierarchy
     random_seed: int = 20261014
-    version: str = "v0.2"  # "v0.3": trial+phase3; "v0.5": per-route baselines; "v0.6": severity; "v0.7": T50_photo
+    version: str = "v0.2"  # "v0.3": trial+phase3; "v0.5": route base; "v0.6": sev; "v0.7": photo T50; "v0.8": +sat drift
 
 
 @dataclass
@@ -510,8 +510,9 @@ def fit(data: MBMAData, settings: FitSettings | None = None) -> Posterior:
     v03 = settings.version in ("v0.3", "v0.5")
     route_baseline = settings.version == "v0.5"
     v06 = settings.version == "v0.6"
-    v07 = settings.version == "v0.7"
-    if settings.version not in ("v0.2", "v0.3", "v0.5", "v0.6", "v0.7"):
+    photo_t50 = settings.version in ("v0.7", "v0.8")
+    sat_drift = settings.version == "v0.8"
+    if settings.version not in ("v0.2", "v0.3", "v0.5", "v0.6", "v0.7", "v0.8"):
         raise ValueError(f"unknown model version {settings.version!r}")
     arm_sev = np.array(
         [severity_covariate(a.baseline_severity, data.instrument) for a in data.arms]
@@ -601,17 +602,21 @@ def fit(data: MBMAData, settings: FitSettings | None = None) -> Posterior:
             psi_tx = pm.Normal("psi_tx", 0.0, 0.5)
             arm_term = arm_term + psi_tx * arm_sev
         effect = arm_term * arm_active
-        if v07:
-            # v0.7: phototherapy combination arms get their own time-course half-time
+        h_route = _h(obs_week, t50[trial_route[arm_trial[obs_arm]]])
+        if photo_t50:
+            # v0.7/v0.8: phototherapy combination arms get their own time-course half-time
             # so they do not pull monotherapy route T50 past week 24.
             t50_photo = pm.LogNormal("T50_photo", math.log(20.0), 0.7)
-            obs_t50 = pt.where(
-                arm_photo[obs_arm] > 0.5, t50_photo, t50[trial_route[arm_trial[obs_arm]]]
-            )
+            h_arm = pt.where(arm_photo[obs_arm] > 0.5, _h(obs_week, t50_photo), h_route)
         else:
-            obs_t50 = t50[trial_route[arm_trial[obs_arm]]]
-        h = _h(obs_week, obs_t50)
-        eta = mu[arm_trial[obs_arm]] + drift * (h - 1.0) + effect[obs_arm] * h
+            h_arm = h_route
+        if sat_drift:
+            # v0.8: placebo drift follows the route curve and saturates at week 24
+            # (where controlled placebo data end); smooth in all parameters since obs_week is fixed.
+            drift_scale = pt.where(obs_week < REFERENCE_WEEK, h_route - 1.0, 0.0)
+        else:
+            drift_scale = h_arm - 1.0
+        eta = mu[arm_trial[obs_arm]] + drift * drift_scale + effect[obs_arm] * h_arm
         if v06:
             eta = eta + psi_base * arm_sev[obs_arm]
         std = pm.Normal.dist(0.0, 1.0)
@@ -641,7 +646,7 @@ def fit(data: MBMAData, settings: FitSettings | None = None) -> Posterior:
         names += ["mu0_route"]
     if v06:
         names += ["psi_base", "psi_tx"]
-    if v07:
+    if photo_t50:
         names += ["T50_photo"]
     draws: dict[str, np.ndarray] = {}
     for name in names:
@@ -652,6 +657,8 @@ def fit(data: MBMAData, settings: FitSettings | None = None) -> Posterior:
     draws["routes"] = np.array(routes)
     draws["trial_route"] = trial_route
     draws["trial_phase3"] = trial_phase3
+    if sat_drift:
+        draws["saturated_placebo_drift"] = np.array([1])
     with _quiet_sampler():  # the fixed c_50 = 0 cut-point has no variance (NaN R-hat)
         rhat = az.rhat(idata, var_names=names)
         ess = az.ess(idata, var_names=names, method="bulk")
@@ -793,15 +800,22 @@ def _draws(
     else:
         baseline = _new_baseline(posterior, scenario, rng)
     week = float(scenario.week)
-    h = _h(week, _scenario_t50(posterior, scenario, trial, rng))
-    h_ctrl = (
-        _h(week, _route_t50(posterior, scenario, trial, rng))
-        if scenario.phototherapy and "T50_photo" in d
-        else h
-    )
     cut = posterior.cutpoint(scenario.threshold)
-    base_active = baseline + d["pi"] * (h - 1.0) - cut
-    base_control = baseline + d["pi"] * (h_ctrl - 1.0) - cut
+    if "saturated_placebo_drift" in d:
+        h_route = _h(week, _route_t50(posterior, scenario, trial, rng))
+        h = _h(week, d["T50_photo"]) if scenario.phototherapy and "T50_photo" in d else h_route
+        drift_term = d["pi"] * _drift_scale(week, h_route, d)
+        base_active = baseline + drift_term - cut
+        base_control = baseline + drift_term - cut
+    else:
+        h = _h(week, _scenario_t50(posterior, scenario, trial, rng))
+        h_ctrl = (
+            _h(week, _route_t50(posterior, scenario, trial, rng))
+            if scenario.phototherapy and "T50_photo" in d
+            else h
+        )
+        base_active = baseline + d["pi"] * (h - 1.0) - cut
+        base_control = baseline + d["pi"] * (h_ctrl - 1.0) - cut
     if "psi_base" in d:
         x_active = severity_covariate(scenario.baseline_severity, posterior.data.instrument)
         ctrl_sev = (
@@ -896,8 +910,20 @@ def predict_pair_draws(
     rng = np.random.default_rng(seed)
     d = posterior.draws
     baseline = _new_baseline(posterior, first, rng)
-    h = _h(float(first.week), _scenario_t50(posterior, first, None, rng))
-    base = baseline + d["pi"] * (h - 1.0) - posterior.cutpoint(first.threshold)
+    week = float(first.week)
+    if "saturated_placebo_drift" in d:
+        h_route = _h(week, _route_t50(posterior, first, None, rng))
+        base = (
+            baseline
+            + d["pi"] * _drift_scale(week, h_route, d)
+            - posterior.cutpoint(first.threshold)
+        )
+        h_first = _h(week, d["T50_photo"]) if first.phototherapy and "T50_photo" in d else h_route
+        h_second = _h(week, d["T50_photo"]) if second.phototherapy and "T50_photo" in d else h_route
+    else:
+        h_first = _h(week, _scenario_t50(posterior, first, None, rng))
+        h_second = h_first
+        base = baseline + d["pi"] * (h_first - 1.0) - posterior.cutpoint(first.threshold)
     base_first = base
     base_second = base
     if "psi_base" in d:
@@ -909,8 +935,8 @@ def predict_pair_draws(
         )
     params = _agent_params(posterior, first, rng)
     shared = _trial_effect(posterior, first, None, rng)  # one trial: one trial effect
-    effect_first = (_regimen_effect(posterior, first, params, rng) + shared) * h
-    effect_second = (_regimen_effect(posterior, second, params, rng) + shared) * h
+    effect_first = (_regimen_effect(posterior, first, params, rng) + shared) * h_first
+    effect_second = (_regimen_effect(posterior, second, params, rng) + shared) * h_second
     return _phi(base_first + effect_first), _phi(base_second + effect_second)
 
 
@@ -942,8 +968,22 @@ def predict_trial_draws(
     rng = np.random.default_rng(seed)
     d = posterior.draws
     baseline = _new_baseline(posterior, first, rng)
-    h = _h(float(first.week), _scenario_t50(posterior, first, None, rng))
-    base = baseline + d["pi"] * (h - 1.0) - posterior.cutpoint(first.threshold)
+    week = float(first.week)
+    if "saturated_placebo_drift" in d:
+        h_route = _h(week, _route_t50(posterior, first, None, rng))
+        base = (
+            baseline
+            + d["pi"] * _drift_scale(week, h_route, d)
+            - posterior.cutpoint(first.threshold)
+        )
+        reg_h = [
+            _h(week, d["T50_photo"]) if regimen.phototherapy and "T50_photo" in d else h_route
+            for regimen in regimens
+        ]
+    else:
+        h = _h(week, _scenario_t50(posterior, first, None, rng))
+        base = baseline + d["pi"] * (h - 1.0) - posterior.cutpoint(first.threshold)
+        reg_h = [h for _ in regimens]
     params = _agent_params(posterior, first, rng)
     shared = _trial_effect(posterior, first, None, rng)  # one trial: one trial effect
     ctrl_base = base
@@ -963,9 +1003,9 @@ def predict_trial_draws(
                 if "psi_base" in d
                 else base
             )
-            + (_regimen_effect(posterior, regimen, params, rng) + shared) * h
+            + (_regimen_effect(posterior, regimen, params, rng) + shared) * h_r
         )
-        for regimen in regimens
+        for regimen, h_r in zip(regimens, reg_h, strict=True)
     ]
     return _phi(ctrl_base), arms
 
@@ -1019,6 +1059,13 @@ def _trial_route(data: MBMAData, trial: str, routes: list[str]) -> str:
     ]
     route = max(set(votes), key=votes.count) if votes else routes[0]
     return route if route in routes else routes[0]
+
+
+def _drift_scale(week: float, h_val: np.ndarray, draws: dict[str, np.ndarray]) -> np.ndarray:
+    """Placebo-drift multiplier: h(w) - 1, capped at 0 for w >= 24 under v0.8."""
+    if "saturated_placebo_drift" in draws and week >= REFERENCE_WEEK:
+        return np.zeros_like(h_val)
+    return np.asarray(h_val - 1.0)
 
 
 def _route_t50(
@@ -1369,8 +1416,17 @@ def predict_observation_draws(
         baseline = d["mu"][:, posterior.data.trials.index(trial)]
     else:
         baseline = _new_baseline(posterior, scenario, rng)
-    h = _h(float(week), _scenario_t50(posterior, scenario, trial, rng))
-    eta = baseline + d["pi"] * (h - 1.0)
+    if "saturated_placebo_drift" in d:
+        h_route = _h(float(week), _route_t50(posterior, scenario, trial, rng))
+        h = (
+            _h(float(week), d["T50_photo"])
+            if arm_info.phototherapy and "T50_photo" in d
+            else h_route
+        )
+        eta = baseline + d["pi"] * _drift_scale(float(week), h_route, d)
+    else:
+        h = _h(float(week), _scenario_t50(posterior, scenario, trial, rng))
+        eta = baseline + d["pi"] * (h - 1.0)
     if "psi_base" in d:
         eta = eta + d["psi_base"] * severity_covariate(
             arm_info.baseline_severity, posterior.data.instrument
