@@ -95,8 +95,11 @@ cp docs/figures/methods/*.svg "$OUT/jak/docs/figures/methods/"
 cp docs/durability/README.md docs/durability/maintenance-trial-concept.md \
   docs/durability/trm-signature-preregistration.md \
   docs/durability/trm-cross-cohort-preregistration.md \
-  docs/durability/trm-cross-cohort-result.md "$OUT/jak/docs/durability/"
-cp docs/durability/data/trm-cross-cohort-validation.json "$OUT/jak/docs/durability/data/"
+  docs/durability/trm-cross-cohort-result.md \
+  docs/durability/trm-singlecell-deconvolution-preregistration.md \
+  docs/durability/trm-singlecell-deconvolution-result.md "$OUT/jak/docs/durability/"
+cp docs/durability/data/trm-cross-cohort-validation.json \
+  docs/durability/data/trm-singlecell-deconvolution.json "$OUT/jak/docs/durability/data/"
 cp docs/repigmentation/README.md \
   docs/repigmentation/follicular-reservoir-preregistration.md \
   docs/repigmentation/follicular-reservoir-result.md "$OUT/jak/docs/repigmentation/"
