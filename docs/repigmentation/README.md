@@ -1,6 +1,6 @@
 # Restoring pigment: what limits regrowth on the body and hands?
 
-Outcome 2 of [what success means](../success.md): restoring lost pigment, especially where today's best treatments perform poorest. This page maps the evidence (November 2026).
+Outcome 2 of [what success means](../success.md): restoring lost pigment, especially where today's best treatments perform poorest. This page maps the evidence (updated December 2026).
 
 **The question.** For a patient undergoing targeted vitiligo therapy:
 - why does repigmentation hit a biological ceiling on the trunk, limbs, and especially hands (acral sites);
@@ -16,23 +16,24 @@ In all registered vitiligo clinical trials, repigmentation is site-dependent:
 
 | Treatment & Trial | Setting | Facial Repigmentation | Total Body Repigmentation | Hands / Acral Repigmentation |
 |---|---|---|---|---|
-| **Ruxolitinib 1.5% cream** (TRuE-V1 & TRuE-V2, [PMC9881373](https://europepmc.org/article/PMC/PMC9881373)) | Topical monotherapy, 52 weeks | **F-VASI75: ~50%** (F-VASI50: ~65%) | **T-VASI50: ~25%** (T-VASI75: ~13%) | **H-VASI50: < 8%** (virtually unresponsive without phototherapy) |
-| **Povorcitinib oral 36/45/75 mg** (STOP-V1 & STOP-V2, *Nature Medicine* 2026, [DOI: 10.1038/s41591-026-04739-2](https://doi.org/10.1038/s41591-026-04739-2)) | Systemic monotherapy, 52 weeks | **F-VASI75: ~36%** (F-VASI50: ~55%) | **T-VASI50: 18.4% & 12.9%** (active vs 6.5% & 4.8% control) | Acral clearance negligible; body response plateaued after week 36 |
-| **Ritlecitinib oral 50/100 mg** (Tranquillo, [NCT05583526](https://clinicaltrials.gov/study/NCT05583526)) | Systemic monotherapy, 52 weeks | **F-VASI75: 12.5% (50mg), 21.9% (100mg)** | **T-VASI50: 9% (50mg), 13% (100mg)** | Hand-specific clearance not met |
+| **Ruxolitinib 1.5% cream BID** (TRuE-V1 `NCT04052425` & TRuE-V2 `NCT04057573`, [PMC9881373](https://europepmc.org/article/PMC/PMC9881373)) | Topical monotherapy (24 wk controlled; 52 wk extension, baseline ≤10% BSA) | **Wk 24 F-VASI75: 29.8% / 30.9%** (vs 7.4% / 11.4% vehicle); **Wk 52 F-VASI75: ~50%** (Manski bracket 41.2–62.9% / 38.3–58.6%) | **Wk 24 T-VASI50: 20.6% / 23.9%** (vs 5.1% / 6.8% vehicle); **Wk 52 T-VASI50:** Manski bracket 41.6–63.3% / 39.2–59.5% | Regional breakdown ([PMID 39011655](https://pubmed.ncbi.nlm.nih.gov/39011655/)) shows hands and feet remain the slowest, least responsive sites on monotherapy |
+| **Povorcitinib oral 30 mg QD** (STOP-V1 `NCT06113445` & STOP-V2 `NCT06113471`, *Nature Medicine* 2026, [DOI: 10.1038/s41591-026-04739-2](https://doi.org/10.1038/s41591-026-04739-2)) | Systemic monotherapy, 52 weeks | **F-VASI75: 18.9% & 18.9%** (vs 6.8% & 3.1% placebo; Incyte Q1 2026 8-K) | **T-VASI50: 18.4% & 12.9%** (vs 6.5% & 4.8% placebo) | No dedicated H-VASI primary/secondary endpoint reported |
+| **Upadacitinib oral 15 mg QD** (Viti-Up Study 1 & 2, `NCT06118411`, AbbVie topline 2025) | Systemic monotherapy, 48 weeks | **F-VASI75: 25.2% & 23.4%** (vs 5.9% & 6.9% placebo) | **T-VASI50: 19.4% & 21.5%** (vs 5.9% & 5.9% placebo) | No dedicated H-VASI primary/secondary endpoint reported |
+| **Ritlecitinib oral 50 / 100 mg QD** (Tranquillo `NCT05583526` & Tranquillo 2 `NCT06072183`, EADV 2026 LB-161) | Systemic monotherapy, 52 weeks | **F-VASI75: 12.5%** (50 mg vs 2.5% placebo), **21.9%** (100 mg vs 2.4% placebo) | **T-VASI50: 9.0%** (50 mg vs 2.0% placebo), **13.0%** (100 mg vs 2.4% placebo) | No dedicated H-VASI primary/secondary endpoint reported |
 
 **What the clinical trials demonstrate:**
-1. **The Face is Privileged:** Facial skin has the highest density of hair follicles, excellent vascularity, thin epidermis, and constant incidental UV exposure. Half of patients achieve near-complete facial clearance on monotherapy.
-2. **The Body Hits a Ceiling:** On the body and extremities, monotherapy systemic JAK inhibition plateaus at 13–18% total-body response (T-VASI50), leaving >80% of patients with refractory body depigmentation.
-3. **Acral Skin is Refractory:** The dorsal hands and feet rarely repigment on monotherapy alone, even after 1–2 years of continuous treatment.
+1. **The Face is Privileged:** Facial skin has dense hair follicles, high vascularity, thin epidermis, and incidental UV exposure. In localized disease (≤10% BSA), roughly half of continuous topical ruxolitinib patients reach F-VASI75 by week 52, and across oral Phase 3 JAK programs facial F-VASI75 consistently exceeds whole-body T-VASI50.
+2. **The Body Hits a Ceiling in Extensive Disease:** Across three independent Phase 3 oral JAK-inhibitor programs (povorcitinib, upadacitinib, ritlecitinib), 48–52-week monotherapy T-VASI50 ranges from **9.0% to 21.5%**, leaving ~80–90% of patients with extensive body depigmentation below T-VASI50.
+3. **Acral Skin is Refractory:** Dorsal hands and feet respond poorly to monotherapy even after 1–2 years of continuous treatment.
 
 ---
 
 ## 2. Trial measurement gap: hands are rarely primary endpoints
 
-Of the 347 vitiligo trials in the clinical registry corpus:
-- **Over 85% specify F-VASI** (facial) as the primary or co-primary endpoint.
-- **T-VASI** (total body) is typically secondary or exploratory.
-- **Hand-VASI (H-VASI)** is registered as an explicit primary endpoint in **0 trials**, and as a named secondary endpoint in only 4 trials.
+Across **1,047 registered vitiligo clinical trials** in the local registry corpus (331 on ClinicalTrials.gov; 2,254 total trial records including publication-indexed studies):
+- **370 registered trials** (140 on ClinicalTrials.gov) specify any VASI outcome.
+- Among trials specifying site-stratified VASI endpoints, **F-VASI** (facial) is registered as a primary or co-primary endpoint in **92 trials** (49 on ClinicalTrials.gov; 114 total mentioning F-VASI), whereas **T-VASI** (total body) is primary or co-primary in only **29 trials** (13 on ClinicalTrials.gov; 97 total mentioning T-VASI).
+- **Hand-VASI (H-VASI)** appears as an explicit primary or secondary endpoint in **0 registered trials**, and acral/hand-targeted repigmentation endpoints appear as primary outcomes in only **4 trials** (1 on ClinicalTrials.gov, `NCT03378011`) and secondary outcomes in **8 trials**.
 
 Because regulatory approval was established on facial clearance, treatments are optimized for the face, leaving acral depigmentation—the most visible and psychologically distressing manifestation when dressed—without evidence-based solutions.
 
@@ -59,22 +60,23 @@ Repigmentation is not simply the mirror image of depigmentation. Halting the $CD
 - **Transcriptomic evidence (`GSE150954`):** In human hair follicle bulge precursors exposed to narrow-band UVB, repigmentation is driven by activation of Wnt/$\beta$-catenin (`CTNNB1`), Endothelin-B receptor (`EDNRB`), and microphthalmia-associated transcription factor (`MITF`).
 - **The Acral & Leukotrichia Deficit:** Glabrous skin (palms, volar fingers) lacks hair follicles entirely; dorsal fingers have low follicular density; and lesions with leukotrichia (white hair) have exhausted their follicular McSC reservoir. In these regions, immune suppression produces zero repigmentation because the precursor niche is empty.
 
-### Bottleneck B: The Non-Responder Intrinsic Barrier (`GSE256271`)
+### Bottleneck B: Hypothesized Non-Responder Intrinsic Barrier (`GSE256271` — Exploratory)
 - **Mechanism:** Why do some body lesions repigment under phototherapy while adjacent lesions in the same patient fail?
-- **Transcriptomic evidence (`GSE256271`):** RNA-seq of paired responding vs. non-responding vitiligo biopsies under NB-UVB from identical patients identified extreme, selective upregulation of **`PDE4B` by $+9.09 \log_2\text{FC}$** in non-responding lesions.
-- **Signaling consequence:** Phosphodiesterase 4B hydrolyzes cyclic adenosine monophosphate (cAMP). High PDE4B depletes intracellular cAMP, preventing Protein Kinase A (PKA) phosphorylation of CREB. As a result, `MITF`, tyrosinase (`TYR`), and dopachrome tautomerase (`DCT`) cannot be transcribed, completely freezing melanogenesis even when the inflammatory infiltrate has cleared.
+- **Transcriptomic signal (`GSE256271`) and statistical caveat:** In paired FFPE TempO-Seq epidermal scrapes (`1.0 mm²`, `n = 4` responding vs `4` non-responding NB-UVB-treated lesions from 4 patients), the depositors' DESeq2 table reports `PDE4B` detected in all 4 non-responding lesions (mean normalized count `96.9`, range `26.7–211.6`) vs `0.0` in all 4 responding lesions (`+9.10 log2FC`, DESeq2 `padj = 8.1 × 10⁻⁴`). **Important caveat:** our repository's independent differential-expression audit (`src/vitiligo/models/expression.py`) found severe zero-inflation across these 8 FFPE scrapes such that random 4-vs-4 splits generate as many all-zero-vs-positive spikes as the response split, and no gene passes moderated-$t$ (`limma eBayes`) at FDR 0.05 (even `DCT` fails at FDR 0.86). Accordingly, `PDE4B` upregulation in refractory lesions is an **exploratory hypothesis requiring replication in an adequately powered fresh-biopsy cohort**, not an established clinical biomarker.
+- **Proposed signaling consequence:** If replicated in fresh biopsies, elevated Phosphodiesterase 4B would hydrolyze intracellular cAMP, blunting Protein Kinase A (PKA) phosphorylation of CREB and downstream transcription of `MITF`, tyrosinase (`TYR`), and dopachrome tautomerase (`DCT`) even after inflammatory clearance. Independent *in vitro* studies in human melanocytes ([PMID 39182565](https://pubmed.ncbi.nlm.nih.gov/39182565/), [PMID 37069030](https://pubmed.ncbi.nlm.nih.gov/37069030/)) show that PDE4 inhibitors (roflumilast, apremilast) raise cAMP and promote melanogenesis.
 
-### Bottleneck C: Melanocyte Dedifferentiation & Motility Deficits
-- Recent single-cell spatial transcriptomics (`GSE344141`, `GSE326094`) reveal that migrating melanoblasts require specific matrix laminin signaling and G-protein coupled receptor cues (such as 5-HT1A serotonergic stimulation, `HTR1A`, $+2.1 \log_2\text{FC}$) to traverse the dermal-epidermal junction.
+### Bottleneck C: Melanocyte Dedifferentiation & Microenvironmental Cues
+- **Human spatial transcriptomics (`GSE326094`, 10x Visium, 2026):** Identifies aberrant extracellular-matrix laminin signaling in human vitiligo skin as a driver of melanocyte dedifferentiation.
+- **Preclinical serotonergic McSC activation (`GSE344141`, mouse bulk RNA-seq, 2026):** Demonstrates in mouse skin that fluoxetine activates melanocyte stem cells indirectly via epithelial 5-HT1A/Wnt signaling to regenerate epidermal melanocytes (preclinical animal model; human translation remains untested).
 
 ---
 
 ## 4. Strategies to overcome the limits (Evidence & Proposals)
 
 ### Strategy 1: Combination of Kinase Inhibition with Phototherapy (NB-UVB / Excimer)
-- **Clinical Proof:** In the randomized phase 2 study of topical ruxolitinib 1.5% cream with or without narrow-band UVB ([NCT04052425](https://clinicaltrials.gov/study/NCT04052425), Rosmarin et al., J Allergy Clin Immunol 2023):
-  - Ruxolitinib + NB-UVB achieved **T-VASI50 in >50%** of patients at week 36, compared to only ~20% for ruxolitinib monotherapy.
-  - Facial F-VASI75 accelerated to 32 weeks earlier than monotherapy.
+- **Clinical Evidence (Open-Label Phase 2 Add-On):**
+  - In the exploratory open-label Phase 2 study adding NB-UVB to topical ruxolitinib 1.5% cream BID ([NCT05247489](https://clinicaltrials.gov/study/NCT05247489), [PMID 41386328](https://pubmed.ncbi.nlm.nih.gov/41386328/), *J Invest Dermatol* 2026; $N = 55$ with ≤10% BSA), patients achieving `<T-VASI25` on monotherapy at week 12 ($35/55$, $63.6\%$) added NB-UVB through week 48 while early responders continued monotherapy. Because assignment to NB-UVB depended on week-12 non-response rather than blinded randomization against monotherapy, the arms are not directly comparable; however, among these week-12 slower responders who added NB-UVB, mean T-VASI change improved from `-7.9%` at week 12 ($n = 35$) to `-50.4%` at week 48 ($n = 26$), with **T-VASI50 rising from 0% to 57.7% (15/26)**, **T-VASI75 to 19.2% (5/26)**, and **F-VASI75 to 84.6% (22/26)**.
+  - Consistent open-label add-on findings were previously reported when NB-UVB was added during the Phase 2 ruxolitinib cream extension ([NCT03099304](https://clinicaltrials.gov/study/NCT03099304), Pandya et al., *J Invest Dermatol* 2022, [PMID 35787401](https://pubmed.ncbi.nlm.nih.gov/35787401/)). A blinded, parallel randomized trial comparing JAK inhibition ± NB-UVB from baseline remains needed to quantify true add-on synergy.
 - **Biological Rationale:** The kinase inhibitor suppresses $T_{\text{RM}}$ interferon-$\gamma$ release, while NB-UVB provides the physical mitogenic stimulus mobilizing the follicular McSC reservoir (see [Translational Discovery Suite: Protocol Bridges](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery)).
 
 ### Strategy 2: Multi-Target Pairing (PDE4B Barrier Suppression)
@@ -83,7 +85,7 @@ Repigmentation is not simply the mirror image of depigmentation. Halting the $CD
 
 ### Strategy 3: Stem-Cell Mobilizers & Prostaglandin Analogs
 - **Agonists:** $\alpha$-Melanocyte-stimulating hormone ($\alpha$-MSH) analogs (**afamelanotide**, subcutaneous bioresorbable implant) and Prostaglandin F2$\alpha$ receptor agonists (**bimatoprost**, **latanoprost** topical).
-- **Clinical Evidence:** Afamelanotide combined with NB-UVB achieved superior repigmentation rate and extent over NB-UVB alone in a randomized trial ([JAMA Dermatol 2015, PMID 25230009](https://pubmed.ncbi.nlm.nih.gov/25230009/)), particularly in deeply pigmented skin (Fitzpatrick IV–VI).
+- **Clinical Evidence:** Afamelanotide combined with NB-UVB achieved superior and faster repigmentation over NB-UVB monotherapy in a randomized multicenter trial (`NCT01430195`, Lim et al., *JAMA Dermatol* 2015, [PMID 25230094](https://pubmed.ncbi.nlm.nih.gov/25230094/): 48.64% vs 33.26% repigmentation at day 168, $P < 0.05$), most pronounced in Fitzpatrick skin phototypes IV–VI.
 - **Roadmap Position:** High-priority candidate for adjuvant pairing in refractory body vitiligo.
 
 ### Strategy 4: Surgical Autologous Grafting for Reservoir-Depleted Sites
@@ -97,9 +99,9 @@ Repigmentation is not simply the mirror image of depigmentation. Halting the $CD
 
 | Domain | Status | Key Evidence / Source |
 |---|---|---|
-| **Facial privilege vs. body ceiling** | **Established** | TRuE-V1/2 (ruxolitinib cream), STOP-V1/2 (povorcitinib oral, *Nature Medicine* 2026) |
-| **Follicular precursor requirement** | **Demonstrated** | `GSE150954` (human ORS bulge RNA-seq), Richmond 2018 |
-| **Intrinsic non-responder barrier (`PDE4B` $+9.09 \log_2\text{FC}$)** | **Demonstrated in biopsies** | `GSE256271` (paired responder vs. non-responder RNA-seq) |
-| **Kinase inhibitor + NB-UVB synergy** | **Randomized trial evidence** | NCT04052425 (ruxolitinib + NB-UVB; Rosmarin 2023) |
+| **Facial privilege vs. body ceiling** | **Established** | TRuE-V1/2 (`NCT04052425`/`NCT04057573`), STOP-V1/2 (*Nature Medicine* 2026), Viti-Up (`NCT06118411`), Tranquillo (`NCT05583526`) |
+| **Follicular precursor requirement** | **Demonstrated** | `GSE150954` (human ORS bulge RNA-seq), Richmond 2018 ([PMID 30021889](https://pubmed.ncbi.nlm.nih.gov/30021889/)) |
+| **Intrinsic non-responder barrier (`PDE4B`)** | **Exploratory biopsy signal + *in vitro* mechanism** | `GSE256271` (`n = 4` FFPE pairs: DESeq2 `+9.10 log2FC`, `padj = 8.1e-4`, fails permutation/limma FDR due to zero-inflation); *in vitro* melanogenesis rescue ([PMID 39182565](https://pubmed.ncbi.nlm.nih.gov/39182565/), [PMID 37069030](https://pubmed.ncbi.nlm.nih.gov/37069030/)) |
+| **Kinase inhibitor + NB-UVB combination** | **Open-label Phase 2 add-on evidence** | `NCT05247489` ([PMID 41386328](https://pubmed.ncbi.nlm.nih.gov/41386328/): T-VASI50 57.7% at wk 48 in wk-12 `<T-VASI25` add-on cohort); `NCT03099304` extension ([PMID 35787401](https://pubmed.ncbi.nlm.nih.gov/35787401/)) |
 | **JAK inhibitor + PDE4 inhibitor pairing** | **In-silico hypothesis** | High cross-axis complementarity & target orthogonality in GNN screen; pre-clinical checkerboard synergy assays proposed |
-| **Targeting hand/acral disease in trials** | **Unmet gap** | 0 trials using H-VASI as primary outcome; dedicated acral trial concepts needed |
+| **Targeting hand/acral disease in trials** | **Unmet gap** | 0 of 1,047 registered trials use H-VASI as primary/secondary outcome; only 4 use any acral/hand primary outcome |

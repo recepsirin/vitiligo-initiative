@@ -199,7 +199,7 @@
      "ref": "geo:GSE256271",
      "stance": "supports",
      "causal_level": "association",
-     "shows": "RNA sequencing of paired responding and non-responding vitiligo lesions from the same patients undergoing NB-UVB revealed selective +9.09 log2FC upregulation of PDE4B in refractory lesions."
+     "shows": "In paired FFPE TempO-Seq epidermal scrapes (n = 4 responding vs 4 non-responding NB-UVB-treated lesions from 4 patients), the depositors' DESeq2 table reports PDE4B in 4/4 refractory lesions (mean 96.9) vs 0/4 responding lesions (+9.10 log2FC, DESeq2 padj = 8.1e-4). However, our repository's stricter permutation and moderated-t audit (src/vitiligo/models/expression.py) shows pervasive zero-inflation across these 8 FFPE scrapes such that random 4-vs-4 splits generate equally many all-zero spikes and nothing passes limma eBayes at FDR 0.05; this signal is therefore exploratory."
     },
     {
      "ref": "pubmed:39182565",
@@ -220,10 +220,10 @@
      "shows": "Case observation of successful repigmentation of treatment-recalcitrant vitiligo lesions using topical roflumilast cream 0.3%."
     },
     {
-     "ref": "trial:NCT04052425",
+     "ref": "trial:NCT05247489",
      "stance": "bounds",
      "causal_level": "perturbation_in_human",
-     "shows": "Ruxolitinib cream plus NB-UVB phototherapy achieved superior total body repigmentation over monotherapy (T-VASI50 >50% vs ~20%), demonstrating that combining immune suppression with pro-melanogenic stimuli overcomes monotherapy ceilings."
+     "shows": "In this open-label exploratory Phase 2 study (N = 55; PMID 41386328), week-12 slower responders (<T-VASI25, n = 35) who added NB-UVB to ruxolitinib 1.5% cream BID achieved T-VASI50 in 57.7% (15/26) and F-VASI75 in 84.6% (22/26) at week 48, bounding whether immune suppression plus pro-melanogenic stimulation overcomes monotherapy ceilings (non-blinded add-on design; no randomized parallel comparison to monotherapy from baseline)."
     }
    ],
    "competing": [
@@ -245,8 +245,8 @@
     "needs_new_data": true,
     "new_data": "Intra-patient paired biopsy samples from refractory lesions under targeted PDE4 inhibition vs vehicle. GSE256271 establishes the association in 8 samples, but interventional perturbation in human refractory vitiligo lesions requires an active investigator-initiated trial."
    },
-   "uncertainty": "GSE256271 has a small sample size (8 paired biopsies); whether PDE4B is universally upregulated across all refractory anatomical sites (especially acral glabrous skin vs trunk) remains to be confirmed across larger cohorts.",
-   "last_reviewed": "2026-11-10",
+   "uncertainty": "GSE256271 has only 8 FFPE TempO-Seq epidermal scrape samples (4 pairs) with severe zero-inflation; our moderated-t and random-split permutation audit (src/vitiligo/models/expression.py) finds that no gene passes FDR 0.05, so PDE4B upregulation in refractory vitiligo skin requires replication in an adequately powered fresh-biopsy cohort before serving as a clinical stratification biomarker.",
+   "last_reviewed": "2026-12-06",
    "note": "Curative Triad Pillar 3 mechanism. Directly addresses Outcome 2 of docs/success.md and links to docs/repigmentation/README.md."
   },
   {
