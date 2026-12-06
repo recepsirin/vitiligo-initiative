@@ -32,6 +32,7 @@ SEALS = {
     "docs/durability/lineage-blister-trm-specificity-preregistration.md": "forecasts/lineage-blister-trm-specificity-preregistration.sha256",
     "docs/repigmentation/follicular-reservoir-preregistration.md": "forecasts/follicular-reservoir-preregistration.sha256",
     "docs/repigmentation/melanocyte-staging-phenol-preregistration.md": "forecasts/melanocyte-staging-phenol-preregistration.sha256",
+    "docs/repigmentation/mitf-niche-uvb-vitiligo-preregistration.md": "forecasts/mitf-niche-uvb-vitiligo-preregistration.sha256",
     "docs/spread/blood-biomarker-preregistration.md": "forecasts/blood-biomarker-preregistration.sha256",
     "docs/baseline-prospective-preregistration.md": "forecasts/baseline-prospective-preregistration.sha256",
 }

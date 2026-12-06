@@ -2432,6 +2432,318 @@ def make_fig8() -> Path:
     return out
 
 
+def make_fig9() -> Path:
+    """Figure 9: Causal Mitf-ISG Feedback, Skin Immune Niche, and Hairless Vitiligo (Seal #21)."""
+    d = _load_json("repigmentation/data/mitf-niche-uvb-vitiligo-validation.json")
+    arm_m = d["arm_m_gse102271"]
+    arm_d = d["arm_d_gse180647"]
+    arm_u = d["arm_u_gse247532"]
+    arm_v = d["arm_v_gse302067"]
+
+    w, h = 1260, 588
+    c_purple = "#7c3aed"
+    lines = _svg_open(
+        w,
+        h,
+        "Figure 9: Mitf-ISG Feedback, Vitiligo Skin Myeloid-CD8 Niche, and Hairless-Skin Conservation",
+    )
+    lines.append(
+        '<text x="24" y="32" font-size="16.4" font-weight="700">'
+        "Figure 9. Mitf\u2013ISG Feedback, Cutaneous Myeloid\u2013CD8 Niche Division of Labor, and Hairless-Skin Conservation (Seal #21)"
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="51" font-size="11.0" class="muted">'
+        "Pre-registered validation across 4 untouched RNA-seq cohorts (38 samples; PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, SHA-256 3e6e177200e9)."
+        "</text>"
+    )
+
+    # --- Panel A (Left): Arm M GSE102271 Mitf^{mi-vga9/+} vs WT McSCs ---
+    ax0, ax1, ay0 = 114, 396, 108
+    apw = ax1 - ax0
+    amin, amax = -1.8, 2.55
+
+    def sx_a(val: float) -> float:
+        return ax0 + (min(max(val, amin), amax) - amin) / (amax - amin) * apw
+
+    lines.append(
+        '<text x="24" y="82" font-size="12.2" font-weight="700">'
+        "A. Mitf+/- McSCs (GSE102271, n=6)</text>"
+    )
+    isg_by_gene = {r["gene"]: r for r in arm_m["m1_isg_innate_12"]["per_gene"]}
+    m2_genes = arm_m["m2_gene_audit"]
+    m2_mods = arm_m["m2_modules"]
+    a_rows = [
+        ("Ifit1", isg_by_gene["IFIT1"]["delta_log2"], C_GREEN),
+        ("Ifit3", isg_by_gene["IFIT3"]["delta_log2"], C_GREEN),
+        ("Oasl2", isg_by_gene["OASL2"]["delta_log2"], C_GREEN),
+        ("Isg15", isg_by_gene["ISG15"]["delta_log2"], C_GREEN),
+        ("Irf7", isg_by_gene["IRF7"]["delta_log2"], C_GREEN),
+        ("Usp18", isg_by_gene["USP18"]["delta_log2"], C_GREEN),
+        ("ISG_12 mean", arm_m["m1_isg_innate_12"]["delta_mean"], C_BLUE),
+        ("Stat1", isg_by_gene["STAT1"]["delta_log2"], C_GREEN),
+        ("Itga6 (flat)", m2_genes["ITGA6"]["delta_mean"], C_SLATE),
+        ("Pde4b (flat)", m2_genes["PDE4B"]["delta_mean"], C_SLATE),
+        ("MEL_DIFF", m2_mods["MEL_DIFF"]["delta_mean"], C_RED),
+        ("Mitf (target)", m2_genes["MITF"]["delta_mean"], "#991b1b"),
+    ]
+    arow_h = 26.5
+    ay1 = ay0 + len(a_rows) * arow_h
+    za = sx_a(0.0)
+    for tick in (-1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0):
+        tx = sx_a(tick)
+        lines.append(
+            f'<line x1="{tx:.1f}" y1="{ay0 - 4}" x2="{tx:.1f}" y2="{ay1:.1f}" class="grid"/>'
+        )
+        if tick in (-1.5, -0.5, 0.0, 1.0, 2.0):
+            tlbl = "0" if tick == 0.0 else f"{tick:+.1f}"
+            lines.append(
+                f'<text x="{tx:.1f}" y="{ay1 + 14:.1f}" text-anchor="middle" font-size="9.0" class="muted">{tlbl}</text>'
+            )
+    lines.append(f'<line x1="{za:.1f}" y1="{ay0 - 4}" x2="{za:.1f}" y2="{ay1:.1f}" class="axis"/>')
+    lines.append(f'<line x1="{ax0}" y1="{ay1:.1f}" x2="{ax1}" y2="{ay1:.1f}" class="axis"/>')
+
+    for i, (lbl, val, col) in enumerate(a_rows):
+        ry = ay0 + i * arow_h
+        is_bold = lbl in ("ISG_12 mean", "Mitf (target)", "MEL_DIFF")
+        lines.append(
+            f'<text x="{ax0 - 7}" y="{ry + 16:.1f}" text-anchor="end" font-size="9.5" '
+            f'font-weight="{"700" if is_bold else "500"}">{_esc(lbl)}</text>'
+        )
+        vx = sx_a(val)
+        bx = min(vx, za)
+        bw = max(abs(vx - za), 2.0)
+        lines.append(
+            f'<rect x="{bx:.1f}" y="{ry + 5:.1f}" width="{bw:.1f}" height="15" fill="{col}" rx="2" opacity="0.88"/>'
+        )
+        if val >= 0.0:
+            lines.append(
+                f'<text x="{vx + 4:.1f}" y="{ry + 16:.1f}" font-size="8.6" font-weight="600" '
+                f'style="fill: {col}">{val:+.2f}</text>'
+            )
+        else:
+            lines.append(
+                f'<text x="{za + 4:.1f}" y="{ry + 16:.1f}" font-size="8.6" font-weight="600" '
+                f'style="fill: {col}">{val:+.2f}</text>'
+            )
+
+    lines.append(
+        f'<text x="{(ax0 + ax1) / 2:.1f}" y="{ay1 + 30:.1f}" text-anchor="middle" font-size="9.5" class="muted">'
+        "log2(1+CPM) Delta: Mitf+/- minus WT (FACS McSCs)</text>"
+    )
+    lines.append(
+        '<rect x="24" y="476" width="376" height="54" fill="#ecfdf5" stroke="#86efac" rx="4"/>'
+    )
+    lines.append(
+        '<text x="33" y="495" font-size="9.4" font-weight="700" style="fill: #14532d">'
+        "M1 PASS: 12/12 ISGs up (AUROC=1.00, p=2.4e-4)</text>"
+    )
+    lines.append(
+        '<text x="33" y="512" font-size="8.9" style="fill: #14532d">'
+        "Pde4b/Itga6 flat (require IFN-g); S1pr1 baseline 5.49 (M3 fail).</text>"
+    )
+
+    # --- Panel B (Center): Arm D GSE180647 Skin Immune Niche ---
+    bx0, bx1, by0 = 514, 814, 108
+    bpw = bx1 - bx0
+    bmin, bmax = -11.5, 9.8
+
+    def sx_b(val: float) -> float:
+        return bx0 + (min(max(val, bmin), bmax) - bmin) / (bmax - bmin) * bpw
+
+    lines.append(
+        '<text x="424" y="82" font-size="12.2" font-weight="700">'
+        "B. Vitiligo Skin Immune Niche (GSE180647, n=9)</text>"
+    )
+    d3 = arm_d["d3_subset_gene_audit"]
+    b_rows = [
+        ("Il1b", d3["IL1B"]["delta_myeloid_minus_cd8"], C_AMBER),
+        ("Cxcl16", d3["CXCL16"]["delta_myeloid_minus_cd8"], C_AMBER),
+        ("Cxcl9", d3["CXCL9"]["delta_myeloid_minus_cd8"], C_AMBER),
+        ("Nlrp3", d3["NLRP3"]["delta_myeloid_minus_cd8"], C_AMBER),
+        ("Ccr7", d3["CCR7"]["delta_myeloid_minus_cd8"], C_AMBER),
+        ("Pde4b (both)", d3["PDE4B"]["delta_myeloid_minus_cd8"], C_SLATE),
+        ("Il2rb", d3["IL2RB"]["delta_myeloid_minus_cd8"], C_BLUE),
+        ("Itgae", d3["ITGAE"]["delta_myeloid_minus_cd8"], C_BLUE),
+        ("Gzmb", d3["GZMB"]["delta_myeloid_minus_cd8"], C_BLUE),
+        ("Cxcr6", d3["CXCR6"]["delta_myeloid_minus_cd8"], C_BLUE),
+        ("Cd8a", d3["CD8A"]["delta_myeloid_minus_cd8"], "#1d4ed8"),
+        ("Cd8b1", d3["CD8B1"]["delta_myeloid_minus_cd8"], "#1d4ed8"),
+    ]
+    brow_h = 26.5
+    by1 = by0 + len(b_rows) * brow_h
+    zb = sx_b(0.0)
+    for tick in (-10.0, -5.0, 0.0, 5.0, 8.0):
+        tx = sx_b(tick)
+        lines.append(
+            f'<line x1="{tx:.1f}" y1="{by0 - 4}" x2="{tx:.1f}" y2="{by1:.1f}" class="grid"/>'
+        )
+        tlbl = "0" if tick == 0.0 else f"{tick:+.0f}"
+        lines.append(
+            f'<text x="{tx:.1f}" y="{by1 + 14:.1f}" text-anchor="middle" font-size="9.0" class="muted">{tlbl}</text>'
+        )
+    lines.append(f'<line x1="{zb:.1f}" y1="{by0 - 4}" x2="{zb:.1f}" y2="{by1:.1f}" class="axis"/>')
+    lines.append(f'<line x1="{bx0}" y1="{by1:.1f}" x2="{bx1}" y2="{by1:.1f}" class="axis"/>')
+    lines.append(
+        f'<text x="{bx0 + 4}" y="{by0 - 8}" font-size="8.8" font-weight="700" style="fill: {C_BLUE}">\u2190 CD8+ T_RM</text>'
+    )
+    lines.append(
+        f'<text x="{bx1 - 4}" y="{by0 - 8}" text-anchor="end" font-size="8.8" font-weight="700" style="fill: {C_AMBER}">CD11c+ Myeloid \u2192</text>'
+    )
+
+    for i, (lbl, val, col) in enumerate(b_rows):
+        ry = by0 + i * brow_h
+        is_bold = lbl in ("Il1b", "Cxcl16", "Cxcr6")
+        lines.append(
+            f'<text x="{bx0 - 7}" y="{ry + 16:.1f}" text-anchor="end" font-size="9.5" '
+            f'font-weight="{"700" if is_bold else "500"}">{_esc(lbl)}</text>'
+        )
+        vx = sx_b(val)
+        bx = min(vx, zb)
+        bw = max(abs(vx - zb), 2.0)
+        lines.append(
+            f'<rect x="{bx:.1f}" y="{ry + 5:.1f}" width="{bw:.1f}" height="15" fill="{col}" rx="2" opacity="0.88"/>'
+        )
+        if val >= 0.0:
+            lines.append(
+                f'<text x="{vx + 4:.1f}" y="{ry + 16:.1f}" font-size="8.6" font-weight="600" '
+                f'style="fill: {col}">{val:+.1f}</text>'
+            )
+        else:
+            lines.append(
+                f'<text x="{zb + 4:.1f}" y="{ry + 16:.1f}" font-size="8.6" font-weight="600" '
+                f'style="fill: {col}">{val:+.1f}</text>'
+            )
+
+    lines.append(
+        f'<text x="{(bx0 + bx1) / 2:.1f}" y="{by1 + 30:.1f}" text-anchor="middle" font-size="9.5" class="muted">'
+        "log2(1+TPM) Delta: Pooled CD11c+ (n=6) minus CD8+ (n=3)</text>"
+    )
+    strm_sub = arm_d["d1_cd8_strm"]["s_trm_by_subset_mean"]
+    lines.append(
+        '<rect x="424" y="476" width="394" height="54" fill="#eff6ff" stroke="#93c5fd" rx="4"/>'
+    )
+    lines.append(
+        '<text x="433" y="495" font-size="9.4" font-weight="700" style="fill: #1e3a8a">'
+        f"D1+D2 PASS: Sealed S_TRM CD8+ {strm_sub['CD8+']:+.2f} vs CD11c+ {arm_d['d1_cd8_strm']['s_trm_cd8_vs_cd11c']['mean_neg']:+.2f} (AUROC=1.00)</text>"
+    )
+    lines.append(
+        '<text x="433" y="512" font-size="8.9" style="fill: #1e3a8a">'
+        "Myeloid supplies Il1b (179x), Cxcl16 (54x), Cxcl9 (12x); Pde4b pan-immune.</text>"
+    )
+
+    # --- Panel C (Right): Arm V GSE302067 Hairless hk14SCF/HRM Trajectory ---
+    cx0, cx1, cy0, cy1 = 892, 1218, 120, 420
+    cpw = cx1 - cx0
+    cph = cy1 - cy0
+    ymin, ymax = 1.8, 6.4
+
+    def sy_c(val: float) -> float:
+        return cy1 - (min(max(val, ymin), ymax) - ymin) / (ymax - ymin) * cph
+
+    lines.append(
+        '<text x="844" y="82" font-size="12.2" font-weight="700">'
+        "C. Hairless Vitiligo Skin (GSE302067, n=7)</text>"
+    )
+
+    # Group per-sample means by timepoint (ctrl_w0 n=4, vitiligo_w7 n=2, vitiligo_w12 n=1)
+    tp_order = ("ctrl_w0", "vitiligo_w7", "vitiligo_w12")
+    tp_labels = ("Control\n(w0, n=4)", "Vitiligo\n(wk 7, n=2)", "Vitiligo\n(wk 12, n=1)")
+    tp_groups: dict[str, list[dict[str, Any]]] = {tp: [] for tp in tp_order}
+    for row in arm_v["per_sample"]:
+        tp_groups[row["timepoint"]].append(row)
+
+    def _tp_means(field: str) -> list[float]:
+        return [sum(float(r[field]) for r in tp_groups[tp]) / len(tp_groups[tp]) for tp in tp_order]
+
+    xs = [cx0 + 28, cx0 + cpw / 2, cx1 - 54]
+    for tick in (2.0, 3.0, 4.0, 5.0, 6.0):
+        gy = sy_c(tick)
+        lines.append(f'<line x1="{cx0}" y1="{gy:.1f}" x2="{cx1}" y2="{gy:.1f}" class="grid"/>')
+        lines.append(
+            f'<text x="{cx0 - 8}" y="{gy + 3.5:.1f}" text-anchor="end" font-size="9.5" class="muted">{tick:.0f}</text>'
+        )
+    lines.append(f'<line x1="{cx0}" y1="{cy0}" x2="{cx0}" y2="{cy1}" class="axis"/>')
+    lines.append(f'<line x1="{cx0}" y1="{cy1}" x2="{cx1}" y2="{cy1}" class="axis"/>')
+    lines.append(
+        f'<text x="{cx0 - 34}" y="{(cy0 + cy1) / 2:.1f}" text-anchor="middle" font-size="9.8" '
+        f'font-weight="700" transform="rotate(-90 {cx0 - 34} {(cy0 + cy1) / 2:.1f})">'
+        "Mean log2(1 + TPM)</text>"
+    )
+
+    series_specs = [
+        ("ISG_12", "isg_innate_12", c_purple, "", -6),
+        ("IFN_JAK", "ifn_jak_module", C_BLUE, "", 12),
+        ("MCSC_CORE", "mcsc_core", C_GREEN, "6,3", 4),
+        ("S1pr1", "s1pr1_log2", C_SLATE, "2,3", -6),
+        ("MEL_DIFF", "mel_diff", C_RED, "", 12),
+    ]
+    for name, field, col, dash, y_off in series_specs:
+        vals = _tp_means(field)
+        pts = " ".join(f"{x:.1f},{sy_c(v):.1f}" for x, v in zip(xs, vals, strict=True))
+        dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
+        lines.append(
+            f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2.4"{dash_attr}/>'
+        )
+        for x, v in zip(xs, vals, strict=True):
+            lines.append(
+                f'<circle cx="{x:.1f}" cy="{sy_c(v):.1f}" r="4.0" fill="{col}" stroke="#ffffff" stroke-width="1.2"/>'
+            )
+        # End label at wk 12 cleanly to the right
+        lines.append(
+            f'<text x="{xs[-1] + 7:.1f}" y="{sy_c(vals[-1]) + y_off:.1f}" font-size="8.8" '
+            f'font-weight="700" style="fill: {col}">{_esc(name)}</text>'
+        )
+
+    # Annotate key deltas cleanly
+    mel_vals = _tp_means("mel_diff")
+    lines.append(
+        f'<text x="{xs[1] + 6:.1f}" y="{sy_c(mel_vals[1]) - 8:.1f}" font-size="8.8" font-weight="700" '
+        f'style="fill: {C_RED}">MEL -2.59 (6.0x)</text>'
+    )
+    isg_vals = _tp_means("isg_innate_12")
+    lines.append(
+        f'<text x="{xs[1]:.1f}" y="{sy_c(isg_vals[1]) - 9:.1f}" text-anchor="middle" font-size="8.8" '
+        f'font-weight="700" style="fill: {c_purple}">ISG +1.53 / IFN +1.03</text>'
+    )
+
+    for x, lbl in zip(xs, tp_labels, strict=True):
+        l1, l2 = lbl.split("\n")
+        lines.append(
+            f'<text x="{x:.1f}" y="{cy1 + 16}" text-anchor="middle" font-size="9.5" font-weight="600">{_esc(l1)}</text>'
+        )
+        lines.append(
+            f'<text x="{x:.1f}" y="{cy1 + 28}" text-anchor="middle" font-size="8.8" class="muted">{_esc(l2)}</text>'
+        )
+
+    lines.append(
+        '<rect x="844" y="476" width="394" height="54" fill="#fefce8" stroke="#fde047" rx="4"/>'
+    )
+    lines.append(
+        '<text x="853" y="495" font-size="9.4" font-weight="700" style="fill: #713f12">'
+        f"V1+V2 PASS: MEL {arm_v['v1_conservation']['MEL_DIFF']['delta_mean']:+.2f}, IFN {arm_v['v1_conservation']['IFN_JAK_MODULE']['delta_mean']:+.2f}, S_TRM AUROC=1.00</text>"
+    )
+    lines.append(
+        '<text x="853" y="512" font-size="8.9" style="fill: #713f12">'
+        f"Arm U (GSE247532, n=16): 3x UVB bulk MCSC fail ({arm_u['u1_modules']['MCSC_CORE']['delta_mean']:+.2f}); Il15ra/Il7 down; S1pr1 {arm_u['u3_s1pr1']['delta_log2']:+.2f}.</text>"
+    )
+
+    lines.append(
+        '<text x="24" y="556" font-size="9.9" class="muted">'
+        "Source: docs/repigmentation/data/mitf-niche-uvb-vitiligo-validation.json (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, Seal #21, 3e6e177200e9)."
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="572" font-size="9.9" class="muted">'
+        "Panel A: exact paired gene-level Wilcoxon p=2.44e-04 across 12/12 ISGs. Panel B: unmodified sealed S_TRM (2c102804). Panel C: SRA-verified PR4188 TPM columns."
+        "</text>"
+    )
+    lines.append("</svg>")
+    out = OUT_DIR / "fig9_mitf_niche_uvb_and_hairless_vitiligo.svg"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for fn in (
@@ -2443,6 +2755,7 @@ def main() -> None:
         make_fig6,
         make_fig7,
         make_fig8,
+        make_fig9,
     ):
         p = fn()
         print(f"Wrote {p.relative_to(ROOT)} ({p.stat().st_size:,} bytes)")

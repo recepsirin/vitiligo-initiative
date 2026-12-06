@@ -190,19 +190,23 @@ def _benchmark_offline_stages(db_path: Path) -> list[dict[str, Any]]:
         kg_res["detail"] = f"{kg_out.stat().st_size / (1024 * 1024):.1f} MB exported JSON"
         stages.append(kg_res)
 
-        # 7. Vector SVG figure generation (Methods 8 + Forecasting 3)
+        # 7. Vector SVG figure generation (dynamic count)
+        n_methods_svgs = len(list((ROOT / "docs" / "figures" / "methods").glob("*.svg")))
+        n_forecast_svgs = len(list((ROOT / "docs" / "figures" / "forecasting").glob("*.svg")))
+        n_total_svgs = n_methods_svgs + n_forecast_svgs
+
         fig_m = _time_subprocess(
-            "Methods vector SVG generator (8 figures)",
+            f"Methods vector SVG generator ({n_methods_svgs} figures)",
             [py, "scripts/review/make_methods_figures.py"],
         )
-        fig_m["detail"] = "8 zero-dependency pure-Python SVGs from committed JSON"
+        fig_m["detail"] = f"{n_methods_svgs} zero-dependency pure-Python SVGs from committed JSON"
         stages.append(fig_m)
 
         fig_f = _time_subprocess(
-            "Forecasting vector SVG generator (3 figures)",
+            f"Forecasting vector SVG generator ({n_forecast_svgs} figures)",
             [py, "scripts/model/make_forecasting_figures.py"],
         )
-        fig_f["detail"] = "3 zero-dependency pure-Python SVGs from committed JSON"
+        fig_f["detail"] = f"{n_forecast_svgs} zero-dependency pure-Python SVGs from committed JSON"
         stages.append(fig_f)
 
         # 8. Offline preprint HTML + Chrome headless PDF export (into temp dir)
@@ -210,7 +214,9 @@ def _benchmark_offline_stages(db_path: Path) -> list[dict[str, Any]]:
             "Offline preprint HTML + PDF export (2 manuscripts)",
             [py, "scripts/review/render_preprints.py", "--out-dir", tmpd],
         )
-        pdf_res["detail"] = "Offline LaTeX math + 11 inlined SVGs + headless Chrome PDF"
+        pdf_res["detail"] = (
+            f"Offline LaTeX math + {n_total_svgs} inlined SVGs + headless Chrome PDF"
+        )
         stages.append(pdf_res)
 
     return stages

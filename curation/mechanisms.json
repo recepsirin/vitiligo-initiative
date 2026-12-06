@@ -179,6 +179,24 @@
      "stance": "supports",
      "causal_level": "association",
      "shows": "Pre-registered lineage-specificity timecourse across 36 human WA09 hESC differentiation profiles (PREREG-LINEAGE-BLISTER-TRM-SPECIFICITY-2026-V1) proved locked 12-gene MCSC_CORE selectively separates melanocyte-specified (BE) and neural-crest (NC) lineages from CNS neuroectoderm (DSi; BE vs DSi +0.96 log2, AUROC = 1.000, p = 0.00108; 10/12 genes higher at day 11; BE > NC p = 0.0325) while S1PR1 stays flat (+0.14 log2, 8th negative control)."
+    },
+    {
+     "ref": "geo:GSE102271",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In FACS-sorted mouse hair-follicle McSCs (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 6), Mitf^{mi-vga9/+} haploinsufficiency (Mitf -1.35 log2, MEL_DIFF -1.25) causally derepressed 12/12 innate ISGs (ISG_INNATE_12 +1.15 log2, AUROC = 1.000, Wilcoxon p = 2.44e-04) and revealed endogenous McSC S1pr1 (5.49 log2 CPM, flat at +0.44, p = 0.40), bounding how MITF loss links follicular McSC stress directly to innate interferon feedback."
+    },
+    {
+     "ref": "geo:GSE247532",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In 3x UVB-irradiated telogen dorsal mouse skin (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 16, 4F+4M per arm), bulk whole-skin MCSC_CORE (-0.12 log2, p = 0.935) and MEL_DIFF (+0.14, p = 0.0325) failed the pre-registered >= +0.30 bulk mobilization threshold while Il1b rose (+1.05, AUROC = 1.000) and Il15ra/Il15/Il7 fell, bounding bulk-skin sensitivity for rare (<1%) follicular McSC mobilization."
+    },
+    {
+     "ref": "geo:GSE302067",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In hairless hk14SCF/HRM mouse vitiligo skin retaining human-like interfollicular epidermal melanocytes (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 7), MEL_DIFF collapsed -2.59 log2 (6.0x; 10.1x by week 12, AUROC = 1.000, p = 0.0286) while MCSC_CORE dropped only -0.46 log2 (5.7x relative preservation alongside IFN_JAK +1.03, ISG_INNATE_12 +1.53, and flat S1pr1 -0.04), bounding cross-species epidermal-melanocyte vitiligo conservation."
     }
    ],
    "competing": [
@@ -284,6 +302,18 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_vitro",
      "shows": "In primary human melanocytes exposed to chemical-vitiligo phenols 4-TBP and MBEH (PREREG-MELANOCYTE-STAGING-PHENOL-2026-V1, n = 7), canonical UPR_STRESS_8 rose across 8/8 genes in both agents (+0.85 / +2.36 log2, cross-agent r = +0.646, p = 9.52e-07) without dual-agent PDE4B induction (+0.24 in 4-TBP, +1.11 in MBEH) or cell-intrinsic IFN_JAK activation (+0.25 / +0.56), bounding strong melanocyte PDE4B upregulation (+2.54 log2 in GSE129921) as IFN-gamma-driven rather than generic phenolic ER stress."
+    },
+    {
+     "ref": "geo:GSE102271",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In FACS-sorted mouse hair-follicle McSCs (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 6), genetic Mitf^{mi-vga9/+} haploinsufficiency (Mitf -1.35 log2, MEL_DIFF -1.25) did not induce Pde4b (+0.09 log2, p = 0.35) despite derepressing 12/12 innate ISGs (+1.15 log2, Wilcoxon p = 2.44e-04), proving melanocyte PDE4B upregulation requires direct IFN-gamma/STAT1 signaling rather than MITF loss alone."
+    },
+    {
+     "ref": "geo:GSE180647",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In FACS-sorted melanoma-associated vitiligo skin immune subsets (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 9), Pde4b is strongly expressed across all three cutaneous leukocyte compartments (CD8+ TRM 5.79, CD11c+CD11b- 5.21, CD11c+CD11b+ 5.84 log2 TPM), bounding PDE4 inhibition as acting across both skin immune niche cells and IFN-gamma-stressed melanocytes."
     }
    ],
    "competing": [
@@ -389,6 +419,24 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_vitro",
      "shows": "In primary human melanocytes exposed to chemical-vitiligo phenols 4-TBP and MBEH (PREREG-MELANOCYTE-STAGING-PHENOL-2026-V1, n = 7), sterile phenolic UPR stress directly upregulated innate IL1B (+0.85 / +1.47 log2) and CXCL8 (+3.92 / +5.93 log2) without activating cell-intrinsic IFN_JAK (+0.25 / +0.56), bounding chemical/oxidative ER stress as an IFN-independent upstream trigger of cutaneous IL-1beta signaling."
+    },
+    {
+     "ref": "geo:GSE180647",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "In FACS-sorted melanoma-associated vitiligo skin (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 9), CD11c+ skin myeloid cells (CD11b- 8.82, CD11b+ 9.97 log2 TPM) expressed Il1b 179x higher than co-resident CD8+ TRM (+7.48 log2, AUROC = 1.000, p = 0.0119) alongside Cxcl16 (+5.75, 53.9x), Cxcl9 (+3.62, 12.3x), Nlrp3 (2.64 vs 0.19), and Il1rn (5.33 in CD11b+), directly mapping the myeloid inflammasome niche opposite CD8+ TRM (sealed S_TRM +0.397 vs -0.072, AUROC = 1.000)."
+    },
+    {
+     "ref": "geo:GSE247532",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In 3x UVB-irradiated telogen mouse dorsal skin (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 16), Il1b rose +1.05 log2 (AUROC = 1.000, p = 1.55e-04; males +1.36, females +0.75) without inducing IFN_JAK_MODULE (-0.04 log2), bounding sterile UVB-triggered cutaneous Il1b as independent of IFN-gamma activation."
+    },
+    {
+     "ref": "geo:GSE302067",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "In hairless hk14SCF/HRM mouse vitiligo skin retaining interfollicular epidermal melanocytes (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 7), cutaneous Il1b showed directional elevation (+0.82 log2, AUROC = 0.917) concurrently with IFN_JAK induction (+1.03, AUROC = 1.000) and MEL_DIFF collapse (-2.59, AUROC = 1.000)."
     }
    ],
    "competing": [
@@ -506,6 +554,24 @@
      "stance": "bounds",
      "causal_level": "association",
      "shows": "In FACS-sorted mouse melanoma-associated vitiligo Pmel CD8+ T cells across 8 organs (PREREG-LINEAGE-BLISTER-TRM-SPECIFICITY-2026-V1, n = 32), cutaneous skin TRM strongly upregulated Il2rb (+1.07 log2 vs lymphoid, +0.68 vs visceral) while downregulating Il7r (-2.19 log2 vs naive/lymphoid, though retaining 5.20 log2 expression) and collapsing S1pr1 (-4.69 log2, 25.8x lower; sealed S_TRM AUROC = 1.000 vs lymphoid and 0.875 vs lung/liver), bounding species/state differences in IL-15/CD122 versus IL-7R dominance."
+    },
+    {
+     "ref": "geo:GSE180647",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In FACS-sorted vitiligo skin immune subsets (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 9), cutaneous CD8+ TRM (sealed S_TRM +0.397 vs -0.072, AUROC = 1.000; Cxcr6 11.36) co-express Il2rb (7.67) and Il7r (6.30 log2 TPM), while skin CD11c+ subsets partition Il15ra (CD11b- cDC1 2.48 vs 0.49) from Il15 (CD11b+ mono/DCs 4.04 vs 2.28), bounding the cellular architecture of the cutaneous gamma-c survival niche."
+    },
+    {
+     "ref": "geo:GSE247532",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In 3x UVB-irradiated telogen dorsal skin (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 16), UVB coordinately suppressed cutaneous Il15ra (-0.25, p = 0.0011), Il15 (-0.32, p = 0.021), and Il7 (-0.31, p = 0.015), while female UVB skin maintained higher IFN_JAK (+0.49), Il7 (+0.38), and Il2rb (+0.84, all p = 0.029) than male UVB skin, bounding phototherapy modulation and sexual dimorphism of the gamma-c niche."
+    },
+    {
+     "ref": "geo:GSE302067",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In hairless hk14SCF/HRM mouse vitiligo skin (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 7), Il7r (+0.77, AUROC = 0.833), Il7 (+0.57), and Il15 (+0.52) rose directionally alongside IFN_JAK (+1.03) and whole-skin sealed S_TRM (+0.084, AUROC = 1.000, p = 0.0286) while S1pr1 remained invariant (-0.043)."
     }
    ],
    "competing": [
@@ -587,6 +653,18 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_vitro",
      "shows": "In primary human melanocytes exposed to chemical-vitiligo phenols 4-TBP and MBEH (PREREG-MELANOCYTE-STAGING-PHENOL-2026-V1, n = 7), ITGA6 decreased (-0.66 / -0.80 log2) and LAMC2 remained flat (+0.07 / -0.10 log2) under strong UPR_STRESS_8 induction (+0.85 / +2.36), bounding melanocyte ITGA6 induction (+1.51 log2 in GSE129921) as IFN-gamma-specific rather than generic phenolic stress."
+    },
+    {
+     "ref": "geo:GSE102271",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In FACS-sorted mouse hair-follicle McSCs (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 6), genetic Mitf^{mi-vga9/+} haploinsufficiency (Mitf -1.35, MEL_DIFF -1.25) derepressed 12/12 innate ISGs (+1.15 log2, Wilcoxon p = 2.44e-04) without inducing Itga6 (+0.23, p = 0.35), Lamc2 (+0.28), or Lamb3 (+0.23), proving melanocyte ITGA6 induction requires direct IFN-gamma/STAT1 signaling rather than MITF depletion alone."
+    },
+    {
+     "ref": "geo:GSE247532",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In 3x UVB-irradiated telogen dorsal skin (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, n = 16), male UVB skin selectively elevated basement-membrane anchoring transcripts Lamc2 (+0.56 vs female UVB, AUROC = 1.000, p = 0.029) and Itga6 (+0.38, AUROC = 1.000, p = 0.029), bounding sex-dimorphic basement-membrane remodeling under UVB phototherapy."
     }
    ],
    "competing": [

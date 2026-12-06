@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 588" width="1260" height="588" role="img" aria-label="Figure 9: Mitf-ISG Feedback, Vitiligo Skin Myeloid-CD8 Niche, and Hairless-Skin Conservation">
+<title>Figure 9: Mitf-ISG Feedback, Vitiligo Skin Myeloid-CD8 Niche, and Hairless-Skin Conservation</title>
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #111827; }
+  .muted { fill: #6b7280; }
+  .axis { stroke: #374151; stroke-width: 1.2; }
+  .grid { stroke: #e5e7eb; stroke-width: 1; }
+</style>
+<rect width="1260" height="588" fill="#ffffff" />
+<text x="24" y="32" font-size="16.4" font-weight="700">Figure 9. Mitf–ISG Feedback, Cutaneous Myeloid–CD8 Niche Division of Labor, and Hairless-Skin Conservation (Seal #21)</text>
+<text x="24" y="51" font-size="11.0" class="muted">Pre-registered validation across 4 untouched RNA-seq cohorts (38 samples; PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, SHA-256 3e6e177200e9).</text>
+<text x="24" y="82" font-size="12.2" font-weight="700">A. Mitf+/- McSCs (GSE102271, n=6)</text>
+<line x1="133.4" y1="104" x2="133.4" y2="426.0" class="grid"/>
+<text x="133.4" y="440.0" text-anchor="middle" font-size="9.0" class="muted">-1.5</text>
+<line x1="165.9" y1="104" x2="165.9" y2="426.0" class="grid"/>
+<line x1="198.3" y1="104" x2="198.3" y2="426.0" class="grid"/>
+<text x="198.3" y="440.0" text-anchor="middle" font-size="9.0" class="muted">-0.5</text>
+<line x1="230.7" y1="104" x2="230.7" y2="426.0" class="grid"/>
+<text x="230.7" y="440.0" text-anchor="middle" font-size="9.0" class="muted">0</text>
+<line x1="263.1" y1="104" x2="263.1" y2="426.0" class="grid"/>
+<line x1="295.5" y1="104" x2="295.5" y2="426.0" class="grid"/>
+<text x="295.5" y="440.0" text-anchor="middle" font-size="9.0" class="muted">+1.0</text>
+<line x1="327.9" y1="104" x2="327.9" y2="426.0" class="grid"/>
+<line x1="360.3" y1="104" x2="360.3" y2="426.0" class="grid"/>
+<text x="360.3" y="440.0" text-anchor="middle" font-size="9.0" class="muted">+2.0</text>
+<line x1="230.7" y1="104" x2="230.7" y2="426.0" class="axis"/>
+<line x1="114" y1="426.0" x2="396" y2="426.0" class="axis"/>
+<text x="107" y="124.0" text-anchor="end" font-size="9.5" font-weight="500">Ifit1</text>
+<rect x="230.7" y="113.0" width="127.8" height="15" fill="#059669" rx="2" opacity="0.88"/>
+<text x="362.4" y="124.0" font-size="8.6" font-weight="600" style="fill: #059669">+1.97</text>
+<text x="107" y="150.5" text-anchor="end" font-size="9.5" font-weight="500">Ifit3</text>
+<rect x="230.7" y="139.5" width="115.5" height="15" fill="#059669" rx="2" opacity="0.88"/>
+<text x="350.2" y="150.5" font-size="8.6" font-weight="600" style="fill: #059669">+1.78</text>
+<text x="107" y="177.0" text-anchor="end" font-size="9.5" font-weight="500">Oasl2</text>
+<rect x="230.7" y="166.0" width="115.1" height="15" fill="#059669" rx="2" opacity="0.88"/>
+<text x="349.8" y="177.0" font-size="8.6" font-weight="600" style="fill: #059669">+1.78</text>
+<text x="107" y="203.5" text-anchor="end" font-size="9.5" font-weight="500">Isg15</text>
+<rect x="230.7" y="192.5" width="104.5" height="15" fill="#059669" rx="2" opacity="0.88"/>
+<text x="339.2" y="203.5" font-size="8.6" font-weight="600" style="fill: #059669">+1.61</text>
+<text x="107" y="230.0" text-anchor="end" font-size="9.5" font-weight="500">Irf7</text>
+<rect x="230.7" y="219.0" width="89.7" height="15" fill="#059669" rx="2" opacity="0.88"/>
+<text x="324.4" y="230.0" font-size="8.6" font-weight="600" style="fill: #059669">+1.38</text>
+<text x="107" y="256.5" text-anchor="end" font-size="9.5" font-weight="500">Usp18</text>
+<rect x="230.7" y="245.5" width="79.4" height="15" fill="#059669" rx="2" opacity="0.88"/>
+<text x="314.1" y="256.5" font-size="8.6" font-weight="600" style="fill: #059669">+1.22</text>
+<text x="107" y="283.0" text-anchor="end" font-size="9.5" font-weight="700">ISG_12 mean</text>
+<rect x="230.7" y="272.0" width="74.8" height="15" fill="#2563eb" rx="2" opacity="0.88"/>
+<text x="309.5" y="283.0" font-size="8.6" font-weight="600" style="fill: #2563eb">+1.15</text>
+<text x="107" y="309.5" text-anchor="end" font-size="9.5" font-weight="500">Stat1</text>
+<rect x="230.7" y="298.5" width="39.0" height="15" fill="#059669" rx="2" opacity="0.88"/>
+<text x="273.7" y="309.5" font-size="8.6" font-weight="600" style="fill: #059669">+0.60</text>
+<text x="107" y="336.0" text-anchor="end" font-size="9.5" font-weight="500">Itga6 (flat)</text>
+<rect x="230.7" y="325.0" width="14.7" height="15" fill="#64748b" rx="2" opacity="0.88"/>
+<text x="249.4" y="336.0" font-size="8.6" font-weight="600" style="fill: #64748b">+0.23</text>
+<text x="107" y="362.5" text-anchor="end" font-size="9.5" font-weight="500">Pde4b (flat)</text>
+<rect x="230.7" y="351.5" width="6.0" height="15" fill="#64748b" rx="2" opacity="0.88"/>
+<text x="240.7" y="362.5" font-size="8.6" font-weight="600" style="fill: #64748b">+0.09</text>
+<text x="107" y="389.0" text-anchor="end" font-size="9.5" font-weight="700">MEL_DIFF</text>
+<rect x="149.6" y="378.0" width="81.1" height="15" fill="#dc2626" rx="2" opacity="0.88"/>
+<text x="234.7" y="389.0" font-size="8.6" font-weight="600" style="fill: #dc2626">-1.25</text>
+<text x="107" y="415.5" text-anchor="end" font-size="9.5" font-weight="700">Mitf (target)</text>
+<rect x="142.9" y="404.5" width="87.8" height="15" fill="#991b1b" rx="2" opacity="0.88"/>
+<text x="234.7" y="415.5" font-size="8.6" font-weight="600" style="fill: #991b1b">-1.35</text>
+<text x="255.0" y="456.0" text-anchor="middle" font-size="9.5" class="muted">log2(1+CPM) Delta: Mitf+/- minus WT (FACS McSCs)</text>
+<rect x="24" y="476" width="376" height="54" fill="#ecfdf5" stroke="#86efac" rx="4"/>
+<text x="33" y="495" font-size="9.4" font-weight="700" style="fill: #14532d">M1 PASS: 12/12 ISGs up (AUROC=1.00, p=2.4e-4)</text>
+<text x="33" y="512" font-size="8.9" style="fill: #14532d">Pde4b/Itga6 flat (require IFN-g); S1pr1 baseline 5.49 (M3 fail).</text>
+<text x="424" y="82" font-size="12.2" font-weight="700">B. Vitiligo Skin Immune Niche (GSE180647, n=9)</text>
+<line x1="535.1" y1="104" x2="535.1" y2="426.0" class="grid"/>
+<text x="535.1" y="440.0" text-anchor="middle" font-size="9.0" class="muted">-10</text>
+<line x1="605.5" y1="104" x2="605.5" y2="426.0" class="grid"/>
+<text x="605.5" y="440.0" text-anchor="middle" font-size="9.0" class="muted">-5</text>
+<line x1="676.0" y1="104" x2="676.0" y2="426.0" class="grid"/>
+<text x="676.0" y="440.0" text-anchor="middle" font-size="9.0" class="muted">0</text>
+<line x1="746.4" y1="104" x2="746.4" y2="426.0" class="grid"/>
+<text x="746.4" y="440.0" text-anchor="middle" font-size="9.0" class="muted">+5</text>
+<line x1="788.6" y1="104" x2="788.6" y2="426.0" class="grid"/>
+<text x="788.6" y="440.0" text-anchor="middle" font-size="9.0" class="muted">+8</text>
+<line x1="676.0" y1="104" x2="676.0" y2="426.0" class="axis"/>
+<line x1="514" y1="426.0" x2="814" y2="426.0" class="axis"/>
+<text x="518" y="100" font-size="8.8" font-weight="700" style="fill: #2563eb">← CD8+ T_RM</text>
+<text x="810" y="100" text-anchor="end" font-size="8.8" font-weight="700" style="fill: #d97706">CD11c+ Myeloid →</text>
+<text x="507" y="124.0" text-anchor="end" font-size="9.5" font-weight="700">Il1b</text>
+<rect x="676.0" y="113.0" width="105.4" height="15" fill="#d97706" rx="2" opacity="0.88"/>
+<text x="785.3" y="124.0" font-size="8.6" font-weight="600" style="fill: #d97706">+7.5</text>
+<text x="507" y="150.5" text-anchor="end" font-size="9.5" font-weight="700">Cxcl16</text>
+<rect x="676.0" y="139.5" width="81.0" height="15" fill="#d97706" rx="2" opacity="0.88"/>
+<text x="761.0" y="150.5" font-size="8.6" font-weight="600" style="fill: #d97706">+5.8</text>
+<text x="507" y="177.0" text-anchor="end" font-size="9.5" font-weight="500">Cxcl9</text>
+<rect x="676.0" y="166.0" width="50.9" height="15" fill="#d97706" rx="2" opacity="0.88"/>
+<text x="730.9" y="177.0" font-size="8.6" font-weight="600" style="fill: #d97706">+3.6</text>
+<text x="507" y="203.5" text-anchor="end" font-size="9.5" font-weight="500">Nlrp3</text>
+<rect x="676.0" y="192.5" width="25.7" height="15" fill="#d97706" rx="2" opacity="0.88"/>
+<text x="705.7" y="203.5" font-size="8.6" font-weight="600" style="fill: #d97706">+1.8</text>
+<text x="507" y="230.0" text-anchor="end" font-size="9.5" font-weight="500">Ccr7</text>
+<rect x="676.0" y="219.0" width="17.4" height="15" fill="#d97706" rx="2" opacity="0.88"/>
+<text x="697.3" y="230.0" font-size="8.6" font-weight="600" style="fill: #d97706">+1.2</text>
+<text x="507" y="256.5" text-anchor="end" font-size="9.5" font-weight="500">Pde4b (both)</text>
+<rect x="672.3" y="245.5" width="3.7" height="15" fill="#64748b" rx="2" opacity="0.88"/>
+<text x="680.0" y="256.5" font-size="8.6" font-weight="600" style="fill: #64748b">-0.3</text>
+<text x="507" y="283.0" text-anchor="end" font-size="9.5" font-weight="500">Il2rb</text>
+<rect x="633.1" y="272.0" width="42.8" height="15" fill="#2563eb" rx="2" opacity="0.88"/>
+<text x="680.0" y="283.0" font-size="8.6" font-weight="600" style="fill: #2563eb">-3.0</text>
+<text x="507" y="309.5" text-anchor="end" font-size="9.5" font-weight="500">Itgae</text>
+<rect x="616.8" y="298.5" width="59.1" height="15" fill="#2563eb" rx="2" opacity="0.88"/>
+<text x="680.0" y="309.5" font-size="8.6" font-weight="600" style="fill: #2563eb">-4.2</text>
+<text x="507" y="336.0" text-anchor="end" font-size="9.5" font-weight="500">Gzmb</text>
+<rect x="605.8" y="325.0" width="70.2" height="15" fill="#2563eb" rx="2" opacity="0.88"/>
+<text x="680.0" y="336.0" font-size="8.6" font-weight="600" style="fill: #2563eb">-5.0</text>
+<text x="507" y="362.5" text-anchor="end" font-size="9.5" font-weight="700">Cxcr6</text>
+<rect x="582.9" y="351.5" width="93.1" height="15" fill="#2563eb" rx="2" opacity="0.88"/>
+<text x="680.0" y="362.5" font-size="8.6" font-weight="600" style="fill: #2563eb">-6.6</text>
+<text x="507" y="389.0" text-anchor="end" font-size="9.5" font-weight="500">Cd8a</text>
+<rect x="551.6" y="378.0" width="124.4" height="15" fill="#1d4ed8" rx="2" opacity="0.88"/>
+<text x="680.0" y="389.0" font-size="8.6" font-weight="600" style="fill: #1d4ed8">-8.8</text>
+<text x="507" y="415.5" text-anchor="end" font-size="9.5" font-weight="500">Cd8b1</text>
+<rect x="538.6" y="404.5" width="137.4" height="15" fill="#1d4ed8" rx="2" opacity="0.88"/>
+<text x="680.0" y="415.5" font-size="8.6" font-weight="600" style="fill: #1d4ed8">-9.8</text>
+<text x="664.0" y="456.0" text-anchor="middle" font-size="9.5" class="muted">log2(1+TPM) Delta: Pooled CD11c+ (n=6) minus CD8+ (n=3)</text>
+<rect x="424" y="476" width="394" height="54" fill="#eff6ff" stroke="#93c5fd" rx="4"/>
+<text x="433" y="495" font-size="9.4" font-weight="700" style="fill: #1e3a8a">D1+D2 PASS: Sealed S_TRM CD8+ +0.40 vs CD11c+ -0.07 (AUROC=1.00)</text>
+<text x="433" y="512" font-size="8.9" style="fill: #1e3a8a">Myeloid supplies Il1b (179x), Cxcl16 (54x), Cxcl9 (12x); Pde4b pan-immune.</text>
+<text x="844" y="82" font-size="12.2" font-weight="700">C. Hairless Vitiligo Skin (GSE302067, n=7)</text>
+<line x1="892" y1="407.0" x2="1218" y2="407.0" class="grid"/>
+<text x="884" y="410.5" text-anchor="end" font-size="9.5" class="muted">2</text>
+<line x1="892" y1="341.7" x2="1218" y2="341.7" class="grid"/>
+<text x="884" y="345.2" text-anchor="end" font-size="9.5" class="muted">3</text>
+<line x1="892" y1="276.5" x2="1218" y2="276.5" class="grid"/>
+<text x="884" y="280.0" text-anchor="end" font-size="9.5" class="muted">4</text>
+<line x1="892" y1="211.3" x2="1218" y2="211.3" class="grid"/>
+<text x="884" y="214.8" text-anchor="end" font-size="9.5" class="muted">5</text>
+<line x1="892" y1="146.1" x2="1218" y2="146.1" class="grid"/>
+<text x="884" y="149.6" text-anchor="end" font-size="9.5" class="muted">6</text>
+<line x1="892" y1="120" x2="892" y2="420" class="axis"/>
+<line x1="892" y1="420" x2="1218" y2="420" class="axis"/>
+<text x="858" y="270.0" text-anchor="middle" font-size="9.8" font-weight="700" transform="rotate(-90 858 270.0)">Mean log2(1 + TPM)</text>
+<polyline points="920.0,282.4 1055.0,166.2 1164.0,215.6" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+<circle cx="920.0" cy="282.4" r="4.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="1055.0" cy="166.2" r="4.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="1164.0" cy="215.6" r="4.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2"/>
+<text x="1171.0" y="209.6" font-size="8.8" font-weight="700" style="fill: #7c3aed">ISG_12</text>
+<polyline points="920.0,289.5 1055.0,214.9 1164.0,236.4" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<circle cx="920.0" cy="289.5" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="1055.0" cy="214.9" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="1164.0" cy="236.4" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="1171.0" y="248.4" font-size="8.8" font-weight="700" style="fill: #2563eb">IFN_JAK</text>
+<polyline points="920.0,250.0 1055.0,277.9 1164.0,283.7" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="6,3"/>
+<circle cx="920.0" cy="250.0" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="1055.0" cy="277.9" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="1164.0" cy="283.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<text x="1171.0" y="287.7" font-size="8.8" font-weight="700" style="fill: #059669">MCSC_CORE</text>
+<polyline points="920.0,357.4 1055.0,360.5 1164.0,359.4" fill="none" stroke="#64748b" stroke-width="2.4" stroke-dasharray="2,3"/>
+<circle cx="920.0" cy="357.4" r="4.0" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="1055.0" cy="360.5" r="4.0" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="1164.0" cy="359.4" r="4.0" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<text x="1171.0" y="353.4" font-size="8.8" font-weight="700" style="fill: #64748b">S1pr1</text>
+<polyline points="920.0,161.2 1055.0,306.1 1164.0,378.6" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+<circle cx="920.0" cy="161.2" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="1055.0" cy="306.1" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="1164.0" cy="378.6" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="1171.0" y="390.6" font-size="8.8" font-weight="700" style="fill: #dc2626">MEL_DIFF</text>
+<text x="1061.0" y="298.1" font-size="8.8" font-weight="700" style="fill: #dc2626">MEL -2.59 (6.0x)</text>
+<text x="1055.0" y="157.2" text-anchor="middle" font-size="8.8" font-weight="700" style="fill: #7c3aed">ISG +1.53 / IFN +1.03</text>
+<text x="920.0" y="436" text-anchor="middle" font-size="9.5" font-weight="600">Control</text>
+<text x="920.0" y="448" text-anchor="middle" font-size="8.8" class="muted">(w0, n=4)</text>
+<text x="1055.0" y="436" text-anchor="middle" font-size="9.5" font-weight="600">Vitiligo</text>
+<text x="1055.0" y="448" text-anchor="middle" font-size="8.8" class="muted">(wk 7, n=2)</text>
+<text x="1164.0" y="436" text-anchor="middle" font-size="9.5" font-weight="600">Vitiligo</text>
+<text x="1164.0" y="448" text-anchor="middle" font-size="8.8" class="muted">(wk 12, n=1)</text>
+<rect x="844" y="476" width="394" height="54" fill="#fefce8" stroke="#fde047" rx="4"/>
+<text x="853" y="495" font-size="9.4" font-weight="700" style="fill: #713f12">V1+V2 PASS: MEL -2.59, IFN +1.03, S_TRM AUROC=1.00</text>
+<text x="853" y="512" font-size="8.9" style="fill: #713f12">Arm U (GSE247532, n=16): 3x UVB bulk MCSC fail (-0.12); Il15ra/Il7 down; S1pr1 -0.14.</text>
+<text x="24" y="556" font-size="9.9" class="muted">Source: docs/repigmentation/data/mitf-niche-uvb-vitiligo-validation.json (PREREG-MITF-NICHE-UVB-VITILIGO-2026-V1, Seal #21, 3e6e177200e9).</text>
+<text x="24" y="572" font-size="9.9" class="muted">Panel A: exact paired gene-level Wilcoxon p=2.44e-04 across 12/12 ISGs. Panel B: unmodified sealed S_TRM (2c102804). Panel C: SRA-verified PR4188 TPM columns.</text>
+</svg>

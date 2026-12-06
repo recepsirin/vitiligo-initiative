@@ -4,13 +4,14 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 20 pre-registration seals
+- Live SHA-256 verification of all 21 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
   8 um Visium HD spatial), causal human perturbations, multi-context human
   TCR/neutrophil/HCQ/skin validation, melanocyte staging & phenolic stress,
-  and lineage/suction-blister proteomics/endothelium-free S_TRM double dissociation
+  lineage/suction-blister proteomics/endothelium-free S_TRM double dissociation,
+  and Mitf-ISG / vitiligo skin niche / UVB dimorphism / hairless-skin conservation
 - Outcome 4 deterministic 30-trial CT.gov safety audit
 - Hybrid sparse-dense retrieval benchmark summary
 """
@@ -117,6 +118,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/repigmentation/melanocyte-staging-phenol-preregistration.md",
         "forecasts/melanocyte-staging-phenol-preregistration.sha256",
         "GSE45226 hPSC melanocyte staging & GSE31641 4-TBP/MBEH phenolic stress",
+    ),
+    (
+        "docs/repigmentation/mitf-niche-uvb-vitiligo-preregistration.md",
+        "forecasts/mitf-niche-uvb-vitiligo-preregistration.sha256",
+        "Mitf-ISG McSCs (GSE102271), skin niche (GSE180647), UVB (GSE247532), & hairless vitiligo (GSE302067)",
     ),
     (
         "docs/spread/blood-biomarker-preregistration.md",
@@ -433,6 +439,50 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"GSE169237 FACS Pmel S_TRM AUROC={float(t1.get('s_trm_auroc', 0.0)):.3f}, "
                     f"S1pr1={float(t1.get('delta_s1pr1_skin_minus_lymphoid', 0.0)):+.2f} "
                     f"(T1 log_trm mech. fail via Cd8b1 linear mean; T2 visceral AUROC={float(t2.get('s_trm_auroc', 0.0)):.3f})"
+                ),
+            }
+        )
+
+    mnuv = _read_json_optional(
+        root / "docs/repigmentation/data/mitf-niche-uvb-vitiligo-validation.json"
+    )
+    if mnuv:
+        dec = mnuv.get("decision", {})
+        m1 = mnuv.get("arm_m_gse102271", {}).get("m1_isg_innate_12", {})
+        d1 = mnuv.get("arm_d_gse180647", {}).get("d1_cd8_strm", {})
+        d2 = mnuv.get("arm_d_gse180647", {}).get("d2_myeloid_niche", {})
+        u1 = mnuv.get("arm_u_gse247532", {}).get("u1_modules", {})
+        v1 = mnuv.get("arm_v_gse302067", {}).get("v1_conservation", {})
+        audits.append(
+            {
+                "id": mnuv.get("seal", {}).get("prereg_id"),
+                "domain": "Outcome 2/3 · Mitf-ISG McSCs, Skin Niche, UVB & Hairless Vitiligo",
+                "verdict": (
+                    f"{dec.get('M1_mitf_isg')} / "
+                    f"{dec.get('D1_cd8_strm')} / "
+                    f"{dec.get('D2_myeloid_niche')} / "
+                    f"{dec.get('V1_hairless_vitiligo')}"
+                ),
+                "passed": bool(
+                    dec.get("M1_mitf_isg") == "MITF_LOSS_DEREPRESSES_MCSC_ISGS"
+                    and dec.get("D1_cd8_strm") == "SKIN_CD8_TRM_COMPARTMENT_CONFIRMED"
+                    and dec.get("D2_myeloid_niche") == "MYELOID_NICHE_IL1B_CXCL16_PROVEN"
+                    and dec.get("V1_hairless_vitiligo")
+                    == "HAIRLESS_VITILIGO_CONSERVATION_CONFIRMED"
+                ),
+                "summary": (
+                    f"GSE102271 Mitf+/- ISG_INNATE_12 {m1.get('n_genes_up')}/{m1.get('n_genes_total')} up "
+                    f"(+{float(m1.get('delta_mean', 0.0)):.2f} log2, p={float(m1.get('gene_wilcoxon_one_sided_p', 1.0)):.2e}; "
+                    f"Pde4b/Itga6 flat); "
+                    f"GSE180647 skin CD8+ S_TRM={float(d1.get('s_trm_by_subset_mean', {}).get('CD8+', 0.0)):+.3f} "
+                    f"(AUROC={float(d1.get('s_trm_cd8_vs_cd11c', {}).get('auroc', 0.0)):.3f}) vs CD11c+ Il1b "
+                    f"+{float(d2.get('il1b_cd11c_vs_cd8', {}).get('delta_mean', 0.0)):.2f} & Cxcl16 "
+                    f"+{float(d2.get('cxcl16_cd11c_vs_cd8', {}).get('delta_mean', 0.0)):.2f}; "
+                    f"GSE247532 3x UVB bulk MCSC fail ({float(u1.get('MCSC_CORE', {}).get('delta_mean', 0.0)):+.2f}), "
+                    f"Il15ra/Il15/Il7 suppressed; "
+                    f"GSE302067 hairless MEL_DIFF {float(v1.get('MEL_DIFF', {}).get('delta_mean', 0.0)):+.2f} & "
+                    f"IFN_JAK +{float(v1.get('IFN_JAK_MODULE', {}).get('delta_mean', 0.0)):.2f} "
+                    f"(AUROC=1.000, S1pr1 flat)"
                 ),
             }
         )
