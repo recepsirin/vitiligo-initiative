@@ -441,7 +441,7 @@ class FitSettings:
     chains: int = 4
     target_accept: float = 0.99  # 0.95 left a few divergences in the hierarchy
     random_seed: int = 20261014
-    version: str = "v0.2"  # "v0.3": trial+phase3; "v0.5": per-route baselines; "v0.6": v0.2 + baseline severity
+    version: str = "v0.2"  # "v0.3": trial+phase3; "v0.5": per-route baselines; "v0.6": severity; "v0.7": T50_photo
 
 
 @dataclass
@@ -510,7 +510,8 @@ def fit(data: MBMAData, settings: FitSettings | None = None) -> Posterior:
     v03 = settings.version in ("v0.3", "v0.5")
     route_baseline = settings.version == "v0.5"
     v06 = settings.version == "v0.6"
-    if settings.version not in ("v0.2", "v0.3", "v0.5", "v0.6"):
+    v07 = settings.version == "v0.7"
+    if settings.version not in ("v0.2", "v0.3", "v0.5", "v0.6", "v0.7"):
         raise ValueError(f"unknown model version {settings.version!r}")
     arm_sev = np.array(
         [severity_covariate(a.baseline_severity, data.instrument) for a in data.arms]
@@ -600,7 +601,16 @@ def fit(data: MBMAData, settings: FitSettings | None = None) -> Posterior:
             psi_tx = pm.Normal("psi_tx", 0.0, 0.5)
             arm_term = arm_term + psi_tx * arm_sev
         effect = arm_term * arm_active
-        h = _h(obs_week, t50[trial_route[arm_trial[obs_arm]]])
+        if v07:
+            # v0.7: phototherapy combination arms get their own time-course half-time
+            # so they do not pull monotherapy route T50 past week 24.
+            t50_photo = pm.LogNormal("T50_photo", math.log(20.0), 0.7)
+            obs_t50 = pt.where(
+                arm_photo[obs_arm] > 0.5, t50_photo, t50[trial_route[arm_trial[obs_arm]]]
+            )
+        else:
+            obs_t50 = t50[trial_route[arm_trial[obs_arm]]]
+        h = _h(obs_week, obs_t50)
         eta = mu[arm_trial[obs_arm]] + drift * (h - 1.0) + effect[obs_arm] * h
         if v06:
             eta = eta + psi_base * arm_sev[obs_arm]
@@ -631,6 +641,8 @@ def fit(data: MBMAData, settings: FitSettings | None = None) -> Posterior:
         names += ["mu0_route"]
     if v06:
         names += ["psi_base", "psi_tx"]
+    if v07:
+        names += ["T50_photo"]
     draws: dict[str, np.ndarray] = {}
     for name in names:
         values = np.asarray(idata.posterior[name])
@@ -782,9 +794,14 @@ def _draws(
         baseline = _new_baseline(posterior, scenario, rng)
     week = float(scenario.week)
     h = _h(week, _scenario_t50(posterior, scenario, trial, rng))
-    base = baseline + d["pi"] * (h - 1.0) - posterior.cutpoint(scenario.threshold)
-    base_active = base
-    base_control = base
+    h_ctrl = (
+        _h(week, _route_t50(posterior, scenario, trial, rng))
+        if scenario.phototherapy and "T50_photo" in d
+        else h
+    )
+    cut = posterior.cutpoint(scenario.threshold)
+    base_active = baseline + d["pi"] * (h - 1.0) - cut
+    base_control = baseline + d["pi"] * (h_ctrl - 1.0) - cut
     if "psi_base" in d:
         x_active = severity_covariate(scenario.baseline_severity, posterior.data.instrument)
         ctrl_sev = (
@@ -793,8 +810,8 @@ def _draws(
             else scenario.baseline_severity
         )
         x_control = severity_covariate(ctrl_sev, posterior.data.instrument)
-        base_active = base + d["psi_base"] * x_active
-        base_control = base + d["psi_base"] * x_control
+        base_active = base_active + d["psi_base"] * x_active
+        base_control = base_control + d["psi_base"] * x_control
     effect = (
         _effect(posterior, scenario, rng, arm) + _trial_effect(posterior, scenario, trial, rng)
     ) * h
@@ -1004,10 +1021,10 @@ def _trial_route(data: MBMAData, trial: str, routes: list[str]) -> str:
     return route if route in routes else routes[0]
 
 
-def _scenario_t50(
+def _route_t50(
     posterior: Posterior, scenario: Scenario, trial: str | None, rng: np.random.Generator
 ) -> np.ndarray:
-    """T50 draws for the scenario's route; an equal route mixture if the route is unknown."""
+    """Monotherapy route T50 draws (ignoring phototherapy)."""
     t50 = posterior.draws["T50"]
     routes = list(posterior.draws["routes"])
     if trial is not None:
@@ -1019,6 +1036,15 @@ def _scenario_t50(
         return np.asarray(t50[:, routes.index(route)])
     pick = rng.integers(0, len(routes), t50.shape[0])
     return np.asarray(t50[np.arange(t50.shape[0]), pick])
+
+
+def _scenario_t50(
+    posterior: Posterior, scenario: Scenario, trial: str | None, rng: np.random.Generator
+) -> np.ndarray:
+    """T50 draws for the scenario (T50_photo for phototherapy arms in v0.7, else route T50)."""
+    if scenario.phototherapy and "T50_photo" in posterior.draws:
+        return np.asarray(posterior.draws["T50_photo"])
+    return _route_t50(posterior, scenario, trial, rng)
 
 
 def _phi(x: np.ndarray) -> np.ndarray:

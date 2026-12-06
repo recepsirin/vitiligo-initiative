@@ -661,3 +661,36 @@ def test_observation_log_score_exact_nested_multinomial() -> None:
         + 1 * math.log(0.1)
     )
     assert got == pytest.approx(expected, abs=1e-10)
+
+
+# ----------------------------------------------------------------- v0.7
+
+
+def test_v07_phototherapy_uses_separate_t50_and_preserves_v02() -> None:
+    from scipy.special import ndtr
+
+    from vitiligo.models.jak_mbma import _h, predict_draws
+
+    v02 = _v03_posterior(version="v0.2")
+    sc_mono = Scenario(agent="nib", dose=50, dose_unit="mg", week=52, threshold=50)
+    sc_photo = Scenario(
+        agent="nib", dose=50, dose_unit="mg", week=52, threshold=50, phototherapy=True
+    )
+    # v0.2 uses shared route T50=20 for both
+    a_v02, c_v02 = predict_draws(v02, sc_photo, seed=5)
+    assert np.allclose(a_v02, ndtr(-1.5 + 1.0 * _h(52.0, 20.0)))
+    assert np.allclose(c_v02, ndtr(-1.5))
+
+    # v0.7 uses T50_photo=40 for phototherapy active arm and route T50=20 for monotherapy & control
+    v07 = _v03_posterior(version="v0.2")
+    n = v07.draws["mu0"].shape[0]
+    v07.draws["T50_photo"] = np.full(n, 40.0)
+    v07.draws["pi"] = np.full(n, 0.5)
+    pa_mono, pc_mono = predict_draws(v07, sc_mono, seed=5)
+    pa_photo, pc_photo = predict_draws(v07, sc_photo, seed=5)
+    h_route = _h(52.0, 20.0)
+    h_photo = _h(52.0, 40.0)
+    assert np.allclose(pa_mono, ndtr(-1.5 + 0.5 * (h_route - 1.0) + 1.0 * h_route))
+    assert np.allclose(pc_mono, ndtr(-1.5 + 0.5 * (h_route - 1.0)))
+    assert np.allclose(pa_photo, ndtr(-1.5 + 0.5 * (h_photo - 1.0) + 1.0 * h_photo))
+    assert np.allclose(pc_photo, ndtr(-1.5 + 0.5 * (h_route - 1.0)))

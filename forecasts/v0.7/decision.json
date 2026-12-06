@@ -1,0 +1,24 @@
+{
+  "decided_at": "2026-12-06T00:49:51.409240+00:00",
+  "preregistration": "docs/model-v0.7-preregistration.md",
+  "criteria": {
+    "a_b1_bounds_fixed_ge_6_of_8_fvasi_and_8_of_8_tvasi": false,
+    "b_e1_e2_non_degradation": false,
+    "c_all_v07_fits_converged": true
+  },
+  "adopt_v07": false,
+  "summary": {
+    "b1_fvasi_inside_v02": "0/8",
+    "b1_fvasi_inside_v07": "2/8",
+    "b1_fvasi_mean_overshoot_v02_pp": 9.7,
+    "b1_fvasi_mean_overshoot_v07_pp": 2.37,
+    "b1_tvasi_inside_v07": "8/8",
+    "e1_log_score_delta_fvasi": -1.2889,
+    "e1_log_score_delta_tvasi": -1.6938,
+    "e2_mae_delta_pp_fvasi": 0.08,
+    "e2_mae_delta_pp_tvasi": 0.13,
+    "e2_log_score_delta_fvasi": -0.1541,
+    "e2_log_score_delta_tvasi": -1.8559,
+    "time_mae_delta_pp_tvasi": -1.81
+  }
+}

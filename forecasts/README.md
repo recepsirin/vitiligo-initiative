@@ -10,6 +10,7 @@ Sealed forecasts of unreported JAK-inhibitor trials. [`ledger-export.json`](ledg
 | [`v0.3/`](v0.3/README.md) | Pre-registered evaluation of model v0.3 (not adopted) |
 | [`v0.4/`](v0.4/README.md), [`v0.5/`](v0.5/README.md) | Challenger models, sealed for the same 7 targets as v0.2 |
 | [`v0.6/`](v0.6/README.md) | Pre-registered evaluation of model v0.6 (baseline severity; not adopted, `−2.79` nats vs. `v0.2`) |
+| [`v0.7/`](v0.7/README.md) | Pre-registered evaluation of model v0.7 (separate `T50_photo`; not adopted, cut facial week-52 overshoot 76% to `+2.37 pp` [`2/8` inside] and exposed residual `π` drift) |
 | [`povorcitinib-phase3/`](povorcitinib-phase3/README.md) | Out-of-sample check of v0.2, v0.4 and v0.5 against povorcitinib's phase 3 F-VASI75 (post-hoc), and sealed T-VASI50 forecasts |
 | [`2026-10-22-new-trials/`](2026-10-22-new-trials/) | v0.2, v0.4, v0.5 for new trials found by the weekly watch: povorcitinib phase 3 in China (2 targets) |
 | [`baseline-pooled/`](baseline-pooled/), [`baseline-effect/`](baseline-effect/) | Prospective simple log-odds baselines (Roadmap 0.1; [pre-registration](../docs/baseline-prospective-preregistration.md)) sealed 2026-12-04 for all 9 unreported targets |
