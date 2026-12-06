@@ -1,0 +1,1102 @@
+{
+  "preregistration_id": "PREREG-MULTI-CONTEXT-HUMAN-2026-V1",
+  "generated_at": "2026-12-06T16:18:45Z",
+  "seal": {
+    "document": "multi-context-human-preregistration.md",
+    "sealed_sha256": "02d0ca45d13ef77c2179007cc33b2111a97edf8dee6ab7f70428d39173bbeece",
+    "actual_sha256": "02d0ca45d13ef77c2179007cc33b2111a97edf8dee6ab7f70428d39173bbeece",
+    "sealed_at": "2026-12-06T16:11:34Z",
+    "verified": true
+  },
+  "decision": {
+    "arm_a_tcr_compartment_verdict": "TCR_SKIN_COMPARTMENTALIZATION_CONFIRMED",
+    "arm_a_tcr_similarity_verdict": "TCR_COMPARTMENT_SIMILARITY_EQUIVALENT",
+    "arm_a_tcr_privacy_verdict": "TCR_REPERTOIRE_PREDOMINANTLY_PRIVATE",
+    "arm_b_neutrophil_ifn_verdict": "NEUTROPHIL_IFN_CONTROL_FAILED",
+    "arm_b_s1pr1_neg_control_pass": true,
+    "arm_c_hcq_verdict": "HCQ_BASAL_PIG3V_NEUTRAL_OR_UNDERPOWERED",
+    "arm_d_n1_skin_verdict": "GSE168325_N1_MCSC_DIRECTIONAL_CONFIRMED"
+  },
+  "arm_a_gse229557_tcr": {
+    "cohort": "GSE229557",
+    "pmid": "37680638",
+    "n_patients": 10,
+    "export_audit": {
+      "combined_export_shared_only": false,
+      "min_present_in_across_patients": 1,
+      "median_sum_freq_vitiligo": 1.0,
+      "median_sum_freq_pbmc": 1.0,
+      "median_sum_freq_tumor_mean": 1.0
+    },
+    "a1_skin_vs_blood_compartmentalization": {
+      "n_patients_vit_gt_pbmc": 9,
+      "median_top20_vit_sum": 0.28623,
+      "median_top20_pbmc_sum": 0.00626,
+      "median_enrichment_top20": 69.37,
+      "median_frac_vit_gt_pbmc": 0.9971,
+      "median_frac_top20_absent_in_pbmc": 0.6937,
+      "median_frac_all_vit_absent_in_pbmc": 0.9147,
+      "wilcoxon_stat": 54.0,
+      "wilcoxon_p_one_sided": 0.001953125,
+      "pass": true,
+      "verdict": "TCR_SKIN_COMPARTMENTALIZATION_CONFIRMED"
+    },
+    "a2_vitiligo_tumor_vs_blood_similarity": {
+      "median_mh_vitiligo_tumor_mean": 0.021,
+      "mean_mh_vitiligo_tumor_mean": 0.04727,
+      "median_mh_vitiligo_primary_mean": 0.01311,
+      "median_mh_vitiligo_pbmc": 0.03053,
+      "mean_mh_vitiligo_pbmc": 0.03662,
+      "n_patients_tumor_gt_pbmc": 6,
+      "wilcoxon_stat": 32.0,
+      "wilcoxon_p_one_sided_tumor_gt_pbmc": 0.34765625,
+      "wilcoxon_p_two_sided": 0.6953125,
+      "primary_only_p_one_sided": 0.5771484375,
+      "primary_only_p_two_sided": 0.921875,
+      "verdict": "TCR_COMPARTMENT_SIMILARITY_EQUIVALENT"
+    },
+    "a3_private_vs_public_repertoire": {
+      "n_unique_vitiligo_clones": 2160,
+      "n_public_clones_ge2_patients": 0,
+      "public_clone_fraction": 0.0,
+      "max_patients_sharing_clone": 1,
+      "n_cross_patient_pairs": 45,
+      "mean_cross_patient_mh": 0.0,
+      "median_cross_patient_mh": 0.0,
+      "verdict": "TCR_REPERTOIRE_PREDOMINANTLY_PRIVATE"
+    },
+    "per_patient": [
+      {
+        "patient_id": "VIT-1",
+        "n_rows": 2052,
+        "min_present_in": 1,
+        "n_tumor_columns": 1,
+        "n_primary_columns": 1,
+        "n_vitiligo_clones": 1053,
+        "n_pbmc_clones": 867,
+        "n_tumor_clones": 166,
+        "sum_freq_vitiligo": 0.961409,
+        "sum_freq_pbmc": 0.951554,
+        "sum_freq_tumor_mean": 0.981191,
+        "k_top": 20,
+        "top20_vit_sum": 0.052013,
+        "top20_pbmc_sum": 0.084095,
+        "top20_tumor_mean_sum": 0.050157,
+        "enrichment_top20_vit_over_pbmc": 0.619,
+        "frac_vit_gt_pbmc": 0.9915,
+        "frac_top20_absent_in_pbmc": 0.65,
+        "frac_all_vit_absent_in_pbmc": 0.9896,
+        "mh_vitiligo_tumor_mean": 0.00666,
+        "mh_vitiligo_primary_mean": 0.00666,
+        "mh_vitiligo_pbmc": 0.12127
+      },
+      {
+        "patient_id": "VIT-2",
+        "n_rows": 9299,
+        "min_present_in": 1,
+        "n_tumor_columns": 3,
+        "n_primary_columns": 2,
+        "n_vitiligo_clones": 30,
+        "n_pbmc_clones": 4778,
+        "n_tumor_clones": 4755,
+        "sum_freq_vitiligo": 1.0,
+        "sum_freq_pbmc": 0.999998,
+        "sum_freq_tumor_mean": 1.0,
+        "k_top": 20,
+        "top20_vit_sum": 0.69697,
+        "top20_pbmc_sum": 0.007365,
+        "top20_tumor_mean_sum": 0.001826,
+        "enrichment_top20_vit_over_pbmc": 94.633,
+        "frac_vit_gt_pbmc": 1.0,
+        "frac_top20_absent_in_pbmc": 0.55,
+        "frac_all_vit_absent_in_pbmc": 0.7,
+        "mh_vitiligo_tumor_mean": 0.00276,
+        "mh_vitiligo_primary_mean": 0.00166,
+        "mh_vitiligo_pbmc": 0.01103
+      },
+      {
+        "patient_id": "VIT-3",
+        "n_rows": 896,
+        "min_present_in": 1,
+        "n_tumor_columns": 1,
+        "n_primary_columns": 1,
+        "n_vitiligo_clones": 269,
+        "n_pbmc_clones": 508,
+        "n_tumor_clones": 100,
+        "sum_freq_vitiligo": 1.0,
+        "sum_freq_pbmc": 1.0,
+        "sum_freq_tumor_mean": 1.0,
+        "k_top": 20,
+        "top20_vit_sum": 0.141379,
+        "top20_pbmc_sum": 0.001406,
+        "top20_tumor_mean_sum": 0.009524,
+        "enrichment_top20_vit_over_pbmc": 100.521,
+        "frac_vit_gt_pbmc": 1.0,
+        "frac_top20_absent_in_pbmc": 0.95,
+        "frac_all_vit_absent_in_pbmc": 0.9777,
+        "mh_vitiligo_tumor_mean": 0.00438,
+        "mh_vitiligo_primary_mean": 0.00438,
+        "mh_vitiligo_pbmc": 0.00401
+      },
+      {
+        "patient_id": "VIT-4",
+        "n_rows": 2019,
+        "min_present_in": 1,
+        "n_tumor_columns": 2,
+        "n_primary_columns": 1,
+        "n_vitiligo_clones": 149,
+        "n_pbmc_clones": 134,
+        "n_tumor_clones": 1752,
+        "sum_freq_vitiligo": 1.0,
+        "sum_freq_pbmc": 1.0,
+        "sum_freq_tumor_mean": 1.0,
+        "k_top": 20,
+        "top20_vit_sum": 0.281768,
+        "top20_pbmc_sum": 0.0,
+        "top20_tumor_mean_sum": 0.021133,
+        "enrichment_top20_vit_over_pbmc": 281767.96,
+        "frac_vit_gt_pbmc": 1.0,
+        "frac_top20_absent_in_pbmc": 1.0,
+        "frac_all_vit_absent_in_pbmc": 1.0,
+        "mh_vitiligo_tumor_mean": 0.08012,
+        "mh_vitiligo_primary_mean": 0.05694,
+        "mh_vitiligo_pbmc": 0.0
+      },
+      {
+        "patient_id": "VIT-5",
+        "n_rows": 11538,
+        "min_present_in": 1,
+        "n_tumor_columns": 3,
+        "n_primary_columns": 2,
+        "n_vitiligo_clones": 68,
+        "n_pbmc_clones": 8471,
+        "n_tumor_clones": 3381,
+        "sum_freq_vitiligo": 1.0,
+        "sum_freq_pbmc": 0.997773,
+        "sum_freq_tumor_mean": 0.977708,
+        "k_top": 20,
+        "top20_vit_sum": 0.435294,
+        "top20_pbmc_sum": 0.019796,
+        "top20_tumor_mean_sum": 0.026624,
+        "enrichment_top20_vit_over_pbmc": 21.989,
+        "frac_vit_gt_pbmc": 1.0,
+        "frac_top20_absent_in_pbmc": 0.3,
+        "frac_all_vit_absent_in_pbmc": 0.5735,
+        "mh_vitiligo_tumor_mean": 0.05439,
+        "mh_vitiligo_primary_mean": 0.06949,
+        "mh_vitiligo_pbmc": 0.03632
+      },
+      {
+        "patient_id": "VIT-6",
+        "n_rows": 207,
+        "min_present_in": 1,
+        "n_tumor_columns": 1,
+        "n_primary_columns": 1,
+        "n_vitiligo_clones": 33,
+        "n_pbmc_clones": 135,
+        "n_tumor_clones": 43,
+        "sum_freq_vitiligo": 1.0,
+        "sum_freq_pbmc": 1.0,
+        "sum_freq_tumor_mean": 1.0,
+        "k_top": 20,
+        "top20_vit_sum": 0.723404,
+        "top20_pbmc_sum": 0.041667,
+        "top20_tumor_mean_sum": 0.0,
+        "enrichment_top20_vit_over_pbmc": 17.362,
+        "frac_vit_gt_pbmc": 0.9697,
+        "frac_top20_absent_in_pbmc": 0.85,
+        "frac_all_vit_absent_in_pbmc": 0.9091,
+        "mh_vitiligo_tumor_mean": 0.0,
+        "mh_vitiligo_primary_mean": 0.0,
+        "mh_vitiligo_pbmc": 0.02623
+      },
+      {
+        "patient_id": "VIT-7",
+        "n_rows": 2187,
+        "min_present_in": 1,
+        "n_tumor_columns": 1,
+        "n_primary_columns": 1,
+        "n_vitiligo_clones": 289,
+        "n_pbmc_clones": 1832,
+        "n_tumor_clones": 110,
+        "sum_freq_vitiligo": 1.0,
+        "sum_freq_pbmc": 1.0,
+        "sum_freq_tumor_mean": 1.0,
+        "k_top": 20,
+        "top20_vit_sum": 0.197015,
+        "top20_pbmc_sum": 0.000889,
+        "top20_tumor_mean_sum": 0.006803,
+        "enrichment_top20_vit_over_pbmc": 221.543,
+        "frac_vit_gt_pbmc": 0.9896,
+        "frac_top20_absent_in_pbmc": 0.9,
+        "frac_all_vit_absent_in_pbmc": 0.9204,
+        "mh_vitiligo_tumor_mean": 0.03535,
+        "mh_vitiligo_primary_mean": 0.03535,
+        "mh_vitiligo_pbmc": 0.03484
+      },
+      {
+        "patient_id": "VIT-8",
+        "n_rows": 5039,
+        "min_present_in": 1,
+        "n_tumor_columns": 3,
+        "n_primary_columns": 1,
+        "n_vitiligo_clones": 172,
+        "n_pbmc_clones": 2720,
+        "n_tumor_clones": 2307,
+        "sum_freq_vitiligo": 0.994949,
+        "sum_freq_pbmc": 0.960881,
+        "sum_freq_tumor_mean": 0.89818,
+        "k_top": 20,
+        "top20_vit_sum": 0.227273,
+        "top20_pbmc_sum": 0.005153,
+        "top20_tumor_mean_sum": 0.037603,
+        "enrichment_top20_vit_over_pbmc": 44.101,
+        "frac_vit_gt_pbmc": 0.9942,
+        "frac_top20_absent_in_pbmc": 0.7,
+        "frac_all_vit_absent_in_pbmc": 0.9302,
+        "mh_vitiligo_tumor_mean": 0.11998,
+        "mh_vitiligo_primary_mean": 0.01955,
+        "mh_vitiligo_pbmc": 0.05996
+      },
+      {
+        "patient_id": "VIT-9",
+        "n_rows": 4351,
+        "min_present_in": 1,
+        "n_tumor_columns": 1,
+        "n_primary_columns": 1,
+        "n_vitiligo_clones": 16,
+        "n_pbmc_clones": 4224,
+        "n_tumor_clones": 123,
+        "sum_freq_vitiligo": 1.0,
+        "sum_freq_pbmc": 0.999998,
+        "sum_freq_tumor_mean": 1.0,
+        "k_top": 16,
+        "top20_vit_sum": 1.0,
+        "top20_pbmc_sum": 0.004391,
+        "top20_tumor_mean_sum": 0.0,
+        "enrichment_top20_vit_over_pbmc": 227.76,
+        "frac_vit_gt_pbmc": 1.0,
+        "frac_top20_absent_in_pbmc": 0.6875,
+        "frac_all_vit_absent_in_pbmc": 0.6875,
+        "mh_vitiligo_tumor_mean": 0.0,
+        "mh_vitiligo_primary_mean": 0.0,
+        "mh_vitiligo_pbmc": 0.00691
+      },
+      {
+        "patient_id": "VIT-10",
+        "n_rows": 2137,
+        "min_present_in": 1,
+        "n_tumor_columns": 6,
+        "n_primary_columns": 6,
+        "n_vitiligo_clones": 81,
+        "n_pbmc_clones": 1838,
+        "n_tumor_clones": 310,
+        "sum_freq_vitiligo": 1.0,
+        "sum_freq_pbmc": 0.999999,
+        "sum_freq_tumor_mean": 1.0,
+        "k_top": 20,
+        "top20_vit_sum": 0.290698,
+        "top20_pbmc_sum": 0.102052,
+        "top20_tumor_mean_sum": 0.126478,
+        "enrichment_top20_vit_over_pbmc": 2.849,
+        "frac_vit_gt_pbmc": 0.9877,
+        "frac_top20_absent_in_pbmc": 0.35,
+        "frac_all_vit_absent_in_pbmc": 0.7778,
+        "mh_vitiligo_tumor_mean": 0.16907,
+        "mh_vitiligo_primary_mean": 0.16907,
+        "mh_vitiligo_pbmc": 0.06566
+      }
+    ]
+  },
+  "arm_b_gse295344_neutrophils": {
+    "cohort": "GSE295344",
+    "pmid": "40909278",
+    "n_genes_parsed": 18579,
+    "b1_ifn_pdl1_positive_control": {
+      "ifn_jak_genes_found": 16,
+      "ifn_jak_mean_log2fc": 2.3063,
+      "ifn_jak_n_sig_up_gt1": 5,
+      "cd274": {
+        "gene": "CD274",
+        "base_mean": 801.9,
+        "base_mean_control": 150.663399975404,
+        "base_mean_ifng": 1453.13657629168,
+        "log2fc": 3.26976940747778,
+        "pval": 0.0205514076416181,
+        "padj": 0.0865276399226828
+      },
+      "cd274_pass": false,
+      "pass": false,
+      "verdict": "NEUTROPHIL_IFN_CONTROL_FAILED",
+      "per_gene_ifn_jak": [
+        {
+          "gene": "STAT1",
+          "base_mean": 8574.6677,
+          "base_mean_control": 5158.30586713298,
+          "base_mean_ifng": 11991.0295314122,
+          "log2fc": 1.21698630476928,
+          "pval": 0.0960231267162523,
+          "padj": 0.24499704836187
+        },
+        {
+          "gene": "IRF1",
+          "base_mean": 9983.6441,
+          "base_mean_control": 8567.13190971668,
+          "base_mean_ifng": 11400.1563720831,
+          "log2fc": 0.412169406271448,
+          "pval": 0.556365472689064,
+          "padj": 0.754027432851397
+        },
+        {
+          "gene": "CXCL9",
+          "base_mean": 2.695,
+          "base_mean_control": 4.03123626246016,
+          "base_mean_ifng": 1.35867224639735,
+          "log2fc": -1.56902486346755,
+          "pval": 0.757598527710267,
+          "padj": 0.898611566813383
+        },
+        {
+          "gene": "CXCL10",
+          "base_mean": 4902.0648,
+          "base_mean_control": 17.5823068594337,
+          "base_mean_ifng": 9786.54719656614,
+          "log2fc": 9.12053177093212,
+          "pval": 5.17412427738056e-09,
+          "padj": 5.06606053596235e-07
+        },
+        {
+          "gene": "GBP1",
+          "base_mean": 6456.3908,
+          "base_mean_control": 2159.0543229044,
+          "base_mean_ifng": 10753.727338876,
+          "log2fc": 2.31636534973732,
+          "pval": 0.261757178713698,
+          "padj": 0.474154288171017
+        },
+        {
+          "gene": "GBP4",
+          "base_mean": 921.6034,
+          "base_mean_control": 275.474720789861,
+          "base_mean_ifng": 1567.73202325377,
+          "log2fc": 2.50868713704987,
+          "pval": 0.262756616143239,
+          "padj": 0.475369225952917
+        },
+        {
+          "gene": "GBP5",
+          "base_mean": 3198.2535,
+          "base_mean_control": 1488.16732869678,
+          "base_mean_ifng": 4908.33969770036,
+          "log2fc": 1.72169834749969,
+          "pval": 0.345488073554615,
+          "padj": 0.565653221978157
+        },
+        {
+          "gene": "ISG15",
+          "base_mean": 15914.1127,
+          "base_mean_control": 1729.39745934982,
+          "base_mean_ifng": 30098.8280045702,
+          "log2fc": 4.12136593200034,
+          "pval": 0.000348455888786206,
+          "padj": 0.00489217494644652
+        },
+        {
+          "gene": "MX1",
+          "base_mean": 7918.7103,
+          "base_mean_control": 854.52019784169,
+          "base_mean_ifng": 14982.9004119617,
+          "log2fc": 4.1320585271169,
+          "pval": 6.41917390097888e-09,
+          "padj": 6.06402262133176e-07
+        },
+        {
+          "gene": "OAS1",
+          "base_mean": 1608.2785,
+          "base_mean_control": 169.93618259354,
+          "base_mean_ifng": 3046.62079895641,
+          "log2fc": 4.16414497744212,
+          "pval": 0.0360224474754822,
+          "padj": 0.126980309411512
+        },
+        {
+          "gene": "IFIT1",
+          "base_mean": 26166.6845,
+          "base_mean_control": 770.983272695113,
+          "base_mean_ifng": 51562.3858197143,
+          "log2fc": 6.0634756496338,
+          "pval": 5.75149498819201e-29,
+          "padj": 3.60407847610072e-25
+        },
+        {
+          "gene": "IFIT3",
+          "base_mean": 22712.3963,
+          "base_mean_control": 2642.11075829126,
+          "base_mean_ifng": 42782.6818017335,
+          "log2fc": 4.01726406834998,
+          "pval": 3.28939166347627e-11,
+          "padj": 6.1225023645238e-09
+        },
+        {
+          "gene": "B2M",
+          "base_mean": 173013.4827,
+          "base_mean_control": 143166.683517348,
+          "base_mean_ifng": 202860.281860447,
+          "log2fc": 0.502790626144856,
+          "pval": 0.42735858955264,
+          "padj": 0.643740658431155
+        },
+        {
+          "gene": "HLA-A",
+          "base_mean": 4591.8434,
+          "base_mean_control": 7010.28736457308,
+          "base_mean_ifng": 2173.39943432073,
+          "log2fc": -1.68952024216163,
+          "pval": 0.00031397840619417,
+          "padj": 0.00453870443542485
+        },
+        {
+          "gene": "HLA-B",
+          "base_mean": 16506.5471,
+          "base_mean_control": 25935.1914105981,
+          "base_mean_ifng": 7077.9027196005,
+          "log2fc": -1.87351717906035,
+          "pval": 2.68249959385753e-05,
+          "padj": 0.000674175265573901
+        },
+        {
+          "gene": "TAP1",
+          "base_mean": 2015.1458,
+          "base_mean_control": 930.758734508073,
+          "base_mean_ifng": 3099.53285352783,
+          "log2fc": 1.73557164100542,
+          "pval": 0.0165077719190424,
+          "padj": 0.0747242004108063
+        }
+      ]
+    },
+    "b2_mechanism_crosstalk": {
+      "il15_axis_induced": false,
+      "il1b_induced": false,
+      "pde4b_induced": false,
+      "s1pr1_negative_control_pass": true,
+      "genes": {
+        "CD274": {
+          "present": true,
+          "base_mean_control": 150.663399975404,
+          "base_mean_ifng": 1453.13657629168,
+          "log2fc": 3.26976940747778,
+          "pval": 0.0205514076416181,
+          "padj": 0.0865276399226828,
+          "induced_sig": false
+        },
+        "IL15": {
+          "present": true,
+          "base_mean_control": 51.1955936243913,
+          "base_mean_ifng": 54.735460638687,
+          "log2fc": 0.0964561493945492,
+          "pval": 0.850212031736298,
+          "padj": 0.947485682886399,
+          "induced_sig": false
+        },
+        "IL15RA": {
+          "present": true,
+          "base_mean_control": 26.6383031523108,
+          "base_mean_ifng": 201.710625428802,
+          "log2fc": 2.92071299077761,
+          "pval": 0.0806450417534413,
+          "padj": 0.219018511979622,
+          "induced_sig": false
+        },
+        "IL7R": {
+          "present": true,
+          "base_mean_control": 20.6068147334178,
+          "base_mean_ifng": 36.846150850024,
+          "log2fc": 0.838392395644296,
+          "pval": 0.306663981117234,
+          "padj": 0.525234710370161,
+          "induced_sig": false
+        },
+        "IL1B": {
+          "present": true,
+          "base_mean_control": 1111.05124049654,
+          "base_mean_ifng": 4366.65685081934,
+          "log2fc": 1.97460380906965,
+          "pval": 0.0480862143581151,
+          "padj": 0.15430319652423,
+          "induced_sig": false
+        },
+        "NLRP1": {
+          "present": true,
+          "base_mean_control": 2012.21335071242,
+          "base_mean_ifng": 883.168321180518,
+          "log2fc": -1.18802294976251,
+          "pval": 0.00637087505183697,
+          "padj": 0.0378528391940513,
+          "induced_sig": false
+        },
+        "NLRP3": {
+          "present": true,
+          "base_mean_control": 160.744144574855,
+          "base_mean_ifng": 123.38910683848,
+          "log2fc": -0.381551150823255,
+          "pval": 0.351010256924446,
+          "padj": 0.57117880904047,
+          "induced_sig": false
+        },
+        "PDE4B": {
+          "present": true,
+          "base_mean_control": 2423.15259869173,
+          "base_mean_ifng": 1132.35603167631,
+          "log2fc": -1.09755762481421,
+          "pval": 0.0343486725487897,
+          "padj": 0.122854013554927,
+          "induced_sig": false
+        },
+        "LAMC2": {
+          "present": true,
+          "base_mean_control": 17.6636328356053,
+          "base_mean_ifng": 1.80724799320289,
+          "log2fc": -3.28891569540308,
+          "pval": 0.04085381391024,
+          "padj": 0.13821983867678,
+          "induced_sig": false
+        },
+        "ITGA6": {
+          "present": true,
+          "base_mean_control": 58.7390867391621,
+          "base_mean_ifng": 55.0927364269302,
+          "log2fc": -0.0924587125919606,
+          "pval": 0.838480555888092,
+          "padj": 0.938696758583863,
+          "induced_sig": false
+        },
+        "S1PR1": {
+          "present": true,
+          "base_mean_control": 153.43419095301,
+          "base_mean_ifng": 58.2194833848997,
+          "log2fc": -1.39804606303642,
+          "pval": 0.0840574344069501,
+          "padj": 0.225131173873238,
+          "induced_sig": false
+        }
+      }
+    }
+  },
+  "arm_c_gse188603_pig3v_hcq": {
+    "cohort": "GSE188603",
+    "cell_line": "PIG3V human vitiligo melanocytes",
+    "design": "2 HCQ (1 ug/mL, 24 h) vs 2 untreated (module-level inference only)",
+    "n_genes_parsed": 50229,
+    "c1_hcq_target_engagement": {
+      "n_genes_found": 6,
+      "n_total": 6,
+      "n_up": 4,
+      "n_down": 2,
+      "mean_log2fc": 0.1026,
+      "median_log2fc": 0.0345,
+      "wilcoxon_stat": 7.0,
+      "wilcoxon_p_two_sided": 0.5625,
+      "per_gene": [
+        {
+          "gene": "SQSTM1",
+          "present": true,
+          "mean_ng_fpkm": 158.675,
+          "mean_hcq_fpkm": 242.185,
+          "log2fc_hcq_vs_ng": 0.6069
+        },
+        {
+          "gene": "MAP1LC3B",
+          "present": true,
+          "mean_ng_fpkm": 14.015,
+          "mean_hcq_fpkm": 12.77,
+          "log2fc_hcq_vs_ng": -0.1249
+        },
+        {
+          "gene": "DDIT3",
+          "present": true,
+          "mean_ng_fpkm": 9.21,
+          "mean_hcq_fpkm": 9.695,
+          "log2fc_hcq_vs_ng": 0.067
+        },
+        {
+          "gene": "HSPA5",
+          "present": true,
+          "mean_ng_fpkm": 227.395,
+          "mean_hcq_fpkm": 227.695,
+          "log2fc_hcq_vs_ng": 0.0019
+        },
+        {
+          "gene": "ATF4",
+          "present": true,
+          "mean_ng_fpkm": 12.45,
+          "mean_hcq_fpkm": 16.58,
+          "log2fc_hcq_vs_ng": 0.3863
+        },
+        {
+          "gene": "LAMP1",
+          "present": true,
+          "mean_ng_fpkm": 55.805,
+          "mean_hcq_fpkm": 44.455,
+          "log2fc_hcq_vs_ng": -0.3216
+        }
+      ],
+      "hcq_engagement_detected": false,
+      "flag": "HCQ_LOW_DOSE_WEAK_ENGAGEMENT"
+    },
+    "c2_vitiligo_melanocyte_modules": {
+      "mel_diff": {
+        "n_genes_found": 4,
+        "n_total": 4,
+        "n_up": 1,
+        "n_down": 2,
+        "mean_log2fc": -0.0156,
+        "median_log2fc": -0.0124,
+        "wilcoxon_stat": 2.0,
+        "wilcoxon_p_two_sided": 0.75,
+        "per_gene": [
+          {
+            "gene": "TYR",
+            "present": true,
+            "mean_ng_fpkm": 0.0,
+            "mean_hcq_fpkm": 0.0,
+            "log2fc_hcq_vs_ng": 0.0
+          },
+          {
+            "gene": "TYRP1",
+            "present": true,
+            "mean_ng_fpkm": 0.17,
+            "mean_hcq_fpkm": 0.15,
+            "log2fc_hcq_vs_ng": -0.0249
+          },
+          {
+            "gene": "PMEL",
+            "present": true,
+            "mean_ng_fpkm": 0.195,
+            "mean_hcq_fpkm": 0.27,
+            "log2fc_hcq_vs_ng": 0.0878
+          },
+          {
+            "gene": "MLANA",
+            "present": true,
+            "mean_ng_fpkm": 0.26,
+            "mean_hcq_fpkm": 0.155,
+            "log2fc_hcq_vs_ng": -0.1255
+          }
+        ]
+      },
+      "mcsc_core": {
+        "n_genes_found": 12,
+        "n_total": 12,
+        "n_up": 4,
+        "n_down": 6,
+        "mean_log2fc": 0.0195,
+        "median_log2fc": -0.0063,
+        "wilcoxon_stat": 26.0,
+        "wilcoxon_p_two_sided": 0.921875,
+        "per_gene": [
+          {
+            "gene": "DCT",
+            "present": true,
+            "mean_ng_fpkm": 0.0,
+            "mean_hcq_fpkm": 0.0,
+            "log2fc_hcq_vs_ng": 0.0
+          },
+          {
+            "gene": "PAX3",
+            "present": true,
+            "mean_ng_fpkm": 2.415,
+            "mean_hcq_fpkm": 2.19,
+            "log2fc_hcq_vs_ng": -0.0983
+          },
+          {
+            "gene": "MITF",
+            "present": true,
+            "mean_ng_fpkm": 1.945,
+            "mean_hcq_fpkm": 2.02,
+            "log2fc_hcq_vs_ng": 0.0363
+          },
+          {
+            "gene": "KIT",
+            "present": true,
+            "mean_ng_fpkm": 0.67,
+            "mean_hcq_fpkm": 0.58,
+            "log2fc_hcq_vs_ng": -0.0799
+          },
+          {
+            "gene": "SOX10",
+            "present": true,
+            "mean_ng_fpkm": 0.04,
+            "mean_hcq_fpkm": 0.02,
+            "log2fc_hcq_vs_ng": -0.028
+          },
+          {
+            "gene": "KCTD10",
+            "present": true,
+            "mean_ng_fpkm": 5.93,
+            "mean_hcq_fpkm": 6.495,
+            "log2fc_hcq_vs_ng": 0.1131
+          },
+          {
+            "gene": "CTNNB1",
+            "present": true,
+            "mean_ng_fpkm": 27.69,
+            "mean_hcq_fpkm": 24.945,
+            "log2fc_hcq_vs_ng": -0.1451
+          },
+          {
+            "gene": "EDNRB",
+            "present": true,
+            "mean_ng_fpkm": 2.43,
+            "mean_hcq_fpkm": 2.71,
+            "log2fc_hcq_vs_ng": 0.1132
+          },
+          {
+            "gene": "SNAI2",
+            "present": true,
+            "mean_ng_fpkm": 3.995,
+            "mean_hcq_fpkm": 5.395,
+            "log2fc_hcq_vs_ng": 0.3565
+          },
+          {
+            "gene": "LGR5",
+            "present": true,
+            "mean_ng_fpkm": 0.02,
+            "mean_hcq_fpkm": 0.02,
+            "log2fc_hcq_vs_ng": 0.0
+          },
+          {
+            "gene": "RHOA",
+            "present": true,
+            "mean_ng_fpkm": 173.42,
+            "mean_hcq_fpkm": 170.915,
+            "log2fc_hcq_vs_ng": -0.0209
+          },
+          {
+            "gene": "SOX9",
+            "present": true,
+            "mean_ng_fpkm": 37.655,
+            "mean_hcq_fpkm": 37.315,
+            "log2fc_hcq_vs_ng": -0.0127
+          }
+        ]
+      },
+      "ifn_jak_module": {
+        "n_genes_found": 16,
+        "n_total": 16,
+        "n_up": 9,
+        "n_down": 7,
+        "mean_log2fc": -0.0404,
+        "median_log2fc": 0.0112,
+        "wilcoxon_stat": 61.0,
+        "wilcoxon_p_two_sided": 0.743560791015625,
+        "per_gene": [
+          {
+            "gene": "STAT1",
+            "present": true,
+            "mean_ng_fpkm": 17.915,
+            "mean_hcq_fpkm": 17.875,
+            "log2fc_hcq_vs_ng": -0.0031
+          },
+          {
+            "gene": "IRF1",
+            "present": true,
+            "mean_ng_fpkm": 2.53,
+            "mean_hcq_fpkm": 2.615,
+            "log2fc_hcq_vs_ng": 0.0343
+          },
+          {
+            "gene": "CXCL9",
+            "present": true,
+            "mean_ng_fpkm": 0.0,
+            "mean_hcq_fpkm": 0.02,
+            "log2fc_hcq_vs_ng": 0.0286
+          },
+          {
+            "gene": "CXCL10",
+            "present": true,
+            "mean_ng_fpkm": 0.0,
+            "mean_hcq_fpkm": 0.11,
+            "log2fc_hcq_vs_ng": 0.1506
+          },
+          {
+            "gene": "GBP1",
+            "present": true,
+            "mean_ng_fpkm": 1.47,
+            "mean_hcq_fpkm": 1.53,
+            "log2fc_hcq_vs_ng": 0.0346
+          },
+          {
+            "gene": "GBP4",
+            "present": true,
+            "mean_ng_fpkm": 0.075,
+            "mean_hcq_fpkm": 0.09,
+            "log2fc_hcq_vs_ng": 0.02
+          },
+          {
+            "gene": "GBP5",
+            "present": true,
+            "mean_ng_fpkm": 0.165,
+            "mean_hcq_fpkm": 0.33,
+            "log2fc_hcq_vs_ng": 0.1911
+          },
+          {
+            "gene": "ISG15",
+            "present": true,
+            "mean_ng_fpkm": 29.85,
+            "mean_hcq_fpkm": 24.975,
+            "log2fc_hcq_vs_ng": -0.2481
+          },
+          {
+            "gene": "MX1",
+            "present": true,
+            "mean_ng_fpkm": 0.645,
+            "mean_hcq_fpkm": 0.555,
+            "log2fc_hcq_vs_ng": -0.0812
+          },
+          {
+            "gene": "OAS1",
+            "present": true,
+            "mean_ng_fpkm": 1.31,
+            "mean_hcq_fpkm": 0.785,
+            "log2fc_hcq_vs_ng": -0.372
+          },
+          {
+            "gene": "IFIT1",
+            "present": true,
+            "mean_ng_fpkm": 6.935,
+            "mean_hcq_fpkm": 5.245,
+            "log2fc_hcq_vs_ng": -0.3455
+          },
+          {
+            "gene": "IFIT3",
+            "present": true,
+            "mean_ng_fpkm": 15.58,
+            "mean_hcq_fpkm": 14.67,
+            "log2fc_hcq_vs_ng": -0.0814
+          },
+          {
+            "gene": "B2M",
+            "present": true,
+            "mean_ng_fpkm": 72.365,
+            "mean_hcq_fpkm": 77.27,
+            "log2fc_hcq_vs_ng": 0.0934
+          },
+          {
+            "gene": "HLA-A",
+            "present": true,
+            "mean_ng_fpkm": 150.135,
+            "mean_hcq_fpkm": 150.375,
+            "log2fc_hcq_vs_ng": 0.0023
+          },
+          {
+            "gene": "HLA-B",
+            "present": true,
+            "mean_ng_fpkm": 41.42,
+            "mean_hcq_fpkm": 45.275,
+            "log2fc_hcq_vs_ng": 0.1255
+          },
+          {
+            "gene": "TAP1",
+            "present": true,
+            "mean_ng_fpkm": 9.22,
+            "mean_hcq_fpkm": 7.925,
+            "log2fc_hcq_vs_ng": -0.1955
+          }
+        ]
+      },
+      "exploratory_mechanism_genes": {
+        "PDE4B": {
+          "gene": "PDE4B",
+          "present": true,
+          "mean_ng_fpkm": 0.395,
+          "mean_hcq_fpkm": 0.325,
+          "log2fc_hcq_vs_ng": -0.0743
+        },
+        "ITGA6": {
+          "gene": "ITGA6",
+          "present": true,
+          "mean_ng_fpkm": 21.54,
+          "mean_hcq_fpkm": 32.565,
+          "log2fc_hcq_vs_ng": 0.5745
+        },
+        "LAMC2": {
+          "gene": "LAMC2",
+          "present": true,
+          "mean_ng_fpkm": 0.04,
+          "mean_hcq_fpkm": 0.08,
+          "log2fc_hcq_vs_ng": 0.0544
+        },
+        "IL15RA": {
+          "gene": "IL15RA",
+          "present": true,
+          "mean_ng_fpkm": 0.535,
+          "mean_hcq_fpkm": 0.66,
+          "log2fc_hcq_vs_ng": 0.1129
+        },
+        "IL1B": {
+          "gene": "IL1B",
+          "present": true,
+          "mean_ng_fpkm": 1.895,
+          "mean_hcq_fpkm": 1.57,
+          "log2fc_hcq_vs_ng": -0.1718
+        },
+        "S1PR1": {
+          "gene": "S1PR1",
+          "present": true,
+          "mean_ng_fpkm": 0.575,
+          "mean_hcq_fpkm": 0.795,
+          "log2fc_hcq_vs_ng": 0.1886
+        }
+      },
+      "mcsc_trigger": false,
+      "ifn_trigger": false,
+      "verdict": "HCQ_BASAL_PIG3V_NEUTRAL_OR_UNDERPOWERED"
+    }
+  },
+  "arm_d_gse168325_n1_skin": {
+    "cohort": "GSE168325",
+    "platform": "GPL15207 (Affymetrix PrimeView)",
+    "scope_warning": "n=1 paired LS vs NL arrays; directional corroboration only (never inferential)",
+    "detected_scale": "already_log2",
+    "median_positive_signal": 3.2536,
+    "n_mapped_genes": 19460,
+    "d1_mature_melanocyte_control": {
+      "n_down_ls_lt_nl": 5,
+      "n_total": 5,
+      "mean_delta_log2": -3.4818,
+      "pass": true,
+      "per_gene": [
+        {
+          "gene": "TYR",
+          "nl_log2": 3.203,
+          "ls_log2": 1.6472,
+          "delta_ls_minus_nl": -1.5558
+        },
+        {
+          "gene": "TYRP1",
+          "nl_log2": 7.1681,
+          "ls_log2": 1.1379,
+          "delta_ls_minus_nl": -6.0302
+        },
+        {
+          "gene": "DCT",
+          "nl_log2": 6.4841,
+          "ls_log2": 1.2024,
+          "delta_ls_minus_nl": -5.2818
+        },
+        {
+          "gene": "PMEL",
+          "nl_log2": 6.1029,
+          "ls_log2": 4.3483,
+          "delta_ls_minus_nl": -1.7545
+        },
+        {
+          "gene": "MLANA",
+          "nl_log2": 4.2737,
+          "ls_log2": 1.4867,
+          "delta_ls_minus_nl": -2.7869
+        }
+      ]
+    },
+    "d2_mcsc_directional_corroboration": {
+      "s_mcsc_nl": 0.42893,
+      "s_mcsc_ls": 0.35593,
+      "delta_s_mcsc": -0.073,
+      "s_mel_diff_nl": 0.45784,
+      "s_mel_diff_ls": 0.18712,
+      "n_mcsc_genes_down": 9,
+      "n_total": 12,
+      "pass": true,
+      "per_gene": [
+        {
+          "gene": "DCT",
+          "nl_log2": 6.4841,
+          "ls_log2": 1.2024,
+          "delta_ls_minus_nl": -5.2818
+        },
+        {
+          "gene": "PAX3",
+          "nl_log2": 2.188,
+          "ls_log2": 1.9673,
+          "delta_ls_minus_nl": -0.2206
+        },
+        {
+          "gene": "MITF",
+          "nl_log2": 4.2293,
+          "ls_log2": 3.5503,
+          "delta_ls_minus_nl": -0.679
+        },
+        {
+          "gene": "KIT",
+          "nl_log2": 1.8028,
+          "ls_log2": 0.8518,
+          "delta_ls_minus_nl": -0.951
+        },
+        {
+          "gene": "SOX10",
+          "nl_log2": 2.7075,
+          "ls_log2": 2.6511,
+          "delta_ls_minus_nl": -0.0564
+        },
+        {
+          "gene": "KCTD10",
+          "nl_log2": 6.0899,
+          "ls_log2": 6.5183,
+          "delta_ls_minus_nl": 0.4284
+        },
+        {
+          "gene": "CTNNB1",
+          "nl_log2": 7.2515,
+          "ls_log2": 7.1515,
+          "delta_ls_minus_nl": -0.0999
+        },
+        {
+          "gene": "EDNRB",
+          "nl_log2": 1.9596,
+          "ls_log2": 1.0287,
+          "delta_ls_minus_nl": -0.9309
+        },
+        {
+          "gene": "SNAI2",
+          "nl_log2": 7.7936,
+          "ls_log2": 8.0946,
+          "delta_ls_minus_nl": 0.3011
+        },
+        {
+          "gene": "LGR5",
+          "nl_log2": 1.7875,
+          "ls_log2": 1.4704,
+          "delta_ls_minus_nl": -0.3171
+        },
+        {
+          "gene": "RHOA",
+          "nl_log2": 8.7902,
+          "ls_log2": 9.1549,
+          "delta_ls_minus_nl": 0.3648
+        },
+        {
+          "gene": "SOX9",
+          "nl_log2": 7.2292,
+          "ls_log2": 5.5497,
+          "delta_ls_minus_nl": -1.6794
+        }
+      ]
+    },
+    "d3_whole_skin_trm_s1pr1_diagnostic": {
+      "s_trm_nl": 0.0708,
+      "s_trm_ls": 0.13976,
+      "delta_s_trm": 0.06897,
+      "log_trm_nl": 2.88314,
+      "log_trm_ls": 3.21008,
+      "log_circ_nl": 2.06121,
+      "log_circ_ls": 1.57337,
+      "s1pr1_nl_log2": 1.0099,
+      "s1pr1_ls_log2": 0.8894,
+      "trm_core_present": 11,
+      "trm_circ_present": 3,
+      "trm_hk_present": 3
+    },
+    "verdict": "GSE168325_N1_MCSC_DIRECTIONAL_CONFIRMED"
+  }
+}

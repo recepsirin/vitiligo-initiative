@@ -97,6 +97,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "GSE234070 JAK1 siRNA explants & GSE129921 melanocytes",
     ),
     (
+        "docs/durability/multi-context-human-preregistration.md",
+        "forecasts/multi-context-human-preregistration.sha256",
+        "Multi-context human validation (GSE229557 TCR, GSE295344 neutrophils, GSE188603 HCQ, GSE168325 skin)",
+    ),
+    (
         "docs/repigmentation/follicular-reservoir-preregistration.md",
         "forecasts/follicular-reservoir-preregistration.sha256",
         "12-gene follicular S_McSC 1 mm & 4-cohort bulk validation",
@@ -324,6 +329,33 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"({float(p1.get('p1b_reversal_fraction', 0.0)):.1%} IFN_JAK rev.); "
                     f"Melanocyte MEL_DIFF={float(p3.get('p3b_mel_diff_paired', {}).get('mean_diff_a_minus_b', 0.0)):+.2f}, "
                     f"PDE4B={float(p4m.get('PDE4B', {}).get('mean_diff_a_minus_b', 0.0)):+.2f} (p={float(p4m.get('PDE4B', {}).get('p_two_sided', 1.0)):.4f})"
+                ),
+            }
+        )
+
+    multi = _read_json_optional(root / "docs/durability/data/multi-context-human-validation.json")
+    if multi:
+        a1 = multi.get("arm_a_gse229557_tcr", {}).get("a1_skin_vs_blood_compartmentalization", {})
+        a3 = multi.get("arm_a_gse229557_tcr", {}).get("a3_private_vs_public_repertoire", {})
+        b2 = multi.get("arm_b_gse295344_neutrophils", {}).get("b2_mechanism_crosstalk", {})
+        d2 = multi.get("arm_d_gse168325_n1_skin", {}).get("d2_mcsc_directional_corroboration", {})
+        audits.append(
+            {
+                "id": multi.get("preregistration_id"),
+                "domain": "Outcome 1/2/3 · Multi-Context Human (TCR, Neutrophils, HCQ, n=1 Skin)",
+                "verdict": (
+                    f"{multi.get('decision', {}).get('arm_a_tcr_compartment_verdict')} / "
+                    f"{multi.get('decision', {}).get('arm_a_tcr_privacy_verdict')}"
+                ),
+                "passed": bool(a1.get("pass") and b2.get("s1pr1_negative_control_pass")),
+                "summary": (
+                    f"GSE229557 TCR top-20 skin/PBMC {float(a1.get('median_enrichment_top20', 0.0)):.1f}x "
+                    f"(p={float(a1.get('wilcoxon_p_one_sided', 1.0)):.4f}; "
+                    f"{float(a1.get('median_frac_all_vit_absent_in_pbmc', 0.0)):.1%} absent in blood; "
+                    f"{a3.get('n_public_clones_ge2_patients')}/{a3.get('n_unique_vitiligo_clones')} public); "
+                    f"GSE295344 neutrophils PDE4B={float(b2.get('genes', {}).get('PDE4B', {}).get('log2fc', 0.0)):+.2f}, "
+                    f"S1PR1={float(b2.get('genes', {}).get('S1PR1', {}).get('log2fc', 0.0)):+.2f}; "
+                    f"GSE188603 HCQ neutral; GSE168325 n=1 S_McSC {float(d2.get('delta_s_mcsc', 0.0)):+.3f}"
                 ),
             }
         )
