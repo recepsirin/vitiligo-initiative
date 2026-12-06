@@ -51,6 +51,7 @@ SOURCES = {
     "cellgemma_immunome_atlas.json": "exports/cellgemma_immunome_atlas.json",
     "maintenance-cost.json": "docs/durability/data/maintenance-cost.json",
     "trm_signature.json": "docs/durability/data/trm-signature-reference.json",
+    "validation_ledger.json": "exports/validation_ledger.json",
 }
 
 

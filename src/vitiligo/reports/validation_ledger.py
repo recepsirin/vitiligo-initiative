@@ -21,6 +21,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from vitiligo.mechanisms.schema import CAUSAL_LABELS, CAUSAL_LADDER, OUTCOMES
+
 DEFAULT_ROOT = Path(__file__).resolve().parents[3]
 
 PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
@@ -160,22 +162,39 @@ def _summarize_mechanisms(root: Path) -> list[dict[str, Any]]:
     data = _read_json_optional(root / "curation" / "mechanisms.json")
     if not data or not isinstance(data.get("mechanisms"), list):
         return []
+    ladder_rank = {lvl: idx for idx, lvl in enumerate(CAUSAL_LADDER)}
     out: list[dict[str, Any]] = []
     for m in data["mechanisms"]:
         ev = m.get("evidence") or []
-        n_sup = sum(1 for e in ev if e.get("stance") == "supports")
+        supporting = [e for e in ev if e.get("stance") == "supports"]
+        n_sup = len(supporting)
         n_bnd = sum(1 for e in ev if e.get("stance") == "bounds")
-        n_opp = sum(1 for e in ev if e.get("stance") == "opposes")
+        n_con = sum(1 for e in ev if e.get("stance") == "contradicts")
+        best_rung: str | None = None
+        for e in supporting:
+            lvl = e.get("causal_level")
+            if (
+                isinstance(lvl, str)
+                and lvl in ladder_rank
+                and (best_rung is None or ladder_rank[lvl] > ladder_rank[best_rung])
+            ):
+                best_rung = lvl
         seal = m.get("seal") or {}
+        outcome_num = m.get("outcome")
         out.append(
             {
                 "id": m.get("id"),
                 "title": m.get("title"),
-                "outcome": m.get("outcome"),
+                "outcome": outcome_num,
+                "outcome_label": OUTCOMES.get(outcome_num, "")
+                if isinstance(outcome_num, int)
+                else "",
                 "status": m.get("status"),
+                "support_reaches": best_rung,
+                "support_reaches_label": CAUSAL_LABELS.get(best_rung, "—") if best_rung else "—",
                 "supporting_count": n_sup,
                 "bounding_count": n_bnd,
-                "opposing_count": n_opp,
+                "contradicting_count": n_con,
                 "seal_prefix": str(seal.get("sha256"))[:8] if seal.get("sha256") else None,
             }
         )
@@ -208,7 +227,7 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
     )
     if mcsc:
         f1 = mcsc.get("feasibility_1mm_gse311770", {})
-        meta = mcsc.get("cross_cohort_meta_s_mcsc", {})
+        meta = mcsc.get("cross_cohort_depletion", {}).get("s_mcsc", {})
         audits.append(
             {
                 "id": mcsc.get("preregistration_id"),
@@ -216,27 +235,34 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                 "verdict": mcsc.get("decision", {}).get("verdict"),
                 "passed": bool(mcsc.get("decision", {}).get("full_pass")),
                 "summary": (
-                    f"{f1.get('core_genes_median_cpm_ge1_in_ls_or_pl')}/{f1.get('total_core_genes')} "
-                    f"core genes >=1 CPM; 4/4 bulk cohorts depleted, Stouffer Z="
-                    f"{float(meta.get('stouffer_z', 0.0)):+.2f} (p={float(meta.get('stouffer_p_one_sided', 1.0)):.2e})"
+                    f"{f1.get('mcsc_genes_median_cpm_ge1_in_ls_or_pl')}/{f1.get('total_mcsc_genes')} "
+                    f"core genes >=1 CPM; {meta.get('n_independent_cohorts_depleted')}/{meta.get('n_cohorts')} "
+                    f"bulk cohorts depleted, Stouffer Z={float(meta.get('stouffer_z', 0.0)):+.2f} "
+                    f"(p={float(meta.get('stouffer_p_one_sided', 1.0)):.2e})"
                 ),
             }
         )
 
     sc = _read_json_optional(root / "docs/durability/data/trm-singlecell-deconvolution.json")
     if sc:
+        dec = sc.get("decision", {})
         h1 = sc.get("h1_endothelial_s1pr1", {})
         h3 = sc.get("h3_mcsc_replication", {})
         audits.append(
             {
                 "id": sc.get("preregistration_id"),
                 "domain": "Outcome 3/2 · scRNA-seq Whole Skin (GSE298871)",
-                "verdict": sc.get("decision", {}).get("trm_verdict"),
-                "passed": bool(h1.get("h1a_pass") and h3.get("h3_pass")),
+                "verdict": (
+                    f"{dec.get('trm_deconvolution_verdict')} / {dec.get('mcsc_replication_verdict')}"
+                ),
+                "passed": bool(
+                    dec.get("h1a_endo_s1pr1_dominant") and dec.get("h3_mcsc_replicated")
+                ),
                 "summary": (
                     f"{float(h1.get('pooled_endothelial_share', 0.0)):.1%} of skin S1PR1 UMIs in vascular endothelium "
                     f"vs {float(h1.get('pooled_t_cell_share', 0.0)):.1%} T cell; S_McSC AUROC="
-                    f"{float(h3.get('epidermal_proxy_ls_vs_hc', {}).get('auroc', 0.0)):.3f} (5th cohort)"
+                    f"{float(h3.get('whole_skin_s_mcsc_ls_vs_hc', {}).get('auroc', 0.0)):.3f} whole-skin / "
+                    f"{float(h3.get('epidermal_proxy_s_mcsc_ls_vs_hc', {}).get('auroc', 0.0)):.3f} epi proxy (5th cohort)"
                 ),
             }
         )

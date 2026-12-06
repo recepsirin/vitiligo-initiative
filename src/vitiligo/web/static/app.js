@@ -940,12 +940,13 @@ async function loadValidations() {
         <h3>Curated Causal Mechanisms (${mechs.total})</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>ID</th><th>Outcome</th><th>Status</th><th>Evidence (For / Bounds)</th><th>Claim</th></tr></thead>
+            <thead><tr><th>ID</th><th>Outcome</th><th>Support Reaches</th><th>Status</th><th>Evidence (For / Bounds)</th><th>Claim</th></tr></thead>
             <tbody>
               ${(mechs.records || []).map(m => `
                 <tr>
                   <td><code>${escapeHtml(m.id)}</code></td>
                   <td>Outcome ${escapeHtml(m.outcome)}</td>
+                  <td>${escapeHtml(m.support_reaches_label || '—')}</td>
                   <td><span class="tag">${escapeHtml(m.status)}${m.seal_prefix ? ` (${escapeHtml(m.seal_prefix)})` : ''}</span></td>
                   <td>${m.supporting_count} / ${m.bounding_count}</td>
                   <td>${escapeHtml(m.title)}</td>

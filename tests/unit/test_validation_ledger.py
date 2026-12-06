@@ -19,7 +19,33 @@ def test_build_validation_ledger_populates_all_sections() -> None:
     assert ledger["seals"]["verified"] == 17
     assert ledger["seals"]["all_verified"] is True
     assert ledger["mechanisms"]["total"] == 6
-    assert len(ledger["biomarker_and_perturbation_audits"]) == 6
+    by_mech = {m["id"]: m for m in ledger["mechanisms"]["records"]}
+    assert by_mech["trm-il15-relapse"]["support_reaches"] == "perturbation_in_animal"
+    assert by_mech["follicular-reservoir-limits-repigmentation"]["support_reaches"] == "association"
+    assert by_mech["gamma-c-redundancy-il7-escape"]["support_reaches"] == "human_genetics"
+    assert (
+        by_mech["laminin332-melanocyte-dedifferentiation"]["support_reaches"]
+        == "perturbation_in_vitro"
+    )
+    assert all(m["support_reaches_label"] != "—" for m in ledger["mechanisms"]["records"])
+
+    audits = ledger["biomarker_and_perturbation_audits"]
+    assert len(audits) == 6
+    for audit in audits:
+        assert audit["verdict"], f"missing verdict in {audit['id']}"
+        assert "None" not in audit["summary"], f"None leaked into summary of {audit['id']}"
+    by_audit = {a["id"]: a for a in audits}
+    assert "12/12 core genes >=1 CPM" in by_audit["PREREG-MCSC-2026-V1"]["summary"]
+    assert "+6.17" in by_audit["PREREG-MCSC-2026-V1"]["summary"]
+    assert "3.50e-10" in by_audit["PREREG-MCSC-2026-V1"]["summary"]
+    assert (
+        by_audit["PREREG-TRM-SC-DECONV-2026-V1"]["verdict"]
+        == "ENDOTHELIAL_CONFOUNDING_CONFIRMED_NO_RESCUE / MCSC_SC_REPLICATED"
+    )
+    assert (
+        "0.944 whole-skin / 0.972 epi proxy" in by_audit["PREREG-TRM-SC-DECONV-2026-V1"]["summary"]
+    )
+
     assert ledger["outcome1_activity_audit"] is not None
     assert (
         ledger["outcome1_activity_audit"]["all_registries"]["activity_trials_interventional"] == 83
