@@ -2094,6 +2094,11 @@ def search_cmd(
     top_k: int = typer.Option(10, "--top-k", "-k", help="How many hits to return."),
     model: str = typer.Option(DEFAULT_MODEL, "--model", "-m", help="Embedding model identifier."),
     scope: str = typer.Option("title_abstract", "--scope", "-s", help="Embedding scope to search."),
+    mode: str = typer.Option(
+        "hybrid",
+        "--mode",
+        help="Retrieval mode: hybrid (BM25 + dense RRF), dense (BGE cosine), or bm25 (lexical).",
+    ),
     full_text: bool = typer.Option(
         False,
         "--full-text",
@@ -2105,14 +2110,23 @@ def search_cmd(
         help="Include a short abstract excerpt in the output.",
     ),
 ) -> None:
-    """Semantic search over the embedded corpus."""
-    console.rule(f"[bold]Search[/bold] — [yellow]{query}[/yellow]")
+    """Semantic, lexical (BM25), or hybrid RRF search over the local corpus."""
+    mode_norm = mode.lower().strip()
+    if mode_norm not in {"dense", "bm25", "hybrid"}:
+        raise typer.BadParameter("mode must be one of: hybrid, dense, bm25")
+    console.rule(f"[bold]Search ({mode_norm})[/bold] — [yellow]{query}[/yellow]")
     if full_text:
         from vitiligo.embed.search import search_full_text
 
         hits = search_full_text(query=query, top_k=top_k, model_name=model)
     else:
-        hits = semantic_search(query=query, top_k=top_k, model_name=model, scope=scope)
+        hits = semantic_search(
+            query=query,
+            top_k=top_k,
+            model_name=model,
+            scope=scope,
+            mode=mode_norm,  # type: ignore[arg-type]
+        )
     if not hits:
         console.print("[yellow]No results.[/yellow]")
         return

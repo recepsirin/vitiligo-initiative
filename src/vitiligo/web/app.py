@@ -32,7 +32,7 @@ from pydantic import BaseModel, Field
 from vitiligo import __version__
 from vitiligo.config import get_settings
 from vitiligo.corpus_stats import get_corpus_stats
-from vitiligo.embed import semantic_search
+from vitiligo.embed import SearchMode, semantic_search
 from vitiligo.evidence import classify_document, evidence_level_label
 from vitiligo.graph import export_graph_snapshot, get_neighbors, search_entities, summarize_graph
 from vitiligo.reports import build_candidate_report
@@ -51,6 +51,10 @@ logger = logging.getLogger(__name__)
 class SearchRequest(BaseModel):
     query: str = Field(..., min_length=1, description="Free-text search query.")
     top_k: int = Field(10, ge=1, le=50)
+    mode: SearchMode = Field(
+        "dense",
+        description="Retrieval mode: dense (BGE cosine), bm25 (lexical), or hybrid (BM25 + dense RRF).",
+    )
 
 
 class TrialsSearchRequest(BaseModel):
@@ -268,9 +272,8 @@ def create_app() -> FastAPI:
 
     @app.post("/api/search")
     def search(req: SearchRequest) -> dict[str, Any]:
-        """Semantic search. Each result ``score`` is cosine similarity minus a small
-        evidence-level penalty (mouse -0.08, in-vitro -0.05), not raw embedding similarity."""
-        hits = semantic_search(query=req.query, top_k=req.top_k)
+        """Document search supporting dense, lexical BM25, and hybrid RRF modes."""
+        hits = semantic_search(query=req.query, top_k=req.top_k, mode=req.mode)
         results = []
         for rank, hit in enumerate(hits, start=1):
             level = classify_document(hit.document)
@@ -290,7 +293,7 @@ def create_app() -> FastAPI:
                     "evidence_level_label": evidence_level_label(level),
                 }
             )
-        return {"query": req.query, "results": results}
+        return {"query": req.query, "mode": req.mode, "results": results}
 
     # There is no generative endpoint here, and no module behind one: a page
     # aimed at clinicians should show what the evidence says, not what a model

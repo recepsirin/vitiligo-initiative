@@ -83,9 +83,13 @@ vitiligo_run report jak --json "$OUT/jak/jak-atlas.json" --markdown "$OUT/jak/ja
 vitiligo_run report jak-arms --with-papers --csv "$OUT/jak/jak-arms.csv" --json "$OUT/jak/jak-arms.json"
 vitiligo_run report baseline-severity --csv "$OUT/jak/baseline-severity.csv" --json "$OUT/jak/baseline-severity.json"
 # Same layout as the repository, so the documents' relative links work in the pack.
-mkdir -p "$OUT/jak/docs"
+mkdir -p "$OUT/jak/docs/durability/data"
 cp docs/findings.md docs/jak-scenario-model.md docs/discovery-loop-plan.md \
-  docs/*preregistration.md docs/model-v*-result.md "$OUT/jak/docs/"
+  docs/*preregistration.md docs/model-v*-result.md docs/hybrid-retrieval-benchmark.json "$OUT/jak/docs/"
+cp docs/durability/trm-signature-preregistration.md \
+  docs/durability/trm-cross-cohort-preregistration.md \
+  docs/durability/trm-cross-cohort-result.md "$OUT/jak/docs/durability/"
+cp docs/durability/data/trm-cross-cohort-validation.json "$OUT/jak/docs/durability/data/"
 cp -R forecasts curation "$OUT/jak/"
 mkdir -p "$OUT/jak/lab/simulator"
 cp -R lab/simulator/README.md lab/simulator/PREREGISTRATION.md lab/simulator/results \
@@ -114,6 +118,8 @@ Contents:
                               model evaluations, povorcitinib check, evidence ranking (voi/),
                               watch triage
   jak/docs/*preregistration.md — every pre-registration, sealed before its first result
+  jak/docs/durability/      — sealed S_TRM pre-registration & 4-cohort 1 mm biopsy feasibility validation
+  jak/docs/hybrid-retrieval-benchmark.json — dense vs BM25 vs hybrid RRF retrieval benchmark (14,914 docs)
   jak/curation/             — results taken from papers and toplines, with sources
   jak/lab/simulator/        — the simulator trial run: plan, results, why it stopped
 

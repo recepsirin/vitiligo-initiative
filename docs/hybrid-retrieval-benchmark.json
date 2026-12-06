@@ -1,0 +1,730 @@
+{
+  "generated_at": "2026-12-06T09:22:26.228797+00:00",
+  "corpus": {
+    "n_documents_bm25": 14914,
+    "n_unique_bm25_terms": 81469,
+    "n_embeddings_dense": 14509,
+    "dense_index_load_s": 0.135,
+    "bm25_index_build_s": 1.864
+  },
+  "exact_identifier_benchmark": {
+    "summary": {
+      "dense": {
+        "n_queries": 20,
+        "hit_at_1": 0.05,
+        "hit_at_5": 0.2,
+        "recall_at_5": 0.0825,
+        "recall_at_10": 0.0675,
+        "mrr_at_10": 0.1083,
+        "mean_latency_ms": 241.22
+      },
+      "bm25": {
+        "n_queries": 20,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 0.925,
+        "recall_at_10": 0.9238,
+        "mrr_at_10": 1.0,
+        "mean_latency_ms": 28.4
+      },
+      "hybrid": {
+        "n_queries": 20,
+        "hit_at_1": 0.9,
+        "hit_at_5": 1.0,
+        "recall_at_5": 0.86,
+        "recall_at_10": 0.8673,
+        "mrr_at_10": 0.92,
+        "mean_latency_ms": 40.8
+      }
+    },
+    "per_query": [
+      {
+        "category": "drug_code",
+        "query": "PF-06651600",
+        "needle": "pf-06651600",
+        "n_relevant_in_corpus": 7,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "31960311"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "10.1016/j.jaad.2022.06.453"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 0.6,
+            "recall_at_10": 0.5714,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "31082193"
+          }
+        }
+      },
+      {
+        "category": "drug_code",
+        "query": "AMG 714 vitiligo",
+        "needle": "amg 714",
+        "n_relevant_in_corpus": 2,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "PMC11879371"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "PMC12336204"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "PMC12336204"
+          }
+        }
+      },
+      {
+        "category": "gene_symbol",
+        "query": "PDE4B vitiligo",
+        "needle": "pde4b",
+        "n_relevant_in_corpus": 2,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "PMC5935309"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "35279741"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "35279741"
+          }
+        }
+      },
+      {
+        "category": "gene_symbol",
+        "query": "CD122 vitiligo IL-15",
+        "needle": "cd122",
+        "n_relevant_in_corpus": 4,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "recall_at_5": 0.25,
+            "recall_at_10": 0.25,
+            "mrr_at_10": 0.3333,
+            "top1_source_id": "42242498"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 0.5,
+            "recall_at_10": 0.75,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "40791580"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 0.5,
+            "recall_at_10": 0.75,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "40791580"
+          }
+        }
+      },
+      {
+        "category": "gene_symbol",
+        "query": "CXCR6 resident memory vitiligo",
+        "needle": "cxcr6",
+        "n_relevant_in_corpus": 8,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "38336493"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 0.2,
+            "recall_at_10": 0.125,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "GSE180647"
+          },
+          "hybrid": {
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "recall_at_5": 0.2,
+            "recall_at_10": 0.125,
+            "mrr_at_10": 0.2,
+            "top1_source_id": "38336493"
+          }
+        }
+      },
+      {
+        "category": "gene_symbol",
+        "query": "EDNRB melanocyte vitiligo",
+        "needle": "ednrb",
+        "n_relevant_in_corpus": 5,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "6140459"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "38159176"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "38159176"
+          }
+        }
+      },
+      {
+        "category": "gene_symbol",
+        "query": "CTNNB1 hair follicle vitiligo",
+        "needle": "ctnnb1",
+        "n_relevant_in_corpus": 2,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "17642606"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "GSE150954"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "GSE150954"
+          }
+        }
+      },
+      {
+        "category": "gene_symbol",
+        "query": "HTR1A melanocyte stem cells",
+        "needle": "htr1a",
+        "n_relevant_in_corpus": 2,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "GSE45226"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "42716209"
+          },
+          "hybrid": {
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "recall_at_5": 0.5,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 0.2,
+            "top1_source_id": "38778457"
+          }
+        }
+      },
+      {
+        "category": "gene_symbol",
+        "query": "CD103 vitiligo resident memory",
+        "needle": "cd103",
+        "n_relevant_in_corpus": 20,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "recall_at_5": 0.6,
+            "recall_at_10": 0.3,
+            "mrr_at_10": 0.5,
+            "top1_source_id": "38336493"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 0.9,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "28738020"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 0.8,
+            "recall_at_10": 0.6,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "28927891"
+          }
+        }
+      },
+      {
+        "category": "gene_symbol",
+        "query": "XBP1 vitiligo oxidative stress",
+        "needle": "xbp1",
+        "n_relevant_in_corpus": 16,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "recall_at_5": 0.2,
+            "recall_at_10": 0.1,
+            "mrr_at_10": 0.3333,
+            "top1_source_id": "26405396"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 0.8,
+            "recall_at_10": 0.8,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "35046957"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 0.6,
+            "recall_at_10": 0.5,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "PMC3443495"
+          }
+        }
+      },
+      {
+        "category": "gene_symbol",
+        "query": "NLRP1 inflammasome vitiligo",
+        "needle": "nlrp1",
+        "n_relevant_in_corpus": 43,
+        "modes": {
+          "dense": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 0.6,
+            "recall_at_10": 0.7,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "24734946"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 0.9,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "PMC7370280"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 0.8,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "24734946"
+          }
+        }
+      },
+      {
+        "category": "trial_id",
+        "query": "NCT04052425",
+        "needle": "nct04052425",
+        "n_relevant_in_corpus": 8,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "37977499"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "41125994"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "41125994"
+          }
+        }
+      },
+      {
+        "category": "trial_id",
+        "query": "NCT04057573",
+        "needle": "nct04057573",
+        "n_relevant_in_corpus": 8,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "3782518"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "41125994"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "41125994"
+          }
+        }
+      },
+      {
+        "category": "trial_id",
+        "query": "NCT03715829",
+        "needle": "nct03715829",
+        "n_relevant_in_corpus": 10,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "PMC5697992"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "39023568"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "39023568"
+          }
+        }
+      },
+      {
+        "category": "trial_id",
+        "query": "NCT04818346",
+        "needle": "nct04818346",
+        "n_relevant_in_corpus": 7,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "35578427"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "42440041"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "42440041"
+          }
+        }
+      },
+      {
+        "category": "trial_id",
+        "query": "NCT04530344",
+        "needle": "nct04530344",
+        "n_relevant_in_corpus": 3,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "16204013"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "41125994"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "41125994"
+          }
+        }
+      },
+      {
+        "category": "geo_accession",
+        "query": "GSE311770",
+        "needle": "gse311770",
+        "n_relevant_in_corpus": 1,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "PMC9163909"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "GSE311770"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "GSE311770"
+          }
+        }
+      },
+      {
+        "category": "geo_accession",
+        "query": "GSE203262",
+        "needle": "gse203262",
+        "n_relevant_in_corpus": 1,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "PMC9163909"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "GSE203262"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "GSE203262"
+          }
+        }
+      },
+      {
+        "category": "geo_accession",
+        "query": "GSE150954",
+        "needle": "gse150954",
+        "n_relevant_in_corpus": 1,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "PMC9163909"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "GSE150954"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "GSE150954"
+          }
+        }
+      },
+      {
+        "category": "geo_accession",
+        "query": "GSE256271",
+        "needle": "gse256271",
+        "n_relevant_in_corpus": 1,
+        "modes": {
+          "dense": {
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "top1_source_id": "PMC9163909"
+          },
+          "bm25": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "GSE256271"
+          },
+          "hybrid": {
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "top1_source_id": "GSE256271"
+          }
+        }
+      }
+    ]
+  },
+  "eval_queries_benchmark": {
+    "dense": {
+      "n_queries": 20,
+      "top_k": 5,
+      "total_hits": 100,
+      "mouse_hits_in_top_k": 0,
+      "in_vitro_hits_in_top_k": 0,
+      "human_or_clinical_share": 1.0,
+      "mean_latency_ms": 63.11
+    },
+    "bm25": {
+      "n_queries": 20,
+      "top_k": 5,
+      "total_hits": 100,
+      "mouse_hits_in_top_k": 0,
+      "in_vitro_hits_in_top_k": 1,
+      "human_or_clinical_share": 0.99,
+      "mean_latency_ms": 29.91
+    },
+    "hybrid": {
+      "n_queries": 20,
+      "top_k": 5,
+      "total_hits": 100,
+      "mouse_hits_in_top_k": 0,
+      "in_vitro_hits_in_top_k": 0,
+      "human_or_clinical_share": 1.0,
+      "mean_latency_ms": 42.5
+    },
+    "dense_vs_hybrid_mean_jaccard_at_5": 0.197
+  },
+  "mouse_decoy_guard": {
+    "dense": {
+      "cases_checked": 5,
+      "leaks": 0,
+      "passed": true
+    },
+    "bm25": {
+      "cases_checked": 5,
+      "leaks": 0,
+      "passed": true
+    },
+    "hybrid": {
+      "cases_checked": 5,
+      "leaks": 0,
+      "passed": true
+    }
+  }
+}

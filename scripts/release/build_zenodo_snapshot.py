@@ -119,23 +119,26 @@ def build_snapshot(
     docs_out.mkdir(parents=True, exist_ok=True)
     for pattern in (
         "*preregistration*.md",
+        "model-v*-result.md",
         "cellgemma-*.md",
         "vitiligo-cure-pathway-synthesis.md",
         "methods-preprint-draft.md",
         "roadmap.md",
         "findings.md",
         "jak-scenario-model.md",
+        "hybrid-retrieval-benchmark.json",
     ):
         for p in sorted((ROOT / "docs").glob(pattern)):
             _copy_if_exists(p, docs_out / p.name)
-    _copy_if_exists(
-        ROOT / "docs" / "durability" / "trm-signature-preregistration.md",
-        docs_out / "durability" / "trm-signature-preregistration.md",
-    )
-    _copy_if_exists(
-        ROOT / "docs" / "durability" / "data" / "trm-signature-reference.json",
-        docs_out / "durability" / "data" / "trm-signature-reference.json",
-    )
+    for rel in (
+        "durability/trm-signature-preregistration.md",
+        "durability/trm-cross-cohort-preregistration.md",
+        "durability/trm-cross-cohort-result.md",
+        "durability/data/trm-signature-reference.json",
+        "durability/data/trm-cross-cohort-validation.json",
+        "repigmentation/README.md",
+    ):
+        _copy_if_exists(ROOT / "docs" / rel, docs_out / rel)
 
     # 5. CellGemma benchmark & robustness audit JSON/MD exports
     cg_out = target / "cellgemma_audits"

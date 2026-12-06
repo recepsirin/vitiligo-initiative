@@ -143,10 +143,13 @@ def warm_embedding_index(
 
 def clear_embedding_index_cache() -> None:
     """Drop the in-process index (tests, DB path changes)."""
+    from vitiligo.embed.bm25 import clear_bm25_index_cache
+
     global _cache, _chunk_cache
     with _lock:
         _cache = None
         _chunk_cache = None
+    clear_bm25_index_cache()
 
 
 def _load_chunk_index(*, model_name: str, db_path: str, db_mtime_ns: int) -> ChunkIndex | None:
