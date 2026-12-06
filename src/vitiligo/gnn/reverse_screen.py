@@ -36,7 +36,7 @@ TARGET_SPECIFICATIONS: list[dict[str, str]] = [
         "target": "PDE4B",
         "relation": "INHIBITS",
         "pillar": "Pillar 3: Barrier Reversal",
-        "function": "Hydrolyzes cAMP; +9.09 log2FC in refractory lesions (GSE256271). Inhibition restores PKA-CREB-MITF signaling.",
+        "function": "Hydrolyzes cAMP; exploratory +9.10 log2FC DESeq2 signal in GSE256271 (n = 4 FFPE pairs, zero-inflation caveat) with in vitro melanogenesis rescue (PMID 39182565, 37069030).",
     },
     {
         "target": "PDE4D",

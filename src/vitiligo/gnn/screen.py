@@ -774,7 +774,7 @@ def _render_markdown_report(data: dict[str, Any], path: Path) -> None:
             "",
             "## 2. Top Regeneration & Non-Response Overcomers (Stem Cell Awakening / PDE4B Reversal)",
             "",
-            "Molecules mobilizing melanocyte stem cells (`CTNNB1`, `HTR1A`, `MITF`, `TYR`) and reversing the `PDE4B` non-response barrier (+9.09 $\\log_2\\text{FC}$ in GSE256271):",
+            "Molecules mobilizing melanocyte stem cells (`CTNNB1`, `HTR1A`, `MITF`, `TYR`) and targeting the exploratory `PDE4B` cAMP non-response barrier hypothesis (`GSE256271` n = 4 FFPE DESeq2 signal with zero-inflation caveat; *in vitro* melanogenesis rescue `PMID 39182565`, `37069030`):",
             "",
             "| Rank | Drug | Score | Safety Profile | Matched Targets (`*` = Verified) |",
             "|:---:|:---|:---:|:---|:---|",

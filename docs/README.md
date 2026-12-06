@@ -46,7 +46,7 @@ To keep the repository clean and developer-focused, the computational pharmacolo
 | **Multi-Target Investigator Brief** | Overcoming the oral kinase plateau (~15% clearance) via concurrent immune shielding, McSC mobilization, and PDE4B barrier suppression. | [Methods & data → Documents](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-dossiers) · Markdown |
 | **Preclinical Assay Cascade (VAL-DOSSIER-2026-V1)** | Three-stage experimental assay pipeline: in vitro HEM rescue, ex vivo organotypic skin explants, and suction blister roof flow cytometry. | [Methods & data → Documents](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-dossiers) · Markdown |
 | **Dual-Action Formulation & Delivery Guide** | Physicochemical logP matching, Franz cell diffusion testing, vehicle bases, and follicular reservoir accumulation. | [Methods & data → Documents](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-dossiers) · Markdown |
-| **Clinical Protocol Bridges & Trial Concepts** | Synchronized NB-UVB phototherapy, overcoming the +9.09 log2FC PDE4B block, and step-down maintenance design. | [Methods & data → Documents](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-dossiers) · Markdown |
+| **Clinical Protocol Bridges & Trial Concepts** | Synchronized NB-UVB phototherapy (`NCT05247489`), testing the exploratory `PDE4B` cAMP-barrier hypothesis, and step-down maintenance design. | [Methods & data → Documents](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-dossiers) · Markdown |
 | **Stage-2 Reranked Candidate Ledger** | 5-fold cross-validated reranking of the screen's top 81 of 939 drugs (AUROC 0.8890). | [Drug discovery → Single agents](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#combinations-rerank) · CSV |
 | **Pairwise In-Silico Combination Hypotheses** | Cross-axis pathway complementarity and target orthogonality across top shortlisted compounds (graph-derived hypotheses, not measured assays). | [Drug discovery → Combinations](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#combinations-pairs) · CSV |
 | **Reverse Target Screening Ledger** | ComplEx decoder link prediction identifying candidates targeting PDE4B, EDNRB, MITF, and IL-15. | [Drug discovery → Target screen](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#combinations-reverse) · CSV |
@@ -61,11 +61,16 @@ To eliminate post-hoc data fitting, all model priors and forecast evaluation rul
 
 | Pre-registration | Registered Scope | Cryptographic Verification |
 |---|---|---|
-| [`model-v0.3-preregistration.md`](model-v0.3-preregistration.md) | Initial Bayesian prior distributions for JAK-inhibitor F-VASI and T-VASI endpoints. | Sealed v0.3 |
-| [`model-v0.4-preregistration.md`](model-v0.4-preregistration.md) | Prior updates incorporating week 24 to week 52 extension trials and background phototherapy. | Sealed v0.4 |
-| [`model-v0.5-preregistration.md`](model-v0.5-preregistration.md) | Integration of pediatric cohorts and topical formulation bioavailability adjustments. | Sealed v0.5 |
-| [`durability-forecast-preregistration.md`](durability-forecast-preregistration.md) | Prospective relapse hazard evaluation rules following treatment cessation. | Sealed Durability |
+| [`model-v0.3-preregistration.md`](model-v0.3-preregistration.md) | Hierarchical scenario-model challenger fitted without Phase 3 oral toplines (not adopted). | Sealed `v0.3` |
+| [`model-v0.4-preregistration.md`](model-v0.4-preregistration.md) | Phase 3 shift challenger trained alongside public oral toplines. | Sealed `v0.4` |
+| [`model-v0.5-preregistration.md`](model-v0.5-preregistration.md) | Phase 3 shift + route-specific placebo challenger (won sealed STOP-V T-VASI50 test by `+4.19` nats). | Sealed `v0.5` |
+| [`model-v0.6-preregistration.md`](model-v0.6-preregistration.md) | Arm-level baseline severity (`F-VASI` / `T-VASI`) covariate challenger (not adopted, `−2.79` nats E1). | Sealed `v0.6` |
+| [`model-v0.7-preregistration.md`](model-v0.7-preregistration.md) | Phototherapy time-course separation (`T50_photo`) challenger (not adopted; cut TRuE-V facial overshoot 76%). | Sealed `v0.7` |
+| [`model-v0.8-preregistration.md`](model-v0.8-preregistration.md) | `T50_photo` + week-24-saturated placebo drift challenger (not qualified; `8/8` facial Manski inside, T-VASI `4/8`). | Sealed `v0.8` |
+| [`baseline-prospective-preregistration.md`](baseline-prospective-preregistration.md) | Prospective log-odds simple baselines (`baseline-pooled`, `baseline-effect`) across 9 unreported JAK trial targets. | Sealed Baselines |
+| [`durability-forecast-preregistration.md`](durability-forecast-preregistration.md) | Prospective relapse hazard evaluation rules following treatment cessation (Tranquillo LTE). | Sealed Durability |
 | [`durability/trm-signature-preregistration.md`](durability/trm-signature-preregistration.md) | **$T_{\text{RM}}$ Relapse Index ($S_{\text{TRM}}$):** gene panels and formula of the relapse score (17 genes), with its falsification rule (hazard ratio per SD > 1). Amended 2026-11-12. | **Seal `2c102804`** (hypothesis record) |
+| [`durability/trm-cross-cohort-preregistration.md`](durability/trm-cross-cohort-preregistration.md) | Cross-cohort bulk & 1 mm punch biopsy feasibility validation of sealed $S_{\text{TRM}}$ across 4 cohorts (`ASSAY_DETECTION_FAILURE_1MM`). | Sealed `trm-cross-cohort` |
 | [`voi-preregistration.md`](voi-preregistration.md) | Value-of-Information (VoI) acquisition function for prioritizing evidence collection. | Sealed VoI |
 | [`voi-ranking-preregistration.md`](voi-ranking-preregistration.md) | Frozen trial ranking criteria based on expected epistemic uncertainty reduction. | Sealed Ranking |
 
@@ -75,10 +80,10 @@ To eliminate post-hoc data fitting, all model priors and forecast evaluation rul
 
 Specialized submodules containing domain-specific concept notes and health-economics analyses:
 
-* **[`durability/`](durability/README.md):** Resident memory T-cell ($T_{\text{RM}}$) biology, suction blister RNA-seq protocols, and low-dose maintenance trial concepts.
+* **[`durability/`](durability/README.md):** Resident memory T-cell ($T_{\text{RM}}$) biology, suction blister vs. 1 mm punch biopsy feasibility, and low-dose maintenance trial concepts.
 * **[`mechanisms/`](mechanisms/README.md):** Falsifiable mechanistic claims structured on a causal ladder with testable hypotheses.
-* **[`safety-access/`](safety-access/README.md):** Pharmacoeconomic models evaluating continuous biologics ($27k/yr) versus step-down maintenance regimens.
-* **[`repigmentation/`](repigmentation/README.md):** Follicular melanocyte stem-cell (McSC) activation biology and anatomical response kinetics.
+* **[`safety-access/`](safety-access/README.md):** Long-term JAK safety synthesis, US/UK access, and maintenance pharmacoeconomics (continuous topical ruxolitinib cream \$14,658/yr vs. twice-weekly generic tacrolimus ointment \$45/yr).
+* **[`repigmentation/`](repigmentation/README.md):** Follicular melanocyte stem-cell (McSC) activation biology, trial endpoint gaps, and anatomical response kinetics.
 * **[`spread/`](spread/README.md):** Active lesion boundary dynamics and depigmentation spreading rates.
 
 ---
