@@ -6,7 +6,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 from sqlalchemy import case, desc, func
-from sqlmodel import Session, select
+from sqlmodel import Session, col, select
 
 from vitiligo.storage import Prior, PriorKind, PriorSourceKind, get_engine
 
@@ -76,7 +76,7 @@ def list_target_priors(
             .where(Prior.disease_id == disease_id)
             .where(Prior.source.in_(src_list))  # type: ignore[attr-defined]
             .where(Prior.score >= min_score)  # type: ignore[operator]
-            .order_by(desc(Prior.score))
+            .order_by(desc(col(Prior.score)))
             .limit(limit)
         )
         return list(session.exec(stmt))

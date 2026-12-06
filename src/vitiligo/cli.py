@@ -15,7 +15,7 @@ import httpx
 import typer
 from rich.console import Console
 from rich.table import Table
-from sqlmodel import func, select
+from sqlmodel import col, func, select
 
 from vitiligo import __version__
 from vitiligo.config import get_settings
@@ -52,7 +52,7 @@ from vitiligo.ingest import (
     run_unannotated_relation_ingestion,
     run_vitiligo_outcome_ingestion,
 )
-from vitiligo.ingest.pipeline import JAK_INHIBITORS, PRIOR_DRUGS
+from vitiligo.ingest.pipeline import PRIOR_DRUGS
 from vitiligo.ingest.repair import repair_corpus
 from vitiligo.logging import configure_logging, get_logger
 from vitiligo.priors import list_drug_priors, list_target_priors, summarize_priors
@@ -90,6 +90,7 @@ from vitiligo.storage import (
     session_scope,
 )
 from vitiligo.trials import TrialFilter, list_trials, summarize_trials
+from vitiligo.trials.relevance import JAK_INHIBITORS
 
 app = typer.Typer(
     add_completion=False,
@@ -1855,7 +1856,7 @@ def db_stats() -> None:
             select(Document.source, func.count()).group_by(Document.source)
         ).all()
         latest_runs = session.exec(
-            select(IngestionRun).order_by(IngestionRun.started_at.desc()).limit(5)
+            select(IngestionRun).order_by(col(IngestionRun.started_at).desc()).limit(5)
         ).all()
 
     console.rule("[bold]Document store[/bold]")
@@ -1945,7 +1946,7 @@ def _print_other_stores() -> None:
     files.add_row(
         "raw source payloads",
         f"{raw['payloads']:,} from {raw['sources']} sources",
-        f"{int(raw['bytes']) / 1e6:,.1f} MB",
+        f"{int(str(raw['bytes'])) / 1e6:,.1f} MB",
     )
     console.print(files)
 
@@ -4086,8 +4087,9 @@ def discover_watch_cmd(
     with CTGovClient() as client:
 
         def fetch(nct_id: str) -> dict[str, Any] | None:
-            studies[nct_id] = client.fetch_study(nct_id)
-            return studies[nct_id]
+            study: dict[str, Any] | None = client.fetch_study(nct_id)
+            studies[nct_id] = study
+            return study
 
         results = check_forecasts([Path(p) for p in (paths or ["forecasts"])], fetch)
     sealed = []

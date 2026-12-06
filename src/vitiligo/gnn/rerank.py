@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 import pandas as pd
@@ -74,6 +74,9 @@ class DenseCurativeReranker(nn.Module):
             nn.Linear(hidden_dim, 1),
         )
 
+    feat_mean: torch.Tensor
+    feat_std: torch.Tensor
+
     def fit_scaler(self, x: torch.Tensor) -> None:
         """Fit feature-wise mean and standard deviation on training tensor [N, in_dim]."""
         with torch.no_grad():
@@ -89,7 +92,10 @@ class DenseCurativeReranker(nn.Module):
         if single:
             x = x.unsqueeze(0)
         x_norm = ((x - self.feat_mean) / self.feat_std).clamp(-5.0, 5.0)
-        out = self.linear_wide(x_norm).squeeze(-1) + 0.25 * self.deep(x_norm).squeeze(-1)
+        out = cast(
+            torch.Tensor,
+            self.linear_wide(x_norm).squeeze(-1) + 0.25 * self.deep(x_norm).squeeze(-1),
+        )
         return out.squeeze(0) if single else out
 
     def predict_score(self, x: torch.Tensor) -> torch.Tensor:

@@ -9,6 +9,7 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from typing import cast
 
 import numpy as np
 import torch
@@ -59,8 +60,9 @@ def fetch_pubchem_smiles(name: str, cache: dict[str, str | None]) -> str | None:
                     props = data["PropertyTable"]["Properties"][0]
                     smiles = props.get("ConnectivitySMILES") or props.get("SMILES")
                     if smiles:
-                        cache[name] = smiles
-                        return smiles
+                        smiles_str = str(smiles)
+                        cache[name] = smiles_str
+                        return smiles_str
             except urllib.error.HTTPError as e:
                 if e.code == 429:
                     time.sleep(1.0 + attempt * 1.0)
@@ -133,7 +135,7 @@ def smiles_to_morgan_fingerprint(
         mol = Chem.MolFromSmiles(smiles)
         if mol is None:
             return None
-        fp = AllChem.GetMorganFingerprintAsBitVect(mol, radius, nBits=n_bits)
+        fp = AllChem.GetMorganFingerprintAsBitVect(mol, radius, nBits=n_bits)  # type: ignore[attr-defined]
         arr = np.zeros((n_bits,), dtype=np.float32)
         for on_bit in fp.GetOnBits():
             arr[on_bit] = 1.0
@@ -166,7 +168,7 @@ def build_chemical_node_features(
                     cache_path,
                     tensor.shape,
                 )
-                return tensor
+                return cast(torch.Tensor, tensor)
         except Exception as e:
             logger.warning("Could not load chemical cache (%s); regenerating...", e)
 

@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-from sqlmodel import Session, select
+from sqlmodel import Session, col, select
 
 from vitiligo.graph.normalize import normalize_entity_key
 from vitiligo.graph.store import replace_evidence, upsert_edge, upsert_entity
@@ -838,15 +838,16 @@ def seed_mychem_drug_target_mechanisms(
         except Exception:
             smiles_cache = {}
 
-    existing_triples: set[tuple[int, RelationKind, int]] = set(
-        session.exec(
+    existing_triples: set[tuple[int, RelationKind, int]] = {
+        (s_id, RelationKind(pred), o_id)
+        for s_id, pred, o_id in session.exec(
             select(GraphEdge.subject_id, GraphEdge.predicate, GraphEdge.object_id).where(
-                GraphEdge.predicate.in_(
+                col(GraphEdge.predicate).in_(
                     [RelationKind.INHIBITS, RelationKind.ACTIVATES, RelationKind.TARGETS]
                 )
             )
         ).all()
-    )
+    }
 
     drugs_matched: set[int] = set()
     edges_added = 0
@@ -1374,7 +1375,8 @@ def compute_or_load_single_cell_lineage_profiles(
 ) -> dict[str, Any]:
     """Compute or load single-cell lineage expression profiles across 17 human skin scRNA-seq libraries (GSE298871)."""
     if SC_LINEAGE_CACHE_PATH.exists() and not force_recompute:
-        return json.loads(SC_LINEAGE_CACHE_PATH.read_text(encoding="utf-8"))
+        cached_data: dict[str, Any] = json.loads(SC_LINEAGE_CACHE_PATH.read_text(encoding="utf-8"))
+        return cached_data
 
     if not GSE298871_TAR_PATH.exists():
         logger.warning(

@@ -364,4 +364,4 @@ def _iter_drug_elements(path: Path) -> Iterator[etree._Element]:
         yield elem
         elem.clear()
         while elem.getprevious() is not None:
-            del elem.getparent()[0]  # type: ignore[union-attr, index]
+            del elem.getparent()[0]  # type: ignore[union-attr]

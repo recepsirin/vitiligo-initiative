@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from typing import cast
 
 import torch
 from torch import nn
@@ -80,7 +81,7 @@ class RelationalGATConv(nn.Module):
         out = torch.zeros(num_nodes, self.out_channels, device=x.device, dtype=x.dtype)
         out.index_add_(0, dst, msg)
         out = out + self.root(x)
-        return out
+        return cast(torch.Tensor, out)
 
 
 class RelationalGNN(nn.Module):
@@ -124,6 +125,7 @@ class RelationalGNN(nn.Module):
         self.node_emb = nn.Embedding(num_nodes, hidden_dim)
         nn.init.xavier_uniform_(self.node_emb.weight)
 
+        self.node_proj: nn.Sequential | None
         if feature_dim is not None:
             self.node_proj = nn.Sequential(
                 nn.Linear(feature_dim, hidden_dim),
@@ -194,7 +196,7 @@ class RelationalGNN(nn.Module):
             else:
                 h_next = conv(h, edge_index, edge_type)
             h = norm(h + self.dropout(nn.functional.gelu(h_next)))
-        return h
+        return cast(torch.Tensor, h)
 
     def decode_triples(
         self,
@@ -369,7 +371,7 @@ class RelationalGNN(nn.Module):
         if edge_weights is not None:
             per_edge_neg_loss = per_edge_neg_loss * edge_weights
 
-        return mean_pos_loss + per_edge_neg_loss.mean()
+        return cast(torch.Tensor, mean_pos_loss + per_edge_neg_loss.mean())
 
     @torch.no_grad()
     def predict_top_k(

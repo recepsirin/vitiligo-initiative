@@ -173,7 +173,7 @@ def run_reverse_target_screening(
                 rank=len(hits) + 1,
                 drug_name=name,
                 canonical_name=canon,
-                score=float(p["score"]),
+                score=float(str(p["score"])),
                 mechanism_class=mech,
                 safety_tier=tier,
                 is_cytotoxic=cyto,

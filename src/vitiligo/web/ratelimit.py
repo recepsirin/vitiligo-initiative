@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import time
 from collections import deque
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
@@ -44,7 +44,11 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         self._max_clients = max(1, max_tracked_clients)
         self._hits: dict[str, deque[float]] = {}
 
-    async def dispatch(self, request: Request, call_next: Callable) -> Response:
+    async def dispatch(
+        self,
+        request: Request,
+        call_next: Callable[[Request], Awaitable[Response]],
+    ) -> Response:
         if request.method != "POST" or not request.url.path.startswith("/api/"):
             return await call_next(request)
 

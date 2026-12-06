@@ -8,6 +8,7 @@ import math
 import sqlite3
 from collections import Counter
 from pathlib import Path
+from typing import cast
 
 import numpy as np
 import torch
@@ -90,13 +91,13 @@ def extract_geo_target_features(
     gse150954_fc: dict[str, float] = {}
     if gse150954_path.exists():
         with gzip.open(gse150954_path, "rt", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                name = row.get("Common_name", "").strip().upper()
+            dict_reader = csv.DictReader(f)
+            for drow in dict_reader:
+                name = drow.get("Common_name", "").strip().upper()
                 if not name:
                     continue
                 try:
-                    fc = float(row.get("Fold_change", 1.0))
+                    fc = float(drow.get("Fold_change", 1.0))
                     log2fc = math.log2(fc) if fc > 0 else 0.0
                     gse150954_fc[name] = max(-5.0, min(5.0, log2fc))
                 except (ValueError, KeyError):
@@ -282,7 +283,7 @@ def build_multimodal_node_features(
             feats = torch.load(cache_path, weights_only=True)
             if feats.shape[0] == dataset.num_nodes and feats.shape[1] == 1924:
                 logger.info("Loading cached 1924-D multimodal node features from %s", cache_path)
-                return feats
+                return cast(torch.Tensor, feats)
         except Exception as e:
             logger.warning("Failed to load feature cache (%s); rebuilding...", e)
 

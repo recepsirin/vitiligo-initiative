@@ -118,8 +118,8 @@ def search_entities(query: str, *, limit: int = 25) -> list[GraphEntity]:
             select(GraphEntity)
             .where(
                 or_(
-                    GraphEntity.key == key,
-                    GraphEntity.name.ilike(pattern),  # type: ignore[union-attr]
+                    col(GraphEntity.key) == key,
+                    col(GraphEntity.name).ilike(pattern),
                 )
             )
             .order_by(case((col(GraphEntity.key) == key, 0), else_=1), GraphEntity.name)
@@ -139,7 +139,7 @@ def get_neighbors(
     with Session(get_engine(), expire_on_commit=False) as session:
         entity = session.exec(
             select(GraphEntity).where(
-                or_(GraphEntity.key == key, GraphEntity.name.ilike(name_or_key))  # type: ignore[union-attr]
+                or_(col(GraphEntity.key) == key, col(GraphEntity.name).ilike(name_or_key))
             )
         ).first()
         if entity is None or entity.id is None:
@@ -156,11 +156,11 @@ def get_neighbors(
                 select(GraphEdge)
                 .where(
                     or_(
-                        GraphEdge.subject_id.in_(frontier),  # type: ignore[union-attr]
-                        GraphEdge.object_id.in_(frontier),  # type: ignore[union-attr]
+                        col(GraphEdge.subject_id).in_(frontier),
+                        col(GraphEdge.object_id).in_(frontier),
                     )
                 )
-                .order_by(desc(GraphEdge.confidence))
+                .order_by(desc(col(GraphEdge.confidence)))
                 .limit(limit * 2)
             )
             batch = list(session.exec(stmt).all())

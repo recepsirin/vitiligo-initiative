@@ -19,6 +19,7 @@ import asyncio
 import json
 import logging
 import threading
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -161,7 +162,7 @@ def _prewarm_embeddings() -> None:
 
 
 @asynccontextmanager
-async def _lifespan(app: FastAPI):
+async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
     if settings.prewarm_embeddings:
         try:
@@ -438,7 +439,8 @@ def create_app() -> FastAPI:
             if not path.is_file():
                 return {}
             try:
-                return json.loads(path.read_text(encoding="utf-8"))
+                parsed: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+                return parsed
             except Exception:
                 return {}
 

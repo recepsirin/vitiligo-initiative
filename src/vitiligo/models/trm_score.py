@@ -24,7 +24,7 @@ import numpy as np
 try:
     from scipy.io import mmread
 except ImportError:
-    mmread = None  # type: ignore[assignment]
+    mmread = None
 
 from vitiligo.logging import get_logger
 
@@ -156,11 +156,14 @@ def score_patient_archive(tar_path: Path) -> dict[str, Any]:
         gn_mem = next(m for m in tar.getmembers() if "genes.tsv" in m.name)
         mtx_mem = next(m for m in tar.getmembers() if "matrix.mtx" in m.name)
 
-        bcs = tar.extractfile(bc_mem).read().decode("utf-8").strip().split("\n")  # type: ignore[union-attr]
-        genes = [
-            line.split("\t")
-            for line in tar.extractfile(gn_mem).read().decode("utf-8").strip().split("\n")
-        ]  # type: ignore[union-attr]
+        bc_stream = tar.extractfile(bc_mem)
+        gn_stream = tar.extractfile(gn_mem)
+        mtx_stream = tar.extractfile(mtx_mem)
+        if bc_stream is None or gn_stream is None or mtx_stream is None:
+            raise ValueError(f"Could not extract required matrix files from {tar_path}")
+
+        bcs = bc_stream.read().decode("utf-8").strip().split("\n")
+        genes = [line.split("\t") for line in gn_stream.read().decode("utf-8").strip().split("\n")]
         gene_symbols = [g[1] if len(g) > 1 else g[0] for g in genes]
         sym_to_idx = {s.upper(): i for i, s in enumerate(gene_symbols)}
 
@@ -172,7 +175,7 @@ def score_patient_archive(tar_path: Path) -> dict[str, Any]:
                 "scipy is required for reading matrix market archives. Install with `pip install scipy`."
             )
 
-        mtx = mmread(tar.extractfile(mtx_mem)).tocsr()  # type: ignore[union-attr]
+        mtx = mmread(mtx_stream).tocsr()
         if mtx.shape[0] != len(gene_symbols):
             mtx = mtx.T
 

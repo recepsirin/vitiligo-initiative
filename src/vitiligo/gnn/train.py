@@ -227,7 +227,7 @@ def evaluate_link_prediction(
     per_rel_raw: dict[str, list[float]] = defaultdict(list)
     per_rel_filt: dict[str, list[float]] = defaultdict(list)
     per_rel_typed: dict[str, list[float]] = defaultdict(list)
-    for r_idx, r_val, f_val, t_val in zip(
+    for r_idx, raw_rf, filt_rf, typed_rf in zip(
         rel_ids, raw_ranks, filt_ranks, typed_ranks, strict=False
     ):
         r_name = (
@@ -235,9 +235,9 @@ def evaluate_link_prediction(
             if r_idx < len(dataset.idx_to_relation)
             else f"rel_{r_idx}"
         )
-        per_rel_raw[r_name].append(r_val)
-        per_rel_filt[r_name].append(f_val)
-        per_rel_typed[r_name].append(t_val)
+        per_rel_raw[r_name].append(raw_rf)
+        per_rel_filt[r_name].append(filt_rf)
+        per_rel_typed[r_name].append(typed_rf)
 
     per_relation_metrics: dict[str, dict[str, Any]] = {}
     ther_typed: list[float] = []
@@ -438,7 +438,7 @@ def train_relational_gnn(
                 adversarial_temperature=adversarial_temperature,
                 type_sampler=type_sampler,
             )
-            batch_loss.backward()
+            batch_loss.backward()  # type: ignore[no-untyped-call]
             torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             optimizer.step()
             epoch_losses.append(float(batch_loss.item()))

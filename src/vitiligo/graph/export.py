@@ -26,7 +26,7 @@ def export_graph_snapshot(*, edge_limit: int | None = None) -> dict[str, Any]:
         entities = list(
             session.exec(select(GraphEntity).order_by(GraphEntity.kind, GraphEntity.name)).all()
         )
-        stmt = select(GraphEdge).order_by(desc(GraphEdge.confidence), GraphEdge.id)
+        stmt = select(GraphEdge).order_by(desc(col(GraphEdge.confidence)), col(GraphEdge.id))
         if edge_limit is not None:
             stmt = stmt.limit(edge_limit)
         edges = list(session.exec(stmt).all())

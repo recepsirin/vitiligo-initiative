@@ -9,6 +9,7 @@ PubMedBERT-tuned encoder) later by passing `model_name`.
 from __future__ import annotations
 
 from collections.abc import Iterable
+from typing import Any
 
 import numpy as np
 
@@ -39,7 +40,7 @@ class Encoder:
 
     def __init__(self, model_name: str = DEFAULT_MODEL) -> None:
         self.model_name = model_name
-        self._model: object | None = None
+        self._model: Any = None
         self._dim: int | None = None
 
     def _load(self) -> None:
@@ -49,10 +50,11 @@ class Encoder:
         # Imported lazily so the rest of the package can be used without fastembed loaded.
         from fastembed import TextEmbedding
 
-        self._model = TextEmbedding(model_name=self.model_name)
+        model = TextEmbedding(model_name=self.model_name)
+        self._model = model
 
         # Probe dim with a tiny throwaway embedding; cheaper than reading model card.
-        sample = next(self._model.embed(["dimension probe"]))
+        sample = next(iter(model.embed(["dimension probe"])))
         self._dim = int(np.asarray(sample).shape[-1])
         logger.info("Embedding model ready (dim=%d)", self._dim)
 
@@ -81,7 +83,7 @@ class Encoder:
         # Normalize for cosine via dot product.
         norms = np.linalg.norm(matrix, axis=1, keepdims=True)
         norms[norms == 0] = 1.0
-        return matrix / norms
+        return np.asarray(matrix / norms, dtype=np.float32)
 
     @staticmethod
     def vector_to_bytes(vec: np.ndarray) -> bytes:

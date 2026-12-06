@@ -94,10 +94,11 @@ def upsert_edge(
     )
     existing = session.exec(stmt).first()
     if existing is None:
+        assert subject.id is not None and obj.id is not None
         edge = GraphEdge(
-            subject_id=subject.id,  # type: ignore[arg-type]
+            subject_id=subject.id,
             predicate=predicate,
-            object_id=obj.id,  # type: ignore[arg-type]
+            object_id=obj.id,
             confidence=confidence,
             extraction_method=extraction_method,
             evidence=[evidence],

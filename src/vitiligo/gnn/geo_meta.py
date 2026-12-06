@@ -20,6 +20,7 @@ import csv
 import gzip
 import re
 from pathlib import Path
+from typing import cast
 
 import numpy as np
 import pandas as pd
@@ -240,7 +241,7 @@ def extract_multi_cohort_expression_signatures(
             tensor = torch.load(cache_path, weights_only=True)
             if tensor.shape == (dataset.num_nodes, GEO_FEATURE_DIM):
                 logger.info("Loaded cached 16-D GEO consensus transcriptomics from %s", cache_path)
-                return tensor
+                return cast(torch.Tensor, tensor)
         except Exception as exc:
             logger.warning("Could not load GEO cache (%s); recomputing...", exc)
 
@@ -578,7 +579,7 @@ def extract_coexpression_edges(
                 cache_path,
                 edges["edge_index"].size(1),
             )
-            return edges
+            return cast(dict[str, torch.Tensor], edges)
         except Exception as exc:
             logger.warning("Could not load co-expression cache (%s); recomputing...", exc)
 
