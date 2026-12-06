@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T18:15:36.049573+00:00",
+  "generated_at": "2026-12-06T18:40:27.787359+00:00",
   "environment": {
     "os": "Darwin 25.1.0",
     "machine": "arm64",
@@ -191,39 +191,39 @@
   "offline_stage_timings": [
     {
       "stage": "BM25 lexical index cold build (14,914 docs)",
-      "seconds": 2.002,
+      "seconds": 1.972,
       "detail": "14,914 docs, 81,469 unique terms"
     },
     {
-      "stage": "Validation ledger & 19 SHA-256 pre-registration seals",
+      "stage": "Validation ledger & 20 SHA-256 pre-registration seals",
       "seconds": 0.006,
-      "detail": "19/19 seals, 6 mechanisms, 8 omics audits"
+      "detail": "20/20 seals, 6 mechanisms, 9 omics/proteomics audits"
     },
     {
       "stage": "Outcome 1 global disease-activity trial audit",
-      "seconds": 1.491,
+      "seconds": 1.5,
       "detail": "1,050 registered trials (857 interventional)"
     },
     {
       "stage": "Outcome 4 CT.gov adverse-event safety audit",
-      "seconds": 0.514,
+      "seconds": 0.505,
       "detail": "30 trials with posted AE tables"
     },
     {
       "stage": "Mechanistic hypothesis verification (6/6 hypotheses)",
-      "seconds": 0.44,
+      "seconds": 0.47,
       "ok": true,
       "detail": "Corpus citation resolution + schema + seal verification"
     },
     {
       "stage": "Knowledge graph full export (18,309 entities, 95,238 edges)",
-      "seconds": 3.657,
+      "seconds": 3.766,
       "ok": true,
       "detail": "119.5 MB exported JSON"
     },
     {
       "stage": "Methods vector SVG generator (7 figures)",
-      "seconds": 0.049,
+      "seconds": 0.05,
       "ok": true,
       "detail": "7 zero-dependency pure-Python SVGs from committed JSON"
     },
@@ -235,7 +235,7 @@
     },
     {
       "stage": "Offline preprint HTML + PDF export (2 manuscripts)",
-      "seconds": 2.81,
+      "seconds": 2.965,
       "ok": true,
       "detail": "Offline LaTeX math + 10 inlined SVGs + headless Chrome PDF"
     }

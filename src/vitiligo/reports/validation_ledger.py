@@ -4,12 +4,13 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 19 pre-registration seals
+- Live SHA-256 verification of all 20 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
   8 um Visium HD spatial), causal human perturbations, multi-context human
-  TCR/neutrophil/HCQ/skin validation, and melanocyte staging & phenolic stress
+  TCR/neutrophil/HCQ/skin validation, melanocyte staging & phenolic stress,
+  and lineage/suction-blister proteomics/endothelium-free S_TRM double dissociation
 - Outcome 4 deterministic 30-trial CT.gov safety audit
 - Hybrid sparse-dense retrieval benchmark summary
 """
@@ -101,6 +102,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/durability/multi-context-human-preregistration.md",
         "forecasts/multi-context-human-preregistration.sha256",
         "Multi-context human validation (GSE229557 TCR, GSE295344 neutrophils, GSE188603 HCQ, GSE168325 skin)",
+    ),
+    (
+        "docs/durability/lineage-blister-trm-specificity-preregistration.md",
+        "forecasts/lineage-blister-trm-specificity-preregistration.sha256",
+        "Lineage S_McSC (GSE45223), blister proteomics (GSE182301), & FACS Pmel S_TRM (GSE169237)",
     ),
     (
         "docs/repigmentation/follicular-reservoir-preregistration.md",
@@ -393,6 +399,40 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"{float(c2.get('mechanism_targets', {}).get('CXCL8', {}).get('mbeh_late_mean_lfc', 0.0)):+.1f}, "
                     f"IFN_JAK flat ({float(c2.get('ifn_jak_module', {}).get('tbp_late_mean_lfc', 0.0)):+.2f}/"
                     f"{float(c2.get('ifn_jak_module', {}).get('mbeh_late_mean_lfc', 0.0)):+.2f})"
+                ),
+            }
+        )
+
+    lbt = _read_json_optional(
+        root / "docs/durability/data/lineage-blister-trm-specificity-validation.json"
+    )
+    if lbt:
+        l1 = lbt.get("arm_l_gse45223_lineage", {}).get("l1_mcsc_lineage_specificity", {})
+        p1 = lbt.get("arm_p_gse182301_blister_proteomics", {}).get(
+            "p1_interface_dermatitis_paired", {}
+        )
+        t1 = lbt.get("arm_t_gse169237_pmel_trm", {}).get(
+            "t1_skin_vs_lymphoid_double_dissociation", {}
+        )
+        t2 = lbt.get("arm_t_gse169237_pmel_trm", {}).get("t2_skin_vs_visceral_specificity", {})
+        audits.append(
+            {
+                "id": lbt.get("preregistration_id"),
+                "domain": "Outcome 1/2/3 · Lineage S_McSC, Blister Proteomics & FACS S_TRM",
+                "verdict": (
+                    f"{lbt.get('decision', {}).get('arm_l_mcsc_verdict')} / "
+                    f"{lbt.get('decision', {}).get('arm_p_blister_ifn_verdict')} / "
+                    f"{lbt.get('decision', {}).get('arm_t_visceral_verdict')}"
+                ),
+                "passed": bool(l1.get("pass") and p1.get("pass") and t2.get("pass")),
+                "summary": (
+                    f"GSE45223 MCSC BE vs CNS +{float(l1.get('delta_be_minus_dsi', 0.0)):.2f} "
+                    f"(AUROC={float(l1.get('auroc_be_vs_dsi', 0.0)):.3f}, p={float(l1.get('p_be_gt_dsi', 1.0)):.4f}); "
+                    f"GSE182301 blister IFN protein {p1.get('n_l_gt_nl')}/{p1.get('n_matched_pairs')} "
+                    f"(+{float(p1.get('median_delta_l_minus_nl_log2', 0.0)):.2f} log2, p={float(p1.get('paired_wilcoxon_p_one_sided', 1.0)):.4f}); "
+                    f"GSE169237 FACS Pmel S_TRM AUROC={float(t1.get('s_trm_auroc', 0.0)):.3f}, "
+                    f"S1pr1={float(t1.get('delta_s1pr1_skin_minus_lymphoid', 0.0)):+.2f} "
+                    f"(T1 log_trm mech. fail via Cd8b1 linear mean; T2 visceral AUROC={float(t2.get('s_trm_auroc', 0.0)):.3f})"
                 ),
             }
         )

@@ -173,6 +173,12 @@
      "stance": "supports",
      "causal_level": "association",
      "shows": "Pre-registered developmental staging across 24 human pluripotent stem-cell and primary melanocyte profiles (PREREG-MELANOCYTE-STAGING-PHENOL-2026-V1, PMID 23583175) confirmed that locked 12-gene MCSC_CORE surges +1.59 log2 (12/12 genes up, p = 0.000244) and MCSC_EARLY_6 surges +2.13 log2 already at day-11 melanocyte progenitors (with SOX9 and PAX3 peaking in progenitors and falling on maturation), whereas MEL_DIFF jumps +2.15 log2 (AUROC = 1.000, p = 0.000649, 6.3x larger late step than MCSC_CORE +0.34) in mature melanocytes while S1PR1 stays flat (6.50 -> 6.64 -> 6.57)."
+    },
+    {
+     "ref": "geo:GSE45223",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "Pre-registered lineage-specificity timecourse across 36 human WA09 hESC differentiation profiles (PREREG-LINEAGE-BLISTER-TRM-SPECIFICITY-2026-V1) proved locked 12-gene MCSC_CORE selectively separates melanocyte-specified (BE) and neural-crest (NC) lineages from CNS neuroectoderm (DSi; BE vs DSi +0.96 log2, AUROC = 1.000, p = 0.00108; 10/12 genes higher at day 11; BE > NC p = 0.0325) while S1PR1 stays flat (+0.14 log2, 8th negative control)."
     }
    ],
    "competing": [
@@ -488,6 +494,18 @@
      "stance": "bounds",
      "causal_level": "association",
      "shows": "Across 10 matched human checkpoint-inhibitor vitiligo patients (PREREG-MULTI-CONTEXT-HUMAN-2026-V1, 42 TCRbeta samples, PMID 37680638), top-20 vitiligo-lesion clones were enriched 69.37x over matched PBMCs (9/10 patients, p = 0.00195; 91.5% of all skin clones undetectable in blood) and 0/2,160 (0.00%) clones were public across patients, bounding durability strategies to shared cutaneous survival pathways rather than public single-clonotype targeting."
+    },
+    {
+     "ref": "geo:GSE182301",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In human suction-blister interstitial fluid Olink proteomics across 12 matched CLE and dermatomyositis pairs plus 3 healthy controls (PREREG-LINEAGE-BLISTER-TRM-SPECIFICITY-2026-V1, 184 assays), cutaneous IL-15RA protein rose in 11/12 pairs (+0.70 log2, p = 0.000488; 4.2x vs healthy) alongside CXCL9/CXCL11/IFN-gamma (median +1.53 log2, p = 0.00342; AUROC = 1.000 vs healthy) and directional IL7 (9/12, p = 0.0549) and IL15 (7/11, p = 0.0615), bounding protein-level suction-blister detectability of cutaneous gamma-c/IFN-gamma mediators in interface dermatitis."
+    },
+    {
+     "ref": "geo:GSE169237",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In FACS-sorted mouse melanoma-associated vitiligo Pmel CD8+ T cells across 8 organs (PREREG-LINEAGE-BLISTER-TRM-SPECIFICITY-2026-V1, n = 32), cutaneous skin TRM strongly upregulated Il2rb (+1.07 log2 vs lymphoid, +0.68 vs visceral) while downregulating Il7r (-2.19 log2 vs naive/lymphoid, though retaining 5.20 log2 expression) and collapsing S1pr1 (-4.69 log2, 25.8x lower; sealed S_TRM AUROC = 1.000 vs lymphoid and 0.875 vs lung/liver), bounding species/state differences in IL-15/CD122 versus IL-7R dominance."
     }
    ],
    "competing": [

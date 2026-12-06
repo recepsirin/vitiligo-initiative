@@ -29,6 +29,7 @@ SEALS = {
     "docs/durability/spatial-visium-preregistration.md": "forecasts/spatial-visium-preregistration.sha256",
     "docs/durability/human-perturbation-preregistration.md": "forecasts/human-perturbation-preregistration.sha256",
     "docs/durability/multi-context-human-preregistration.md": "forecasts/multi-context-human-preregistration.sha256",
+    "docs/durability/lineage-blister-trm-specificity-preregistration.md": "forecasts/lineage-blister-trm-specificity-preregistration.sha256",
     "docs/repigmentation/follicular-reservoir-preregistration.md": "forecasts/follicular-reservoir-preregistration.sha256",
     "docs/repigmentation/melanocyte-staging-phenol-preregistration.md": "forecasts/melanocyte-staging-phenol-preregistration.sha256",
     "docs/spread/blood-biomarker-preregistration.md": "forecasts/blood-biomarker-preregistration.sha256",

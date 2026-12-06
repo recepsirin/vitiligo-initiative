@@ -132,12 +132,12 @@ def _benchmark_offline_stages(db_path: Path) -> list[dict[str, Any]]:
     dt = time.perf_counter() - t0
     stages.append(
         {
-            "stage": "Validation ledger & 19 SHA-256 pre-registration seals",
+            "stage": f"Validation ledger & {ledger['seals']['total']} SHA-256 pre-registration seals",
             "seconds": round(dt, 3),
             "detail": (
                 f"{ledger['seals']['verified']}/{ledger['seals']['total']} seals, "
                 f"{ledger['mechanisms']['total']} mechanisms, "
-                f"{len(ledger['biomarker_and_perturbation_audits'])} omics audits"
+                f"{len(ledger['biomarker_and_perturbation_audits'])} omics/proteomics audits"
             ),
         }
     )
