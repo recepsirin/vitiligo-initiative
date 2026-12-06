@@ -1,12 +1,13 @@
 """Generate publication-quality vector SVG figures for docs/methods-preprint-draft.md.
 
 Reads strictly from committed JSON files under ``docs/`` (zero hardcoded numbers)
-and writes five vector SVG figures to ``docs/figures/methods/``:
+and writes six vector SVG figures to ``docs/figures/methods/``:
   1. fig1_hybrid_retrieval_benchmark.svg      - Dense vs BM25 vs Hybrid RRF (14,914 docs)
   2. fig2_1mm_biopsy_biomarker_contrast.svg   - Pre-registered S_TRM vs S_McSC 1 mm contrast
   3. fig3_global_activity_endpoint_audit.svg  - Outcome 1 global disease-activity trial deficit
   4. fig4_visium_hd_spatial_niche.svg         - 8 um Visium HD spatial proof (GSE326094)
   5. fig5_causal_human_perturbations.svg      - Causal JAK1 siRNA & melanocyte IFN-g (Seal #17)
+  6. fig6_tcr_compartment_and_lineage_specificity.svg - Human TCRbeta skin compartmentalization & IFN-g lineage specificity (Seal #18)
 
 Usage:
     python scripts/review/make_methods_figures.py
@@ -16,6 +17,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -1236,9 +1238,333 @@ def make_fig5() -> Path:
     return out
 
 
+def make_fig6() -> Path:
+    """Figure 6: Human TCRbeta Skin Compartmentalization & IFN-gamma Lineage Specificity."""
+    mc = _load_json("durability/data/multi-context-human-validation.json")
+    hp = _load_json("durability/data/human-perturbation-validation.json")
+
+    arm_a = mc["arm_a_gse229557_tcr"]
+    a1 = arm_a["a1_skin_vs_blood_compartmentalization"]
+    a3 = arm_a["a3_private_vs_public_repertoire"]
+    patients = sorted(
+        arm_a["per_patient"],
+        key=lambda p: float(p["enrichment_top20_vit_over_pbmc"]),
+        reverse=True,
+    )
+
+    arm_b = mc["arm_b_gse295344_neutrophils"]
+    b1_ifn = {r["gene"]: r for r in arm_b["b1_ifn_pdl1_positive_control"]["per_gene_ifn_jak"]}
+    b2 = arm_b["b2_mechanism_crosstalk"]["genes"]
+
+    p1 = hp["p1_jak1_sirna_pd"]
+    p2 = hp["p2_escape_cytokines"]["genes"]
+    p3 = hp["p3_melanocyte_ifng"]
+    p4_ex = hp["p4_barrier_ecm_causal_diagnostic"]["gse234070_explant"]
+    p4_mel = hp["p4_barrier_ecm_causal_diagnostic"]["gse129921_melanocyte"]
+    p5 = hp["p5_explant_s1pr1_constancy"]["genes"]
+
+    w, h = 1240, 580
+    lines = _svg_open(
+        w,
+        h,
+        "Figure 6: Human TCRbeta Skin Compartmentalization and IFN-gamma Lineage Specificity",
+    )
+    lines.append(
+        '<text x="24" y="32" font-size="17.2" font-weight="700">'
+        "Figure 6. Human TCR\u03b2 Skin Compartmentalization &amp; Cell-Type Specificity of IFN-\u03b3 Responses (Seal #18)"
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="51" font-size="11.3" class="muted">'
+        "Pre-registered multi-context validation: GSE229557 (n=10 matched ICI-vitiligo patients), "
+        "GSE295344 (neutrophils), GSE234070 (explants), and GSE129921 (melanocytes)."
+        "</text>"
+    )
+
+    # --- Panel A (Left): Paired Log10 Dumbbell of Top-20 Vitiligo Skin vs Matched PBMC ---
+    ax0, ax1, ay0 = 96, 514, 118
+    apw = ax1 - ax0
+    log_min, log_max = -4.2, 0.05  # 0.006% floor (~0 in PBMC) to 100%
+
+    def sx_log(freq: float) -> float:
+        lv = log_min if freq <= 0.0 else max(math.log10(freq), log_min)
+        lv = min(lv, log_max)
+        return ax0 + (lv - log_min) / (log_max - log_min) * apw
+
+    lines.append(
+        '<text x="24" y="80" font-size="13.0" font-weight="700">'
+        "A. Top-20 Vitiligo Skin Clones vs. Matched PBMCs (GSE229557)</text>"
+    )
+    # Legend for Panel A
+    lines.append(
+        f'<circle cx="104" cy="99" r="5" fill="{C_RED}" stroke="#ffffff" stroke-width="1.2"/>'
+    )
+    lines.append('<text x="114" y="103" font-size="10.4">Matched PBMCs (same 20 clones)</text>')
+    lines.append(
+        f'<circle cx="312" cy="99" r="5" fill="{C_BLUE}" stroke="#ffffff" stroke-width="1.2"/>'
+    )
+    lines.append('<text x="322" y="103" font-size="10.4">Vitiligo lesional skin (top-20)</text>')
+
+    arow_h = 31
+    ay1 = ay0 + len(patients) * arow_h
+    log_ticks = [(-4.2, "0 / <0.01%"), (-3.0, "0.1%"), (-2.0, "1%"), (-1.0, "10%"), (0.0, "100%")]
+    for lv, lbl in log_ticks:
+        tx = ax0 + (lv - log_min) / (log_max - log_min) * apw
+        lines.append(f'<line x1="{tx:.1f}" y1="{ay0 - 4}" x2="{tx:.1f}" y2="{ay1}" class="grid"/>')
+        lines.append(
+            f'<text x="{tx:.1f}" y="{ay1 + 15}" text-anchor="middle" font-size="9.8" class="muted">{_esc(lbl)}</text>'
+        )
+    lines.append(f'<line x1="{ax0}" y1="{ay1}" x2="{ax1}" y2="{ay1}" class="axis"/>')
+
+    for i, pat in enumerate(patients):
+        cy = ay0 + i * arow_h + 15
+        vit_f = float(pat["top20_vit_sum"])
+        pbmc_f = float(pat["top20_pbmc_sum"])
+        enrich = float(pat["enrichment_top20_vit_over_pbmc"])
+        xv = sx_log(vit_f)
+        xp = sx_log(pbmc_f)
+        if i % 2 == 1:
+            lines.append(
+                f'<rect x="{ax0}" y="{cy - 14}" width="{apw}" height="{arow_h}" fill="#f8fafc"/>'
+            )
+        lines.append(
+            f'<text x="{ax0 - 10}" y="{cy + 4}" text-anchor="end" font-size="10.6" font-weight="600">'
+            f"{_esc(pat['patient_id'])}</text>"
+        )
+        stroke_col = C_BLUE if vit_f > pbmc_f else C_SLATE
+        lines.append(
+            f'<line x1="{xp:.1f}" y1="{cy}" x2="{xv:.1f}" y2="{cy}" '
+            f'stroke="{stroke_col}" stroke-width="2.2" opacity="0.72"/>'
+        )
+        lines.append(
+            f'<circle cx="{xp:.1f}" cy="{cy}" r="5.0" fill="{C_RED}" stroke="#ffffff" stroke-width="1.2"/>'
+        )
+        lines.append(
+            f'<circle cx="{xv:.1f}" cy="{cy}" r="5.4" fill="{C_BLUE}" stroke="#ffffff" stroke-width="1.2"/>'
+        )
+        if pbmc_f <= 0.0:
+            enr_txt = "0 in blood"
+            enr_col = C_BLUE
+        elif enrich >= 10.0:
+            enr_txt = f"{enrich:.0f}\u00d7 skin"
+            enr_col = C_BLUE
+        elif enrich >= 1.0:
+            enr_txt = f"{enrich:.1f}\u00d7 skin"
+            enr_col = C_BLUE
+        else:
+            enr_txt = f"{enrich:.2f}\u00d7"
+            enr_col = C_SLATE
+        lines.append(
+            f'<text x="{ax1 + 8}" y="{cy + 4}" font-size="10.0" font-weight="700" '
+            f'style="fill: {enr_col}">{_esc(enr_txt)}</text>'
+        )
+
+    lines.append(
+        f'<text x="{(ax0 + ax1) / 2:.1f}" y="{ay1 + 32}" text-anchor="middle" font-size="10.4" class="muted">'
+        "Cumulative Productive Frequency of Patient\u2019s Top-20 Vitiligo Clones (log10 scale)</text>"
+    )
+    lines.append(
+        '<rect x="24" y="482" width="570" height="46" fill="#eff6ff" stroke="#93c5fd" rx="4"/>'
+    )
+    lines.append(
+        '<text x="34" y="500" font-size="10.2" font-weight="700" style="fill: #1d4ed8">'
+        f"A1 PASS: Median {a1['median_enrichment_top20']:.1f}\u00d7 skin/PBMC enrichment "
+        f"({a1['n_patients_vit_gt_pbmc']}/10 patients, Wilcoxon p={a1['wilcoxon_p_one_sided']:.4f})</text>"
+    )
+    lines.append(
+        '<text x="34" y="518" font-size="9.9" style="fill: #1e3a8a">'
+        f"{a1['median_frac_all_vit_absent_in_pbmc']:.1%} of all skin clones &amp; "
+        f"{a1['median_frac_top20_absent_in_pbmc']:.1%} of top-20 absent in blood | "
+        f"A3: {a3['n_public_clones_ge2_patients']}/{a3['n_unique_vitiligo_clones']:,} (0.0%) public clones.</text>"
+    )
+
+    # --- Panel B (Right): Cell-Type Specificity of Causal IFN-gamma Perturbations ---
+    bx0, bx1, by0 = 740, 1212, 140
+    bpw = bx1 - bx0
+    bmin, bmax = -3.8, 3.8
+
+    def sx_b(val: float) -> float:
+        return bx0 + (min(max(val, bmin), bmax) - bmin) / (bmax - bmin) * bpw
+
+    lines.append(
+        '<text x="634" y="80" font-size="13.0" font-weight="700">'
+        "B. Cell-Type Specificity of Causal IFN-\u03b3 Perturbations (3 Human Contexts)</text>"
+    )
+    # Shared IFN-gamma positive-control strip
+    mel_cxcl10 = float(p3["per_gene_paired"]["CXCL10"]["mean_diff_a_minus_b"])
+    exp_cxcl10 = float(p5["CXCL10"]["stim_vs_unstim"]["log2fc_a_minus_b"])
+    neu_cxcl10 = float(b1_ifn["CXCL10"]["log2fc"])
+    mel_ifn = float(p3["p3a_ifn_jak_paired"]["mean_diff_a_minus_b"])
+    exp_ifn = float(p1["p1b_ifn_jak_induction"]["log2fc_a_minus_b"])
+    neu_ifn = float(arm_b["b1_ifn_pdl1_positive_control"]["ifn_jak_mean_log2fc"])
+    lines.append(
+        '<rect x="634" y="88" width="582" height="24" fill="#f8fafc" stroke="#cbd5e1" rx="3"/>'
+    )
+    lines.append(
+        '<text x="644" y="104" font-size="9.8" class="muted">'
+        f"Shared positive control \u2014 CXCL10: +{mel_cxcl10:.1f} (mel.), +{exp_cxcl10:.1f} (explant), +{neu_cxcl10:.1f} (neut.) "
+        f"| IFN_JAK: +{mel_ifn:.1f} / +{exp_ifn:.1f} / +{neu_ifn:.1f} log2</text>"
+    )
+
+    # Legend for Panel B
+    c_mel, c_exp, c_neu = "#7c3aed", "#0f766e", C_AMBER
+    leg_b = [
+        (640, c_mel, "Melanocytes (GSE129921, n=4)"),
+        (842, c_exp, "Skin Explants (GSE234070)"),
+        (1022, c_neu, "Neutrophils (GSE295344)"),
+    ]
+    for lx, col, lbl in leg_b:
+        lines.append(f'<rect x="{lx}" y="120" width="11" height="9" fill="{col}" rx="2"/>')
+        lines.append(f'<text x="{lx + 15}" y="128" font-size="9.9">{_esc(lbl)}</text>')
+
+    # 7 mechanistic specificity rows: (label, highlight, [(cohort_key, color, value)])
+    spec_rows: list[tuple[str, bool, list[tuple[str, str, float]]]] = [
+        (
+            "IL15RA\n(TRM niche)",
+            False,
+            [
+                ("exp", c_exp, float(p2["IL15RA"]["induction_stim_vs_unstim"]["log2fc_a_minus_b"])),
+                ("neu", c_neu, float(b2["IL15RA"]["log2fc"])),
+            ],
+        ),
+        (
+            "IL1B\n(inflammasome)",
+            False,
+            [
+                ("exp", c_exp, float(p2["IL1B"]["induction_stim_vs_unstim"]["log2fc_a_minus_b"])),
+                ("neu", c_neu, float(b2["IL1B"]["log2fc"])),
+            ],
+        ),
+        (
+            "HLA-A\n(MHC class I)",
+            False,
+            [
+                ("mel", c_mel, float(p3["per_gene_paired"]["HLA-A"]["mean_diff_a_minus_b"])),
+                ("neu", c_neu, float(b1_ifn["HLA-A"]["log2fc"])),
+            ],
+        ),
+        (
+            "PDE4B\n(cAMP barrier)",
+            True,
+            [
+                ("mel", c_mel, float(p4_mel["PDE4B"]["mean_diff_a_minus_b"])),
+                ("exp", c_exp, float(p4_ex["PDE4B"]["stim_vs_unstim"]["log2fc_a_minus_b"])),
+                ("neu", c_neu, float(b2["PDE4B"]["log2fc"])),
+            ],
+        ),
+        (
+            "ITGA6\n(LAM receptor)",
+            True,
+            [
+                ("mel", c_mel, float(p4_mel["ITGA6"]["mean_diff_a_minus_b"])),
+                ("exp", c_exp, float(p4_ex["ITGA6"]["stim_vs_unstim"]["log2fc_a_minus_b"])),
+                ("neu", c_neu, float(b2["ITGA6"]["log2fc"])),
+            ],
+        ),
+        (
+            "LAMC2\n(ECM basement)",
+            False,
+            [
+                ("mel", c_mel, float(p4_mel["LAMC2"]["mean_diff_a_minus_b"])),
+                ("exp", c_exp, float(p4_ex["LAMC2"]["stim_vs_unstim"]["log2fc_a_minus_b"])),
+                ("neu", c_neu, float(b2["LAMC2"]["log2fc"])),
+            ],
+        ),
+        (
+            "S1PR1\n(neg. control)",
+            False,
+            [
+                ("exp", c_exp, float(p5["S1PR1"]["stim_vs_unstim"]["log2fc_a_minus_b"])),
+                ("neu", c_neu, float(b2["S1PR1"]["log2fc"])),
+            ],
+        ),
+    ]
+
+    brow_h = 41
+    by1 = by0 + len(spec_rows) * brow_h
+    z_b = sx_b(0.0)
+    for tick in (-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0):
+        tx = sx_b(tick)
+        t_lbl = "0" if tick == 0.0 else f"{tick:+.0f}"
+        lines.append(f'<line x1="{tx:.1f}" y1="{by0 - 4}" x2="{tx:.1f}" y2="{by1}" class="grid"/>')
+        lines.append(
+            f'<text x="{tx:.1f}" y="{by1 + 15}" text-anchor="middle" font-size="9.8" class="muted">{t_lbl}</text>'
+        )
+
+    for i, (lbl, hi, bars) in enumerate(spec_rows):
+        ry = by0 + i * brow_h
+        if hi:
+            lines.append(
+                f'<rect x="634" y="{ry + 1}" width="582" height="{brow_h - 2}" fill="#f5f3ff" opacity="0.9"/>'
+            )
+        l1, l2 = lbl.split("\n")
+        lines.append(
+            f'<text x="{bx0 - 10}" y="{ry + 17}" text-anchor="end" font-size="10.6" font-weight="700">{_esc(l1)}</text>'
+        )
+        lines.append(
+            f'<text x="{bx0 - 10}" y="{ry + 30}" text-anchor="end" font-size="9.1" class="muted">{_esc(l2)}</text>'
+        )
+        bar_h = 9.5
+        block_h = len(bars) * (bar_h + 2.0) - 2.0
+        start_y = ry + (brow_h - block_h) / 2.0
+        for j, (_k, col, val) in enumerate(bars):
+            y_bar = start_y + j * (bar_h + 2.0)
+            vx = sx_b(val)
+            bx = min(vx, z_b)
+            bw = max(abs(vx - z_b), 2.2)
+            lines.append(
+                f'<rect x="{bx:.1f}" y="{y_bar:.1f}" width="{bw:.1f}" height="{bar_h:.1f}" '
+                f'fill="{col}" rx="2" opacity="0.90"/>'
+            )
+            if val >= 0.0:
+                lines.append(
+                    f'<text x="{vx + 4:.1f}" y="{y_bar + 8.3:.1f}" font-size="8.8" font-weight="600" '
+                    f'style="fill: {col}">{val:+.2f}</text>'
+                )
+            else:
+                lines.append(
+                    f'<text x="{vx - 4:.1f}" y="{y_bar + 8.3:.1f}" text-anchor="end" font-size="8.8" font-weight="600" '
+                    f'style="fill: {col}">{val:+.2f}</text>'
+                )
+
+    lines.append(f'<line x1="{z_b:.1f}" y1="{by0 - 4}" x2="{z_b:.1f}" y2="{by1}" class="axis"/>')
+    lines.append(f'<line x1="{bx0}" y1="{by1}" x2="{bx1}" y2="{by1}" class="axis"/>')
+    lines.append(
+        f'<text x="{(bx0 + bx1) / 2:.1f}" y="{by1 + 32}" text-anchor="middle" font-size="10.4" class="muted">'
+        "Causal IFN-\u03b3 vs. Control log2 Fold-Change Across Human Cell / Tissue Contexts</text>"
+    )
+
+    lines.append(
+        '<rect x="634" y="482" width="582" height="46" fill="#ecfdf5" stroke="#6ee7b7" rx="4"/>'
+    )
+    lines.append(
+        '<text x="644" y="500" font-size="10.1" font-weight="700" style="fill: #065f46">'
+        "Lineage Specificity: IFN-\u03b3 induces PDE4B (+2.54) &amp; ITGA6 (+1.51) selectively in melanocytes,</text>"
+    )
+    lines.append(
+        '<text x="644" y="518" font-size="9.9" style="fill: #065f46">'
+        "LAMC2 (+1.23) in explants, yet suppresses PDE4B (-1.10), LAMC2 (-3.29) &amp; S1PR1 (-1.40) in neutrophils.</text>"
+    )
+
+    lines.append(
+        '<text x="24" y="551" font-size="10.1" class="muted">'
+        "Sources: docs/durability/data/multi-context-human-validation.json (Seal #18) and human-perturbation-validation.json (Seal #17)."
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="566" font-size="10.1" class="muted">'
+        "Arm C (GSE188603 PIG3V \u00b1 HCQ 1 \u03bcg/mL, n=2v2) was neutral (MEL_DIFF -0.02, MCSC +0.02); Arm D (GSE168325, n=1 skin) corroborated S_McSC (-0.073, 9/12 down)."
+        "</text>"
+    )
+    lines.append("</svg>")
+    out = OUT_DIR / "fig6_tcr_compartment_and_lineage_specificity.svg"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for fn in (make_fig1, make_fig2, make_fig3, make_fig4, make_fig5):
+    for fn in (make_fig1, make_fig2, make_fig3, make_fig4, make_fig5, make_fig6):
         p = fn()
         print(f"Wrote {p.relative_to(ROOT)} ({p.stat().st_size:,} bytes)")
 

@@ -260,6 +260,12 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_vitro",
      "shows": "In 28 ex vivo human skin explants (PREREG-HUMAN-PERTURBATION-2026-V1), 67.8% selective JAK1 siRNA knockdown (si3033, p = 0.0143) did not reduce bulk PDE4B expression (+0.07 log2 vs siNTC stimulated, p = 0.757), bounding whether partial single-axis JAK1 silencing clears cutaneous PDE4B without direct PDE4 inhibition."
+    },
+    {
+     "ref": "geo:GSE295344",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_vitro",
+     "shows": "In primary human neutrophils stimulated with IFN-gamma (PREREG-MULTI-CONTEXT-HUMAN-2026-V1, n = 3 vs 3, PMID 40909278), PDE4B moved in the opposite direction (-1.10 log2, 2,423 -> 1,132, nominal p = 0.0343), bounding IFN-gamma-driven PDE4B induction (+2.54 log2 in GSE129921) as melanocyte-lineage-specific rather than a generic leukocyte IFN response."
     }
    ],
    "competing": [
@@ -458,6 +464,12 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_vitro",
      "shows": "In 28 ex vivo human skin explants (PREREG-HUMAN-PERTURBATION-2026-V1), IFN-gamma significantly co-induced IL15RA (+3.26 log2), IL15 (+1.94), IL7R (+1.20), and IL7 (+0.96, all p = 0.0143); selective JAK1 siRNA (si3033) lowered IL15RA (-32%, p = 0.0143) and IL7R (-28%, p = 0.0286) while leaving IL7 ligand (-0.07, p = 0.343) and IL15 ligand (-0.23, p = 0.171) unreversed, bounding single-axis JAK1 knockdown without directly perturbing IL-7 vs IL-15."
+    },
+    {
+     "ref": "geo:GSE229557",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "Across 10 matched human checkpoint-inhibitor vitiligo patients (PREREG-MULTI-CONTEXT-HUMAN-2026-V1, 42 TCRbeta samples, PMID 37680638), top-20 vitiligo-lesion clones were enriched 69.37x over matched PBMCs (9/10 patients, p = 0.00195; 91.5% of all skin clones undetectable in blood) and 0/2,160 (0.00%) clones were public across patients, bounding durability strategies to shared cutaneous survival pathways rather than public single-clonotype targeting."
     }
    ],
    "competing": [
@@ -527,6 +539,12 @@
      "stance": "supports",
      "causal_level": "perturbation_in_vitro",
      "shows": "In 4 matched primary human melanocyte donors (PREREG-HUMAN-PERTURBATION-2026-V1), direct IFN-gamma exposure (zero T cells) causally induced the Laminin-332 receptor ITGA6 (+1.51 log2, 0.73 -> 4.49 TPM, 6.2x, 4/4 donors, paired p = 0.042) concurrently with cell-autonomous dedifferentiation across MEL_DIFF (-1.35 log2, p = 0.0014) and MCSC_CORE (-0.64 log2, p = 0.0013)."
+    },
+    {
+     "ref": "geo:GSE295344",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_vitro",
+     "shows": "In primary human neutrophils stimulated with IFN-gamma (PREREG-MULTI-CONTEXT-HUMAN-2026-V1, n = 3 vs 3, PMID 40909278), LAMC2 dropped -3.29 log2 (nominal p = 0.0409) and ITGA6 stayed flat (-0.09 log2, p = 0.838), bounding IFN-gamma-driven LAMC2/ITGA6 remodeling as skin-resident keratinocyte/melanocyte-specific rather than myeloid."
     }
    ],
    "competing": [

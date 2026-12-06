@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 580" width="1240" height="580" role="img" aria-label="Figure 6: Human TCRbeta Skin Compartmentalization and IFN-gamma Lineage Specificity">
+<title>Figure 6: Human TCRbeta Skin Compartmentalization and IFN-gamma Lineage Specificity</title>
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #111827; }
+  .muted { fill: #6b7280; }
+  .axis { stroke: #374151; stroke-width: 1.2; }
+  .grid { stroke: #e5e7eb; stroke-width: 1; }
+</style>
+<rect width="1240" height="580" fill="#ffffff" />
+<text x="24" y="32" font-size="17.2" font-weight="700">Figure 6. Human TCRβ Skin Compartmentalization &amp; Cell-Type Specificity of IFN-γ Responses (Seal #18)</text>
+<text x="24" y="51" font-size="11.3" class="muted">Pre-registered multi-context validation: GSE229557 (n=10 matched ICI-vitiligo patients), GSE295344 (neutrophils), GSE234070 (explants), and GSE129921 (melanocytes).</text>
+<text x="24" y="80" font-size="13.0" font-weight="700">A. Top-20 Vitiligo Skin Clones vs. Matched PBMCs (GSE229557)</text>
+<circle cx="104" cy="99" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="114" y="103" font-size="10.4">Matched PBMCs (same 20 clones)</text>
+<circle cx="312" cy="99" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="322" y="103" font-size="10.4">Vitiligo lesional skin (top-20)</text>
+<line x1="96.0" y1="114" x2="96.0" y2="428" class="grid"/>
+<text x="96.0" y="443" text-anchor="middle" font-size="9.8" class="muted">0 / &lt;0.01%</text>
+<line x1="214.0" y1="114" x2="214.0" y2="428" class="grid"/>
+<text x="214.0" y="443" text-anchor="middle" font-size="9.8" class="muted">0.1%</text>
+<line x1="312.4" y1="114" x2="312.4" y2="428" class="grid"/>
+<text x="312.4" y="443" text-anchor="middle" font-size="9.8" class="muted">1%</text>
+<line x1="410.7" y1="114" x2="410.7" y2="428" class="grid"/>
+<text x="410.7" y="443" text-anchor="middle" font-size="9.8" class="muted">10%</text>
+<line x1="509.1" y1="114" x2="509.1" y2="428" class="grid"/>
+<text x="509.1" y="443" text-anchor="middle" font-size="9.8" class="muted">100%</text>
+<line x1="96" y1="428" x2="514" y2="428" class="axis"/>
+<text x="86" y="137" text-anchor="end" font-size="10.6" font-weight="600">VIT-4</text>
+<line x1="96.0" y1="133" x2="455.0" y2="133" stroke="#2563eb" stroke-width="2.2" opacity="0.72"/>
+<circle cx="96.0" cy="133" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="455.0" cy="133" r="5.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="522" y="137" font-size="10.0" font-weight="700" style="fill: #2563eb">0 in blood</text>
+<rect x="96" y="150" width="418" height="31" fill="#f8fafc"/>
+<text x="86" y="168" text-anchor="end" font-size="10.6" font-weight="600">VIT-9</text>
+<line x1="277.2" y1="164" x2="509.1" y2="164" stroke="#2563eb" stroke-width="2.2" opacity="0.72"/>
+<circle cx="277.2" cy="164" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="509.1" cy="164" r="5.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="522" y="168" font-size="10.0" font-weight="700" style="fill: #2563eb">228× skin</text>
+<text x="86" y="199" text-anchor="end" font-size="10.6" font-weight="600">VIT-7</text>
+<line x1="209.0" y1="195" x2="439.7" y2="195" stroke="#2563eb" stroke-width="2.2" opacity="0.72"/>
+<circle cx="209.0" cy="195" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="439.7" cy="195" r="5.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="522" y="199" font-size="10.0" font-weight="700" style="fill: #2563eb">222× skin</text>
+<rect x="96" y="212" width="418" height="31" fill="#f8fafc"/>
+<text x="86" y="230" text-anchor="end" font-size="10.6" font-weight="600">VIT-3</text>
+<line x1="228.6" y1="226" x2="425.5" y2="226" stroke="#2563eb" stroke-width="2.2" opacity="0.72"/>
+<circle cx="228.6" cy="226" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="425.5" cy="226" r="5.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="522" y="230" font-size="10.0" font-weight="700" style="fill: #2563eb">101× skin</text>
+<text x="86" y="261" text-anchor="end" font-size="10.6" font-weight="600">VIT-2</text>
+<line x1="299.3" y1="257" x2="493.7" y2="257" stroke="#2563eb" stroke-width="2.2" opacity="0.72"/>
+<circle cx="299.3" cy="257" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="493.7" cy="257" r="5.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="522" y="261" font-size="10.0" font-weight="700" style="fill: #2563eb">95× skin</text>
+<rect x="96" y="274" width="418" height="31" fill="#f8fafc"/>
+<text x="86" y="292" text-anchor="end" font-size="10.6" font-weight="600">VIT-8</text>
+<line x1="284.1" y1="288" x2="445.8" y2="288" stroke="#2563eb" stroke-width="2.2" opacity="0.72"/>
+<circle cx="284.1" cy="288" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="445.8" cy="288" r="5.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="522" y="292" font-size="10.0" font-weight="700" style="fill: #2563eb">44× skin</text>
+<text x="86" y="323" text-anchor="end" font-size="10.6" font-weight="600">VIT-5</text>
+<line x1="341.5" y1="319" x2="473.6" y2="319" stroke="#2563eb" stroke-width="2.2" opacity="0.72"/>
+<circle cx="341.5" cy="319" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="473.6" cy="319" r="5.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="522" y="323" font-size="10.0" font-weight="700" style="fill: #2563eb">22× skin</text>
+<rect x="96" y="336" width="418" height="31" fill="#f8fafc"/>
+<text x="86" y="354" text-anchor="end" font-size="10.6" font-weight="600">VIT-6</text>
+<line x1="373.3" y1="350" x2="495.3" y2="350" stroke="#2563eb" stroke-width="2.2" opacity="0.72"/>
+<circle cx="373.3" cy="350" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="495.3" cy="350" r="5.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="522" y="354" font-size="10.0" font-weight="700" style="fill: #2563eb">17× skin</text>
+<text x="86" y="385" text-anchor="end" font-size="10.6" font-weight="600">VIT-10</text>
+<line x1="411.6" y1="381" x2="456.3" y2="381" stroke="#2563eb" stroke-width="2.2" opacity="0.72"/>
+<circle cx="411.6" cy="381" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="456.3" cy="381" r="5.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="522" y="385" font-size="10.0" font-weight="700" style="fill: #2563eb">2.8× skin</text>
+<rect x="96" y="398" width="418" height="31" fill="#f8fafc"/>
+<text x="86" y="416" text-anchor="end" font-size="10.6" font-weight="600">VIT-1</text>
+<line x1="403.3" y1="412" x2="382.8" y2="412" stroke="#64748b" stroke-width="2.2" opacity="0.72"/>
+<circle cx="403.3" cy="412" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="382.8" cy="412" r="5.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="522" y="416" font-size="10.0" font-weight="700" style="fill: #64748b">0.62×</text>
+<text x="305.0" y="460" text-anchor="middle" font-size="10.4" class="muted">Cumulative Productive Frequency of Patient’s Top-20 Vitiligo Clones (log10 scale)</text>
+<rect x="24" y="482" width="570" height="46" fill="#eff6ff" stroke="#93c5fd" rx="4"/>
+<text x="34" y="500" font-size="10.2" font-weight="700" style="fill: #1d4ed8">A1 PASS: Median 69.4× skin/PBMC enrichment (9/10 patients, Wilcoxon p=0.0020)</text>
+<text x="34" y="518" font-size="9.9" style="fill: #1e3a8a">91.5% of all skin clones &amp; 69.4% of top-20 absent in blood | A3: 0/2,160 (0.0%) public clones.</text>
+<text x="634" y="80" font-size="13.0" font-weight="700">B. Cell-Type Specificity of Causal IFN-γ Perturbations (3 Human Contexts)</text>
+<rect x="634" y="88" width="582" height="24" fill="#f8fafc" stroke="#cbd5e1" rx="3"/>
+<text x="644" y="104" font-size="9.8" class="muted">Shared positive control — CXCL10: +12.0 (mel.), +10.2 (explant), +9.1 (neut.) | IFN_JAK: +6.1 / +4.5 / +2.3 log2</text>
+<rect x="640" y="120" width="11" height="9" fill="#7c3aed" rx="2"/>
+<text x="655" y="128" font-size="9.9">Melanocytes (GSE129921, n=4)</text>
+<rect x="842" y="120" width="11" height="9" fill="#0f766e" rx="2"/>
+<text x="857" y="128" font-size="9.9">Skin Explants (GSE234070)</text>
+<rect x="1022" y="120" width="11" height="9" fill="#d97706" rx="2"/>
+<text x="1037" y="128" font-size="9.9">Neutrophils (GSE295344)</text>
+<line x1="789.7" y1="136" x2="789.7" y2="427" class="grid"/>
+<text x="789.7" y="442" text-anchor="middle" font-size="9.8" class="muted">-3</text>
+<line x1="851.8" y1="136" x2="851.8" y2="427" class="grid"/>
+<text x="851.8" y="442" text-anchor="middle" font-size="9.8" class="muted">-2</text>
+<line x1="913.9" y1="136" x2="913.9" y2="427" class="grid"/>
+<text x="913.9" y="442" text-anchor="middle" font-size="9.8" class="muted">-1</text>
+<line x1="976.0" y1="136" x2="976.0" y2="427" class="grid"/>
+<text x="976.0" y="442" text-anchor="middle" font-size="9.8" class="muted">0</text>
+<line x1="1038.1" y1="136" x2="1038.1" y2="427" class="grid"/>
+<text x="1038.1" y="442" text-anchor="middle" font-size="9.8" class="muted">+1</text>
+<line x1="1100.2" y1="136" x2="1100.2" y2="427" class="grid"/>
+<text x="1100.2" y="442" text-anchor="middle" font-size="9.8" class="muted">+2</text>
+<line x1="1162.3" y1="136" x2="1162.3" y2="427" class="grid"/>
+<text x="1162.3" y="442" text-anchor="middle" font-size="9.8" class="muted">+3</text>
+<text x="730" y="157" text-anchor="end" font-size="10.6" font-weight="700">IL15RA</text>
+<text x="730" y="170" text-anchor="end" font-size="9.1" class="muted">(TRM niche)</text>
+<rect x="976.0" y="150.0" width="202.5" height="9.5" fill="#0f766e" rx="2" opacity="0.90"/>
+<text x="1182.5" y="158.3" font-size="8.8" font-weight="600" style="fill: #0f766e">+3.26</text>
+<rect x="976.0" y="161.5" width="181.4" height="9.5" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="1161.4" y="169.8" font-size="8.8" font-weight="600" style="fill: #d97706">+2.92</text>
+<text x="730" y="198" text-anchor="end" font-size="10.6" font-weight="700">IL1B</text>
+<text x="730" y="211" text-anchor="end" font-size="9.1" class="muted">(inflammasome)</text>
+<rect x="976.0" y="191.0" width="140.7" height="9.5" fill="#0f766e" rx="2" opacity="0.90"/>
+<text x="1120.7" y="199.3" font-size="8.8" font-weight="600" style="fill: #0f766e">+2.27</text>
+<rect x="976.0" y="202.5" width="122.6" height="9.5" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="1102.6" y="210.8" font-size="8.8" font-weight="600" style="fill: #d97706">+1.97</text>
+<text x="730" y="239" text-anchor="end" font-size="10.6" font-weight="700">HLA-A</text>
+<text x="730" y="252" text-anchor="end" font-size="9.1" class="muted">(MHC class I)</text>
+<rect x="976.0" y="232.0" width="99.5" height="9.5" fill="#7c3aed" rx="2" opacity="0.90"/>
+<text x="1079.5" y="240.3" font-size="8.8" font-weight="600" style="fill: #7c3aed">+1.60</text>
+<rect x="871.1" y="243.5" width="104.9" height="9.5" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="867.1" y="251.8" text-anchor="end" font-size="8.8" font-weight="600" style="fill: #d97706">-1.69</text>
+<rect x="634" y="264" width="582" height="39" fill="#f5f3ff" opacity="0.9"/>
+<text x="730" y="280" text-anchor="end" font-size="10.6" font-weight="700">PDE4B</text>
+<text x="730" y="293" text-anchor="end" font-size="9.1" class="muted">(cAMP barrier)</text>
+<rect x="976.0" y="267.2" width="157.6" height="9.5" fill="#7c3aed" rx="2" opacity="0.90"/>
+<text x="1137.6" y="275.6" font-size="8.8" font-weight="600" style="fill: #7c3aed">+2.54</text>
+<rect x="976.0" y="278.8" width="17.2" height="9.5" fill="#0f766e" rx="2" opacity="0.90"/>
+<text x="997.2" y="287.1" font-size="8.8" font-weight="600" style="fill: #0f766e">+0.28</text>
+<rect x="907.8" y="290.2" width="68.2" height="9.5" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="903.8" y="298.6" text-anchor="end" font-size="8.8" font-weight="600" style="fill: #d97706">-1.10</text>
+<rect x="634" y="305" width="582" height="39" fill="#f5f3ff" opacity="0.9"/>
+<text x="730" y="321" text-anchor="end" font-size="10.6" font-weight="700">ITGA6</text>
+<text x="730" y="334" text-anchor="end" font-size="9.1" class="muted">(LAM receptor)</text>
+<rect x="976.0" y="308.2" width="93.5" height="9.5" fill="#7c3aed" rx="2" opacity="0.90"/>
+<text x="1073.5" y="316.6" font-size="8.8" font-weight="600" style="fill: #7c3aed">+1.51</text>
+<rect x="976.0" y="319.8" width="23.9" height="9.5" fill="#0f766e" rx="2" opacity="0.90"/>
+<text x="1003.9" y="328.1" font-size="8.8" font-weight="600" style="fill: #0f766e">+0.38</text>
+<rect x="970.3" y="331.2" width="5.7" height="9.5" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="966.3" y="339.6" text-anchor="end" font-size="8.8" font-weight="600" style="fill: #d97706">-0.09</text>
+<text x="730" y="362" text-anchor="end" font-size="10.6" font-weight="700">LAMC2</text>
+<text x="730" y="375" text-anchor="end" font-size="9.1" class="muted">(ECM basement)</text>
+<rect x="975.4" y="349.2" width="2.2" height="9.5" fill="#7c3aed" rx="2" opacity="0.90"/>
+<text x="971.4" y="357.6" text-anchor="end" font-size="8.8" font-weight="600" style="fill: #7c3aed">-0.01</text>
+<rect x="976.0" y="360.8" width="76.1" height="9.5" fill="#0f766e" rx="2" opacity="0.90"/>
+<text x="1056.1" y="369.1" font-size="8.8" font-weight="600" style="fill: #0f766e">+1.23</text>
+<rect x="771.7" y="372.2" width="204.3" height="9.5" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="767.7" y="380.6" text-anchor="end" font-size="8.8" font-weight="600" style="fill: #d97706">-3.29</text>
+<text x="730" y="403" text-anchor="end" font-size="10.6" font-weight="700">S1PR1</text>
+<text x="730" y="416" text-anchor="end" font-size="9.1" class="muted">(neg. control)</text>
+<rect x="972.8" y="396.0" width="3.2" height="9.5" fill="#0f766e" rx="2" opacity="0.90"/>
+<text x="968.8" y="404.3" text-anchor="end" font-size="8.8" font-weight="600" style="fill: #0f766e">-0.05</text>
+<rect x="889.2" y="407.5" width="86.8" height="9.5" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="885.2" y="415.8" text-anchor="end" font-size="8.8" font-weight="600" style="fill: #d97706">-1.40</text>
+<line x1="976.0" y1="136" x2="976.0" y2="427" class="axis"/>
+<line x1="740" y1="427" x2="1212" y2="427" class="axis"/>
+<text x="976.0" y="459" text-anchor="middle" font-size="10.4" class="muted">Causal IFN-γ vs. Control log2 Fold-Change Across Human Cell / Tissue Contexts</text>
+<rect x="634" y="482" width="582" height="46" fill="#ecfdf5" stroke="#6ee7b7" rx="4"/>
+<text x="644" y="500" font-size="10.1" font-weight="700" style="fill: #065f46">Lineage Specificity: IFN-γ induces PDE4B (+2.54) &amp; ITGA6 (+1.51) selectively in melanocytes,</text>
+<text x="644" y="518" font-size="9.9" style="fill: #065f46">LAMC2 (+1.23) in explants, yet suppresses PDE4B (-1.10), LAMC2 (-3.29) &amp; S1PR1 (-1.40) in neutrophils.</text>
+<text x="24" y="551" font-size="10.1" class="muted">Sources: docs/durability/data/multi-context-human-validation.json (Seal #18) and human-perturbation-validation.json (Seal #17).</text>
+<text x="24" y="566" font-size="10.1" class="muted">Arm C (GSE188603 PIG3V ± HCQ 1 μg/mL, n=2v2) was neutral (MEL_DIFF -0.02, MCSC +0.02); Arm D (GSE168325, n=1 skin) corroborated S_McSC (-0.073, 9/12 down).</text>
+</svg>
