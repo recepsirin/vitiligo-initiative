@@ -157,7 +157,7 @@
    ],
    "test": {
     "question": "Among lesions treated the same way in the same patient, does a follicular-reservoir score at baseline predict repigmentation?",
-    "data": "A score derived from GSE150954 bulge precursor profiles, with the direction fixed in advance, then tested on a prospective paired-lesion series or on 1 mm biopsies taken before treatment in a trial. GSE256271's responding and non-responding pairs are a first check only, not an independent test: its findings are already published and were read while writing this record.",
+    "data": "A 12-gene follicular reservoir score (S_McSC) derived from GSE150954 bulge precursor profiles, separated from mature epidermal pigment (S_mel_diff), pre-registered in docs/repigmentation/follicular-reservoir-preregistration.md (PREREG-MCSC-2026-V1) and implemented in src/vitiligo/models/follicular_score.py. Cross-cohort validation confirmed 1 mm punch biopsy assay readiness (MCSC_1MM_BULK_READY: 12/12 core genes median CPM >= 1 in GSE311770; 4/4 bulk cohorts depleted, Stouffer p = 3.5e-10; GSE256271 first check 3/4 pairs Responding > Non-Responding, p = 0.125). Prospective pre-treatment paired-lesion biopsies remain required for the deciding clinical test.",
     "if_correct": "In lesions matched for treatment within a patient, a higher reservoir score at baseline goes with more repigmentation, and the association survives adjusting for body site and follicle density.",
     "if_incorrect": "The score does not predict repigmentation, or site and treatment intensity account for the difference without it.",
     "decides": "Prediction that survives adjustment for follicle density leaves the reservoir hypothesis standing. Prediction that disappears once treatment intensity and site are accounted for favours the delivery explanation; an epidermal melanocyte score predicting instead favours the surviving-melanocyte explanation.",
@@ -165,8 +165,8 @@
     "new_data": "Lesions matched for treatment within a patient, with repigmentation measured afterwards. GSE150954 defines the reservoir score and GSE256271's 8 samples are a first check only, since its findings are published and were read while writing this record. The deciding test needs a prospective paired-lesion series, or biopsies taken before treatment in a trial."
    },
    "uncertainty": "GSE150954 has 24 samples and GSE256271 only 8, both from NB-UVB-treated patients, so a score derived from them may not transfer to JAK-inhibitor treatment. Responding and non-responding lesions also differ in ways the reservoir does not explain, including prior trauma and site. Follicle density is a crude proxy for a working reservoir.",
-   "last_reviewed": "2026-10-23",
-   "note": "Roadmap item 2.1 will map outcome 2's evidence; this record is the mechanistic hypothesis that map should test. Both the score and the map are still to be built."
+   "last_reviewed": "2026-12-06",
+   "note": "Roadmap item 2.1. Evidence map built in docs/repigmentation/README.md; 12-gene S_McSC signature derived from GSE150954, pre-registered in docs/repigmentation/follicular-reservoir-preregistration.md, and validated for 1 mm punch biopsy assay readiness in docs/repigmentation/follicular-reservoir-result.md."
   },
   {
    "id": "pde4b-barrier-non-responder",

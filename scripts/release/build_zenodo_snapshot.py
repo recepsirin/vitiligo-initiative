@@ -137,6 +137,9 @@ def build_snapshot(
         "durability/data/trm-signature-reference.json",
         "durability/data/trm-cross-cohort-validation.json",
         "repigmentation/README.md",
+        "repigmentation/follicular-reservoir-preregistration.md",
+        "repigmentation/follicular-reservoir-result.md",
+        "repigmentation/data/follicular-reservoir-validation.json",
     ):
         _copy_if_exists(ROOT / "docs" / rel, docs_out / rel)
 

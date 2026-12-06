@@ -25,6 +25,7 @@ SEALS = {
     "docs/voi-ranking-preregistration.md": "forecasts/voi-ranking-preregistration.sha256",
     "docs/durability-forecast-preregistration.md": "forecasts/durability-forecast-preregistration.sha256",
     "docs/durability/trm-cross-cohort-preregistration.md": "forecasts/trm-cross-cohort-preregistration.sha256",
+    "docs/repigmentation/follicular-reservoir-preregistration.md": "forecasts/follicular-reservoir-preregistration.sha256",
     "docs/baseline-prospective-preregistration.md": "forecasts/baseline-prospective-preregistration.sha256",
 }
 
