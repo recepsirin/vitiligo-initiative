@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T18:40:27.787359+00:00",
+  "generated_at": "2026-12-06T20:38:59.912217+00:00",
   "environment": {
     "os": "Darwin 25.1.0",
     "machine": "arm64",
@@ -191,7 +191,7 @@
   "offline_stage_timings": [
     {
       "stage": "BM25 lexical index cold build (14,914 docs)",
-      "seconds": 1.972,
+      "seconds": 1.998,
       "detail": "14,914 docs, 81,469 unique terms"
     },
     {
@@ -201,43 +201,43 @@
     },
     {
       "stage": "Outcome 1 global disease-activity trial audit",
-      "seconds": 1.5,
+      "seconds": 1.486,
       "detail": "1,050 registered trials (857 interventional)"
     },
     {
       "stage": "Outcome 4 CT.gov adverse-event safety audit",
-      "seconds": 0.505,
+      "seconds": 0.533,
       "detail": "30 trials with posted AE tables"
     },
     {
       "stage": "Mechanistic hypothesis verification (6/6 hypotheses)",
-      "seconds": 0.47,
+      "seconds": 0.435,
       "ok": true,
       "detail": "Corpus citation resolution + schema + seal verification"
     },
     {
       "stage": "Knowledge graph full export (18,309 entities, 95,238 edges)",
-      "seconds": 3.766,
+      "seconds": 3.656,
       "ok": true,
       "detail": "119.5 MB exported JSON"
     },
     {
-      "stage": "Methods vector SVG generator (7 figures)",
-      "seconds": 0.05,
+      "stage": "Methods vector SVG generator (8 figures)",
+      "seconds": 0.051,
       "ok": true,
-      "detail": "7 zero-dependency pure-Python SVGs from committed JSON"
+      "detail": "8 zero-dependency pure-Python SVGs from committed JSON"
     },
     {
       "stage": "Forecasting vector SVG generator (3 figures)",
-      "seconds": 0.04,
+      "seconds": 0.039,
       "ok": true,
       "detail": "3 zero-dependency pure-Python SVGs from committed JSON"
     },
     {
       "stage": "Offline preprint HTML + PDF export (2 manuscripts)",
-      "seconds": 2.965,
+      "seconds": 3.219,
       "ok": true,
-      "detail": "Offline LaTeX math + 10 inlined SVGs + headless Chrome PDF"
+      "detail": "Offline LaTeX math + 11 inlined SVGs + headless Chrome PDF"
     }
   ],
   "retrieval_latency_ms": {

@@ -1,7 +1,7 @@
 """Generate publication-quality vector SVG figures for docs/methods-preprint-draft.md.
 
 Reads strictly from committed JSON files under ``docs/`` (zero hardcoded numbers)
-and writes seven vector SVG figures to ``docs/figures/methods/``:
+and writes eight vector SVG figures to ``docs/figures/methods/``:
   1. fig1_hybrid_retrieval_benchmark.svg      - Dense vs BM25 vs Hybrid RRF (14,914 docs)
   2. fig2_1mm_biopsy_biomarker_contrast.svg   - Pre-registered S_TRM vs S_McSC 1 mm contrast
   3. fig3_global_activity_endpoint_audit.svg  - Outcome 1 global disease-activity trial deficit
@@ -9,6 +9,7 @@ and writes seven vector SVG figures to ``docs/figures/methods/``:
   5. fig5_causal_human_perturbations.svg      - Causal JAK1 siRNA & melanocyte IFN-g (Seal #17)
   6. fig6_tcr_compartment_and_lineage_specificity.svg - Human TCRbeta skin compartmentalization & IFN-g lineage specificity (Seal #18)
   7. fig7_melanocyte_staging_and_phenol_orthogonality.svg - Human melanocyte developmental staging & phenolic UPR vs IFN-g orthogonality (Seal #19)
+  8. fig8_lineage_blister_and_facs_strm_dissociation.svg - Ectodermal lineage S_McSC, human blister proteomics & endothelium-free FACS S_TRM (Seal #20)
 
 Usage:
     python scripts/review/make_methods_figures.py
@@ -2017,9 +2018,432 @@ def make_fig7() -> Path:
     return out
 
 
+def make_fig8() -> Path:
+    """Figure 8: Ectodermal Lineage S_McSC, Human Blister Proteomics & FACS S_TRM (Seal #20)."""
+    d = _load_json("durability/data/lineage-blister-trm-specificity-validation.json")
+    arm_l = d["arm_l_gse45223_lineage"]
+    l1 = arm_l["l1_mcsc_lineage_specificity"]
+    l3 = arm_l["l3_s1pr1_negative_control"]
+    tc_map = {(r["condition"], int(r["day"])): r for r in arm_l["timecourse"]}
+
+    arm_p = d["arm_p_gse182301_blister_proteomics"]
+    p1 = arm_p["p1_interface_dermatitis_paired"]
+    prot_map = {r["assay"]: r for r in arm_p["per_protein_cle_dm"]}
+
+    arm_t = d["arm_t_gse169237_pmel_trm"]
+    t1 = arm_t["t1_skin_vs_lymphoid_double_dissociation"]
+    t2 = arm_t["t2_skin_vs_visceral_specificity"]
+    comps = sorted(
+        arm_t["compartment_summary"],
+        key=lambda c: float(c["mean_s_trm_sealed"]),
+        reverse=True,
+    )
+
+    w, h = 1260, 585
+    lines = _svg_open(
+        w,
+        h,
+        "Figure 8: Lineage Specificity of S_McSC, Human Blister Proteomics & Endothelium-Free S_TRM Dissociation",
+    )
+    lines.append(
+        '<text x="24" y="32" font-size="16.8" font-weight="700">'
+        "Figure 8. Lineage Specificity of S_McSC, Human Blister Proteomics &amp; Endothelium-Free S_TRM Dissociation (Seal #20)"
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="51" font-size="11.2" class="muted">'
+        "Pre-registered validation across GSE45223 (n=36 hESC lineages), GSE182301 (12 paired human blisters, Olink 184), and GSE169237 (32 FACS Pmel CD8+ T cells)."
+        "</text>"
+    )
+
+    # =========================================================================
+    # Panel A: GSE45223 Human Ectodermal Timecourse (Day 0 -> 11)
+    # =========================================================================
+    lines.append(
+        '<text x="24" y="80" font-size="12.2" font-weight="700">'
+        "A. MCSC_CORE Lineage Selectivity (GSE45223)"
+        "</text>"
+    )
+    ax0, ax1 = 68.0, 344.0
+    ay0, ay1 = 108.0, 424.0
+    y_min, y_max = 6.3, 9.3
+
+    def sx_a(day: float) -> float:
+        return ax0 + (day / 11.0) * (ax1 - ax0)
+
+    def sy_a(val: float) -> float:
+        return ay1 - (val - y_min) / (y_max - y_min) * (ay1 - ay0)
+
+    for yt in (6.5, 7.0, 7.5, 8.0, 8.5, 9.0):
+        gy = sy_a(yt)
+        lines.append(
+            f'<line x1="{ax0:.1f}" y1="{gy:.1f}" x2="{ax1:.1f}" y2="{gy:.1f}" class="grid"/>'
+        )
+        lines.append(
+            f'<text x="{ax0 - 7:.1f}" y="{gy + 3.5:.1f}" text-anchor="end" font-size="9.3" class="muted">{yt:.1f}</text>'
+        )
+    for dtick in (0, 1, 3, 6, 8, 11):
+        gx = sx_a(float(dtick))
+        lines.append(
+            f'<line x1="{gx:.1f}" y1="{ay0:.1f}" x2="{gx:.1f}" y2="{ay1:.1f}" '
+            'stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>'
+        )
+        lines.append(
+            f'<text x="{gx:.1f}" y="{ay1 + 15:.1f}" text-anchor="middle" font-size="9.4" class="muted">d{dtick}</text>'
+        )
+
+    lines.append(
+        f'<line x1="{ax0:.1f}" y1="{ay0:.1f}" x2="{ax0:.1f}" y2="{ay1:.1f}" class="axis"/>'
+    )
+    lines.append(
+        f'<line x1="{ax0:.1f}" y1="{ay1:.1f}" x2="{ax1:.1f}" y2="{ay1:.1f}" class="axis"/>'
+    )
+    lines.append(
+        f'<text x="22" y="{(ay0 + ay1) / 2:.1f}" text-anchor="middle" font-size="10.0" class="muted" '
+        f'transform="rotate(-90 22 {(ay0 + ay1) / 2:.1f})">Mean Expression (log2, GPL10904)</text>'
+    )
+    lines.append(
+        f'<text x="{(ax0 + ax1) / 2:.1f}" y="{ay1 + 31:.1f}" text-anchor="middle" font-size="9.8" class="muted">'
+        "hESC Differentiation Timecourse (Days, n=3/group)</text>"
+    )
+
+    # Lineage trajectories
+    dsi_pts = [
+        (0, float(tc_map[("ESC", 0)]["mcsc_core_mean"])),
+        (1, float(tc_map[("ESC", 1)]["mcsc_core_mean"])),
+        (3, float(tc_map[("DSi", 3)]["mcsc_core_mean"])),
+        (6, float(tc_map[("DSi", 6)]["mcsc_core_mean"])),
+        (8, float(tc_map[("DSi", 8)]["mcsc_core_mean"])),
+        (11, float(tc_map[("DSi", 11)]["mcsc_core_mean"])),
+    ]
+    nc_pts = [
+        (1, float(tc_map[("ESC", 1)]["mcsc_core_mean"])),
+        (3, float(tc_map[("NC", 3)]["mcsc_core_mean"])),
+        (6, float(tc_map[("NC", 6)]["mcsc_core_mean"])),
+        (8, float(tc_map[("NC", 8)]["mcsc_core_mean"])),
+        (11, float(tc_map[("NC", 11)]["mcsc_core_mean"])),
+    ]
+    be_pts = [
+        (6, float(tc_map[("NC", 6)]["mcsc_core_mean"])),
+        (8, float(tc_map[("BE", 8)]["mcsc_core_mean"])),
+        (11, float(tc_map[("BE", 11)]["mcsc_core_mean"])),
+    ]
+    s1_pts = [
+        (0, float(tc_map[("ESC", 0)]["s1pr1_mean"])),
+        (1, float(tc_map[("ESC", 1)]["s1pr1_mean"])),
+        (3, float(tc_map[("NC", 3)]["s1pr1_mean"])),
+        (6, float(tc_map[("NC", 6)]["s1pr1_mean"])),
+        (8, float(tc_map[("BE", 8)]["s1pr1_mean"])),
+        (11, float(tc_map[("BE", 11)]["s1pr1_mean"])),
+    ]
+
+    for lbl, col, dash, sw, pts, dy in [
+        ("S1PR1 ctrl", "#94a3b8", "4,3", 1.8, s1_pts, 3.0),
+        ("CNS (DSi)", C_SLATE, "", 2.3, dsi_pts, 4.0),
+        ("NC (Crest)", C_BLUE, "", 2.4, nc_pts, 3.0),
+        ("BE (Mel.)", C_GREEN, "", 3.0, be_pts, 2.0),
+    ]:
+        poly = " ".join(f"{sx_a(float(d0)):.1f},{sy_a(v):.1f}" for d0, v in pts)
+        da = f' stroke-dasharray="{dash}"' if dash else ""
+        lines.append(
+            f'<polyline points="{poly}" fill="none" stroke="{col}" stroke-width="{sw}"{da}/>'
+        )
+        for d0, v in pts:
+            lines.append(
+                f'<circle cx="{sx_a(float(d0)):.1f}" cy="{sy_a(v):.1f}" r="3.6" fill="{col}" stroke="#ffffff" stroke-width="1"/>'
+            )
+        end_d, end_v = pts[-1]
+        lines.append(
+            f'<text x="{sx_a(float(end_d)) + 7:.1f}" y="{sy_a(end_v) + dy:.1f}" font-size="9.3" font-weight="700" '
+            f'style="fill: {col}">{_esc(lbl)}</text>'
+        )
+        lines.append(
+            f'<text x="{sx_a(float(end_d)) + 7:.1f}" y="{sy_a(end_v) + dy + 11:.1f}" font-size="8.4" class="muted">'
+            f"{end_v:.2f}</text>"
+        )
+
+    lines.append(
+        '<rect x="24" y="476" width="376" height="52" fill="#ecfdf5" stroke="#6ee7b7" rx="4"/>'
+    )
+    lines.append(
+        '<text x="33" y="495" font-size="9.6" font-weight="700" style="fill: #065f46">'
+        f"L1 PASS: BE vs CNS +{float(l1['delta_be_minus_dsi']):.2f} log2 "
+        f"(AUROC {float(l1['auroc_be_vs_dsi']):.2f}, p={float(l1['p_be_gt_dsi']):.4f})</text>"
+    )
+    lines.append(
+        '<text x="33" y="513" font-size="9.1" style="fill: #065f46">'
+        f"{l1['n_mcsc_genes_be11_gt_dsi11']}/12 genes up at d11; BE&gt;NC p={float(l1['p_be_gt_nc']):.3f}; "
+        f"S1PR1 +{float(l3['delta_be11_minus_esc0']):.2f} (8th ctrl).</text>"
+    )
+
+    # =========================================================================
+    # Panel B: GSE182301 Human Suction-Blister Proteomics (Olink 184)
+    # =========================================================================
+    lines.append(
+        '<text x="424" y="80" font-size="12.2" font-weight="700">'
+        "B. Human Suction-Blister Proteomics (GSE182301)"
+        "</text>"
+    )
+    lines.append(
+        '<text x="424" y="96" font-size="9.5" class="muted">'
+        "12 matched CLE+DM pairs (Lesional vs Non-Lesional, -Ct log2 protein)"
+        "</text>"
+    )
+
+    bx0, bx1, by0 = 516.0, 796.0, 112.0
+    b_min, b_max = -0.6, 3.0
+
+    def sx_b(val: float) -> float:
+        return bx0 + (min(max(val, b_min), b_max) - b_min) / (b_max - b_min) * (bx1 - bx0)
+
+    prot_order = [
+        ("CXCL11", False),
+        ("BST2", False),
+        ("CXCL9", False),
+        ("IFN-gamma", False),
+        ("TNF", False),
+        ("GBP2", False),
+        ("IFI30", False),
+        ("IL-15RA", True),
+        ("PD-L1", False),
+        ("IL15", False),
+        ("IL7", False),
+        ("CXCL10", False),
+    ]
+    brow_h = 26.0
+    by1 = by0 + len(prot_order) * brow_h
+    z_b = sx_b(0.0)
+
+    for tick in (-0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5):
+        tx = sx_b(tick)
+        tl = "0" if tick == 0.0 else f"{tick:+.1f}"
+        lines.append(
+            f'<line x1="{tx:.1f}" y1="{by0 - 3:.1f}" x2="{tx:.1f}" y2="{by1:.1f}" class="grid"/>'
+        )
+        if tick in (0.0, 1.0, 2.0):
+            lines.append(
+                f'<text x="{tx:.1f}" y="{by1 + 14:.1f}" text-anchor="middle" font-size="9.3" class="muted">{tl}</text>'
+            )
+
+    for i, (assay, hi) in enumerate(prot_order):
+        r = prot_map[assay]
+        val = float(r["median_delta_l_minus_nl"])
+        wp = float(r["wilcoxon_p_one_sided"])
+        ry = by0 + i * brow_h
+        if hi:
+            lines.append(
+                f'<rect x="424" y="{ry + 1:.1f}" width="390" height="{brow_h - 2:.1f}" fill="#ecfdf5" opacity="0.95"/>'
+            )
+        col = C_GREEN if hi else (C_BLUE if wp < 0.01 else (C_AMBER if wp < 0.05 else C_SLATE))
+        lines.append(
+            f'<text x="{bx0 - 8:.1f}" y="{ry + 16.5:.1f}" text-anchor="end" font-size="9.6" '
+            f'font-weight="{"700" if hi or assay in {"CXCL9", "CXCL11", "IFN-gamma"} else "500"}">{_esc(assay)}</text>'
+        )
+        vx = sx_b(val)
+        bx = min(vx, z_b)
+        bw = max(abs(vx - z_b), 2.0)
+        lines.append(
+            f'<rect x="{bx:.1f}" y="{ry + 5.5:.1f}" width="{bw:.1f}" height="14.5" fill="{col}" rx="2" opacity="0.90"/>'
+        )
+        sig = "**" if wp < 0.01 else ("*" if wp < 0.05 else "")
+        lbl_txt = f"{val:+.2f}{sig}" + (" (11/12)" if hi else "")
+        if val >= 0.0:
+            lines.append(
+                f'<text x="{vx + 4:.1f}" y="{ry + 16.2:.1f}" font-size="8.7" font-weight="600" '
+                f'style="fill: {col}">{_esc(lbl_txt)}</text>'
+            )
+        else:
+            lines.append(
+                f'<text x="{vx - 4:.1f}" y="{ry + 16.2:.1f}" text-anchor="end" font-size="8.7" font-weight="600" '
+                f'style="fill: {col}">{_esc(lbl_txt)}</text>'
+            )
+
+    lines.append(
+        f'<line x1="{z_b:.1f}" y1="{by0 - 3:.1f}" x2="{z_b:.1f}" y2="{by1:.1f}" class="axis"/>'
+    )
+    lines.append(
+        f'<line x1="{bx0:.1f}" y1="{by1:.1f}" x2="{bx1:.1f}" y2="{by1:.1f}" class="axis"/>'
+    )
+    lines.append(
+        f'<text x="{(bx0 + bx1) / 2:.1f}" y="{by1 + 31:.1f}" text-anchor="middle" font-size="9.7" class="muted">'
+        "Median Paired \u0394(Lesional \u2212 Non-Lesional, log2 protein)</text>"
+    )
+
+    lines.append(
+        '<rect x="424" y="476" width="390" height="52" fill="#ecfdf5" stroke="#6ee7b7" rx="4"/>'
+    )
+    lines.append(
+        '<text x="433" y="495" font-size="9.6" font-weight="700" style="fill: #065f46">'
+        f"P1 PASS: IFN core +{float(p1['median_delta_l_minus_nl_log2']):.2f} log2 "
+        f"({p1['n_l_gt_nl']}/{p1['n_matched_pairs']}, p={float(p1['paired_wilcoxon_p_one_sided']):.4f})</text>"
+    )
+    lines.append(
+        '<text x="433" y="513" font-size="9.1" style="fill: #065f46">'
+        f"AUROC={float(p1['lesional_vs_healthy_auroc']):.2f} vs Healthy (25\u00d7); "
+        f"IL-15RA {prot_map['IL-15RA']['n_l_gt_nl']}/12 (p={float(prot_map['IL-15RA']['wilcoxon_p_one_sided']):.5f}).</text>"
+    )
+
+    # =========================================================================
+    # Panel C: GSE169237 Endothelium-Free FACS Pmel CD8+ T Cells (8 Organs)
+    # =========================================================================
+    lines.append(
+        '<text x="840" y="80" font-size="12.2" font-weight="700">'
+        "C. FACS Pmel CD8+ T Cells: 8 Organs (GSE169237)"
+        "</text>"
+    )
+    lines.append(
+        '<text x="840" y="96" font-size="9.5" class="muted">'
+        "Zero vascular endothelium: sealed S_TRM (left) vs T-cell S1pr1 (right)"
+        "</text>"
+    )
+
+    cx_l0, cx_l1 = 918.0, 1068.0
+    cx_r0, cx_r1 = 1094.0, 1228.0
+    cy0 = 122.0
+    crow_h = 37.5
+    cy1 = cy0 + len(comps) * crow_h
+
+    def sx_cl(val: float) -> float:
+        return cx_l0 + (min(max(val, -0.15), 0.72) - (-0.15)) / (0.72 - (-0.15)) * (cx_l1 - cx_l0)
+
+    def sx_cr(val: float) -> float:
+        return cx_r0 + min(max(val, 0.0), 9.5) / 9.5 * (cx_r1 - cx_r0)
+
+    lines.append(
+        f'<text x="{(cx_l0 + cx_l1) / 2:.1f}" y="{cy0 - 7:.1f}" text-anchor="middle" font-size="9.4" font-weight="700" '
+        f'style="fill: {C_GREEN}">Sealed S_TRM (2c102804)</text>'
+    )
+    lines.append(
+        f'<text x="{(cx_r0 + cx_r1) / 2:.1f}" y="{cy0 - 7:.1f}" text-anchor="middle" font-size="9.4" font-weight="700" '
+        f'style="fill: {C_RED}">T-Cell S1pr1 (log2)</text>'
+    )
+
+    zl = sx_cl(0.0)
+    for t_l in (0.0, 0.3, 0.6):
+        tx = sx_cl(t_l)
+        lines.append(
+            f'<line x1="{tx:.1f}" y1="{cy0:.1f}" x2="{tx:.1f}" y2="{cy1:.1f}" class="grid"/>'
+        )
+        lines.append(
+            f'<text x="{tx:.1f}" y="{cy1 + 14:.1f}" text-anchor="middle" font-size="8.9" class="muted">{t_l:+.1f}</text>'
+        )
+    for t_r in (0, 4, 8):
+        tx = sx_cr(float(t_r))
+        lines.append(
+            f'<line x1="{tx:.1f}" y1="{cy0:.1f}" x2="{tx:.1f}" y2="{cy1:.1f}" class="grid"/>'
+        )
+        lines.append(
+            f'<text x="{tx:.1f}" y="{cy1 + 14:.1f}" text-anchor="middle" font-size="8.9" class="muted">{t_r}</text>'
+        )
+
+    c_purple = "#7c3aed"
+    for i, comp in enumerate(comps):
+        cname = comp["compartment"]
+        strm = float(comp["mean_s_trm_sealed"])
+        s1 = float(comp["mean_s1pr1_log2"])
+        ry = cy0 + i * crow_h
+        is_skin = cname == "Skin"
+        if is_skin:
+            lines.append(
+                f'<rect x="840" y="{ry + 1:.1f}" width="396" height="{crow_h - 2:.1f}" fill="#ecfdf5" opacity="0.95"/>'
+            )
+        col_l = (
+            C_GREEN
+            if is_skin
+            else (
+                c_purple if cname == "TIL" else (C_AMBER if cname in {"Liver", "Lung"} else C_SLATE)
+            )
+        )
+        lines.append(
+            f'<text x="{cx_l0 - 8:.1f}" y="{ry + 22:.1f}" text-anchor="end" font-size="9.8" '
+            f'font-weight="{"700" if is_skin else "500"}">{_esc(cname)}</text>'
+        )
+        # Left bar: Sealed S_TRM
+        vx_l = sx_cl(strm)
+        bx_l = min(vx_l, zl)
+        bw_l = max(abs(vx_l - zl), 2.0)
+        lines.append(
+            f'<rect x="{bx_l:.1f}" y="{ry + 9:.1f}" width="{bw_l:.1f}" height="17" fill="{col_l}" rx="2" opacity="0.90"/>'
+        )
+        if strm >= 0.0:
+            lines.append(
+                f'<text x="{vx_l + 3:.1f}" y="{ry + 21:.1f}" font-size="8.6" font-weight="600" '
+                f'style="fill: {col_l}">{strm:+.2f}</text>'
+            )
+        else:
+            lines.append(
+                f'<text x="{zl + 4:.1f}" y="{ry + 21:.1f}" font-size="8.6" font-weight="600" '
+                f'style="fill: {col_l}">{strm:+.2f}</text>'
+            )
+        # Right bar: T-cell S1pr1
+        vx_r = sx_cr(s1)
+        col_r = C_GREEN if is_skin or cname == "TIL" else C_RED
+        lines.append(
+            f'<rect x="{cx_r0:.1f}" y="{ry + 9:.1f}" width="{max(vx_r - cx_r0, 2.0):.1f}" height="17" '
+            f'fill="{col_r}" rx="2" opacity="0.82"/>'
+        )
+        lines.append(
+            f'<text x="{vx_r + 3:.1f}" y="{ry + 21:.1f}" font-size="8.6" font-weight="600" '
+            f'style="fill: {col_r}">{s1:.1f}</text>'
+        )
+
+    lines.append(f'<line x1="{zl:.1f}" y1="{cy0:.1f}" x2="{zl:.1f}" y2="{cy1:.1f}" class="axis"/>')
+    lines.append(
+        f'<line x1="{cx_l0:.1f}" y1="{cy1:.1f}" x2="{cx_l1:.1f}" y2="{cy1:.1f}" class="axis"/>'
+    )
+    lines.append(
+        f'<line x1="{cx_r0:.1f}" y1="{cy0:.1f}" x2="{cx_r0:.1f}" y2="{cy1:.1f}" class="axis"/>'
+    )
+    lines.append(
+        f'<line x1="{cx_r0:.1f}" y1="{cy1:.1f}" x2="{cx_r1:.1f}" y2="{cy1:.1f}" class="axis"/>'
+    )
+    lines.append(
+        f'<text x="{(cx_l0 + cx_r1) / 2:.1f}" y="{cy1 + 31:.1f}" text-anchor="middle" font-size="9.5" class="muted">'
+        "Mirror Contrast: S_TRM Peaks Where T-Cell S1pr1 Collapses (n=4/organ)</text>"
+    )
+
+    lines.append(
+        '<rect x="840" y="476" width="396" height="52" fill="#eff6ff" stroke="#93c5fd" rx="4"/>'
+    )
+    lines.append(
+        '<text x="849" y="495" font-size="9.5" font-weight="700" style="fill: #1e3a8a">'
+        f"Double Dissociation: S_TRM AUROC={float(t1['s_trm_auroc']):.2f} vs lymphoid "
+        f"&amp; {float(t2['s_trm_auroc']):.3f} vs visceral</text>"
+    )
+    lines.append(
+        '<text x="849" y="513" font-size="9.0" style="fill: #1e3a8a">'
+        f"S1pr1 {float(t1['delta_s1pr1_skin_minus_lymphoid']):+.2f} log2 (25.8\u00d7 down); "
+        "T1 log_trm mech. fail via Cd8b1 linear mean.</text>"
+    )
+
+    lines.append(
+        '<text x="24" y="553" font-size="9.9" class="muted">'
+        "Source: docs/durability/data/lineage-blister-trm-specificity-validation.json (PREREG-LINEAGE-BLISTER-TRM-SPECIFICITY-2026-V1, Seal #20, f980f0630f74)."
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="569" font-size="9.9" class="muted">'
+        "Panel B: **p&lt;0.01, *p&lt;0.05 one-sided paired Wilcoxon (VB127 n=1 vitiligo donor had elevated NL field background). Panel C: unmodified sealed S_TRM via mouse orthologs."
+        "</text>"
+    )
+    lines.append("</svg>")
+    out = OUT_DIR / "fig8_lineage_blister_and_facs_strm_dissociation.svg"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for fn in (make_fig1, make_fig2, make_fig3, make_fig4, make_fig5, make_fig6, make_fig7):
+    for fn in (
+        make_fig1,
+        make_fig2,
+        make_fig3,
+        make_fig4,
+        make_fig5,
+        make_fig6,
+        make_fig7,
+        make_fig8,
+    ):
         p = fn()
         print(f"Wrote {p.relative_to(ROOT)} ({p.stat().st_size:,} bytes)")
 

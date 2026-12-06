@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 585" width="1260" height="585" role="img" aria-label="Figure 8: Lineage Specificity of S_McSC, Human Blister Proteomics &amp; Endothelium-Free S_TRM Dissociation">
+<title>Figure 8: Lineage Specificity of S_McSC, Human Blister Proteomics &amp; Endothelium-Free S_TRM Dissociation</title>
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #111827; }
+  .muted { fill: #6b7280; }
+  .axis { stroke: #374151; stroke-width: 1.2; }
+  .grid { stroke: #e5e7eb; stroke-width: 1; }
+</style>
+<rect width="1260" height="585" fill="#ffffff" />
+<text x="24" y="32" font-size="16.8" font-weight="700">Figure 8. Lineage Specificity of S_McSC, Human Blister Proteomics &amp; Endothelium-Free S_TRM Dissociation (Seal #20)</text>
+<text x="24" y="51" font-size="11.2" class="muted">Pre-registered validation across GSE45223 (n=36 hESC lineages), GSE182301 (12 paired human blisters, Olink 184), and GSE169237 (32 FACS Pmel CD8+ T cells).</text>
+<text x="24" y="80" font-size="12.2" font-weight="700">A. MCSC_CORE Lineage Selectivity (GSE45223)</text>
+<line x1="68.0" y1="402.9" x2="344.0" y2="402.9" class="grid"/>
+<text x="61.0" y="406.4" text-anchor="end" font-size="9.3" class="muted">6.5</text>
+<line x1="68.0" y1="350.3" x2="344.0" y2="350.3" class="grid"/>
+<text x="61.0" y="353.8" text-anchor="end" font-size="9.3" class="muted">7.0</text>
+<line x1="68.0" y1="297.6" x2="344.0" y2="297.6" class="grid"/>
+<text x="61.0" y="301.1" text-anchor="end" font-size="9.3" class="muted">7.5</text>
+<line x1="68.0" y1="244.9" x2="344.0" y2="244.9" class="grid"/>
+<text x="61.0" y="248.4" text-anchor="end" font-size="9.3" class="muted">8.0</text>
+<line x1="68.0" y1="192.3" x2="344.0" y2="192.3" class="grid"/>
+<text x="61.0" y="195.8" text-anchor="end" font-size="9.3" class="muted">8.5</text>
+<line x1="68.0" y1="139.6" x2="344.0" y2="139.6" class="grid"/>
+<text x="61.0" y="143.1" text-anchor="end" font-size="9.3" class="muted">9.0</text>
+<line x1="68.0" y1="108.0" x2="68.0" y2="424.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="68.0" y="439.0" text-anchor="middle" font-size="9.4" class="muted">d0</text>
+<line x1="93.1" y1="108.0" x2="93.1" y2="424.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="93.1" y="439.0" text-anchor="middle" font-size="9.4" class="muted">d1</text>
+<line x1="143.3" y1="108.0" x2="143.3" y2="424.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="143.3" y="439.0" text-anchor="middle" font-size="9.4" class="muted">d3</text>
+<line x1="218.5" y1="108.0" x2="218.5" y2="424.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="218.5" y="439.0" text-anchor="middle" font-size="9.4" class="muted">d6</text>
+<line x1="268.7" y1="108.0" x2="268.7" y2="424.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="268.7" y="439.0" text-anchor="middle" font-size="9.4" class="muted">d8</text>
+<line x1="344.0" y1="108.0" x2="344.0" y2="424.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="344.0" y="439.0" text-anchor="middle" font-size="9.4" class="muted">d11</text>
+<line x1="68.0" y1="108.0" x2="68.0" y2="424.0" class="axis"/>
+<line x1="68.0" y1="424.0" x2="344.0" y2="424.0" class="axis"/>
+<text x="22" y="266.0" text-anchor="middle" font-size="10.0" class="muted" transform="rotate(-90 22 266.0)">Mean Expression (log2, GPL10904)</text>
+<text x="206.0" y="455.0" text-anchor="middle" font-size="9.8" class="muted">hESC Differentiation Timecourse (Days, n=3/group)</text>
+<polyline points="68.0,395.0 93.1,383.3 143.3,384.9 218.5,369.1 268.7,377.8 344.0,380.5" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3"/>
+<circle cx="68.0" cy="395.0" r="3.6" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="93.1" cy="383.3" r="3.6" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="143.3" cy="384.9" r="3.6" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="218.5" cy="369.1" r="3.6" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="268.7" cy="377.8" r="3.6" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="344.0" cy="380.5" r="3.6" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<text x="351.0" y="383.5" font-size="9.3" font-weight="700" style="fill: #94a3b8">S1PR1 ctrl</text>
+<text x="351.0" y="394.5" font-size="8.4" class="muted">6.71</text>
+<polyline points="68.0,304.2 93.1,298.8 143.3,298.3 218.5,293.9 268.7,297.2 344.0,259.7" fill="none" stroke="#64748b" stroke-width="2.3"/>
+<circle cx="68.0" cy="304.2" r="3.6" fill="#64748b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="93.1" cy="298.8" r="3.6" fill="#64748b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="143.3" cy="298.3" r="3.6" fill="#64748b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="218.5" cy="293.9" r="3.6" fill="#64748b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="268.7" cy="297.2" r="3.6" fill="#64748b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="344.0" cy="259.7" r="3.6" fill="#64748b" stroke="#ffffff" stroke-width="1"/>
+<text x="351.0" y="263.7" font-size="9.3" font-weight="700" style="fill: #64748b">CNS (DSi)</text>
+<text x="351.0" y="274.7" font-size="8.4" class="muted">7.86</text>
+<polyline points="93.1,298.8 143.3,301.4 218.5,233.9 268.7,213.1 344.0,209.8" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<circle cx="93.1" cy="298.8" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="143.3" cy="301.4" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="218.5" cy="233.9" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="268.7" cy="213.1" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="344.0" cy="209.8" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<text x="351.0" y="212.8" font-size="9.3" font-weight="700" style="fill: #2563eb">NC (Crest)</text>
+<text x="351.0" y="223.8" font-size="8.4" class="muted">8.33</text>
+<polyline points="218.5,233.9 268.7,209.1 344.0,144.9" fill="none" stroke="#059669" stroke-width="3.0"/>
+<circle cx="218.5" cy="233.9" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="268.7" cy="209.1" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="344.0" cy="144.9" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<text x="351.0" y="146.9" font-size="9.3" font-weight="700" style="fill: #059669">BE (Mel.)</text>
+<text x="351.0" y="157.9" font-size="8.4" class="muted">8.95</text>
+<rect x="24" y="476" width="376" height="52" fill="#ecfdf5" stroke="#6ee7b7" rx="4"/>
+<text x="33" y="495" font-size="9.6" font-weight="700" style="fill: #065f46">L1 PASS: BE vs CNS +0.96 log2 (AUROC 1.00, p=0.0011)</text>
+<text x="33" y="513" font-size="9.1" style="fill: #065f46">10/12 genes up at d11; BE&gt;NC p=0.032; S1PR1 +0.14 (8th ctrl).</text>
+<text x="424" y="80" font-size="12.2" font-weight="700">B. Human Suction-Blister Proteomics (GSE182301)</text>
+<text x="424" y="96" font-size="9.5" class="muted">12 matched CLE+DM pairs (Lesional vs Non-Lesional, -Ct log2 protein)</text>
+<line x1="523.8" y1="109.0" x2="523.8" y2="424.0" class="grid"/>
+<line x1="562.7" y1="109.0" x2="562.7" y2="424.0" class="grid"/>
+<text x="562.7" y="438.0" text-anchor="middle" font-size="9.3" class="muted">0</text>
+<line x1="601.6" y1="109.0" x2="601.6" y2="424.0" class="grid"/>
+<line x1="640.4" y1="109.0" x2="640.4" y2="424.0" class="grid"/>
+<text x="640.4" y="438.0" text-anchor="middle" font-size="9.3" class="muted">+1.0</text>
+<line x1="679.3" y1="109.0" x2="679.3" y2="424.0" class="grid"/>
+<line x1="718.2" y1="109.0" x2="718.2" y2="424.0" class="grid"/>
+<text x="718.2" y="438.0" text-anchor="middle" font-size="9.3" class="muted">+2.0</text>
+<line x1="757.1" y1="109.0" x2="757.1" y2="424.0" class="grid"/>
+<text x="508.0" y="128.5" text-anchor="end" font-size="9.6" font-weight="700">CXCL11</text>
+<rect x="562.7" y="117.5" width="188.9" height="14.5" fill="#2563eb" rx="2" opacity="0.90"/>
+<text x="755.6" y="128.2" font-size="8.7" font-weight="600" style="fill: #2563eb">+2.43**</text>
+<text x="508.0" y="154.5" text-anchor="end" font-size="9.6" font-weight="500">BST2</text>
+<rect x="562.7" y="143.5" width="137.9" height="14.5" fill="#2563eb" rx="2" opacity="0.90"/>
+<text x="704.6" y="154.2" font-size="8.7" font-weight="600" style="fill: #2563eb">+1.77**</text>
+<text x="508.0" y="180.5" text-anchor="end" font-size="9.6" font-weight="700">CXCL9</text>
+<rect x="562.7" y="169.5" width="137.7" height="14.5" fill="#2563eb" rx="2" opacity="0.90"/>
+<text x="704.4" y="180.2" font-size="8.7" font-weight="600" style="fill: #2563eb">+1.77**</text>
+<text x="508.0" y="206.5" text-anchor="end" font-size="9.6" font-weight="700">IFN-gamma</text>
+<rect x="562.7" y="195.5" width="122.0" height="14.5" fill="#2563eb" rx="2" opacity="0.90"/>
+<text x="688.7" y="206.2" font-size="8.7" font-weight="600" style="fill: #2563eb">+1.57**</text>
+<text x="508.0" y="232.5" text-anchor="end" font-size="9.6" font-weight="500">TNF</text>
+<rect x="562.7" y="221.5" width="66.7" height="14.5" fill="#2563eb" rx="2" opacity="0.90"/>
+<text x="633.4" y="232.2" font-size="8.7" font-weight="600" style="fill: #2563eb">+0.86**</text>
+<text x="508.0" y="258.5" text-anchor="end" font-size="9.6" font-weight="500">GBP2</text>
+<rect x="562.7" y="247.5" width="64.5" height="14.5" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="631.2" y="258.2" font-size="8.7" font-weight="600" style="fill: #d97706">+0.83*</text>
+<text x="508.0" y="284.5" text-anchor="end" font-size="9.6" font-weight="500">IFI30</text>
+<rect x="562.7" y="273.5" width="57.6" height="14.5" fill="#2563eb" rx="2" opacity="0.90"/>
+<text x="624.2" y="284.2" font-size="8.7" font-weight="600" style="fill: #2563eb">+0.74**</text>
+<rect x="424" y="295.0" width="390" height="24.0" fill="#ecfdf5" opacity="0.95"/>
+<text x="508.0" y="310.5" text-anchor="end" font-size="9.6" font-weight="700">IL-15RA</text>
+<rect x="562.7" y="299.5" width="54.8" height="14.5" fill="#059669" rx="2" opacity="0.90"/>
+<text x="621.5" y="310.2" font-size="8.7" font-weight="600" style="fill: #059669">+0.70** (11/12)</text>
+<text x="508.0" y="336.5" text-anchor="end" font-size="9.6" font-weight="500">PD-L1</text>
+<rect x="562.7" y="325.5" width="51.3" height="14.5" fill="#2563eb" rx="2" opacity="0.90"/>
+<text x="617.9" y="336.2" font-size="8.7" font-weight="600" style="fill: #2563eb">+0.66**</text>
+<text x="508.0" y="362.5" text-anchor="end" font-size="9.6" font-weight="500">IL15</text>
+<rect x="562.7" y="351.5" width="47.5" height="14.5" fill="#64748b" rx="2" opacity="0.90"/>
+<text x="614.2" y="362.2" font-size="8.7" font-weight="600" style="fill: #64748b">+0.61</text>
+<text x="508.0" y="388.5" text-anchor="end" font-size="9.6" font-weight="500">IL7</text>
+<rect x="562.7" y="377.5" width="18.2" height="14.5" fill="#64748b" rx="2" opacity="0.90"/>
+<text x="584.8" y="388.2" font-size="8.7" font-weight="600" style="fill: #64748b">+0.23</text>
+<text x="508.0" y="414.5" text-anchor="end" font-size="9.6" font-weight="500">CXCL10</text>
+<rect x="550.6" y="403.5" width="12.1" height="14.5" fill="#64748b" rx="2" opacity="0.90"/>
+<text x="546.6" y="414.2" text-anchor="end" font-size="8.7" font-weight="600" style="fill: #64748b">-0.16</text>
+<line x1="562.7" y1="109.0" x2="562.7" y2="424.0" class="axis"/>
+<line x1="516.0" y1="424.0" x2="796.0" y2="424.0" class="axis"/>
+<text x="656.0" y="455.0" text-anchor="middle" font-size="9.7" class="muted">Median Paired Δ(Lesional − Non-Lesional, log2 protein)</text>
+<rect x="424" y="476" width="390" height="52" fill="#ecfdf5" stroke="#6ee7b7" rx="4"/>
+<text x="433" y="495" font-size="9.6" font-weight="700" style="fill: #065f46">P1 PASS: IFN core +1.53 log2 (10/12, p=0.0034)</text>
+<text x="433" y="513" font-size="9.1" style="fill: #065f46">AUROC=1.00 vs Healthy (25×); IL-15RA 11/12 (p=0.00049).</text>
+<text x="840" y="80" font-size="12.2" font-weight="700">C. FACS Pmel CD8+ T Cells: 8 Organs (GSE169237)</text>
+<text x="840" y="96" font-size="9.5" class="muted">Zero vascular endothelium: sealed S_TRM (left) vs T-cell S1pr1 (right)</text>
+<text x="993.0" y="115.0" text-anchor="middle" font-size="9.4" font-weight="700" style="fill: #059669">Sealed S_TRM (2c102804)</text>
+<text x="1161.0" y="115.0" text-anchor="middle" font-size="9.4" font-weight="700" style="fill: #dc2626">T-Cell S1pr1 (log2)</text>
+<line x1="943.9" y1="122.0" x2="943.9" y2="422.0" class="grid"/>
+<text x="943.9" y="436.0" text-anchor="middle" font-size="8.9" class="muted">+0.0</text>
+<line x1="995.6" y1="122.0" x2="995.6" y2="422.0" class="grid"/>
+<text x="995.6" y="436.0" text-anchor="middle" font-size="8.9" class="muted">+0.3</text>
+<line x1="1047.3" y1="122.0" x2="1047.3" y2="422.0" class="grid"/>
+<text x="1047.3" y="436.0" text-anchor="middle" font-size="8.9" class="muted">+0.6</text>
+<line x1="1094.0" y1="122.0" x2="1094.0" y2="422.0" class="grid"/>
+<text x="1094.0" y="436.0" text-anchor="middle" font-size="8.9" class="muted">0</text>
+<line x1="1150.4" y1="122.0" x2="1150.4" y2="422.0" class="grid"/>
+<text x="1150.4" y="436.0" text-anchor="middle" font-size="8.9" class="muted">4</text>
+<line x1="1206.8" y1="122.0" x2="1206.8" y2="422.0" class="grid"/>
+<text x="1206.8" y="436.0" text-anchor="middle" font-size="8.9" class="muted">8</text>
+<rect x="840" y="123.0" width="396" height="35.5" fill="#ecfdf5" opacity="0.95"/>
+<text x="910.0" y="144.0" text-anchor="end" font-size="9.8" font-weight="700">Skin</text>
+<rect x="943.9" y="131.0" width="98.5" height="17" fill="#059669" rx="2" opacity="0.90"/>
+<text x="1045.4" y="143.0" font-size="8.6" font-weight="600" style="fill: #059669">+0.57</text>
+<rect x="1094.0" y="131.0" width="29.2" height="17" fill="#059669" rx="2" opacity="0.82"/>
+<text x="1126.2" y="143.0" font-size="8.6" font-weight="600" style="fill: #059669">2.1</text>
+<text x="910.0" y="181.5" text-anchor="end" font-size="9.8" font-weight="500">TIL</text>
+<rect x="943.9" y="168.5" width="97.9" height="17" fill="#7c3aed" rx="2" opacity="0.90"/>
+<text x="1044.8" y="180.5" font-size="8.6" font-weight="600" style="fill: #7c3aed">+0.57</text>
+<rect x="1094.0" y="168.5" width="28.5" height="17" fill="#059669" rx="2" opacity="0.82"/>
+<text x="1125.5" y="180.5" font-size="8.6" font-weight="600" style="fill: #059669">2.0</text>
+<text x="910.0" y="219.0" text-anchor="end" font-size="9.8" font-weight="500">Mem_LN</text>
+<rect x="943.9" y="206.0" width="58.6" height="17" fill="#64748b" rx="2" opacity="0.90"/>
+<text x="1005.4" y="218.0" font-size="8.6" font-weight="600" style="fill: #64748b">+0.34</text>
+<rect x="1094.0" y="206.0" width="69.2" height="17" fill="#dc2626" rx="2" opacity="0.82"/>
+<text x="1166.2" y="218.0" font-size="8.6" font-weight="600" style="fill: #dc2626">4.9</text>
+<text x="910.0" y="256.5" text-anchor="end" font-size="9.8" font-weight="500">Liver</text>
+<rect x="943.9" y="243.5" width="47.3" height="17" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="994.1" y="255.5" font-size="8.6" font-weight="600" style="fill: #d97706">+0.27</text>
+<rect x="1094.0" y="243.5" width="67.5" height="17" fill="#dc2626" rx="2" opacity="0.82"/>
+<text x="1164.5" y="255.5" font-size="8.6" font-weight="600" style="fill: #dc2626">4.8</text>
+<text x="910.0" y="294.0" text-anchor="end" font-size="9.8" font-weight="500">Lung</text>
+<rect x="943.9" y="281.0" width="38.6" height="17" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="985.5" y="293.0" font-size="8.6" font-weight="600" style="fill: #d97706">+0.22</text>
+<rect x="1094.0" y="281.0" width="98.5" height="17" fill="#dc2626" rx="2" opacity="0.82"/>
+<text x="1195.5" y="293.0" font-size="8.6" font-weight="600" style="fill: #dc2626">7.0</text>
+<text x="910.0" y="331.5" text-anchor="end" font-size="9.8" font-weight="500">TDLN_D12</text>
+<rect x="943.9" y="318.5" width="27.4" height="17" fill="#64748b" rx="2" opacity="0.90"/>
+<text x="974.3" y="330.5" font-size="8.6" font-weight="600" style="fill: #64748b">+0.16</text>
+<rect x="1094.0" y="318.5" width="93.6" height="17" fill="#dc2626" rx="2" opacity="0.82"/>
+<text x="1190.6" y="330.5" font-size="8.6" font-weight="600" style="fill: #dc2626">6.6</text>
+<text x="910.0" y="369.0" text-anchor="end" font-size="9.8" font-weight="500">Spleen</text>
+<rect x="943.9" y="356.0" width="24.7" height="17" fill="#64748b" rx="2" opacity="0.90"/>
+<text x="971.6" y="368.0" font-size="8.6" font-weight="600" style="fill: #64748b">+0.14</text>
+<rect x="1094.0" y="356.0" width="100.7" height="17" fill="#dc2626" rx="2" opacity="0.82"/>
+<text x="1197.7" y="368.0" font-size="8.6" font-weight="600" style="fill: #dc2626">7.1</text>
+<text x="910.0" y="406.5" text-anchor="end" font-size="9.8" font-weight="500">Naive</text>
+<rect x="933.8" y="393.5" width="10.1" height="17" fill="#64748b" rx="2" opacity="0.90"/>
+<text x="947.9" y="405.5" font-size="8.6" font-weight="600" style="fill: #64748b">-0.06</text>
+<rect x="1094.0" y="393.5" width="116.2" height="17" fill="#dc2626" rx="2" opacity="0.82"/>
+<text x="1213.2" y="405.5" font-size="8.6" font-weight="600" style="fill: #dc2626">8.2</text>
+<line x1="943.9" y1="122.0" x2="943.9" y2="422.0" class="axis"/>
+<line x1="918.0" y1="422.0" x2="1068.0" y2="422.0" class="axis"/>
+<line x1="1094.0" y1="122.0" x2="1094.0" y2="422.0" class="axis"/>
+<line x1="1094.0" y1="422.0" x2="1228.0" y2="422.0" class="axis"/>
+<text x="1073.0" y="453.0" text-anchor="middle" font-size="9.5" class="muted">Mirror Contrast: S_TRM Peaks Where T-Cell S1pr1 Collapses (n=4/organ)</text>
+<rect x="840" y="476" width="396" height="52" fill="#eff6ff" stroke="#93c5fd" rx="4"/>
+<text x="849" y="495" font-size="9.5" font-weight="700" style="fill: #1e3a8a">Double Dissociation: S_TRM AUROC=1.00 vs lymphoid &amp; 0.875 vs visceral</text>
+<text x="849" y="513" font-size="9.0" style="fill: #1e3a8a">S1pr1 -4.69 log2 (25.8× down); T1 log_trm mech. fail via Cd8b1 linear mean.</text>
+<text x="24" y="553" font-size="9.9" class="muted">Source: docs/durability/data/lineage-blister-trm-specificity-validation.json (PREREG-LINEAGE-BLISTER-TRM-SPECIFICITY-2026-V1, Seal #20, f980f0630f74).</text>
+<text x="24" y="569" font-size="9.9" class="muted">Panel B: **p&lt;0.01, *p&lt;0.05 one-sided paired Wilcoxon (VB127 n=1 vitiligo donor had elevated NL field background). Panel C: unmodified sealed S_TRM via mouse orthologs.</text>
+</svg>

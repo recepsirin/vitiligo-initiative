@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -68,7 +69,7 @@ def test_preprocess_preserves_currency_dollars(tmp_path: Path) -> None:
 def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     """Both medRxiv manuscripts inline all SVGs with zero leaked tokens or raw LaTeX."""
     expected_svgs = {
-        "vitiligo-methods-preprint-v1.2": 7,
+        "vitiligo-methods-preprint-v1.2": 8,
         "vitiligo-forecasting-preprint-v0.3": 3,
     }
     for slug, md_path in rp.DEFAULT_PREPRINTS:
@@ -97,3 +98,12 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
 
     forecasting_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[1][1])
     assert "20/20" in forecasting_html
+
+
+def test_all_committed_figure_svgs_are_valid_xml() -> None:
+    """Every committed preprint SVG parses strictly as well-formed XML."""
+    svgs = sorted((ROOT / "docs" / "figures").rglob("*.svg"))
+    assert len(svgs) == 11
+    for svg in svgs:
+        root = ET.parse(svg).getroot()
+        assert root.tag.endswith("svg"), f"Unexpected root tag in {svg}: {root.tag}"
