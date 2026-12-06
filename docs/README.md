@@ -57,10 +57,11 @@ To keep the repository clean and developer-focused, the computational pharmacolo
 
 ### 3. Pre-registrations & Cryptographic Seals
 
-To eliminate post-hoc data fitting, all model priors and forecast evaluation rules are pre-registered and cryptographically hashed before outcome unblinding:
+To eliminate post-hoc data fitting, all model priors, forecast evaluation rules, and omics/proteomics/perturbation analyses are pre-registered and cryptographically hashed before outcome unblinding (`scripts/model/verify_preregistrations.py`: **`23/23` verified SHA-256 seals**, completing **100%** of all `40` viable vitiligo/melanocyte/$T_{\text{RM}}$ expression GEO cohorts across `12` omics/proteomics seals):
 
 | Pre-registration | Registered Scope | Cryptographic Verification |
 |---|---|---|
+| [`lab/simulator/PREREGISTRATION.md`](../lab/simulator/PREREGISTRATION.md) | Mechanistic patient-level simulator locked exam (failed against `v0.2`, −170.6 vs −124.0). | Sealed `simulator` |
 | [`model-v0.3-preregistration.md`](model-v0.3-preregistration.md) | Hierarchical scenario-model challenger fitted without Phase 3 oral toplines (not adopted). | Sealed `v0.3` |
 | [`model-v0.4-preregistration.md`](model-v0.4-preregistration.md) | Phase 3 shift challenger trained alongside public oral toplines. | Sealed `v0.4` |
 | [`model-v0.5-preregistration.md`](model-v0.5-preregistration.md) | Phase 3 shift + route-specific placebo challenger (won sealed STOP-V T-VASI50 test by `+4.19` nats). | Sealed `v0.5` |
@@ -75,8 +76,12 @@ To eliminate post-hoc data fitting, all model priors and forecast evaluation rul
 | [`durability/spatial-visium-preregistration.md`](durability/spatial-visium-preregistration.md) | 8 µm Visium HD spatial proof on `GSE326094` (`117,559` bins): 3rd-modality `19.4x` dermal vascular `S1PR1` (`46` vs `0` bins, `115 µm` depth) & `6th` cohort $S_{\text{McSC}}$ confirmation. | Sealed `spatial-visium` |
 | [`durability/human-perturbation-preregistration.md`](durability/human-perturbation-preregistration.md) | Causal human perturbation validation (`GSE234070` `JAK1` siRNA explants & `GSE129921` IFN-$\gamma$ melanocytes): `68%` `JAK1` KD (`15.3%` reversal), direct melanocyte dedifferentiation & `5.6x` `PDE4B` induction. | Sealed `human-perturbation` |
 | [`durability/multi-context-human-preregistration.md`](durability/multi-context-human-preregistration.md) | Multi-context human validation (`GSE229557` ICI-vitiligo TCRβ `69.4x` skin/PBMC enrichment & `0/2,160` public clones, `GSE295344` neutrophils opposite `PDE4B`/`LAMC2` & `S1PR1` neg control, `GSE188603` HCQ neutral, `GSE168325` `n=1` $S_{\text{McSC}}$ corroboration). | Sealed `multi-context-human` |
+| [`durability/lineage-blister-trm-specificity-preregistration.md`](durability/lineage-blister-trm-specificity-preregistration.md) | Ectodermal lineage selectivity (`GSE45223`), human suction-blister Olink proteomics (`GSE182301`, `IL-15RA` `11/12`), & endothelium-free FACS `Pmel` `S_TRM` double dissociation (`GSE169237`, `S1pr1` `25.8x` down). | Sealed `lineage-blister-trm` |
+| [`durability/human-trm-fluoxetine-microbiome-preregistration.md`](durability/human-trm-fluoxetine-microbiome-preregistration.md) | Human 4-tissue `CD8+` scRNA+scTCR (`GSE176487`, `PT649` `n=1`, `78.4%` Skin clones absent in Blood, `AUROC = 0.894`), fluoxetine vs. NB-UVB (`GSE344141`), microbiome/HA (`GSE273242`, `ABX` rescue), & ear skin (`GSE53147`). | Sealed `human-trm-fluoxetine-microbiome` |
+| [`durability/pmel-sctrm-tolerance-uvb-canine-preregistration.md`](durability/pmel-sctrm-tolerance-uvb-canine-preregistration.md) | Multi-organ `Pmel` scTRM (`GSE171161`), `Dct-/-` splenic tolerance (`GSE171221`), single-cell UVB ± COX-2 myeloid `Il1b` (`GSE247694`, `10.8x` T cells), & 3rd-species canine vitiligo/VKH (`GSE154024`, `IFN_ISG_4 +2.03`, `AUROC = 1.000`). | Sealed `pmel-sctrm-tolerance-uvb-canine` |
 | [`repigmentation/follicular-reservoir-preregistration.md`](repigmentation/follicular-reservoir-preregistration.md) | **Follicular McSC Reservoir Signature ($S_{\text{McSC}}$, 12 genes):** derived from `GSE150954` and validated across 1 mm punch biopsies + 4 bulk cohorts + `GSE256271` (`MCSC_1MM_BULK_READY`, Stouffer $p = 3.5 \times 10^{-10}$). | Sealed `follicular-reservoir` |
 | [`repigmentation/melanocyte-staging-phenol-preregistration.md`](repigmentation/melanocyte-staging-phenol-preregistration.md) | Human melanocyte developmental staging (`GSE45226`: `MCSC_CORE` progenitor activation vs `MEL_DIFF` mature `AUROC = 1.000`) & chemical-vitiligo phenols (`GSE31641`: `4-TBP`/`MBEH` UPR + `CXCL8`/`IL1B` independent of `IFN_JAK`/`ITGA6`). | Sealed `melanocyte-staging-phenol` |
+| [`repigmentation/mitf-niche-uvb-vitiligo-preregistration.md`](repigmentation/mitf-niche-uvb-vitiligo-preregistration.md) | Causal `Mitf`–ISG McSC feedback (`GSE102271`, `12/12` ISGs up), vitiligo skin myeloid–CD8 niche (`GSE180647`), 3× UVB telogen dimorphism (`GSE247532`), & hairless-skin conservation (`GSE302067`). | Sealed `mitf-niche-uvb-vitiligo` |
 | [`spread/blood-biomarker-preregistration.md`](spread/blood-biomarker-preregistration.md) | Multi-cohort peripheral blood replication (`GSE186928`, `GSE205751`, `GSE282793` vs `GSE231794`): `0/4` bulk replication -> `KEEP_BLOOD_EXPLORATORY_IN_OUTCOME1`. | Sealed `blood-biomarker` |
 | [`voi-preregistration.md`](voi-preregistration.md) | Value-of-Information (VoI) acquisition function for prioritizing evidence collection. | Sealed VoI |
 | [`voi-ranking-preregistration.md`](voi-ranking-preregistration.md) | Frozen trial ranking criteria based on expected epistemic uncertainty reduction. | Sealed Ranking |
@@ -97,10 +102,10 @@ Specialized submodules containing domain-specific concept notes and health-econo
 
 ### 5. Working Manuscript Drafts
 
-Internal working drafts documenting the underlying methodology:
+Internal working drafts documenting the underlying methodology (rendered offline to HTML + print-ready PDF via `scripts/review/render_preprints.py`, `14` pure-Python vector SVG figures total):
 
-* **[`methods-preprint-draft.md`](methods-preprint-draft.md):** Technical manuscript draft describing the multi-registry evidence extraction engine and relation graph construction.
-* **[`forecasting-preprint-draft.md`](forecasting-preprint-draft.md):** Methodological draft detailing sealed Bayesian forecasting and prospective registry evaluation.
+* **[`methods-preprint-draft.md`](methods-preprint-draft.md):** Technical manuscript draft (`v1.5`, `11` vector SVGs + runtime benchmark) describing the multi-registry evidence engine, hybrid retrieval, relation graph, and all `12` pre-registered translational validation seals.
+* **[`forecasting-preprint-draft.md`](forecasting-preprint-draft.md):** Methodological draft (`v0.3`, `3` vector SVGs) detailing sealed Bayesian forecasting, prospective baselines, and registry evaluation (`23/23` verified seals).
 
 ---
 

@@ -332,6 +332,18 @@
      "stance": "bounds",
      "causal_level": "association",
      "shows": "In 8,351 QC human CD8+ T cells across 4 matched tissues from long-term survivor PT649 (PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, strictly n = 1 donor), human skin CD8+ TRM expressed PDE4B in 37.9% of cells (0.39 CP10K) vs 4.6% in matched blood CD8+ T cells (0.09 CP10K, 8.2x expressing-cell enrichment), bounding PDE4B as co-enriched in human skin-resident CD8+ T cells alongside IFN-gamma-stressed melanocytes."
+    },
+    {
+     "ref": "geo:GSE171161",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In 5,727 QC mouse melanoma-associated vitiligo Pmel CD8+ T cells across 4 organs (PREREG-PMEL-SCTRM-TOLERANCE-UVB-CANINE-2026-V1), cutaneous Pmel TRM expressed Pde4b 2.89x higher than LN Pmel cells (0.90 vs 0.31 CP10K; 19.1% vs 8.3% of cells), replicating human skin CD8+ PDE4B enrichment across species."
+    },
+    {
+     "ref": "geo:GSE247694",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In 18,065 QC immune-enriched dorsal skin cells across WTctrl, WTUV, and RPUV (COX-2+UVB; PREREG-PMEL-SCTRM-TOLERANCE-UVB-CANINE-2026-V1), cutaneous T-cell Pde4b rose monotonically under 3x UVB and COX-2 overexpression (0.25 -> 0.49 -> 0.84 CP10K), bounding phototherapy-induced immune PDE4B upregulation."
     }
    ],
    "competing": [
@@ -467,6 +479,18 @@
      "stance": "bounds",
      "causal_level": "association",
      "shows": "In classic mouse ear-skin vitiligo microarrays (PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, n = 6, PMID 24523323), IFN_JAK (+1.58 log2, AUROC = 1.000; Cxcl9 +5.03, Cxcl10 +3.07) and ISG_INNATE_12 (+1.48) surged cleanly while bulk ear Il1b stayed flat (-0.22), bounding tissue-specific bulk detectability of cutaneous Il1b."
+    },
+    {
+     "ref": "geo:GSE247694",
+     "stance": "supports",
+     "causal_level": "perturbation_in_animal",
+     "shows": "In 18,065 QC single cells from immune-enriched dorsal mouse skin across WTctrl, WTUV (3x UVB), and RPUV (COX-2+UVB; PREREG-PMEL-SCTRM-TOLERANCE-UVB-CANINE-2026-V1), cutaneous myeloid cells expressed 10.79x higher Il1b than cutaneous T cells under 3x UVB (6.55 vs 0.61 CP10K, p = 5.86e-50), rose 1.62x over WTctrl myeloid (4.04, p = 9.81e-98), and surged to 16.09 CP10K under COX-2+UVB alongside a 12.4x collapse in cutaneous T-cell fraction (7.31% -> 0.59%)."
+    },
+    {
+     "ref": "geo:GSE154024",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In 3rd-species spontaneous canine autoimmune depigmentation (2 VKH + 1 spontaneous vitiligo vs 5 healthy dogs on 156-probe NanoString; PREREG-PMEL-SCTRM-TOLERANCE-UVB-CANINE-2026-V1), Type-1 IFN/cytotoxic genes surged (IFN_ISG_4 +2.03 log2, AUROC = 1.000, p = 0.0179; CXCL10 +5.21, CD8A +2.28, CXCL16 +0.89) while innate IL1 (-0.87, AUROC = 0.000) and IL6 (-3.45) were suppressed, bounding IL-1 as an episodic stress/UVB amplifier rather than a universal steady-state bulk vitiligo marker."
     }
    ],
    "competing": [
@@ -489,7 +513,7 @@
     "new_data": "No registered vitiligo clinical trial or public GEO perturbation dataset has tested anakinra / IL-1R1 blockade in human vitiligo skin or PBMCs (0 vitiligo trials in ClinicalTrials.gov)."
    },
    "uncertainty": "Human interventional data for IL-1R1 blockade in vitiligo do not yet exist (0 clinical trials). Candidate NLRP1 polymorphism meta-analysis was null overall (pubmed:29152150). Moreover, in our pre-registered 5-seed CellGemma robustness audit (PREREG-CELLGEMMA-ROBUSTNESS-2026-V4), single-seed in-silico IL1RN rescue (-25.0% at seed=42) did not replicate significantly due to bimodal trajectory switching (3/5 suppressed vs 2/5 full-storm seeds; mean -8.0%, Welch p = 0.331 on IFNG+IL15; -17.8%, p = 0.255 on IFNG+IL15+IL1B), so this hypothesis rests on verified human tissue, in-vitro, and GWAS evidence rather than CellGemma combinatorial rescue.",
-   "last_reviewed": "2026-12-03",
+   "last_reviewed": "2026-12-06",
    "note": "Synthesized from PREREG-CELLGEMMA-CURE-2026-V3 (docs/vitiligo-cure-pathway-synthesis.md) and downgraded on the in-silico rescue arm by PREREG-CELLGEMMA-ROBUSTNESS-2026-V4 (docs/cellgemma-robustness-result.md). CellGemma readouts sit below perturbation_in_vitro and are excluded from the causal support rung."
   },
   {
@@ -614,6 +638,24 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_animal",
      "shows": "In 38 mouse tail-skin profiles (PREREG-HUMAN-TRM-SCRNA-FLUOXETINE-MICROBIOME-2026-V1, PMID 40329424), intraperitoneal hippuric acid (5 vs 3 Vehicle) strongly primed cutaneous ISG_INNATE_12 (+1.75 log2, AUROC = 1.000, p = 0.036) alongside Il7 (+1.00, p = 0.036) and Il7r (+0.91, p = 0.036), while antibiotic depletion lowered vitiligo Cxcl9 (-0.99, p = 0.036) and whole-skin S_TRM (-0.045, p = 0.044)."
+    },
+    {
+     "ref": "geo:GSE171161",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In 5,727 QC mouse MAV Pmel CD8+ T cells across Skin, LN, Lung, and Liver (PREREG-PMEL-SCTRM-TOLERANCE-UVB-CANINE-2026-V1), active Ifng-high (75.9%) skin Pmel TRM expressed Il2rb (47.2%, 2.77 CP10K) 3.8x higher than Il7r (16.4%, 0.73), whereas matched tumor-draining LN Pmel TRM (sealed S_TRM +0.539, 96.1% S1pr1-negative) inverted to Il7r dominance (64.4%, 4.43 CP10K, 6.1x Skin) while sharing high Il2rg (68-79%), mirroring quiescent human skin IL7R dominance (77.5% in GSE176487)."
+    },
+    {
+     "ref": "geo:GSE171221",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In splenic Trp2-specific CD8+ T cells from WT tolerant vs Dct-/- non-tolerant mice (PREREG-PMEL-SCTRM-TOLERANCE-UVB-CANINE-2026-V1, n = 6), both groups remained strictly non-resident (sealed S_TRM +0.091 vs +0.101, p = 1.0) with high invariant S1pr1 (6.06 vs 5.71 log2 CPM, p = 0.40) and flat Il2rb/Il7r/Il2rg, bounding cutaneous TRM programming as tissue-entry-dependent rather than systemic self-antigen tolerance."
+    },
+    {
+     "ref": "geo:GSE154024",
+     "stance": "bounds",
+     "causal_level": "association",
+     "shows": "In 3rd-species spontaneous canine vitiligo (n = 1) and VKH (n = 2) vs healthy skin (n = 5; PREREG-PMEL-SCTRM-TOLERANCE-UVB-CANINE-2026-V1), common-gamma-chain axis probes IL21R (+1.86 log2, AUROC = 1.000, p = 0.0357), CD215/IL15RA (+0.47, Vit +0.82), and IL15 (+0.41, Vit +0.53) rose alongside conserved Type-1 IFN/ISG induction (IFN_ISG_4 +2.03, AUROC = 1.000, p = 0.0179; CXCL10 +5.21)."
     }
    ],
    "competing": [

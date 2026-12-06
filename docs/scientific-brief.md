@@ -1,8 +1,8 @@
 # Scientific Brief — Vitiligo State of the Art
 
-**Status:** Draft v0.1 (May 2026)  
+**Status:** Draft v0.2 (December 2026 — synchronized with `23/23` verified SHA-256 pre-registration seals, `6/6` verified mechanisms, and `100%` completion of all `40` viable expression GEO cohorts)  
 **Audience:** Advisors, collaborators, funders  
-**Purpose:** Current disease biology, treatments and evidence gaps, as the scientific basis for the initiative.
+**Purpose:** Current disease biology, treatments, pre-registered translational findings, and open evidence gaps as the scientific basis for the initiative.
 
 ---
 
@@ -67,7 +67,7 @@ The initiative’s design goal aligns with these endpoints: candidates and combi
 | **Ritlecitinib** | Oral | Phase 3 | Pfizer |
 | **Topical ruxolitinib variants** | Topical | Multiple trial arms | Dose/formulation comparisons in registry |
 
-*Source in engine:* Open Targets disease `EFO_0004208`, EU CTR, ClinicalTrials.gov — 37 drug-stage priors ingested.
+*Source in engine:* Open Targets disease `EFO_0004208` (`241` pharmacological/genetic priors), GWAS Catalog (`157` associations, `129` at $p < 5 \times 10^{-8}$), ClinicalTrials.gov, EU CTIS, and WHO ICTRP (`2,239` vitiligo trials total, including `45` JAK-family trials across `14` agents and `830` harmonized arm-endpoint-week rows).
 
 ### Repurposing and older candidates in corpus
 
@@ -75,17 +75,15 @@ The priors and trial registry also surface: **methotrexate**, **afamelanotide**,
 
 ---
 
-## Evidence gaps (where the initiative can add value)
+## Evidence gaps & what the initiative has resolved vs. what remains open
 
-1. **Combination and sequencing** — JAK + NB-UVB, JAK + topical steroid, maintenance after induction; ranked by mechanistic rationale + trial readouts.  
-2. **Subtype-specific evidence** — SV and mixed vitiligo underrepresented in registrational trials.  
-3. **Durability and relapse** — short follow-up in many studies; real-world evidence scarce.  
-4. **Biomarkers of response** — transcriptomic signatures (IFN response, melanocyte survival) not yet clinical tools.  
-5. **Acral / recalcitrant sites** — high unmet need; few positive Phase 3 readouts.  
-6. **Safety tradeoffs** — systemic JAK class effects vs topical; long-term vitiligo-specific safety databases immature.  
-7. **Omics → target** — public GEO series exist; no systematic re-analysis yet.  
-
-Durability, combination and sequencing (gaps 1 and 3) are what the JAK atlas, scenario model and sealed forecasts address first.
+1. **Combination and sequencing** — JAK + NB-UVB (`NCT05247489` open-label add-on), JAK + topical maintenance, and post-repigmentation withdrawal; addressed by our JAK atlas, sealed MBMA (`v0.2`–`v0.8`, with `v0.5` winning resolved prospective STOP-V T-VASI50 by `+4.19` nats), and HEOR maintenance comparisons ([`durability/README.md`](durability/README.md)).
+2. **Subtype-specific and spread-arrest endpoints** — Our global Outcome 1 audit (`1,050` registered trials / `857` interventional; [`spread/README.md`](spread/README.md)) found only `83` (`9.7%`) measure disease activity or spread and `0` post arrest proportions; we drafted a consensus arrest rubric ([`spread/arrest-definition-draft.md`](spread/arrest-definition-draft.md)).
+3. **Durability and relapse** — Randomized withdrawal data remain limited to topical ruxolitinib (`NCT04530344`, median F-VASI90 loss 195 days off drug); oral withdrawal (`NCT06163326` Tranquillo LTE) is prospectively sealed and pending 2027 readout.
+4. **Biomarkers of response & relapse** — Across `12` pre-registered omics/proteomics/repertoire/perturbation seals covering **100% of all `40` viable expression GEO cohorts** in our corpus (`23/23` verified seals; [`methods-preprint-draft.md`](methods-preprint-draft.md) `v1.5`), we proved across 3 modalities (1 mm bulk, scRNA-seq, 8 µm Visium HD spatial) that dermal vascular `S1PR1` confounds untargeted whole-skin $S_{\text{TRM}}$ while endothelium-free `CD8+` $T_{\text{RM}}$ cleanly separate in mouse and human, validated 12-gene follicular $S_{\text{McSC}}$ across 6/6 human cohorts + staging/lineage controls, proved bulk blood transcriptomics fails (`0/4` cohorts) alongside private skin-locked TCR repertoires (`69.4x` enrichment, `0/2,160` public), and confirmed 3rd-species canine Type-1 IFN conservation (`GSE154024`). Prospective post-withdrawal epidermal biopsies and paired baseline-to-repigmentation biopsies remain the deciding clinical gaps.
+5. **Acral / recalcitrant sites & enzymatic barriers** — Causal human melanocyte perturbations (`GSE129921`) proved IFN-$\gamma$ directly drives cell-autonomous dedifferentiation alongside melanocyte-specific `5.6x` `PDE4B` and `6.2x` `ITGA6` induction, distinct from chemical-phenol UPR (`GSE31641`) and `Mitf`-loss innate ISGs (`GSE102271`); bilateral clinical validation of PDE4 / follicular-mobilization co-targets remains open.
+6. **Safety tradeoffs & global access** — Deterministic audit of all `30` CT.gov vitiligo trials with posted adverse events ([`safety-access/README.md`](safety-access/README.md)) quantified topical vs. oral JAK AESI profiles and a 99.7% annual drug-cost gap (\$45/yr generic tacrolimus vs. \$14,658/yr topical ruxolitinib).
+7. **Mechanistic causal ladder** — Six falsifiable hypotheses pass `vitiligo mechanism verify` (`6/6`, [`mechanisms/README.md`](mechanisms/README.md)), separating demonstrated animal/in-vitro perturbations from unverified clinical claims.
 
 ---
 

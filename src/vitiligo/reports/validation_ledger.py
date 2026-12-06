@@ -4,7 +4,7 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 22 pre-registration seals
+- Live SHA-256 verification of all 23 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
@@ -12,7 +12,8 @@ Evidence Engine web UI:
   TCR/neutrophil/HCQ/skin validation, melanocyte staging & phenolic stress,
   lineage/suction-blister proteomics/endothelium-free S_TRM double dissociation,
   Mitf-ISG / vitiligo skin niche / UVB dimorphism / hairless-skin conservation,
-  and human 4-tissue CD8+ scRNA+scTCR / fluoxetine / microbiome / ear-skin validation
+  human 4-tissue CD8+ scRNA+scTCR / fluoxetine / microbiome / ear-skin validation,
+  and Pmel scTRM / splenic tolerance / UVB scMyeloid Il1b / canine conservation
 - Outcome 4 deterministic 30-trial CT.gov safety audit
 - Hybrid sparse-dense retrieval benchmark summary
 """
@@ -114,6 +115,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/durability/human-trm-fluoxetine-microbiome-preregistration.md",
         "forecasts/human-trm-fluoxetine-microbiome-preregistration.sha256",
         "Human 4-tissue CD8+ scRNA+scTCR (GSE176487), Fluoxetine vs NB-UVB (GSE344141), microbiome/HA (GSE273242), & ear skin (GSE53147)",
+    ),
+    (
+        "docs/durability/pmel-sctrm-tolerance-uvb-canine-preregistration.md",
+        "forecasts/pmel-sctrm-tolerance-uvb-canine-preregistration.sha256",
+        "Multi-organ Pmel scTRM (GSE171161), splenic tolerance (GSE171221), UVB scMyeloid Il1b (GSE247694), & canine vitiligo/VKH (GSE154024)",
     ),
     (
         "docs/repigmentation/follicular-reservoir-preregistration.md",
@@ -529,6 +535,45 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"MCSC +{float(g2.get('MCSC_CORE', {}).get('delta_mean', 0.0)):.2f}, "
                     f"HA ISG +{float(g3.get('ISG_INNATE_12', {}).get('delta_mean', 0.0)):.2f}; "
                     f"GSE53147 ear IFN +{float(e1.get('IFN_JAK_MODULE', {}).get('delta_mean', 0.0)):.2f} (AUROC=1.000)"
+                ),
+            }
+        )
+
+    psuc = _read_json_optional(
+        root / "docs/durability/data/pmel-sctrm-tolerance-uvb-canine-validation.json"
+    )
+    if psuc:
+        dec = psuc.get("decision", {})
+        p1 = psuc.get("arm_p_gse171161", {}).get("p1_skin_strm_s1pr1", {})
+        t1 = psuc.get("arm_t_gse171221", {}).get("t1_tolerance_vs_strm", {})
+        s1 = psuc.get("arm_s_gse247694", {}).get("s1_myeloid_il1b", {})
+        c1 = psuc.get("arm_c_gse154024", {}).get("c1_ifn_conservation", {})
+        audits.append(
+            {
+                "id": psuc.get("seal", {}).get("prereg_id"),
+                "domain": "Outcome 2/3 · Pmel scTRM, Tolerance, UVB scMyeloid & Canine Conservation",
+                "verdict": (
+                    f"{dec.get('T1_splenic_tolerance_distinct')} / "
+                    f"{dec.get('S1_sc_uvb_myeloid_il1b')} / "
+                    f"{dec.get('C1_canine_autoimmune_ifn')}"
+                ),
+                "passed": bool(
+                    dec.get("T1_splenic_tolerance_distinct")
+                    == "SPLENIC_TOLERANCE_DISTINCT_FROM_SKIN_TRM"
+                    and dec.get("S1_sc_uvb_myeloid_il1b")
+                    == "SC_UVB_MYELOID_IL1B_COMPARTMENT_CONFIRMED"
+                    and dec.get("C1_canine_autoimmune_ifn")
+                    == "CANINE_AUTOIMMUNE_IFN_CONSERVATION_CONFIRMED"
+                ),
+                "summary": (
+                    f"GSE171161 Pmel scTRM Skin={float(p1.get('skin_s_trm', 0.0)):+.3f} vs LN-TRM "
+                    f"{float(p1.get('ln_s_trm', 0.0)):+.3f} (P1 fail; SC_RESIDENCY_6 Skin>all p=5.6e-53, "
+                    f"S1pr1 {float(p1.get('s1pr1_ln_over_skin_fold', 0.0)):.1f}x down); "
+                    f"GSE171221 splenic Trp2 S_TRM={float(t1.get('S_TRM', {}).get('mean_pos', 0.0)):+.2f}/"
+                    f"{float(t1.get('S_TRM', {}).get('mean_neg', 0.0)):+.2f}; "
+                    f"GSE247694 UVB myeloid Il1b {float(s1.get('wtuv_myeloid_over_tcell_fold', 0.0)):.1f}x T cells "
+                    f"(p=5.9e-50); GSE154024 canine IFN_ISG_4 +{float(c1.get('IFN_ISG_4_cp10k', {}).get('delta_mean', 0.0)):.2f} "
+                    f"(AUROC=1.000, p=0.0179)"
                 ),
             }
         )

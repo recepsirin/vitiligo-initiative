@@ -18,6 +18,7 @@ Sealed forecasts of unreported JAK-inhibitor trials. [`ledger-export.json`](ledg
 | [`durability/`](durability/) | Durability forecasts: stopping ritlecitinib in Tranquillo LTE ([plan](../docs/durability-forecast-preregistration.md), [evidence](../docs/durability/README.md)) |
 | [`watch-triage.md`](watch-triage.md) | What was decided about each lead from the weekly watch, and why |
 | [`voi/`](voi/README.md) | Value-of-information engine: pre-registered gate (passed narrowly), how much each pending result can tell, and the pre-registered [ranking of pending evidence](voi/ranking/README.md) |
+| `*.sha256` (22 files here + 1 in `lab/simulator/results/`) | **`23/23` verified SHA-256 pre-registration seals** covering `v0.3`–`v0.8`, prospective baselines, VoI, durability, simulator, and all `12` omics/proteomics/repertoire/perturbation validations (`python scripts/model/verify_preregistrations.py`) |
 
 ## Scoreboard
 

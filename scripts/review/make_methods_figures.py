@@ -3115,6 +3115,456 @@ def make_fig10() -> Path:
     return out
 
 
+def make_fig11() -> Path:
+    """Figure 11: Multi-Organ Pmel scTRM, Splenic Tolerance, UVB scMyeloid Il1b, and 3rd-Species Canine Vitiligo (Seal #23)."""
+    d = _load_json("durability/data/pmel-sctrm-tolerance-uvb-canine-validation.json")
+    arm_p = d["arm_p_gse171161"]
+    arm_t = d["arm_t_gse171221"]
+    arm_s = d["arm_s_gse247694"]
+    arm_c = d["arm_c_gse154024"]
+
+    w, h = 1260, 590
+    lines = _svg_open(
+        w,
+        h,
+        "Figure 11: Multi-Organ Pmel scTRM, Splenic Tolerance, UVB Myeloid Il1b, and 3rd-Species Canine Conservation (Seal #23)",
+    )
+    lines.append(
+        '<text x="24" y="34" font-size="16.0" font-weight="700">'
+        "Figure 11. Pmel scRNA-seq TRM &amp; Tolerance, Single-Cell UVB Myeloid Il1b, and 3rd-Species Canine Conservation (Seal #23)"
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="54" font-size="11.0" class="muted">'
+        "4 final untouched GEO cohorts (33 libraries/samples; 100% corpus expression completion): GSE171161 (5,727 Pmel cells), GSE171221 (n=6), GSE247694 (18,065 cells), GSE154024 (n=8 dogs)"
+        "</text>"
+    )
+
+    c_purple = "#7c3aed"
+    c_teal = "#0d9488"
+
+    # --- Panel A (Left): Arm P GSE171161 (4 organs) + Arm T GSE171221 callout ---
+    lines.append(
+        '<text x="24" y="82" font-size="11.8" font-weight="700">'
+        "A. Multi-Organ Pmel CD8+ scRNA-seq (GSE171161, 5,727 cells)</text>"
+    )
+    organs = arm_p["organs"]
+    p2 = arm_p["p2_gene_audit"]
+    org_order = ["Skin", "LN", "Lung", "Liver"]
+    org_cols = {"Skin": C_RED, "LN": C_BLUE, "Lung": C_AMBER, "Liver": C_SLATE}
+
+    # Sub-chart A1: SC_RESIDENCY_6 (left) & Linear S1pr1 CP10K (right)
+    lines.append(
+        '<text x="24" y="102" font-size="9.5" font-weight="600" class="muted">'
+        "Single-cell SC_RESIDENCY_6 (p=5.6e-53)</text>"
+    )
+    lines.append(
+        '<text x="234" y="102" font-size="9.5" font-weight="600" class="muted">'
+        "Linear S1pr1 CP10K (2.8x/18x/26x)</text>"
+    )
+    ay0 = 112
+    arow_h = 30
+    ax_res0, ax_res1 = 68, 212
+    ax_s10, ax_s11 = 236, 376
+    for i, org in enumerate(org_order):
+        ry = ay0 + i * arow_h
+        col = org_cols[org]
+        res_v = float(organs[org]["sc_residency_6_mean"])
+        s1_v = float(organs[org]["s1pr1_pb_cp10k"])
+        lines.append(
+            f'<text x="{ax_res0 - 6}" y="{ry + 17}" text-anchor="end" font-size="9.6" font-weight="700">{org}</text>'
+        )
+        rw = max(res_v / 2.9 * (ax_res1 - ax_res0), 3.0)
+        lines.append(
+            f'<rect x="{ax_res0}" y="{ry + 5}" width="{rw:.1f}" height="16" fill="{col}" rx="2" opacity="0.88"/>'
+        )
+        lines.append(
+            f'<text x="{ax_res0 + rw + 4:.1f}" y="{ry + 16.5}" font-size="8.6" font-weight="700" style="fill: {col}">+{res_v:.2f}</text>'
+        )
+        sw = max(s1_v / 1.85 * (ax_s11 - ax_s10), 2.5)
+        lines.append(
+            f'<rect x="{ax_s10}" y="{ry + 5}" width="{sw:.1f}" height="16" fill="{col}" rx="2" opacity="0.65"/>'
+        )
+        lines.append(
+            f'<text x="{ax_s10 + sw + 4:.1f}" y="{ry + 16.5}" font-size="8.5" font-weight="600" style="fill: {col}">{s1_v:.2f}</text>'
+        )
+
+    # Sub-chart A2: Cytokine Receptor Inversion (Il2rb vs Il7r) & Pde4b across Skin vs LN
+    by_sub = 248
+    lines.append(
+        f'<text x="24" y="{by_sub}" font-size="10.0" font-weight="700">'
+        "Skin vs. LN Pmel Receptor Inversion &amp; Pde4b (CP10K)</text>"
+    )
+    lines.append(
+        f'<rect x="24" y="{by_sub + 9}" width="9" height="8" fill="{C_RED}" rx="1.5"/>'
+        f'<text x="36" y="{by_sub + 17}" font-size="8.7" font-weight="600">Skin Pmel (1,224)</text>'
+        f'<rect x="148" y="{by_sub + 9}" width="9" height="8" fill="{C_BLUE}" rx="1.5"/>'
+        f'<text x="160" y="{by_sub + 17}" font-size="8.7" font-weight="600">LN Pmel (1,625)</text>'
+    )
+    inv_genes = [
+        ("Cd69", float(p2["CD69"]["Skin"]["cp10k"]), float(p2["CD69"]["LN"]["cp10k"])),
+        ("Il2rb", float(p2["IL2RB"]["Skin"]["cp10k"]), float(p2["IL2RB"]["LN"]["cp10k"])),
+        ("Il7r", float(p2["IL7R"]["Skin"]["cp10k"]), float(p2["IL7R"]["LN"]["cp10k"])),
+        ("Pde4b", float(p2["PDE4B"]["Skin"]["cp10k"]), float(p2["PDE4B"]["LN"]["cp10k"])),
+        ("Pdcd1", float(p2["PDCD1"]["Skin"]["cp10k"]), float(p2["PDCD1"]["LN"]["cp10k"])),
+    ]
+    ix0, ix1, iy0 = 78, 366, by_sub + 27
+    irow_h = 34
+    for i, (g, v_sk, v_ln) in enumerate(inv_genes):
+        ry = iy0 + i * irow_h
+        lines.append(
+            f'<text x="{ix0 - 6}" y="{ry + 18}" text-anchor="end" font-size="9.4" font-weight="600">{g}</text>'
+        )
+        w_sk = max(min(v_sk, 6.8) / 6.8 * (ix1 - ix0), 2.5)
+        w_ln = max(min(v_ln, 6.8) / 6.8 * (ix1 - ix0), 2.5)
+        lines.append(
+            f'<rect x="{ix0}" y="{ry + 3}" width="{w_sk:.1f}" height="10" fill="{C_RED}" rx="1.5" opacity="0.90"/>'
+        )
+        lines.append(
+            f'<text x="{ix0 + w_sk + 4:.1f}" y="{ry + 11.5}" font-size="8.1" font-weight="700" style="fill: {C_RED}">{v_sk:.2f}</text>'
+        )
+        lines.append(
+            f'<rect x="{ix0}" y="{ry + 15}" width="{w_ln:.1f}" height="10" fill="{C_BLUE}" rx="1.5" opacity="0.88"/>'
+        )
+        lines.append(
+            f'<text x="{ix0 + w_ln + 4:.1f}" y="{ry + 23.5}" font-size="8.1" font-weight="700" style="fill: {C_BLUE}">{v_ln:.2f}</text>'
+        )
+    lines.append(
+        f'<line x1="{ix0}" y1="{iy0}" x2="{ix0}" y2="{iy0 + len(inv_genes) * irow_h}" class="axis"/>'
+    )
+
+    t_strm = arm_t["t1_tolerance_vs_strm"]["S_TRM"]
+    t_s1 = arm_t["t1_tolerance_vs_strm"]["S1PR1"]
+    lines.append(
+        '<rect x="24" y="458" width="382" height="78" fill="#fffbeb" stroke="#fcd34d" rx="4"/>'
+    )
+    lines.append(
+        '<text x="33" y="476" font-size="9.2" font-weight="700" style="fill: #78350f">'
+        "P1 FAIL (LN S_TRM +0.54 &gt; Skin +0.48): D45.ln2 is LN-TRM</text>"
+    )
+    lines.append(
+        '<text x="33" y="492" font-size="8.6" style="fill: #78350f">'
+        "Skin Pmel: Il2rb-high (47%), Ifng 13x, Pde4b 2.9x; LN: Il7r-high (64%, 6.1x).</text>"
+    )
+    lines.append(
+        '<text x="33" y="510" font-size="8.9" font-weight="700" style="fill: #14532d">'
+        f"T1 PASS (GSE171221 splenic Trp2): WT/KO S_TRM +{t_strm['mean_pos']:.2f}/+{t_strm['mean_neg']:.2f}</text>"
+    )
+    lines.append(
+        '<text x="33" y="526" font-size="8.6" style="fill: #14532d">'
+        f"High invariant S1pr1 ({t_s1['mean_pos']:.2f} vs {t_s1['mean_neg']:.2f} log2 CPM, p=0.40; 15th context).</text>"
+    )
+
+    # --- Panel B (Center): Arm S GSE247694 (18,065 QC skin immune cells) ---
+    lines.append(
+        '<text x="426" y="82" font-size="11.6" font-weight="700">'
+        "B. Single-Cell UVB \u00b1 COX-2 Skin (GSE247694, 18,065 cells)</text>"
+    )
+    s_cond = arm_s["s2_conditions"]
+    s1 = arm_s["s1_myeloid_il1b"]
+    lines.append(
+        f'<rect x="426" y="94" width="9" height="8" fill="{C_SLATE}" rx="1.5"/>'
+        '<text x="438" y="102" font-size="8.7" font-weight="600">WTctrl (5,782)</text>'
+        f'<rect x="526" y="94" width="9" height="8" fill="{C_AMBER}" rx="1.5"/>'
+        '<text x="538" y="102" font-size="8.7" font-weight="600">WTUV (5,708)</text>'
+        f'<rect x="626" y="94" width="9" height="8" fill="{C_RED}" rx="1.5"/>'
+        '<text x="638" y="102" font-size="8.7" font-weight="600">RPUV COX-2+UV (6,575)</text>'
+    )
+
+    # Top sub-chart B1: Myeloid Il1b surge vs WTUV T-cell Il1b (CP10K, scale 0..18)
+    bx0, bx1, by0 = 536, 792, 114
+    bpw = bx1 - bx0
+    b_rows_il1b = [
+        ("Myeloid Il1b", "WTctrl", float(s_cond["WTctrl"]["myeloid_cp10k"]["IL1B"]), C_SLATE),
+        ("Myeloid Il1b", "WTUV", float(s_cond["WTUV"]["myeloid_cp10k"]["IL1B"]), C_AMBER),
+        ("Myeloid Il1b", "RPUV", float(s_cond["RPUV"]["myeloid_cp10k"]["IL1B"]), C_RED),
+        ("T-cell Il1b", "WTUV", float(s_cond["WTUV"]["t_cell_cp10k"]["IL1B"]), C_BLUE),
+    ]
+    for i, (grp, cond, val, col) in enumerate(b_rows_il1b):
+        ry = by0 + i * 26
+        lbl = f"{grp} ({cond})"
+        lines.append(
+            f'<text x="{bx0 - 7}" y="{ry + 16}" text-anchor="end" font-size="8.9" font-weight="600">{lbl}</text>'
+        )
+        bw = max(min(val, 18.0) / 18.0 * bpw, 2.5)
+        lines.append(
+            f'<rect x="{bx0}" y="{ry + 5}" width="{bw:.1f}" height="14" fill="{col}" rx="2" opacity="0.90"/>'
+        )
+        lines.append(
+            f'<text x="{bx0 + bw + 4:.1f}" y="{ry + 15.5}" font-size="8.5" font-weight="700" style="fill: {col}">{val:.2f}</text>'
+        )
+    lines.append(
+        f'<line x1="{bx0}" y1="{by0}" x2="{bx0}" y2="{by0 + len(b_rows_il1b) * 26}" class="axis"/>'
+    )
+    lines.append(
+        f'<text x="{(bx0 + bx1) / 2:.1f}" y="{by0 + len(b_rows_il1b) * 26 + 14}" text-anchor="middle" font-size="8.8" class="muted">'
+        f"WTUV Myeloid vs T-cell: {s1['wtuv_myeloid_over_tcell_fold']:.1f}x (p=5.9e-50); vs ctrl: p=9.8e-98</text>"
+    )
+
+    # Bottom sub-chart B2: Niche & T-cell reprogramming across WTctrl / WTUV / RPUV (CP10K)
+    b2y0 = 248
+    lines.append(
+        f'<text x="426" y="{b2y0}" font-size="9.8" font-weight="700">'
+        "Myeloid Niche &amp; T-Cell Shift Across WTctrl / WTUV / RPUV (CP10K)</text>"
+    )
+    b2_triplets = [
+        (
+            "Mye Cxcl16",
+            float(s_cond["WTctrl"]["myeloid_cp10k"]["CXCL16"]),
+            float(s_cond["WTUV"]["myeloid_cp10k"]["CXCL16"]),
+            float(s_cond["RPUV"]["myeloid_cp10k"]["CXCL16"]),
+        ),
+        (
+            "Mye Cxcl9",
+            float(s_cond["WTctrl"]["myeloid_cp10k"]["CXCL9"]),
+            float(s_cond["WTUV"]["myeloid_cp10k"]["CXCL9"]),
+            float(s_cond["RPUV"]["myeloid_cp10k"]["CXCL9"]),
+        ),
+        (
+            "Mye Cxcl10",
+            float(s_cond["WTctrl"]["myeloid_cp10k"]["CXCL10"]),
+            float(s_cond["WTUV"]["myeloid_cp10k"]["CXCL10"]),
+            float(s_cond["RPUV"]["myeloid_cp10k"]["CXCL10"]),
+        ),
+        (
+            "T-cell Pde4b",
+            float(s_cond["WTctrl"]["t_cell_cp10k"]["PDE4B"]),
+            float(s_cond["WTUV"]["t_cell_cp10k"]["PDE4B"]),
+            float(s_cond["RPUV"]["t_cell_cp10k"]["PDE4B"]),
+        ),
+        (
+            "T-cell Il7r",
+            float(s_cond["WTctrl"]["t_cell_cp10k"]["IL7R"]),
+            float(s_cond["WTUV"]["t_cell_cp10k"]["IL7R"]),
+            float(s_cond["RPUV"]["t_cell_cp10k"]["IL7R"]),
+        ),
+        (
+            "All S1pr1",
+            float(s_cond["WTctrl"]["all_qc_cp10k"]["S1PR1"]),
+            float(s_cond["WTUV"]["all_qc_cp10k"]["S1PR1"]),
+            float(s_cond["RPUV"]["all_qc_cp10k"]["S1PR1"]),
+        ),
+    ]
+    b2_top = b2y0 + 12
+    b2_row = 31
+    for i, (lbl, v0, v1, v2) in enumerate(b2_triplets):
+        ry = b2_top + i * b2_row
+        lines.append(
+            f'<text x="{bx0 - 7}" y="{ry + 18}" text-anchor="end" font-size="8.9" font-weight="600">{lbl}</text>'
+        )
+        for j, (val, col) in enumerate(((v0, C_SLATE), (v1, C_AMBER), (v2, C_RED))):
+            bw = max(min(val, 4.3) / 4.3 * bpw, 2.0)
+            by = ry + 3 + j * 8.5
+            lines.append(
+                f'<rect x="{bx0}" y="{by:.1f}" width="{bw:.1f}" height="7.2" fill="{col}" rx="1.2" opacity="0.88"/>'
+            )
+            if j == 1 or (lbl in ("Mye Cxcl9", "T-cell Pde4b") and j == 2):
+                lines.append(
+                    f'<text x="{bx0 + bw + 3:.1f}" y="{by + 6.5:.1f}" font-size="7.6" font-weight="700" style="fill: {col}">{val:.2f}</text>'
+                )
+    lines.append(
+        f'<line x1="{bx0}" y1="{b2_top}" x2="{bx0}" y2="{b2_top + len(b2_triplets) * b2_row}" class="axis"/>'
+    )
+
+    lines.append(
+        '<rect x="426" y="458" width="394" height="78" fill="#ecfdf5" stroke="#86efac" rx="4"/>'
+    )
+    lines.append(
+        '<text x="435" y="476" font-size="9.2" font-weight="700" style="fill: #14532d">'
+        "S1 PASS: Myeloid cells drive UVB Il1b (10.8x T cells; 16.1 in RPUV)</text>"
+    )
+    lines.append(
+        '<text x="435" y="493" font-size="8.6" style="fill: #14532d">'
+        "Sealed S_TRM separates T cells (+0.244/+0.240/+0.237) vs Myeloid (~0.00).</text>"
+    )
+    lines.append(
+        '<text x="435" y="510" font-size="8.6" style="fill: #14532d">'
+        "COX-2+UVB (RPUV) collapses skin T-cell fraction 12.4x (7.31% -&gt; 0.59%, n=39).</text>"
+    )
+    lines.append(
+        '<text x="435" y="526" font-size="8.6" style="fill: #14532d">'
+        "Whole-immune S1pr1 stays flat (0.19-&gt;0.24-&gt;0.30 CP10K; 16th context).</text>"
+    )
+
+    # --- Panel C (Right): Arm C GSE154024 3rd-Species Canine Autoimmune Depigmentation ---
+    lines.append(
+        '<text x="842" y="82" font-size="11.8" font-weight="700">'
+        "C. 3rd-Species Canine Vitiligo/VKH (GSE154024, n=8 dogs)</text>"
+    )
+    c1 = arm_c["c1_ifn_conservation"]
+    c2 = arm_c["c2_probe_audit"]
+    cx0, cx1, cy0 = 948, 1236, 114
+    cpw = cx1 - cx0
+    cmin, cmax = -4.2, 6.4
+
+    def sx_c(v: float) -> float:
+        return cx0 + (min(max(v, cmin), cmax) - cmin) / (cmax - cmin) * cpw
+
+    lines.append(
+        f'<rect x="898" y="94" width="9" height="8" fill="{C_RED}" rx="1.5"/>'
+        '<text x="910" y="102" font-size="8.5" font-weight="600">Type-1 / Niche (3v5)</text>'
+        f'<rect x="1032" y="94" width="9" height="8" fill="{C_BLUE}" rx="1.5"/>'
+        '<text x="1044" y="102" font-size="8.5" font-weight="600">Down / Innate</text>'
+        f'<circle cx="1136" cy="98" r="3.6" fill="#ffffff" stroke="{c_purple}" stroke-width="1.8"/>'
+        '<text x="1144" y="102" font-size="8.5" font-weight="600">Vitiligo n=1</text>'
+    )
+
+    vit_ifn4 = next(
+        s["ifn_isg_4_cp10k"] for s in arm_c["per_sample"] if s["subgroup"] == "Vitiligo"
+    ) - float(c1["IFN_ISG_4_cp10k"]["mean_neg"])
+    c_rows = [
+        (
+            "CXCL10*",
+            float(c2["CXCL10"]["delta_mean"]),
+            float(c2["CXCL10"]["delta_vit_n1_minus_hc"]),
+            C_RED,
+        ),
+        (
+            "CD8A*",
+            float(c2["CD8A"]["delta_mean"]),
+            float(c2["CD8A"]["delta_vit_n1_minus_hc"]),
+            C_RED,
+        ),
+        (
+            "ISG15",
+            float(c2["ISG15"]["delta_mean"]),
+            float(c2["ISG15"]["delta_vit_n1_minus_hc"]),
+            C_RED,
+        ),
+        ("IFN_ISG_4*", float(c1["IFN_ISG_4_cp10k"]["delta_mean"]), vit_ifn4, c_purple),
+        (
+            "IL21R*",
+            float(c2["IL21R"]["delta_mean"]),
+            float(c2["IL21R"]["delta_vit_n1_minus_hc"]),
+            C_RED,
+        ),
+        (
+            "GZMA*",
+            float(c2["GZMA"]["delta_mean"]),
+            float(c2["GZMA"]["delta_vit_n1_minus_hc"]),
+            C_RED,
+        ),
+        (
+            "TBX21*",
+            float(c2["TBX21"]["delta_mean"]),
+            float(c2["TBX21"]["delta_vit_n1_minus_hc"]),
+            C_RED,
+        ),
+        (
+            "GZMB*",
+            float(c2["GZMB"]["delta_mean"]),
+            float(c2["GZMB"]["delta_vit_n1_minus_hc"]),
+            C_RED,
+        ),
+        (
+            "CXCL16*",
+            float(c2["CXCL16"]["delta_mean"]),
+            float(c2["CXCL16"]["delta_vit_n1_minus_hc"]),
+            c_teal,
+        ),
+        (
+            "IL15RA",
+            float(c2["CD215"]["delta_mean"]),
+            float(c2["CD215"]["delta_vit_n1_minus_hc"]),
+            c_teal,
+        ),
+        ("KIT*", float(c2["KIT"]["delta_mean"]), float(c2["KIT"]["delta_vit_n1_minus_hc"]), C_BLUE),
+        ("IL1*", float(c2["IL1"]["delta_mean"]), float(c2["IL1"]["delta_vit_n1_minus_hc"]), C_BLUE),
+        ("IL6*", float(c2["IL6"]["delta_mean"]), float(c2["IL6"]["delta_vit_n1_minus_hc"]), C_BLUE),
+    ]
+    crow_h = 24.0
+    cy1 = cy0 + len(c_rows) * crow_h
+    zc = sx_c(0.0)
+    for tick in (-3.0, 0.0, 2.0, 4.0):
+        tx = sx_c(tick)
+        lines.append(
+            f'<line x1="{tx:.1f}" y1="{cy0 - 3}" x2="{tx:.1f}" y2="{cy1:.1f}" class="grid"/>'
+        )
+        tlbl = "0" if tick == 0.0 else f"{tick:+.0f}"
+        lines.append(
+            f'<text x="{tx:.1f}" y="{cy1 + 13:.1f}" text-anchor="middle" font-size="8.8" class="muted">{tlbl}</text>'
+        )
+    lines.append(f'<line x1="{zc:.1f}" y1="{cy0 - 3}" x2="{zc:.1f}" y2="{cy1:.1f}" class="axis"/>')
+    lines.append(f'<line x1="{cx0}" y1="{cy1:.1f}" x2="{cx1}" y2="{cy1:.1f}" class="axis"/>')
+
+    for i, (lbl, val, vit_v, col) in enumerate(c_rows):
+        ry = cy0 + i * crow_h
+        if lbl == "IFN_ISG_4*":
+            lines.append(
+                f'<rect x="842" y="{ry + 1:.1f}" width="396" height="{crow_h - 1:.1f}" fill="#f5f3ff" opacity="0.85"/>'
+            )
+        lines.append(
+            f'<text x="{cx0 - 7}" y="{ry + 15.5:.1f}" text-anchor="end" font-size="8.9" font-weight="700">{_esc(lbl)}</text>'
+        )
+        vx = sx_c(val)
+        lines.append(
+            f'<rect x="{min(vx, zc):.1f}" y="{ry + 5.5:.1f}" width="{max(abs(vx - zc), 2.2):.1f}" height="12.5" fill="{col}" rx="1.8" opacity="0.88"/>'
+        )
+        # Overlay single spontaneous vitiligo case marker
+        vvx = sx_c(vit_v)
+        lines.append(
+            f'<circle cx="{vvx:.1f}" cy="{ry + 11.7:.1f}" r="3.4" fill="#ffffff" stroke="{c_purple}" stroke-width="1.6"/>'
+        )
+        if abs(val) >= 0.85:
+            if val >= 0:
+                tx = max(vx, vvx) + 5
+                txt = (
+                    f"{val:+.2f} (Vit {vit_v:+.1f})" if abs(vit_v - val) >= 0.60 else f"{val:+.2f}"
+                )
+                lines.append(
+                    f'<text x="{tx:.1f}" y="{ry + 15.2:.1f}" font-size="7.9" font-weight="700" style="fill: {col}">{txt}</text>'
+                )
+            elif min(vx, vvx) - cx0 < 36:
+                lines.append(
+                    f'<text x="{zc + 5:.1f}" y="{ry + 15.2:.1f}" font-size="7.9" font-weight="700" style="fill: {col}">{val:+.2f}</text>'
+                )
+            else:
+                tx = min(vx, vvx) - 5
+                lines.append(
+                    f'<text x="{tx:.1f}" y="{ry + 15.2:.1f}" text-anchor="end" font-size="7.9" font-weight="700" style="fill: {col}">{val:+.2f}</text>'
+                )
+
+    lines.append(
+        f'<text x="{(cx0 + cx1) / 2:.1f}" y="{cy1 + 27:.1f}" text-anchor="middle" font-size="9.0" class="muted">'
+        "Autoimmune (2 VKH + 1 Vit) \u2212 Healthy (5) log2(1+CP10K) (*AUROC=1.00)</text>"
+    )
+
+    lines.append(
+        '<rect x="842" y="458" width="396" height="78" fill="#eff6ff" stroke="#93c5fd" rx="4"/>'
+    )
+    lines.append(
+        '<text x="851" y="476" font-size="9.2" font-weight="700" style="fill: #1e3a8a">'
+        "C1 PASS: 3rd-species conservation (IFN_ISG_4 +2.03; HK +2.85, p=0.0179)</text>"
+    )
+    lines.append(
+        '<text x="851" y="493" font-size="8.6" style="fill: #1e3a8a">'
+        "CXCL10 (+5.21 / 37x), CD8A, IL21R, GZMA/B, TBX21, CXCL16 all AUROC=1.00.</text>"
+    )
+    lines.append(
+        '<text x="851" y="510" font-size="8.6" style="fill: #1e3a8a">'
+        "Spontaneous Vitiligo (n=1) matches VKH on CXCL10/CD8A &amp; exceeds on ISG15.</text>"
+    )
+    lines.append(
+        '<text x="851" y="526" font-size="8.6" style="fill: #1e3a8a">'
+        "Innate IL1 (-0.87) &amp; IL6 (-3.45) suppressed; S1PR1 absent from 156-probe panel.</text>"
+    )
+
+    lines.append(
+        '<text x="24" y="558" font-size="9.8" class="muted">'
+        "Source: docs/durability/data/pmel-sctrm-tolerance-uvb-canine-validation.json (PREREG-PMEL-SCTRM-TOLERANCE-UVB-CANINE-2026-V1, Seal #23, cfe0b4d0e6e2)."
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="574" font-size="9.8" class="muted">'
+        "All 40 viable vitiligo/melanocyte/TRM expression GEO series across 12 pre-registered omics/proteomics seals (23/23 total seals) are now audited."
+        "</text>"
+    )
+    lines.append("</svg>")
+    out = OUT_DIR / "fig11_pmel_sctrm_tolerance_uvb_canine.svg"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for fn in (
@@ -3128,6 +3578,7 @@ def main() -> None:
         make_fig8,
         make_fig9,
         make_fig10,
+        make_fig11,
     ):
         p = fn()
         print(f"Wrote {p.relative_to(ROOT)} ({p.stat().st_size:,} bytes)")

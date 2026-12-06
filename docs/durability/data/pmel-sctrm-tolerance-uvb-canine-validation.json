@@ -1,0 +1,1559 @@
+{
+  "generated_utc": "2026-12-06T21:42:28Z",
+  "seal": {
+    "prereg_id": "PREREG-PMEL-SCTRM-TOLERANCE-UVB-CANINE-2026-V1",
+    "sealed_sha256": "cfe0b4d0e6e2ec74e6adac53849bc8ff838795ba987ffd31f0d4e2176dbf0c67",
+    "computed_sha256": "cfe0b4d0e6e2ec74e6adac53849bc8ff838795ba987ffd31f0d4e2176dbf0c67",
+    "sealed_utc": "2026-12-06T21:38:39Z",
+    "verified": true
+  },
+  "total_libraries_or_samples": 33,
+  "decision": {
+    "P1_sc_pmel_strm_s1pr1": "SC_PMEL_SKIN_STRM_NOT_CONFIRMED",
+    "T1_splenic_tolerance_distinct": "SPLENIC_TOLERANCE_DISTINCT_FROM_SKIN_TRM",
+    "S1_sc_uvb_myeloid_il1b": "SC_UVB_MYELOID_IL1B_COMPARTMENT_CONFIRMED",
+    "C1_canine_autoimmune_ifn": "CANINE_AUTOIMMUNE_IFN_CONSERVATION_CONFIRMED"
+  },
+  "arm_p_gse171161": {
+    "accession": "GSE171161",
+    "n_organs": 4,
+    "total_qc_cells": 5727,
+    "organs": {
+      "Skin": {
+        "n_raw_cells": 1224,
+        "n_qc_cells": 1224,
+        "s_trm": 0.4811,
+        "raw_score": 2.7156,
+        "log_trm": 2.7965,
+        "log_circ": 0.0809,
+        "log_norm": 5.6442,
+        "detected_core_genes": 11,
+        "total_core_genes": 11,
+        "s1pr1_pb_cp10k": 0.0547,
+        "cd69_pb_cp10k": 6.1357,
+        "sc_residency_6_mean": 2.4836
+      },
+      "LN": {
+        "n_raw_cells": 1625,
+        "n_qc_cells": 1625,
+        "s_trm": 0.5392,
+        "raw_score": 2.7855,
+        "log_trm": 2.9696,
+        "log_circ": 0.184,
+        "log_norm": 5.166,
+        "detected_core_genes": 11,
+        "total_core_genes": 11,
+        "s1pr1_pb_cp10k": 0.1544,
+        "cd69_pb_cp10k": 0.9487,
+        "sc_residency_6_mean": 1.9235
+      },
+      "Lung": {
+        "n_raw_cells": 2322,
+        "n_qc_cells": 2322,
+        "s_trm": 0.4327,
+        "raw_score": 2.3322,
+        "log_trm": 2.7605,
+        "log_circ": 0.4283,
+        "log_norm": 5.3895,
+        "detected_core_genes": 11,
+        "total_core_genes": 11,
+        "s1pr1_pb_cp10k": 0.9935,
+        "cd69_pb_cp10k": 1.2685,
+        "sc_residency_6_mean": 1.4426
+      },
+      "Liver": {
+        "n_raw_cells": 556,
+        "n_qc_cells": 556,
+        "s_trm": 0.4417,
+        "raw_score": 2.2859,
+        "log_trm": 2.8671,
+        "log_circ": 0.5813,
+        "log_norm": 5.1757,
+        "detected_core_genes": 11,
+        "total_core_genes": 11,
+        "s1pr1_pb_cp10k": 1.4366,
+        "cd69_pb_cp10k": 0.9646,
+        "sc_residency_6_mean": 1.2205
+      }
+    },
+    "p1_skin_strm_s1pr1": {
+      "skin_s_trm": 0.4811,
+      "ln_s_trm": 0.5392,
+      "lung_s_trm": 0.4327,
+      "liver_s_trm": 0.4417,
+      "s1pr1_skin_over_ln_ratio": 0.3543,
+      "s1pr1_ln_over_skin_fold": 2.82,
+      "sc_s1pr1_p_less": 3.6288484277895626e-05,
+      "sc_cd69_p_greater": 3.8564945696747276e-167,
+      "sc_residency_skin_vs_ln_auroc": 0.6669,
+      "sc_residency_skin_vs_ln_p": 5.567846973019216e-53,
+      "verdict": "SC_PMEL_SKIN_STRM_NOT_CONFIRMED"
+    },
+    "p2_gene_audit": {
+      "CD69": {
+        "Skin": {
+          "cp10k": 6.136,
+          "pct_cells": 65.28
+        },
+        "LN": {
+          "cp10k": 0.949,
+          "pct_cells": 17.48
+        },
+        "Lung": {
+          "cp10k": 1.269,
+          "pct_cells": 29.24
+        },
+        "Liver": {
+          "cp10k": 0.965,
+          "pct_cells": 21.58
+        }
+      },
+      "ITGAE": {
+        "Skin": {
+          "cp10k": 5.425,
+          "pct_cells": 71.65
+        },
+        "LN": {
+          "cp10k": 3.733,
+          "pct_cells": 59.69
+        },
+        "Lung": {
+          "cp10k": 1.91,
+          "pct_cells": 44.06
+        },
+        "Liver": {
+          "cp10k": 1.789,
+          "pct_cells": 42.45
+        }
+      },
+      "CXCR6": {
+        "Skin": {
+          "cp10k": 13.462,
+          "pct_cells": 90.2
+        },
+        "LN": {
+          "cp10k": 19.696,
+          "pct_cells": 90.89
+        },
+        "Lung": {
+          "cp10k": 10.703,
+          "pct_cells": 92.64
+        },
+        "Liver": {
+          "cp10k": 9.667,
+          "pct_cells": 89.75
+        }
+      },
+      "IL2RB": {
+        "Skin": {
+          "cp10k": 2.773,
+          "pct_cells": 47.22
+        },
+        "LN": {
+          "cp10k": 2.134,
+          "pct_cells": 42.4
+        },
+        "Lung": {
+          "cp10k": 1.596,
+          "pct_cells": 38.89
+        },
+        "Liver": {
+          "cp10k": 2.365,
+          "pct_cells": 52.52
+        }
+      },
+      "IL7R": {
+        "Skin": {
+          "cp10k": 0.729,
+          "pct_cells": 16.42
+        },
+        "LN": {
+          "cp10k": 4.43,
+          "pct_cells": 64.43
+        },
+        "Lung": {
+          "cp10k": 1.246,
+          "pct_cells": 32.0
+        },
+        "Liver": {
+          "cp10k": 1.457,
+          "pct_cells": 35.97
+        }
+      },
+      "IL2RG": {
+        "Skin": {
+          "cp10k": 6.944,
+          "pct_cells": 79.25
+        },
+        "LN": {
+          "cp10k": 4.651,
+          "pct_cells": 68.18
+        },
+        "Lung": {
+          "cp10k": 3.683,
+          "pct_cells": 66.58
+        },
+        "Liver": {
+          "cp10k": 3.952,
+          "pct_cells": 69.24
+        }
+      },
+      "IL15RA": {
+        "Skin": {
+          "cp10k": 0.082,
+          "pct_cells": 2.12
+        },
+        "LN": {
+          "cp10k": 0.188,
+          "pct_cells": 5.11
+        },
+        "Lung": {
+          "cp10k": 0.1,
+          "pct_cells": 3.27
+        },
+        "Liver": {
+          "cp10k": 0.114,
+          "pct_cells": 3.96
+        }
+      },
+      "PDE4B": {
+        "Skin": {
+          "cp10k": 0.899,
+          "pct_cells": 19.12
+        },
+        "LN": {
+          "cp10k": 0.311,
+          "pct_cells": 8.25
+        },
+        "Lung": {
+          "cp10k": 0.171,
+          "pct_cells": 5.47
+        },
+        "Liver": {
+          "cp10k": 0.612,
+          "pct_cells": 16.73
+        }
+      },
+      "GZMB": {
+        "Skin": {
+          "cp10k": 8.59,
+          "pct_cells": 40.03
+        },
+        "LN": {
+          "cp10k": 8.843,
+          "pct_cells": 56.74
+        },
+        "Lung": {
+          "cp10k": 11.326,
+          "pct_cells": 78.6
+        },
+        "Liver": {
+          "cp10k": 16.949,
+          "pct_cells": 89.03
+        }
+      },
+      "PRF1": {
+        "Skin": {
+          "cp10k": 0.164,
+          "pct_cells": 4.17
+        },
+        "LN": {
+          "cp10k": 0.165,
+          "pct_cells": 4.49
+        },
+        "Lung": {
+          "cp10k": 0.147,
+          "pct_cells": 5.04
+        },
+        "Liver": {
+          "cp10k": 0.14,
+          "pct_cells": 4.68
+        }
+      },
+      "IFNG": {
+        "Skin": {
+          "cp10k": 22.453,
+          "pct_cells": 75.9
+        },
+        "LN": {
+          "cp10k": 1.714,
+          "pct_cells": 27.88
+        },
+        "Lung": {
+          "cp10k": 3.96,
+          "pct_cells": 55.12
+        },
+        "Liver": {
+          "cp10k": 3.791,
+          "pct_cells": 50.18
+        }
+      },
+      "PDCD1": {
+        "Skin": {
+          "cp10k": 2.716,
+          "pct_cells": 30.88
+        },
+        "LN": {
+          "cp10k": 0.285,
+          "pct_cells": 6.95
+        },
+        "Lung": {
+          "cp10k": 0.214,
+          "pct_cells": 6.46
+        },
+        "Liver": {
+          "cp10k": 1.54,
+          "pct_cells": 32.37
+        }
+      },
+      "TOX": {
+        "Skin": {
+          "cp10k": 0.143,
+          "pct_cells": 3.51
+        },
+        "LN": {
+          "cp10k": 0.229,
+          "pct_cells": 5.29
+        },
+        "Lung": {
+          "cp10k": 0.016,
+          "pct_cells": 0.56
+        },
+        "Liver": {
+          "cp10k": 0.031,
+          "pct_cells": 1.08
+        }
+      },
+      "S1PR1": {
+        "Skin": {
+          "cp10k": 0.055,
+          "pct_cells": 1.39
+        },
+        "LN": {
+          "cp10k": 0.154,
+          "pct_cells": 3.88
+        },
+        "Lung": {
+          "cp10k": 0.994,
+          "pct_cells": 28.08
+        },
+        "Liver": {
+          "cp10k": 1.437,
+          "pct_cells": 35.97
+        }
+      },
+      "CCR7": {
+        "Skin": {
+          "cp10k": 0.118,
+          "pct_cells": 0.98
+        },
+        "LN": {
+          "cp10k": 0.181,
+          "pct_cells": 3.32
+        },
+        "Lung": {
+          "cp10k": 0.036,
+          "pct_cells": 0.73
+        },
+        "Liver": {
+          "cp10k": 0.016,
+          "pct_cells": 0.54
+        }
+      },
+      "SELL": {
+        "Skin": {
+          "cp10k": 0.0,
+          "pct_cells": 0.0
+        },
+        "LN": {
+          "cp10k": 0.073,
+          "pct_cells": 1.29
+        },
+        "Lung": {
+          "cp10k": 0.007,
+          "pct_cells": 0.17
+        },
+        "Liver": {
+          "cp10k": 0.036,
+          "pct_cells": 0.36
+        }
+      },
+      "CD8A": {
+        "Skin": {
+          "cp10k": 13.742,
+          "pct_cells": 93.95
+        },
+        "LN": {
+          "cp10k": 17.605,
+          "pct_cells": 95.08
+        },
+        "Lung": {
+          "cp10k": 6.868,
+          "pct_cells": 85.53
+        },
+        "Liver": {
+          "cp10k": 7.722,
+          "pct_cells": 85.25
+        }
+      },
+      "CD8B1": {
+        "Skin": {
+          "cp10k": 14.288,
+          "pct_cells": 91.34
+        },
+        "LN": {
+          "cp10k": 21.717,
+          "pct_cells": 94.83
+        },
+        "Lung": {
+          "cp10k": 29.59,
+          "pct_cells": 99.18
+        },
+        "Liver": {
+          "cp10k": 29.152,
+          "pct_cells": 99.46
+        }
+      },
+      "CXCL9": {
+        "Skin": {
+          "cp10k": 0.0,
+          "pct_cells": 0.0
+        },
+        "LN": {
+          "cp10k": 0.0,
+          "pct_cells": 0.0
+        },
+        "Lung": {
+          "cp10k": 0.0,
+          "pct_cells": 0.0
+        },
+        "Liver": {
+          "cp10k": 0.0,
+          "pct_cells": 0.0
+        }
+      },
+      "CXCL10": {
+        "Skin": {
+          "cp10k": 0.762,
+          "pct_cells": 9.8
+        },
+        "LN": {
+          "cp10k": 0.132,
+          "pct_cells": 1.23
+        },
+        "Lung": {
+          "cp10k": 0.027,
+          "pct_cells": 0.73
+        },
+        "Liver": {
+          "cp10k": 0.394,
+          "pct_cells": 1.98
+        }
+      },
+      "ACTB": {
+        "Skin": {
+          "cp10k": 111.658,
+          "pct_cells": 99.51
+        },
+        "LN": {
+          "cp10k": 68.85,
+          "pct_cells": 99.51
+        },
+        "Lung": {
+          "cp10k": 60.029,
+          "pct_cells": 99.1
+        },
+        "Liver": {
+          "cp10k": 50.478,
+          "pct_cells": 99.64
+        }
+      },
+      "GAPDH": {
+        "Skin": {
+          "cp10k": 9.89,
+          "pct_cells": 84.15
+        },
+        "LN": {
+          "cp10k": 5.108,
+          "pct_cells": 70.09
+        },
+        "Lung": {
+          "cp10k": 8.234,
+          "pct_cells": 81.05
+        },
+        "Liver": {
+          "cp10k": 8.417,
+          "pct_cells": 85.61
+        }
+      },
+      "RPLP0": {
+        "Skin": {
+          "cp10k": 25.487,
+          "pct_cells": 99.26
+        },
+        "LN": {
+          "cp10k": 30.748,
+          "pct_cells": 98.65
+        },
+        "Lung": {
+          "cp10k": 54.488,
+          "pct_cells": 99.78
+        },
+        "Liver": {
+          "cp10k": 46.541,
+          "pct_cells": 100.0
+        }
+      }
+    }
+  },
+  "arm_t_gse171221": {
+    "accession": "GSE171221",
+    "n_samples": 6,
+    "t1_tolerance_vs_strm": {
+      "S_TRM": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 0.0905,
+        "mean_neg": 0.1006,
+        "median_pos": 0.0843,
+        "median_neg": 0.1004,
+        "delta_mean": -0.0101,
+        "delta_median": -0.0161,
+        "auroc": 0.4444,
+        "p_value": 1.0,
+        "u_stat": 4.0
+      },
+      "S1PR1": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 6.0562,
+        "mean_neg": 5.713,
+        "median_pos": 5.9954,
+        "median_neg": 5.5834,
+        "delta_mean": 0.3432,
+        "delta_median": 0.412,
+        "auroc": 0.7778,
+        "p_value": 0.4,
+        "u_stat": 7.0
+      },
+      "verdict": "SPLENIC_TOLERANCE_DISTINCT_FROM_SKIN_TRM"
+    },
+    "t2_gene_audit": {
+      "S1PR1": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 6.0562,
+        "mean_neg": 5.713,
+        "median_pos": 5.9954,
+        "median_neg": 5.5834,
+        "delta_mean": 0.3432,
+        "delta_median": 0.412,
+        "auroc": 0.7778,
+        "p_value": 0.4,
+        "u_stat": 7.0
+      },
+      "CCR7": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 5.5888,
+        "mean_neg": 5.5878,
+        "median_pos": 5.6521,
+        "median_neg": 5.6171,
+        "delta_mean": 0.0011,
+        "delta_median": 0.035,
+        "auroc": 0.6667,
+        "p_value": 0.7,
+        "u_stat": 6.0
+      },
+      "SELL": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 6.4239,
+        "mean_neg": 6.111,
+        "median_pos": 6.5512,
+        "median_neg": 6.0536,
+        "delta_mean": 0.3129,
+        "delta_median": 0.4976,
+        "auroc": 0.7778,
+        "p_value": 0.4,
+        "u_stat": 7.0
+      },
+      "CD69": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 4.3111,
+        "mean_neg": 4.3424,
+        "median_pos": 4.3709,
+        "median_neg": 4.2694,
+        "delta_mean": -0.0313,
+        "delta_median": 0.1015,
+        "auroc": 0.4444,
+        "p_value": 1.0,
+        "u_stat": 4.0
+      },
+      "ITGAE": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 3.1726,
+        "mean_neg": 2.6452,
+        "median_pos": 3.3519,
+        "median_neg": 2.5623,
+        "delta_mean": 0.5275,
+        "delta_median": 0.7896,
+        "auroc": 0.8889,
+        "p_value": 0.2,
+        "u_stat": 8.0
+      },
+      "CXCR6": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 3.8494,
+        "mean_neg": 3.7273,
+        "median_pos": 3.8746,
+        "median_neg": 4.0595,
+        "delta_mean": 0.122,
+        "delta_median": -0.1849,
+        "auroc": 0.3333,
+        "p_value": 0.7,
+        "u_stat": 3.0
+      },
+      "IL2RB": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 8.4114,
+        "mean_neg": 8.2986,
+        "median_pos": 8.3772,
+        "median_neg": 8.3386,
+        "delta_mean": 0.1128,
+        "delta_median": 0.0386,
+        "auroc": 0.7778,
+        "p_value": 0.4,
+        "u_stat": 7.0
+      },
+      "IL7R": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 4.7568,
+        "mean_neg": 4.5524,
+        "median_pos": 4.5948,
+        "median_neg": 4.6326,
+        "delta_mean": 0.2044,
+        "delta_median": -0.0377,
+        "auroc": 0.5556,
+        "p_value": 1.0,
+        "u_stat": 5.0
+      },
+      "IL2RG": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 5.9838,
+        "mean_neg": 6.0436,
+        "median_pos": 6.0516,
+        "median_neg": 6.0443,
+        "delta_mean": -0.0598,
+        "delta_median": 0.0072,
+        "auroc": 0.5556,
+        "p_value": 1.0,
+        "u_stat": 5.0
+      },
+      "PDCD1": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 5.0671,
+        "mean_neg": 5.641,
+        "median_pos": 5.2058,
+        "median_neg": 5.6206,
+        "delta_mean": -0.5739,
+        "delta_median": -0.4148,
+        "auroc": 0.0,
+        "p_value": 0.1,
+        "u_stat": 0.0
+      },
+      "TOX": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 5.198,
+        "mean_neg": 5.7596,
+        "median_pos": 5.4004,
+        "median_neg": 5.8501,
+        "delta_mean": -0.5615,
+        "delta_median": -0.4498,
+        "auroc": 0.2222,
+        "p_value": 0.4,
+        "u_stat": 2.0
+      },
+      "PDE4B": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 4.1448,
+        "mean_neg": 4.1017,
+        "median_pos": 3.977,
+        "median_neg": 4.0094,
+        "delta_mean": 0.0432,
+        "delta_median": -0.0324,
+        "auroc": 0.5556,
+        "p_value": 1.0,
+        "u_stat": 5.0
+      },
+      "GZMB": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 8.3026,
+        "mean_neg": 8.3396,
+        "median_pos": 8.3662,
+        "median_neg": 8.3188,
+        "delta_mean": -0.037,
+        "delta_median": 0.0474,
+        "auroc": 0.5556,
+        "p_value": 1.0,
+        "u_stat": 5.0
+      },
+      "PRF1": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 4.9851,
+        "mean_neg": 5.2164,
+        "median_pos": 5.031,
+        "median_neg": 5.2417,
+        "delta_mean": -0.2313,
+        "delta_median": -0.2107,
+        "auroc": 0.0,
+        "p_value": 0.1,
+        "u_stat": 0.0
+      },
+      "IFNG": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 1.9078,
+        "mean_neg": 2.6112,
+        "median_pos": 1.7537,
+        "median_neg": 2.4223,
+        "delta_mean": -0.7034,
+        "delta_median": -0.6686,
+        "auroc": 0.0,
+        "p_value": 0.1,
+        "u_stat": 0.0
+      },
+      "CD8A": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 8.3744,
+        "mean_neg": 8.2219,
+        "median_pos": 8.4492,
+        "median_neg": 8.2256,
+        "delta_mean": 0.1526,
+        "delta_median": 0.2235,
+        "auroc": 0.7778,
+        "p_value": 0.4,
+        "u_stat": 7.0
+      },
+      "CD8B1": {
+        "n_pos": 3.0,
+        "n_neg": 3.0,
+        "mean_pos": 8.8501,
+        "mean_neg": 8.5681,
+        "median_pos": 8.8984,
+        "median_neg": 8.5704,
+        "delta_mean": 0.2821,
+        "delta_median": 0.328,
+        "auroc": 1.0,
+        "p_value": 0.1,
+        "u_stat": 9.0
+      }
+    }
+  },
+  "arm_s_gse247694": {
+    "accession": "GSE247694",
+    "n_libraries": 3,
+    "total_qc_cells": 18065,
+    "s1_myeloid_il1b": {
+      "wtuv_myeloid_il1b_cp10k": 6.55,
+      "wtuv_tcell_il1b_cp10k": 0.607,
+      "wtctrl_myeloid_il1b_cp10k": 4.042,
+      "rpuv_myeloid_il1b_cp10k": 16.089,
+      "wtuv_myeloid_over_tcell_fold": 10.79,
+      "p_wtuv_myeloid_gt_tcell": 5.856251951530074e-50,
+      "p_wtuv_myeloid_gt_wtctrl_myeloid": 9.806553580954916e-98,
+      "verdict": "SC_UVB_MYELOID_IL1B_COMPARTMENT_CONFIRMED"
+    },
+    "s2_conditions": {
+      "WTctrl": {
+        "n_raw_cells": 5977,
+        "n_qc_cells": 5782,
+        "myeloid_n": 3546,
+        "myeloid_frac": 0.6133,
+        "t_cell_n": 306,
+        "t_cell_frac": 0.0529,
+        "t_cell_s_trm": {
+          "s_trm": 0.2443,
+          "raw_score": 1.2868,
+          "log_trm": 1.3624,
+          "log_circ": 0.0756,
+          "log_norm": 5.2684,
+          "detected_core_genes": 11,
+          "total_core_genes": 11
+        },
+        "myeloid_s_trm": {
+          "s_trm": 0.0003,
+          "raw_score": 0.0015,
+          "log_trm": 0.1624,
+          "log_circ": 0.1609,
+          "log_norm": 5.2204,
+          "detected_core_genes": 11,
+          "total_core_genes": 11
+        },
+        "myeloid_cp10k": {
+          "IL1B": 4.042,
+          "CXCL16": 0.55,
+          "CXCL9": 0.823,
+          "CXCL10": 0.249,
+          "IL15": 0.183,
+          "IL15RA": 0.083,
+          "IL7": 0.008,
+          "PDE4B": 0.335,
+          "S1PR1": 0.242
+        },
+        "t_cell_cp10k": {
+          "IL1B": 0.089,
+          "IL7R": 2.066,
+          "IL2RB": 1.993,
+          "IL2RG": 2.146,
+          "CXCR6": 2.776,
+          "CD69": 3.913,
+          "ITGAE": 2.808,
+          "PDE4B": 0.25,
+          "S1PR1": 0.056
+        },
+        "all_qc_cp10k": {
+          "IL1B": 2.71,
+          "IL15": 0.142,
+          "IL15RA": 0.117,
+          "IL7": 0.021,
+          "IL7R": 0.376,
+          "IL2RB": 0.13,
+          "PDE4B": 0.276,
+          "S1PR1": 0.191
+        }
+      },
+      "WTUV": {
+        "n_raw_cells": 6149,
+        "n_qc_cells": 5708,
+        "myeloid_n": 3945,
+        "myeloid_frac": 0.6911,
+        "t_cell_n": 417,
+        "t_cell_frac": 0.0731,
+        "t_cell_s_trm": {
+          "s_trm": 0.2398,
+          "raw_score": 1.3543,
+          "log_trm": 1.5369,
+          "log_circ": 0.1826,
+          "log_norm": 5.6465,
+          "detected_core_genes": 11,
+          "total_core_genes": 11
+        },
+        "myeloid_s_trm": {
+          "s_trm": -0.0108,
+          "raw_score": -0.0592,
+          "log_trm": 0.1443,
+          "log_circ": 0.2035,
+          "log_norm": 5.5046,
+          "detected_core_genes": 11,
+          "total_core_genes": 11
+        },
+        "myeloid_cp10k": {
+          "IL1B": 6.55,
+          "CXCL16": 1.136,
+          "CXCL9": 0.344,
+          "CXCL10": 0.406,
+          "IL15": 0.185,
+          "IL15RA": 0.056,
+          "IL7": 0.005,
+          "PDE4B": 0.382,
+          "S1PR1": 0.285
+        },
+        "t_cell_cp10k": {
+          "IL1B": 0.607,
+          "IL7R": 3.882,
+          "IL2RB": 2.432,
+          "IL2RG": 3.418,
+          "CXCR6": 4.022,
+          "CD69": 5.88,
+          "ITGAE": 3.562,
+          "PDE4B": 0.489,
+          "S1PR1": 0.228
+        },
+        "all_qc_cp10k": {
+          "IL1B": 6.479,
+          "IL15": 0.162,
+          "IL15RA": 0.062,
+          "IL7": 0.007,
+          "IL7R": 0.768,
+          "IL2RB": 0.256,
+          "PDE4B": 0.412,
+          "S1PR1": 0.244
+        }
+      },
+      "RPUV": {
+        "n_raw_cells": 7240,
+        "n_qc_cells": 6575,
+        "myeloid_n": 4487,
+        "myeloid_frac": 0.6824,
+        "t_cell_n": 39,
+        "t_cell_frac": 0.0059,
+        "t_cell_s_trm": {
+          "s_trm": 0.2369,
+          "raw_score": 1.276,
+          "log_trm": 1.3627,
+          "log_circ": 0.0867,
+          "log_norm": 5.3866,
+          "detected_core_genes": 11,
+          "total_core_genes": 11
+        },
+        "myeloid_s_trm": {
+          "s_trm": -0.0158,
+          "raw_score": -0.0824,
+          "log_trm": 0.1275,
+          "log_circ": 0.2099,
+          "log_norm": 5.228,
+          "detected_core_genes": 11,
+          "total_core_genes": 11
+        },
+        "myeloid_cp10k": {
+          "IL1B": 16.089,
+          "CXCL16": 0.661,
+          "CXCL9": 0.125,
+          "CXCL10": 0.676,
+          "IL15": 0.165,
+          "IL15RA": 0.075,
+          "IL7": 0.004,
+          "PDE4B": 0.381,
+          "S1PR1": 0.272
+        },
+        "t_cell_cp10k": {
+          "IL1B": 26.397,
+          "IL7R": 1.766,
+          "IL2RB": 1.58,
+          "IL2RG": 1.859,
+          "CXCR6": 2.51,
+          "CD69": 6.599,
+          "ITGAE": 1.859,
+          "PDE4B": 0.837,
+          "S1PR1": 0.0
+        },
+        "all_qc_cp10k": {
+          "IL1B": 12.471,
+          "IL15": 0.133,
+          "IL15RA": 0.089,
+          "IL7": 0.011,
+          "IL7R": 0.19,
+          "IL2RB": 0.029,
+          "PDE4B": 0.346,
+          "S1PR1": 0.3
+        }
+      }
+    }
+  },
+  "arm_c_gse154024": {
+    "accession": "GSE154024",
+    "species": "Canis lupus familiaris",
+    "n_samples": 8,
+    "subgroups": {
+      "VKH": 2,
+      "Vitiligo": 1,
+      "Healthy": 5
+    },
+    "s1pr1_on_panel": false,
+    "c1_ifn_conservation": {
+      "IFN_ISG_4_cp10k": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 3.6698,
+        "mean_neg": 1.6387,
+        "median_pos": 3.742,
+        "median_neg": 1.5856,
+        "delta_mean": 2.0311,
+        "delta_median": 2.1564,
+        "auroc": 1.0,
+        "p_value": 0.017857142857142856,
+        "u_stat": 15.0
+      },
+      "IFN_ISG_4_hk_sensitivity": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 6.5986,
+        "mean_neg": 3.7468,
+        "median_pos": 6.4588,
+        "median_neg": 3.7031,
+        "delta_mean": 2.8518,
+        "delta_median": 2.7558,
+        "auroc": 1.0,
+        "p_value": 0.017857142857142856,
+        "u_stat": 15.0
+      },
+      "CXCL10_CXCL11_cp10k": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 3.8204,
+        "mean_neg": 1.1615,
+        "median_pos": 3.8183,
+        "median_neg": 1.1545,
+        "delta_mean": 2.6589,
+        "delta_median": 2.6638,
+        "auroc": 1.0,
+        "p_value": 0.017857142857142856,
+        "u_stat": 15.0
+      },
+      "verdict": "CANINE_AUTOIMMUNE_IFN_CONSERVATION_CONFIRMED"
+    },
+    "c2_probe_audit": {
+      "CXCL10": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 6.7238,
+        "mean_neg": 1.5125,
+        "median_pos": 6.742,
+        "median_neg": 1.5422,
+        "delta_mean": 5.2113,
+        "delta_median": 5.1998,
+        "auroc": 1.0,
+        "p_value": 0.03571428571428571,
+        "u_stat": 15.0,
+        "vkh_mean_log2": 6.7147,
+        "vitiligo_n1_log2": 6.742,
+        "healthy_mean_log2": 1.5125,
+        "delta_vit_n1_minus_hc": 5.2295
+      },
+      "CXCL11": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 0.917,
+        "mean_neg": 0.8105,
+        "median_pos": 0.8945,
+        "median_neg": 0.8959,
+        "delta_mean": 0.1065,
+        "delta_median": -0.0013,
+        "auroc": 0.5333,
+        "p_value": 1.0,
+        "u_stat": 8.0,
+        "vkh_mean_log2": 0.9283,
+        "vitiligo_n1_log2": 0.8945,
+        "healthy_mean_log2": 0.8105,
+        "delta_vit_n1_minus_hc": 0.084
+      },
+      "ISG15": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 4.511,
+        "mean_neg": 2.3489,
+        "median_pos": 4.3256,
+        "median_neg": 2.0238,
+        "delta_mean": 2.162,
+        "delta_median": 2.3019,
+        "auroc": 0.9333,
+        "p_value": 0.07142857142857142,
+        "u_stat": 14.0,
+        "vkh_mean_log2": 3.736,
+        "vitiligo_n1_log2": 6.061,
+        "healthy_mean_log2": 2.3489,
+        "delta_vit_n1_minus_hc": 3.7121
+      },
+      "USP18": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 2.5275,
+        "mean_neg": 1.8829,
+        "median_pos": 2.0118,
+        "median_neg": 1.8421,
+        "delta_mean": 0.6446,
+        "delta_median": 0.1698,
+        "auroc": 0.6667,
+        "p_value": 0.5714285714285714,
+        "u_stat": 10.0,
+        "vkh_mean_log2": 1.8123,
+        "vitiligo_n1_log2": 3.9579,
+        "healthy_mean_log2": 1.8829,
+        "delta_vit_n1_minus_hc": 2.075
+      },
+      "IFNG": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 0.9598,
+        "mean_neg": 0.6482,
+        "median_pos": 0.9849,
+        "median_neg": 0.652,
+        "delta_mean": 0.3116,
+        "delta_median": 0.3329,
+        "auroc": 1.0,
+        "p_value": 0.03571428571428571,
+        "u_stat": 15.0,
+        "vkh_mean_log2": 0.9447,
+        "vitiligo_n1_log2": 0.9901,
+        "healthy_mean_log2": 0.6482,
+        "delta_vit_n1_minus_hc": 0.3419
+      },
+      "CD8A": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 3.75,
+        "mean_neg": 1.4655,
+        "median_pos": 3.7621,
+        "median_neg": 1.3955,
+        "delta_mean": 2.2845,
+        "delta_median": 2.3665,
+        "auroc": 1.0,
+        "p_value": 0.03571428571428571,
+        "u_stat": 15.0,
+        "vkh_mean_log2": 3.7439,
+        "vitiligo_n1_log2": 3.7621,
+        "healthy_mean_log2": 1.4655,
+        "delta_vit_n1_minus_hc": 2.2966
+      },
+      "GZMB": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 1.7823,
+        "mean_neg": 0.7365,
+        "median_pos": 1.9109,
+        "median_neg": 0.7378,
+        "delta_mean": 1.0458,
+        "delta_median": 1.1731,
+        "auroc": 1.0,
+        "p_value": 0.03571428571428571,
+        "u_stat": 15.0,
+        "vkh_mean_log2": 1.6927,
+        "vitiligo_n1_log2": 1.9617,
+        "healthy_mean_log2": 0.7365,
+        "delta_vit_n1_minus_hc": 1.2252
+      },
+      "GZMA": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 1.9561,
+        "mean_neg": 0.5678,
+        "median_pos": 1.9259,
+        "median_neg": 0.4746,
+        "delta_mean": 1.3883,
+        "delta_median": 1.4513,
+        "auroc": 1.0,
+        "p_value": 0.03571428571428571,
+        "u_stat": 15.0,
+        "vkh_mean_log2": 1.9712,
+        "vitiligo_n1_log2": 1.9259,
+        "healthy_mean_log2": 0.5678,
+        "delta_vit_n1_minus_hc": 1.3581
+      },
+      "PRF1": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 1.1249,
+        "mean_neg": 0.5007,
+        "median_pos": 1.038,
+        "median_neg": 0.5108,
+        "delta_mean": 0.6242,
+        "delta_median": 0.5272,
+        "auroc": 1.0,
+        "p_value": 0.03571428571428571,
+        "u_stat": 15.0,
+        "vkh_mean_log2": 0.9015,
+        "vitiligo_n1_log2": 1.5717,
+        "healthy_mean_log2": 0.5007,
+        "delta_vit_n1_minus_hc": 1.071
+      },
+      "TBX21": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 1.9648,
+        "mean_neg": 0.8476,
+        "median_pos": 1.9656,
+        "median_neg": 0.8603,
+        "delta_mean": 1.1172,
+        "delta_median": 1.1053,
+        "auroc": 1.0,
+        "p_value": 0.03571428571428571,
+        "u_stat": 15.0,
+        "vkh_mean_log2": 2.0278,
+        "vitiligo_n1_log2": 1.8388,
+        "healthy_mean_log2": 0.8476,
+        "delta_vit_n1_minus_hc": 0.9912
+      },
+      "EOMES": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 1.1295,
+        "mean_neg": 0.6521,
+        "median_pos": 1.013,
+        "median_neg": 0.5464,
+        "delta_mean": 0.4775,
+        "delta_median": 0.4666,
+        "auroc": 0.8667,
+        "p_value": 0.14285714285714285,
+        "u_stat": 13.0,
+        "vkh_mean_log2": 1.1878,
+        "vitiligo_n1_log2": 1.013,
+        "healthy_mean_log2": 0.6521,
+        "delta_vit_n1_minus_hc": 0.3609
+      },
+      "IL15": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 3.1618,
+        "mean_neg": 2.7506,
+        "median_pos": 3.2806,
+        "median_neg": 2.6902,
+        "delta_mean": 0.4112,
+        "delta_median": 0.5904,
+        "auroc": 0.7333,
+        "p_value": 0.39285714285714285,
+        "u_stat": 11.0,
+        "vkh_mean_log2": 3.1025,
+        "vitiligo_n1_log2": 3.2806,
+        "healthy_mean_log2": 2.7506,
+        "delta_vit_n1_minus_hc": 0.53
+      },
+      "CD215": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 1.8265,
+        "mean_neg": 1.3538,
+        "median_pos": 1.9656,
+        "median_neg": 1.2046,
+        "delta_mean": 0.4727,
+        "delta_median": 0.7611,
+        "auroc": 0.8667,
+        "p_value": 0.14285714285714285,
+        "u_stat": 13.0,
+        "vkh_mean_log2": 1.6549,
+        "vitiligo_n1_log2": 2.1698,
+        "healthy_mean_log2": 1.3538,
+        "delta_vit_n1_minus_hc": 0.816
+      },
+      "CXCL16": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 5.7331,
+        "mean_neg": 4.8405,
+        "median_pos": 5.8068,
+        "median_neg": 4.7889,
+        "delta_mean": 0.8927,
+        "delta_median": 1.0178,
+        "auroc": 1.0,
+        "p_value": 0.03571428571428571,
+        "u_stat": 15.0,
+        "vkh_mean_log2": 5.6963,
+        "vitiligo_n1_log2": 5.8068,
+        "healthy_mean_log2": 4.8405,
+        "delta_vit_n1_minus_hc": 0.9663
+      },
+      "IL21": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 0.4064,
+        "mean_neg": 0.5524,
+        "median_pos": 0.4081,
+        "median_neg": 0.4746,
+        "delta_mean": -0.1459,
+        "delta_median": -0.0666,
+        "auroc": 0.4,
+        "p_value": 0.7857142857142857,
+        "u_stat": 6.0,
+        "vkh_mean_log2": 0.3932,
+        "vitiligo_n1_log2": 0.4329,
+        "healthy_mean_log2": 0.5524,
+        "delta_vit_n1_minus_hc": -0.1194
+      },
+      "IL21R": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 2.7565,
+        "mean_neg": 0.8939,
+        "median_pos": 2.7154,
+        "median_neg": 0.8681,
+        "delta_mean": 1.8625,
+        "delta_median": 1.8473,
+        "auroc": 1.0,
+        "p_value": 0.03571428571428571,
+        "u_stat": 15.0,
+        "vkh_mean_log2": 2.777,
+        "vitiligo_n1_log2": 2.7154,
+        "healthy_mean_log2": 0.8939,
+        "delta_vit_n1_minus_hc": 1.8215
+      },
+      "IL1": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 0.6663,
+        "mean_neg": 1.5342,
+        "median_pos": 0.5629,
+        "median_neg": 1.2967,
+        "delta_mean": -0.868,
+        "delta_median": -0.7338,
+        "auroc": 0.0,
+        "p_value": 0.03571428571428571,
+        "u_stat": 0.0,
+        "vkh_mean_log2": 0.718,
+        "vitiligo_n1_log2": 0.5629,
+        "healthy_mean_log2": 1.5342,
+        "delta_vit_n1_minus_hc": -0.9713
+      },
+      "CXCL8": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 3.001,
+        "mean_neg": 5.6151,
+        "median_pos": 3.0726,
+        "median_neg": 6.8783,
+        "delta_mean": -2.6141,
+        "delta_median": -3.8057,
+        "auroc": 0.0667,
+        "p_value": 0.07142857142857142,
+        "u_stat": 1.0,
+        "vkh_mean_log2": 2.9652,
+        "vitiligo_n1_log2": 3.0726,
+        "healthy_mean_log2": 5.6151,
+        "delta_vit_n1_minus_hc": -2.5425
+      },
+      "IL6": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 0.603,
+        "mean_neg": 4.0528,
+        "median_pos": 0.5629,
+        "median_neg": 3.8883,
+        "delta_mean": -3.4498,
+        "delta_median": -3.3254,
+        "auroc": 0.0,
+        "p_value": 0.03571428571428571,
+        "u_stat": 0.0,
+        "vkh_mean_log2": 0.6231,
+        "vitiligo_n1_log2": 0.5629,
+        "healthy_mean_log2": 4.0528,
+        "delta_vit_n1_minus_hc": -3.4899
+      },
+      "TNF": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 2.0912,
+        "mean_neg": 1.4812,
+        "median_pos": 2.0063,
+        "median_neg": 1.5275,
+        "delta_mean": 0.61,
+        "delta_median": 0.4788,
+        "auroc": 0.9333,
+        "p_value": 0.07142857142857142,
+        "u_stat": 14.0,
+        "vkh_mean_log2": 2.1739,
+        "vitiligo_n1_log2": 1.9259,
+        "healthy_mean_log2": 1.4812,
+        "delta_vit_n1_minus_hc": 0.4447
+      },
+      "CD207": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 0.1375,
+        "mean_neg": 0.3898,
+        "median_pos": 0.084,
+        "median_neg": 0.448,
+        "delta_mean": -0.2523,
+        "delta_median": -0.364,
+        "auroc": 0.0667,
+        "p_value": 0.07142857142857142,
+        "u_stat": 1.0,
+        "vkh_mean_log2": 0.0803,
+        "vitiligo_n1_log2": 0.252,
+        "healthy_mean_log2": 0.3898,
+        "delta_vit_n1_minus_hc": -0.1378
+      },
+      "TYR": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 0.6217,
+        "mean_neg": 1.2429,
+        "median_pos": 0.3782,
+        "median_neg": 1.2606,
+        "delta_mean": -0.6211,
+        "delta_median": -0.8824,
+        "auroc": 0.1333,
+        "p_value": 0.14285714285714285,
+        "u_stat": 2.0,
+        "vkh_mean_log2": 0.3205,
+        "vitiligo_n1_log2": 1.2242,
+        "healthy_mean_log2": 1.2429,
+        "delta_vit_n1_minus_hc": -0.0187
+      },
+      "DCT": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 2.4679,
+        "mean_neg": 2.4484,
+        "median_pos": 2.2194,
+        "median_neg": 2.0207,
+        "delta_mean": 0.0195,
+        "delta_median": 0.1987,
+        "auroc": 0.5333,
+        "p_value": 1.0,
+        "u_stat": 8.0,
+        "vkh_mean_log2": 1.9604,
+        "vitiligo_n1_log2": 3.483,
+        "healthy_mean_log2": 2.4484,
+        "delta_vit_n1_minus_hc": 1.0346
+      },
+      "KIT": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 3.1016,
+        "mean_neg": 3.8925,
+        "median_pos": 3.3152,
+        "median_neg": 3.8347,
+        "delta_mean": -0.7909,
+        "delta_median": -0.5195,
+        "auroc": 0.0,
+        "p_value": 0.03571428571428571,
+        "u_stat": 0.0,
+        "vkh_mean_log2": 2.9686,
+        "vitiligo_n1_log2": 3.3677,
+        "healthy_mean_log2": 3.8925,
+        "delta_vit_n1_minus_hc": -0.5248
+      },
+      "MC1R": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 0.7224,
+        "mean_neg": 1.0295,
+        "median_pos": 0.6938,
+        "median_neg": 1.1788,
+        "delta_mean": -0.3072,
+        "delta_median": -0.485,
+        "auroc": 0.2,
+        "p_value": 0.25,
+        "u_stat": 3.0,
+        "vkh_mean_log2": 0.6487,
+        "vitiligo_n1_log2": 0.8696,
+        "healthy_mean_log2": 1.0295,
+        "delta_vit_n1_minus_hc": -0.1599
+      },
+      "POMC": {
+        "n_pos": 3.0,
+        "n_neg": 5.0,
+        "mean_pos": 0.0805,
+        "mean_neg": 0.2105,
+        "median_pos": 0.084,
+        "median_neg": 0.2413,
+        "delta_mean": -0.13,
+        "delta_median": -0.1573,
+        "auroc": 0.1333,
+        "p_value": 0.14285714285714285,
+        "u_stat": 2.0,
+        "vkh_mean_log2": 0.055,
+        "vitiligo_n1_log2": 0.1315,
+        "healthy_mean_log2": 0.2105,
+        "delta_vit_n1_minus_hc": -0.079
+      }
+    },
+    "per_sample": [
+      {
+        "sample_id": "Skin_biopsy_Healthy_Leg_Margin1",
+        "subgroup": "Healthy",
+        "total_endogenous_counts": 164760,
+        "ifn_isg_4_cp10k": 1.7761,
+        "ifn_isg_4_hk": 3.7031,
+        "cxcl10_log2": 1.1466,
+        "cxcl11_log2": 1.3663,
+        "ifng_log2": 0.7378,
+        "cd8a_log2": 1.8275,
+        "tyr_log2": 1.2606,
+        "dct_log2": 1.9684
+      },
+      {
+        "sample_id": "Skin_biopsy_Healthy_Leg_Margin2",
+        "subgroup": "Healthy",
+        "total_endogenous_counts": 315044,
+        "ifn_isg_4_cp10k": 1.3476,
+        "ifn_isg_4_hk": 3.651,
+        "cxcl10_log2": 1.9113,
+        "cxcl11_log2": 0.3977,
+        "ifng_log2": 0.652,
+        "cd8a_log2": 1.2418,
+        "tyr_log2": 0.3977,
+        "dct_log2": 1.1206
+      },
+      {
+        "sample_id": "Skin_biopsy_Healthy_Leg_Margin3",
+        "subgroup": "Healthy",
+        "total_endogenous_counts": 557656,
+        "ifn_isg_4_cp10k": 1.4502,
+        "ifn_isg_4_hk": 3.591,
+        "cxcl10_log2": 1.2837,
+        "cxcl11_log2": 0.8959,
+        "ifng_log2": 0.5344,
+        "cd8a_log2": 1.5275,
+        "tyr_log2": 2.1162,
+        "dct_log2": 4.2428
+      },
+      {
+        "sample_id": "Skin_biopsy_Healthy_Leg_Margin4",
+        "subgroup": "Healthy",
+        "total_endogenous_counts": 282367,
+        "ifn_isg_4_cp10k": 1.5856,
+        "ifn_isg_4_hk": 3.878,
+        "cxcl10_log2": 1.5422,
+        "cxcl11_log2": 0.9417,
+        "ifng_log2": 0.7423,
+        "cd8a_log2": 1.335,
+        "tyr_log2": 1.0444,
+        "dct_log2": 2.8895
+      },
+      {
+        "sample_id": "Skin_biopsy_Healthy_Leg_Margin5",
+        "subgroup": "Healthy",
+        "total_endogenous_counts": 245275,
+        "ifn_isg_4_cp10k": 2.034,
+        "ifn_isg_4_hk": 3.9109,
+        "cxcl10_log2": 1.6788,
+        "cxcl11_log2": 0.4509,
+        "ifng_log2": 0.5746,
+        "cd8a_log2": 1.3955,
+        "tyr_log2": 1.3955,
+        "dct_log2": 2.0207
+      },
+      {
+        "sample_id": "Skin_biopsy_VKH_case1",
+        "subgroup": "VKH",
+        "total_endogenous_counts": 550613,
+        "ifn_isg_4_cp10k": 3.742,
+        "ifn_isg_4_hk": 6.4588,
+        "cxcl10_log2": 7.6053,
+        "cxcl11_log2": 1.0252,
+        "ifng_log2": 0.9044,
+        "cd8a_log2": 3.852,
+        "tyr_log2": 0.2628,
+        "dct_log2": 1.7013
+      },
+      {
+        "sample_id": "Skin_biopsy_VKH_case2",
+        "subgroup": "VKH",
+        "total_endogenous_counts": 500396,
+        "ifn_isg_4_cp10k": 2.8536,
+        "ifn_isg_4_hk": 6.1953,
+        "cxcl10_log2": 5.8242,
+        "cxcl11_log2": 0.8314,
+        "ifng_log2": 0.9849,
+        "cd8a_log2": 3.6359,
+        "tyr_log2": 0.3782,
+        "dct_log2": 2.2194
+      },
+      {
+        "sample_id": "Skin_biopsy_Vitiligo_case1",
+        "subgroup": "Vitiligo",
+        "total_endogenous_counts": 314310,
+        "ifn_isg_4_cp10k": 4.4139,
+        "ifn_isg_4_hk": 7.1419,
+        "cxcl10_log2": 6.742,
+        "cxcl11_log2": 0.8945,
+        "ifng_log2": 0.9901,
+        "cd8a_log2": 3.7621,
+        "tyr_log2": 1.2242,
+        "dct_log2": 3.483
+      }
+    ]
+  }
+}
