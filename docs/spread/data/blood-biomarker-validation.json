@@ -1,0 +1,937 @@
+{
+  "preregistration_id": "PREREG-BLOOD-ACTIVITY-2026-V1",
+  "preregistration_sha256": "f43ce8289f3853aa490ffef724b6c22d3eed4963f82f5069eebe17090ea99a50",
+  "generated_at": "2026-12-06T11:00:27.712162+00:00",
+  "cohorts": {
+    "gse186928_pairs": 5,
+    "gse205751_samples": 6,
+    "gse282793_nsv_donors": 11,
+    "gse282793_total_qc_cells": 48173,
+    "gse231794_ref_donors": 8,
+    "gse231794_total_qc_cells": 134864
+  },
+  "b1_peripheral_ifn_jak": {
+    "field": "s_ifn_jak",
+    "alternative": "greater",
+    "gse186928_paired": {
+      "n_pairs": 5,
+      "case_median": 0.6915147069265409,
+      "control_median": 0.6875975586717139,
+      "median_diff": 0.00391714825482703,
+      "frac_expected_dir": 0.6,
+      "p_value": 0.6875,
+      "direction_matches": true
+    },
+    "gse205751_tcells": {
+      "n_case": 3,
+      "n_control": 3,
+      "case_median": 0.6609205428107664,
+      "control_median": 0.6807521588256559,
+      "hedges_g": -0.7553197179149803,
+      "auroc": 0.2222222222222222,
+      "p_value": 0.9,
+      "direction_matches": false
+    },
+    "stouffer_z": -1.2518109172200296,
+    "stouffer_p_one_sided": 0.8946806144443875,
+    "both_cohorts_expected_direction": false,
+    "pass": false
+  },
+  "b2_peripheral_treg_depletion": {
+    "field": "s_treg",
+    "alternative": "less",
+    "gse186928_paired": {
+      "n_pairs": 5,
+      "case_median": 0.5630748533913819,
+      "control_median": 0.5862030176498587,
+      "median_diff": -0.016251678662904,
+      "frac_expected_dir": 0.8,
+      "p_value": 0.15625,
+      "direction_matches": true
+    },
+    "gse205751_tcells": {
+      "n_case": 3,
+      "n_control": 3,
+      "case_median": 0.5340134871707374,
+      "control_median": 0.5306374801280188,
+      "hedges_g": 0.9204200520299728,
+      "auroc": 0.11111111111111116,
+      "p_value": 0.9500000000000001,
+      "direction_matches": false
+    },
+    "stouffer_z": -0.4489162560685461,
+    "stouffer_p_one_sided": 0.673253965591578,
+    "both_cohorts_expected_direction": false,
+    "pass": false
+  },
+  "secondary_peripheral_cd8_cyto": {
+    "field": "s_cd8_cyto",
+    "alternative": "greater",
+    "gse186928_paired": {
+      "n_pairs": 5,
+      "case_median": 0.634826085569398,
+      "control_median": 0.6457153722931835,
+      "median_diff": -0.011575284853855061,
+      "frac_expected_dir": 0.2,
+      "p_value": 0.84375,
+      "direction_matches": false
+    },
+    "gse205751_tcells": {
+      "n_case": 3,
+      "n_control": 3,
+      "case_median": 0.6168739906991202,
+      "control_median": 0.6459713346225938,
+      "hedges_g": -0.6030818199300076,
+      "auroc": 0.3333333333333333,
+      "p_value": 0.8,
+      "direction_matches": false
+    },
+    "stouffer_z": -1.3092869790581232,
+    "stouffer_p_one_sided": 0.9047814206885887,
+    "both_cohorts_expected_direction": false,
+    "pass": false
+  },
+  "b3_singlecell_pbmc_replication": {
+    "cd4_share": {
+      "lineage": "cd4",
+      "gse282793_nsv_median": 0.42417582417582417,
+      "gse282793_nsv_mean": 0.41002208843631016,
+      "gse282793_nsv_sd": 0.08710260396429816,
+      "gse282793_nsv_range": [
+        0.2755528989838613,
+        0.5077098800685322
+      ],
+      "gse231794_pv_median": 0.2857142857142857,
+      "gse231794_hc_median": 0.345043423832251,
+      "closer_to_pv_than_hc": false,
+      "mw_vs_hc_u": 21.0,
+      "mw_vs_hc_p_one_sided": 0.771978021978022,
+      "pass_gate": false
+    },
+    "treg_share": {
+      "lineage": "treg",
+      "gse282793_nsv_median": 0.0057306590257879654,
+      "gse282793_nsv_mean": 0.005925714917219768,
+      "gse282793_nsv_sd": 0.0025738155513132465,
+      "gse282793_nsv_range": [
+        0.002590157401872883,
+        0.01039570757880617
+      ],
+      "gse231794_pv_median": 0.005575197171607289,
+      "gse231794_hc_median": 0.011332663893272128,
+      "closer_to_pv_than_hc": true,
+      "mw_vs_hc_u": 3.0,
+      "mw_vs_hc_p_one_sided": 0.019230769230769232,
+      "pass_gate": true
+    },
+    "cd8_share": {
+      "lineage": "cd8",
+      "gse282793_nsv_median": 0.17773389286595903,
+      "gse282793_nsv_mean": 0.19412346945989875,
+      "gse282793_nsv_sd": 0.09342522153169369,
+      "gse282793_nsv_range": [
+        0.09906839354692115,
+        0.31868131868131866
+      ],
+      "gse231794_pv_median": 0.1577999279452384,
+      "gse231794_hc_median": 0.2228307644159299,
+      "closer_to_pv_than_hc": true,
+      "mw_vs_hc_u": 13.0,
+      "mw_vs_hc_p_one_sided": 0.7225274725274726,
+      "pass_gate": false
+    },
+    "b3b_gse282793_heterogeneity": {
+      "cd8_s_ifn_jak": {
+        "mean": 0.5951642334155877,
+        "median": 0.5785869763651945,
+        "sd": 0.04647568706055525,
+        "cv": 0.07808884413943351,
+        "min": 0.5514731062256357,
+        "max": 0.6864191247413889
+      },
+      "cd8_s_cd8_cyto": {
+        "mean": 0.3825941200477157,
+        "median": 0.3813655947469556,
+        "sd": 0.030933430523685593,
+        "cv": 0.08085181894543411,
+        "min": 0.3348117204330568,
+        "max": 0.44307560697061793
+      }
+    },
+    "caveat": "Cross-study comparison between 10x Multiome (GSE282793) and 10x 3' scRNA-seq (GSE231794) carries chemistry/nuclear-vs-whole-cell batch differences."
+  },
+  "decision": {
+    "b1_ifn_jak_pass": false,
+    "b2_treg_depletion_pass": false,
+    "b3a_sc_cd4_depletion_pass": false,
+    "outcome1_blood_verdict": "KEEP_BLOOD_EXPLORATORY_IN_OUTCOME1",
+    "treg_depletion_verdict": "BLOOD_TREG_DEPLETION_NOT_REPLICATED",
+    "sc_lineage_verdict": "SC_CD4_DEPLETION_INCONSISTENT_OR_BATCH_CONFOUNDED"
+  },
+  "gse186928_records": [
+    {
+      "pair_id": "pair_1",
+      "case": {
+        "sample_id": "VP5",
+        "group": "NSV",
+        "pair_id": "pair_1",
+        "scale_mode": "linear_log2_ratio",
+        "s_ifn_jak": 0.6943217844353765,
+        "s_treg": 0.5604793866119823,
+        "s_cd8_cyto": 0.6429654995386707,
+        "detected_ifn_jak": 16,
+        "detected_treg": 12,
+        "detected_cd8_cyto": 11
+      },
+      "control": {
+        "sample_id": "NP7",
+        "group": "HC",
+        "pair_id": "pair_1",
+        "scale_mode": "linear_log2_ratio",
+        "s_ifn_jak": 0.6569335952421012,
+        "s_treg": 0.5426639320666153,
+        "s_cd8_cyto": 0.6177405512457933,
+        "detected_ifn_jak": 16,
+        "detected_treg": 12,
+        "detected_cd8_cyto": 11
+      }
+    },
+    {
+      "pair_id": "pair_2",
+      "case": {
+        "sample_id": "VP7",
+        "group": "NSV",
+        "pair_id": "pair_2",
+        "scale_mode": "linear_log2_ratio",
+        "s_ifn_jak": 0.7087948803438221,
+        "s_treg": 0.5641073330245959,
+        "s_cd8_cyto": 0.634826085569398,
+        "detected_ifn_jak": 16,
+        "detected_treg": 12,
+        "detected_cd8_cyto": 11
+      },
+      "control": {
+        "sample_id": "NP6",
+        "group": "HC",
+        "pair_id": "pair_2",
+        "scale_mode": "linear_log2_ratio",
+        "s_ifn_jak": 0.681475563006307,
+        "s_treg": 0.5862030176498587,
+        "s_cd8_cyto": 0.6466644255421397,
+        "detected_ifn_jak": 16,
+        "detected_treg": 12,
+        "detected_cd8_cyto": 11
+      }
+    },
+    {
+      "pair_id": "pair_3",
+      "case": {
+        "sample_id": "VP8",
+        "group": "NSV",
+        "pair_id": "pair_3",
+        "scale_mode": "linear_log2_ratio",
+        "s_ifn_jak": 0.658732506604356,
+        "s_treg": 0.5627707019563138,
+        "s_cd8_cyto": 0.6341400874393285,
+        "detected_ifn_jak": 16,
+        "detected_treg": 12,
+        "detected_cd8_cyto": 11
+      },
+      "control": {
+        "sample_id": "NP5",
+        "group": "HC",
+        "pair_id": "pair_3",
+        "scale_mode": "linear_log2_ratio",
+        "s_ifn_jak": 0.7014879372517824,
+        "s_treg": 0.5871495830118204,
+        "s_cd8_cyto": 0.6457153722931835,
+        "detected_ifn_jak": 16,
+        "detected_treg": 12,
+        "detected_cd8_cyto": 11
+      }
+    },
+    {
+      "pair_id": "pair_4",
+      "case": {
+        "sample_id": "VP9",
+        "group": "NSV",
+        "pair_id": "pair_4",
+        "scale_mode": "linear_log2_ratio",
+        "s_ifn_jak": 0.6631804024430564,
+        "s_treg": 0.5630748533913819,
+        "s_cd8_cyto": 0.6172673596219262,
+        "detected_ifn_jak": 16,
+        "detected_treg": 12,
+        "detected_cd8_cyto": 11
+      },
+      "control": {
+        "sample_id": "NP8",
+        "group": "HC",
+        "pair_id": "pair_4",
+        "scale_mode": "linear_log2_ratio",
+        "s_ifn_jak": 0.7074942188511201,
+        "s_treg": 0.5656425644998581,
+        "s_cd8_cyto": 0.6572065088308334,
+        "detected_ifn_jak": 16,
+        "detected_treg": 12,
+        "detected_cd8_cyto": 11
+      }
+    },
+    {
+      "pair_id": "pair_5",
+      "case": {
+        "sample_id": "VP11",
+        "group": "NSV",
+        "pair_id": "pair_5",
+        "scale_mode": "linear_log2_ratio",
+        "s_ifn_jak": 0.6915147069265409,
+        "s_treg": 0.5702289475513304,
+        "s_cd8_cyto": 0.6371074722114544,
+        "detected_ifn_jak": 16,
+        "detected_treg": 12,
+        "detected_cd8_cyto": 11
+      },
+      "control": {
+        "sample_id": "NP2",
+        "group": "HC",
+        "pair_id": "pair_5",
+        "scale_mode": "linear_log2_ratio",
+        "s_ifn_jak": 0.6875975586717139,
+        "s_treg": 0.5864806262142344,
+        "s_cd8_cyto": 0.6393901718094409,
+        "detected_ifn_jak": 16,
+        "detected_treg": 12,
+        "detected_cd8_cyto": 11
+      }
+    }
+  ],
+  "gse205751_records": [
+    {
+      "sample_id": "control_2",
+      "group": "HC",
+      "pair_id": null,
+      "scale_mode": "linear_log2_ratio",
+      "s_ifn_jak": 0.6491658710900038,
+      "s_treg": 0.5306374801280188,
+      "s_cd8_cyto": 0.6271341658295474,
+      "detected_ifn_jak": 16,
+      "detected_treg": 12,
+      "detected_cd8_cyto": 11
+    },
+    {
+      "sample_id": "control_3",
+      "group": "HC",
+      "pair_id": null,
+      "scale_mode": "linear_log2_ratio",
+      "s_ifn_jak": 0.6814314410318099,
+      "s_treg": 0.5332514925121947,
+      "s_cd8_cyto": 0.6550122531506902,
+      "detected_ifn_jak": 16,
+      "detected_treg": 12,
+      "detected_cd8_cyto": 11
+    },
+    {
+      "sample_id": "control_4",
+      "group": "HC",
+      "pair_id": null,
+      "scale_mode": "linear_log2_ratio",
+      "s_ifn_jak": 0.6807521588256559,
+      "s_treg": 0.5228444021859607,
+      "s_cd8_cyto": 0.6459713346225938,
+      "detected_ifn_jak": 16,
+      "detected_treg": 12,
+      "detected_cd8_cyto": 11
+    },
+    {
+      "sample_id": "Vitiligo_4",
+      "group": "NSV",
+      "pair_id": null,
+      "scale_mode": "linear_log2_ratio",
+      "s_ifn_jak": 0.6609205428107664,
+      "s_treg": 0.5574194096963436,
+      "s_cd8_cyto": 0.6168739906991202,
+      "detected_ifn_jak": 16,
+      "detected_treg": 12,
+      "detected_cd8_cyto": 11
+    },
+    {
+      "sample_id": "Vitiligo_6",
+      "group": "NSV",
+      "pair_id": null,
+      "scale_mode": "linear_log2_ratio",
+      "s_ifn_jak": 0.6485212159318834,
+      "s_treg": 0.5321341599615369,
+      "s_cd8_cyto": 0.6062696446833218,
+      "detected_ifn_jak": 16,
+      "detected_treg": 12,
+      "detected_cd8_cyto": 11
+    },
+    {
+      "sample_id": "Vitiligo_7",
+      "group": "NSV",
+      "pair_id": null,
+      "scale_mode": "linear_log2_ratio",
+      "s_ifn_jak": 0.6620427598554923,
+      "s_treg": 0.5340134871707374,
+      "s_cd8_cyto": 0.6567295524190683,
+      "detected_ifn_jak": 16,
+      "detected_treg": 12,
+      "detected_cd8_cyto": 11
+    }
+  ],
+  "gse282793_donors": [
+    {
+      "series": "GSE282793",
+      "donor_id": "GSM8650682_VIT001",
+      "group": "NSV",
+      "n_cells_raw": 4939,
+      "n_cells_qc": 4899,
+      "n_classified_6lineage": 4042,
+      "lineage_counts": {
+        "cd8": 419,
+        "cd4": 1695,
+        "treg": 24,
+        "nk": 164,
+        "mono_dc": 1404,
+        "bcell": 336
+      },
+      "lineage_shares": {
+        "cd8": 0.10366155368629391,
+        "cd4": 0.4193468579910935,
+        "treg": 0.005937654626422563,
+        "nk": 0.04057397328055418,
+        "mono_dc": 0.3473527956457199,
+        "bcell": 0.08312716476991588
+      },
+      "all_pbmc_s_ifn_jak": 0.6121247997704663,
+      "all_pbmc_s_treg": 0.12699496042691633,
+      "cd8_s_ifn_jak": 0.6864191247413889,
+      "cd8_s_cd8_cyto": 0.3606583622440195,
+      "treg_s_treg": 0.34172583572756576
+    },
+    {
+      "series": "GSE282793",
+      "donor_id": "GSM8650683_VIT010",
+      "group": "NSV",
+      "n_cells_raw": 4625,
+      "n_cells_qc": 4617,
+      "n_classified_6lineage": 3502,
+      "lineage_counts": {
+        "cd8": 1101,
+        "cd4": 1778,
+        "treg": 26,
+        "nk": 190,
+        "mono_dc": 169,
+        "bcell": 238
+      },
+      "lineage_shares": {
+        "cd8": 0.3143917761279269,
+        "cd4": 0.5077098800685322,
+        "treg": 0.0074243289548829245,
+        "nk": 0.054254711593375214,
+        "mono_dc": 0.04825813820673901,
+        "bcell": 0.06796116504854369
+      },
+      "all_pbmc_s_ifn_jak": 0.5539495152995,
+      "all_pbmc_s_treg": 0.11919066192414514,
+      "cd8_s_ifn_jak": 0.5527064403059735,
+      "cd8_s_cd8_cyto": 0.3539868147176404,
+      "treg_s_treg": 0.23934124870032822
+    },
+    {
+      "series": "GSE282793",
+      "donor_id": "GSM8650684_VIT011",
+      "group": "NSV",
+      "n_cells_raw": 919,
+      "n_cells_qc": 915,
+      "n_classified_6lineage": 698,
+      "lineage_counts": {
+        "cd8": 221,
+        "cd4": 352,
+        "treg": 4,
+        "nk": 35,
+        "mono_dc": 45,
+        "bcell": 41
+      },
+      "lineage_shares": {
+        "cd8": 0.3166189111747851,
+        "cd4": 0.504297994269341,
+        "treg": 0.0057306590257879654,
+        "nk": 0.050143266475644696,
+        "mono_dc": 0.06446991404011461,
+        "bcell": 0.05873925501432665
+      },
+      "all_pbmc_s_ifn_jak": 0.6391134294879098,
+      "all_pbmc_s_treg": 0.11797334126568444,
+      "cd8_s_ifn_jak": 0.6751730940434355,
+      "cd8_s_cd8_cyto": 0.4203474826849485,
+      "treg_s_treg": 0.30087625285300185
+    },
+    {
+      "series": "GSE282793",
+      "donor_id": "GSM8650685_VIT012",
+      "group": "NSV",
+      "n_cells_raw": 6421,
+      "n_cells_qc": 6404,
+      "n_classified_6lineage": 4401,
+      "lineage_counts": {
+        "cd8": 436,
+        "cd4": 2083,
+        "treg": 15,
+        "nk": 833,
+        "mono_dc": 685,
+        "bcell": 349
+      },
+      "lineage_shares": {
+        "cd8": 0.09906839354692115,
+        "cd4": 0.473301522381277,
+        "treg": 0.0034083162917518746,
+        "nk": 0.18927516473528744,
+        "mono_dc": 0.15564644399000227,
+        "bcell": 0.07930015905476029
+      },
+      "all_pbmc_s_ifn_jak": 0.5880160960840537,
+      "all_pbmc_s_treg": 0.12703326634201637,
+      "cd8_s_ifn_jak": 0.5971030230722272,
+      "cd8_s_cd8_cyto": 0.3822780784659421,
+      "treg_s_treg": 0.4195300595904878
+    },
+    {
+      "series": "GSE282793",
+      "donor_id": "GSM8650686_VIT017",
+      "group": "NSV",
+      "n_cells_raw": 4007,
+      "n_cells_qc": 3999,
+      "n_classified_6lineage": 3060,
+      "lineage_counts": {
+        "cd8": 317,
+        "cd4": 1151,
+        "treg": 31,
+        "nk": 424,
+        "mono_dc": 862,
+        "bcell": 275
+      },
+      "lineage_shares": {
+        "cd8": 0.10359477124183007,
+        "cd4": 0.3761437908496732,
+        "treg": 0.010130718954248366,
+        "nk": 0.13856209150326798,
+        "mono_dc": 0.28169934640522876,
+        "bcell": 0.08986928104575163
+      },
+      "all_pbmc_s_ifn_jak": 0.5494322801969552,
+      "all_pbmc_s_treg": 0.11642487880102204,
+      "cd8_s_ifn_jak": 0.5514731062256357,
+      "cd8_s_cd8_cyto": 0.3348117204330568,
+      "treg_s_treg": 0.299879245796578
+    },
+    {
+      "series": "GSE282793",
+      "donor_id": "GSM8650687_VIT018",
+      "group": "NSV",
+      "n_cells_raw": 3005,
+      "n_cells_qc": 2996,
+      "n_classified_6lineage": 2275,
+      "lineage_counts": {
+        "cd8": 725,
+        "cd4": 965,
+        "treg": 9,
+        "nk": 97,
+        "mono_dc": 420,
+        "bcell": 59
+      },
+      "lineage_shares": {
+        "cd8": 0.31868131868131866,
+        "cd4": 0.42417582417582417,
+        "treg": 0.003956043956043956,
+        "nk": 0.04263736263736264,
+        "mono_dc": 0.18461538461538463,
+        "bcell": 0.025934065934065935
+      },
+      "all_pbmc_s_ifn_jak": 0.608132398796631,
+      "all_pbmc_s_treg": 0.1406889460632799,
+      "cd8_s_ifn_jak": 0.616549407998122,
+      "cd8_s_cd8_cyto": 0.3621536282969959,
+      "treg_s_treg": 0.3654127049650423
+    },
+    {
+      "series": "GSE282793",
+      "donor_id": "GSM8650688_VIT022",
+      "group": "NSV",
+      "n_cells_raw": 4311,
+      "n_cells_qc": 4295,
+      "n_classified_6lineage": 2982,
+      "lineage_counts": {
+        "cd8": 366,
+        "cd4": 1314,
+        "treg": 31,
+        "nk": 263,
+        "mono_dc": 809,
+        "bcell": 199
+      },
+      "lineage_shares": {
+        "cd8": 0.1227364185110664,
+        "cd4": 0.44064386317907445,
+        "treg": 0.01039570757880617,
+        "nk": 0.08819584171696848,
+        "mono_dc": 0.27129443326626423,
+        "bcell": 0.06673373574782025
+      },
+      "all_pbmc_s_ifn_jak": 0.5878193014473534,
+      "all_pbmc_s_treg": 0.14387914788103373,
+      "cd8_s_ifn_jak": 0.5659681776819473,
+      "cd8_s_cd8_cyto": 0.3798001340027937,
+      "treg_s_treg": 0.34906875954631555
+    },
+    {
+      "series": "GSE282793",
+      "donor_id": "GSM8650689_VIT027",
+      "group": "NSV",
+      "n_cells_raw": 3907,
+      "n_cells_qc": 3882,
+      "n_classified_6lineage": 3351,
+      "lineage_counts": {
+        "cd8": 407,
+        "cd4": 1012,
+        "treg": 16,
+        "nk": 516,
+        "mono_dc": 1308,
+        "bcell": 92
+      },
+      "lineage_shares": {
+        "cd8": 0.12145628170695315,
+        "cd4": 0.30199940316323487,
+        "treg": 0.004774694121157864,
+        "nk": 0.1539838854073411,
+        "mono_dc": 0.39033124440465533,
+        "bcell": 0.027454491196657715
+      },
+      "all_pbmc_s_ifn_jak": 0.5545399556606023,
+      "all_pbmc_s_treg": 0.11386308003636159,
+      "cd8_s_ifn_jak": 0.5741246935677988,
+      "cd8_s_cd8_cyto": 0.40414630408765745,
+      "treg_s_treg": 0.3372151779037236
+    },
+    {
+      "series": "GSE282793",
+      "donor_id": "GSM8650690_VIT028",
+      "group": "NSV",
+      "n_cells_raw": 5170,
+      "n_cells_qc": 5164,
+      "n_classified_6lineage": 4051,
+      "lineage_counts": {
+        "cd8": 720,
+        "cd4": 2007,
+        "treg": 27,
+        "nk": 416,
+        "mono_dc": 563,
+        "bcell": 318
+      },
+      "lineage_shares": {
+        "cd8": 0.17773389286595903,
+        "cd4": 0.4954332263638608,
+        "treg": 0.0066650209824734635,
+        "nk": 0.10269069365588744,
+        "mono_dc": 0.13897803011602072,
+        "bcell": 0.07849913601579857
+      },
+      "all_pbmc_s_ifn_jak": 0.5818525110338166,
+      "all_pbmc_s_treg": 0.11839470782618107,
+      "cd8_s_ifn_jak": 0.5857994403431735,
+      "cd8_s_cd8_cyto": 0.3859115938742448,
+      "treg_s_treg": 0.3506175259681409
+    },
+    {
+      "series": "GSE282793",
+      "donor_id": "GSM8650691_VIT029",
+      "group": "NSV",
+      "n_cells_raw": 6157,
+      "n_cells_qc": 6124,
+      "n_classified_6lineage": 5019,
+      "lineage_counts": {
+        "cd8": 1368,
+        "cd4": 1383,
+        "treg": 13,
+        "nk": 610,
+        "mono_dc": 1449,
+        "bcell": 196
+      },
+      "lineage_shares": {
+        "cd8": 0.27256425582785415,
+        "cd4": 0.2755528989838613,
+        "treg": 0.002590157401872883,
+        "nk": 0.12153815501095835,
+        "mono_dc": 0.28870292887029286,
+        "bcell": 0.03905160390516039
+      },
+      "all_pbmc_s_ifn_jak": 0.5554925068081711,
+      "all_pbmc_s_treg": 0.13641395679151672,
+      "cd8_s_ifn_jak": 0.5785869763651945,
+      "cd8_s_cd8_cyto": 0.44307560697061793,
+      "treg_s_treg": 0.3631056555336789
+    },
+    {
+      "series": "GSE282793",
+      "donor_id": "GSM8650692_VIT030",
+      "group": "NSV",
+      "n_cells_raw": 4893,
+      "n_cells_qc": 4878,
+      "n_classified_6lineage": 4317,
+      "lineage_counts": {
+        "cd8": 798,
+        "cd4": 1259,
+        "treg": 18,
+        "nk": 521,
+        "mono_dc": 1673,
+        "bcell": 48
+      },
+      "lineage_shares": {
+        "cd8": 0.18485059068797777,
+        "cd4": 0.2916377113736391,
+        "treg": 0.004169562195969423,
+        "nk": 0.12068566133889275,
+        "mono_dc": 0.3875376418809358,
+        "bcell": 0.011118832522585128
+      },
+      "all_pbmc_s_ifn_jak": 0.5587355634425807,
+      "all_pbmc_s_treg": 0.11631381543477833,
+      "cd8_s_ifn_jak": 0.5629030832265683,
+      "cd8_s_cd8_cyto": 0.3813655947469556,
+      "treg_s_treg": 0.33210743161122835
+    }
+  ],
+  "gse231794_ref_donors": [
+    {
+      "series": "GSE231794",
+      "donor_id": "PV1",
+      "group": "PV",
+      "n_cells_raw": 18025,
+      "n_cells_qc": 18012,
+      "n_classified_6lineage": 15428,
+      "lineage_counts": {
+        "cd8": 6479,
+        "cd4": 5024,
+        "treg": 192,
+        "nk": 992,
+        "mono_dc": 2610,
+        "bcell": 131
+      },
+      "lineage_shares": {
+        "cd8": 0.41995073891625617,
+        "cd4": 0.325641690432979,
+        "treg": 0.01244490536686544,
+        "nk": 0.06429867772880477,
+        "mono_dc": 0.16917293233082706,
+        "bcell": 0.008491055224267565
+      },
+      "all_pbmc_s_ifn_jak": 0.38603587082194185,
+      "all_pbmc_s_treg": 0.060321737495700994,
+      "cd8_s_ifn_jak": 0.4060007096893125,
+      "cd8_s_cd8_cyto": 0.27656572842312227,
+      "treg_s_treg": 0.17415799871843304
+    },
+    {
+      "series": "GSE231794",
+      "donor_id": "PV2",
+      "group": "PV",
+      "n_cells_raw": 20477,
+      "n_cells_qc": 20364,
+      "n_classified_6lineage": 14708,
+      "lineage_counts": {
+        "cd8": 1547,
+        "cd4": 3920,
+        "treg": 82,
+        "nk": 4924,
+        "mono_dc": 3706,
+        "bcell": 529
+      },
+      "lineage_shares": {
+        "cd8": 0.10518085395703018,
+        "cd4": 0.2665216208865923,
+        "treg": 0.005575197171607289,
+        "nk": 0.3347837911340767,
+        "mono_dc": 0.2519717160728855,
+        "bcell": 0.035966820777807995
+      },
+      "all_pbmc_s_ifn_jak": 0.41466606533559663,
+      "all_pbmc_s_treg": 0.06841843386495058,
+      "cd8_s_ifn_jak": 0.39047861644162507,
+      "cd8_s_cd8_cyto": 0.28800468681350433,
+      "treg_s_treg": 0.1772813047100394
+    },
+    {
+      "series": "GSE231794",
+      "donor_id": "PV3",
+      "group": "PV",
+      "n_cells_raw": 12721,
+      "n_cells_qc": 12657,
+      "n_classified_6lineage": 10521,
+      "lineage_counts": {
+        "cd8": 1858,
+        "cd4": 3006,
+        "treg": 93,
+        "nk": 2965,
+        "mono_dc": 2260,
+        "bcell": 339
+      },
+      "lineage_shares": {
+        "cd8": 0.17659918258720653,
+        "cd4": 0.2857142857142857,
+        "treg": 0.008839463929284289,
+        "nk": 0.2818173177454615,
+        "mono_dc": 0.21480847828153218,
+        "bcell": 0.03222127174222983
+      },
+      "all_pbmc_s_ifn_jak": 0.42208772577469694,
+      "all_pbmc_s_treg": 0.07376735840097218,
+      "cd8_s_ifn_jak": 0.4055324336639287,
+      "cd8_s_cd8_cyto": 0.3293952125306488,
+      "treg_s_treg": 0.1711879294773724
+    },
+    {
+      "series": "GSE231794",
+      "donor_id": "PV4",
+      "group": "PV",
+      "n_cells_raw": 13156,
+      "n_cells_qc": 13097,
+      "n_classified_6lineage": 8861,
+      "lineage_counts": {
+        "cd8": 1096,
+        "cd4": 1313,
+        "treg": 26,
+        "nk": 1868,
+        "mono_dc": 3997,
+        "bcell": 561
+      },
+      "lineage_shares": {
+        "cd8": 0.12368807132377835,
+        "cd4": 0.14817740661324907,
+        "treg": 0.0029342060715494864,
+        "nk": 0.2108114208328631,
+        "mono_dc": 0.45107775646089604,
+        "bcell": 0.06331113869766392
+      },
+      "all_pbmc_s_ifn_jak": 0.47877619581960756,
+      "all_pbmc_s_treg": 0.054985351620779686,
+      "cd8_s_ifn_jak": 0.4350237453308713,
+      "cd8_s_cd8_cyto": 0.29429238308795763,
+      "treg_s_treg": 0.2117194165062054
+    },
+    {
+      "series": "GSE231794",
+      "donor_id": "PV5",
+      "group": "PV",
+      "n_cells_raw": 11877,
+      "n_cells_qc": 11809,
+      "n_classified_6lineage": 8327,
+      "lineage_counts": {
+        "cd8": 1314,
+        "cd4": 2510,
+        "treg": 30,
+        "nk": 1370,
+        "mono_dc": 2516,
+        "bcell": 587
+      },
+      "lineage_shares": {
+        "cd8": 0.1577999279452384,
+        "cd4": 0.3014290861054401,
+        "treg": 0.0036027380809415155,
+        "nk": 0.16452503902966253,
+        "mono_dc": 0.30214963372162845,
+        "bcell": 0.070493575117089
+      },
+      "all_pbmc_s_ifn_jak": 0.38645919512098187,
+      "all_pbmc_s_treg": 0.05754360707241964,
+      "cd8_s_ifn_jak": 0.3661709267641845,
+      "cd8_s_cd8_cyto": 0.2898286387929129,
+      "treg_s_treg": 0.23137237067651528
+    },
+    {
+      "series": "GSE231794",
+      "donor_id": "HC1",
+      "group": "HC",
+      "n_cells_raw": 26666,
+      "n_cells_qc": 26663,
+      "n_classified_6lineage": 21143,
+      "lineage_counts": {
+        "cd8": 6546,
+        "cd4": 9240,
+        "treg": 349,
+        "nk": 2183,
+        "mono_dc": 2535,
+        "bcell": 290
+      },
+      "lineage_shares": {
+        "cd8": 0.3096060161755664,
+        "cd4": 0.43702407416166106,
+        "treg": 0.016506645225370098,
+        "nk": 0.10324930236957858,
+        "mono_dc": 0.11989783852811806,
+        "bcell": 0.013716123539705813
+      },
+      "all_pbmc_s_ifn_jak": 0.42952432341723645,
+      "all_pbmc_s_treg": 0.06731171198266928,
+      "cd8_s_ifn_jak": 0.439847907668878,
+      "cd8_s_cd8_cyto": 0.2878247859508503,
+      "treg_s_treg": 0.17851581097422878
+    },
+    {
+      "series": "GSE231794",
+      "donor_id": "HC2",
+      "group": "HC",
+      "n_cells_raw": 15734,
+      "n_cells_qc": 15694,
+      "n_classified_6lineage": 12781,
+      "lineage_counts": {
+        "cd8": 2848,
+        "cd4": 4410,
+        "treg": 92,
+        "nk": 1724,
+        "mono_dc": 3015,
+        "bcell": 692
+      },
+      "lineage_shares": {
+        "cd8": 0.2228307644159299,
+        "cd4": 0.345043423832251,
+        "treg": 0.007198184805570769,
+        "nk": 0.13488772396526094,
+        "mono_dc": 0.23589703466082465,
+        "bcell": 0.05414286832016274
+      },
+      "all_pbmc_s_ifn_jak": 0.40367890198897877,
+      "all_pbmc_s_treg": 0.056917692324659215,
+      "cd8_s_ifn_jak": 0.3988685648437871,
+      "cd8_s_cd8_cyto": 0.2813975125100045,
+      "treg_s_treg": 0.19677354192394175
+    },
+    {
+      "series": "GSE231794",
+      "donor_id": "HC3",
+      "group": "HC",
+      "n_cells_raw": 16600,
+      "n_cells_qc": 16568,
+      "n_classified_6lineage": 13942,
+      "lineage_counts": {
+        "cd8": 2249,
+        "cd4": 4727,
+        "treg": 158,
+        "nk": 2252,
+        "mono_dc": 4025,
+        "bcell": 531
+      },
+      "lineage_shares": {
+        "cd8": 0.16131114617701908,
+        "cd4": 0.3390474824271984,
+        "treg": 0.011332663893272128,
+        "nk": 0.16152632333954955,
+        "mono_dc": 0.28869602639506525,
+        "bcell": 0.03808635776789557
+      },
+      "all_pbmc_s_ifn_jak": 0.42676444657032336,
+      "all_pbmc_s_treg": 0.05588829824846828,
+      "cd8_s_ifn_jak": 0.4003685808872449,
+      "cd8_s_cd8_cyto": 0.23840572152742204,
+      "treg_s_treg": 0.16940842400140077
+    }
+  ]
+}

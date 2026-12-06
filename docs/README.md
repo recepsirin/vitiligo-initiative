@@ -71,7 +71,9 @@ To eliminate post-hoc data fitting, all model priors and forecast evaluation rul
 | [`durability-forecast-preregistration.md`](durability-forecast-preregistration.md) | Prospective relapse hazard evaluation rules following treatment cessation (Tranquillo LTE). | Sealed Durability |
 | [`durability/trm-signature-preregistration.md`](durability/trm-signature-preregistration.md) | **$T_{\text{RM}}$ Relapse Index ($S_{\text{TRM}}$):** gene panels and formula of the relapse score (17 genes), with its falsification rule (hazard ratio per SD > 1). Amended 2026-11-12. | **Seal `2c102804`** (hypothesis record) |
 | [`durability/trm-cross-cohort-preregistration.md`](durability/trm-cross-cohort-preregistration.md) | Cross-cohort bulk & 1 mm punch biopsy feasibility validation of sealed $S_{\text{TRM}}$ across 4 cohorts (`ASSAY_DETECTION_FAILURE_1MM`). | Sealed `trm-cross-cohort` |
+| [`durability/trm-singlecell-deconvolution-preregistration.md`](durability/trm-singlecell-deconvolution-preregistration.md) | Single-cell compartment deconvolution on `GSE298871` (`24,634` QC cells): proved `90.7%` endothelial `S1PR1` confounding and replicated $S_{\text{McSC}}$ (`5/5` cohorts). | Sealed `trm-singlecell-deconvolution` |
 | [`repigmentation/follicular-reservoir-preregistration.md`](repigmentation/follicular-reservoir-preregistration.md) | **Follicular McSC Reservoir Signature ($S_{\text{McSC}}$, 12 genes):** derived from `GSE150954` and validated across 1 mm punch biopsies + 4 bulk cohorts + `GSE256271` (`MCSC_1MM_BULK_READY`, Stouffer $p = 3.5 \times 10^{-10}$). | Sealed `follicular-reservoir` |
+| [`spread/blood-biomarker-preregistration.md`](spread/blood-biomarker-preregistration.md) | Multi-cohort peripheral blood replication (`GSE186928`, `GSE205751`, `GSE282793` vs `GSE231794`): `0/4` bulk replication -> `KEEP_BLOOD_EXPLORATORY_IN_OUTCOME1`. | Sealed `blood-biomarker` |
 | [`voi-preregistration.md`](voi-preregistration.md) | Value-of-Information (VoI) acquisition function for prioritizing evidence collection. | Sealed VoI |
 | [`voi-ranking-preregistration.md`](voi-ranking-preregistration.md) | Frozen trial ranking criteria based on expected epistemic uncertainty reduction. | Sealed Ranking |
 
@@ -85,7 +87,7 @@ Specialized submodules containing domain-specific concept notes and health-econo
 * **[`mechanisms/`](mechanisms/README.md):** Falsifiable mechanistic claims structured on a causal ladder with testable hypotheses.
 * **[`safety-access/`](safety-access/README.md):** Long-term JAK safety synthesis, US/UK access, and maintenance pharmacoeconomics (continuous topical ruxolitinib cream \$14,658/yr vs. twice-weekly generic tacrolimus ointment \$45/yr).
 * **[`repigmentation/`](repigmentation/README.md):** Follicular melanocyte stem-cell (McSC) activation biology, trial endpoint gaps, and anatomical response kinetics.
-* **[`spread/`](spread/README.md):** Active lesion boundary dynamics and depigmentation spreading rates.
+* **[`spread/`](spread/README.md):** Outcome 1 global disease-activity endpoint audit (`83/857` interventional trials), draft consensus arrest definition, and pre-registered 4-cohort peripheral blood biomarker audit.
 
 ---
 

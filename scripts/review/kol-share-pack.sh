@@ -104,8 +104,11 @@ cp docs/repigmentation/README.md \
   docs/repigmentation/follicular-reservoir-preregistration.md \
   docs/repigmentation/follicular-reservoir-result.md "$OUT/jak/docs/repigmentation/"
 cp docs/repigmentation/data/follicular-reservoir-validation.json "$OUT/jak/docs/repigmentation/data/"
-cp docs/spread/README.md docs/spread/arrest-definition-draft.md "$OUT/jak/docs/spread/"
-cp docs/spread/data/activity-endpoints.json "$OUT/jak/docs/spread/data/"
+cp docs/spread/README.md docs/spread/arrest-definition-draft.md \
+  docs/spread/blood-biomarker-preregistration.md \
+  docs/spread/blood-biomarker-result.md "$OUT/jak/docs/spread/"
+cp docs/spread/data/activity-endpoints.json \
+  docs/spread/data/blood-biomarker-validation.json "$OUT/jak/docs/spread/data/"
 cp docs/safety-access/README.md "$OUT/jak/docs/safety-access/"
 cp docs/safety-access/data/trial-safety-audit.json "$OUT/jak/docs/safety-access/data/"
 cp -R forecasts curation "$OUT/jak/"
@@ -138,9 +141,9 @@ Contents:
   jak/docs/methods-preprint-draft.md — methods manuscript draft v0.6 (+ 3 vector SVG figures)
   jak/docs/forecasting-preprint-draft.md — forecasting manuscript draft v0.3 (+ 3 vector SVG figures)
   jak/docs/*preregistration.md — every pre-registration, sealed before its first result
-  jak/docs/durability/      — sealed S_TRM pre-registration & 4-cohort 1 mm biopsy feasibility validation
-  jak/docs/repigmentation/  — repigmentation map & sealed 12-gene S_McSC follicular reservoir validation
-  jak/docs/spread/          — Outcome 1 activity-endpoint audit (83/857 trials) & draft arrest definition
+  jak/docs/durability/      — sealed S_TRM pre-registration, 4-cohort 1 mm biopsy feasibility & GSE298871 scRNA-seq S1PR1 proof
+  jak/docs/repigmentation/  — repigmentation map & sealed 12-gene S_McSC follicular reservoir validation (5/5 cohorts)
+  jak/docs/spread/          — Outcome 1 activity-endpoint audit (83/857 trials), arrest definition & 4-cohort blood biomarker audit
   jak/docs/safety-access/   — Outcome 4 30-trial CT.gov safety audit (SAEs, AESIs, MK-6194) & global access map
   jak/docs/hybrid-retrieval-benchmark.json — dense vs BM25 vs hybrid RRF retrieval benchmark (14,914 docs)
   jak/curation/             — results taken from papers and toplines, with sources

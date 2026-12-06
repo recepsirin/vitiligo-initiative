@@ -150,7 +150,10 @@ def build_snapshot(
         "repigmentation/data/follicular-reservoir-validation.json",
         "spread/README.md",
         "spread/arrest-definition-draft.md",
+        "spread/blood-biomarker-preregistration.md",
+        "spread/blood-biomarker-result.md",
         "spread/data/activity-endpoints.json",
+        "spread/data/blood-biomarker-validation.json",
         "safety-access/README.md",
         "safety-access/data/trial-safety-audit.json",
     ):

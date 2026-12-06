@@ -37,7 +37,13 @@ Ritlecitinib's other phase 3 trials register "proportion of participants achievi
 
 Not about spread, despite its name: the deucravacitinib trial's primary endpoint "rate of depigmentation" ([NCT06327321](https://clinicaltrials.gov/study/NCT06327321)) is 50% improvement of facial depigmentation, a repigmentation measure.
 
+## Peripheral blood biomarkers stay exploratory
+
+In [`PREREG-BLOOD-ACTIVITY-2026-V1`](blood-biomarker-preregistration.md) (15th verified SHA-256 seal; full results in [`blood-biomarker-result.md`](blood-biomarker-result.md) and [`data/blood-biomarker-validation.json`](data/blood-biomarker-validation.json)), we tested locked peripheral `IFN_JAK_MODULE`, `TREG_IDENTITY_GENES`, and `TRM_CORE_GENES` signatures plus 6-lineage single-cell PBMC proportions across three previously untouched human blood cohorts (`GSE186928` 5 matched PBMC RNA-seq pairs, `GSE205751` 3 vs 3 purified T cells, `GSE282793` 11 NSV Multiome GEX donors / `48,173` QC nuclei) against the `GSE231794` reference (`134,864` QC whole PBMCs):
+- **Bulk peripheral `IFN_JAK` (B1) and `Treg` (B2) failed out-of-sample replication:** `IFN_JAK` Stouffer $Z = -1.25, p = 0.8947$ (`KEEP_BLOOD_EXPLORATORY_IN_OUTCOME1`); `Treg` Stouffer $Z = -0.45, p = 0.6733$ (`BLOOD_TREG_DEPLETION_NOT_REPLICATED`); cytotoxic `TRM_CORE` Stouffer $Z = -1.31, p = 0.9048$. Together with earlier null whole-blood DE in `GSE80009` and `GSE90880` (`0` FDR genes), **0/4 bulk blood cohorts** separate NSV reliably.
+- **Cross-study single-cell `CD4+` depletion (B3a) failed due to nuclear-vs-whole-cell assay batch effects:** `GSE282793` Multiome nuclei showed higher `CD4+` share (`med 0.424`) than `GSE231794` 3' whole-cell HC (`0.345`, $p = 0.7720$; `SC_CD4_DEPLETION_INCONSISTENT_OR_BATCH_CONFOUNDED`), while secondary `FOXP3+` `Treg` share aligned low (`0.00573` vs `0.00558` PV and `0.01133` HC, $p = 0.0192$; chemistry caveat applies).
+
 ## Gaps
 
-- **A shared, patient-relevant definition:** drafted for clinical reviewer comment in [`arrest-definition-draft.md`](arrest-definition-draft.md) (Roadmap 1.2: mandatory active entry gate `VIDA >= +2` + `VSAS >= 2`, sustained zero-new-lesion / no-enlargement landmark arrest Week 12 → Week 52 under blinded photography, mandatory 24-week off-treatment durability follow-up, and NRI + Manski bounds).
+- **A shared, patient-relevant definition:** drafted for clinical reviewer comment in [`arrest-definition-draft.md`](arrest-definition-draft.md) (Roadmap 1.2: mandatory active entry gate `VIDA >= +2` + `VSAS >= 2`, sustained zero-new-lesion / no-enlargement landmark arrest Week 12 → Week 52 under blinded photography, mandatory 24-week off-treatment durability follow-up, NRI + Manski bounds, and strictly exploratory peripheral blood biomarkers).
 - **A placebo- or vehicle-controlled trial in active disease**, and a check on whether the arrest lasts after stopping.
