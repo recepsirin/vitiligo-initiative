@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 585" width="1240" height="585" role="img" aria-label="Figure 7: Human Melanocyte Developmental Staging &amp; Phenolic Stress vs IFN-gamma Orthogonality">
+<title>Figure 7: Human Melanocyte Developmental Staging &amp; Phenolic Stress vs IFN-gamma Orthogonality</title>
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #111827; }
+  .muted { fill: #6b7280; }
+  .axis { stroke: #374151; stroke-width: 1.2; }
+  .grid { stroke: #e5e7eb; stroke-width: 1; }
+</style>
+<rect width="1240" height="585" fill="#ffffff" />
+<text x="24" y="32" font-size="17.2" font-weight="700">Figure 7. Human Melanocyte Developmental Staging &amp; Phenolic Stress vs. IFN-γ Orthogonality (Seal #19)</text>
+<text x="24" y="51" font-size="11.4" class="muted">Pre-registered validation in GSE45226 (n=24 hPSC/melanocyte staging) &amp; GSE31641 (primary melanocytes ± 4-TBP/MBEH) vs. GSE129921 (IFN-γ).</text>
+<text x="24" y="80" font-size="12.8" font-weight="700">A. Developmental Staging of Locked Signatures (GSE45226, n=24)</text>
+<rect x="275.5" y="112.0" width="161.5" height="322.0" fill="#eff6ff" opacity="0.45"/>
+<text x="356.2" y="127.0" text-anchor="middle" font-size="9.4" font-weight="600" style="fill: #1d4ed8">Terminal maturation step</text>
+<line x1="76.0" y1="434.0" x2="475.0" y2="434.0" class="grid"/>
+<text x="68.0" y="437.5" text-anchor="end" font-size="9.8" class="muted">6</text>
+<line x1="76.0" y1="353.5" x2="475.0" y2="353.5" class="grid"/>
+<text x="68.0" y="357.0" text-anchor="end" font-size="9.8" class="muted">8</text>
+<line x1="76.0" y1="273.0" x2="475.0" y2="273.0" class="grid"/>
+<text x="68.0" y="276.5" text-anchor="end" font-size="9.8" class="muted">10</text>
+<line x1="76.0" y1="192.5" x2="475.0" y2="192.5" class="grid"/>
+<text x="68.0" y="196.0" text-anchor="end" font-size="9.8" class="muted">12</text>
+<line x1="76.0" y1="112.0" x2="475.0" y2="112.0" class="grid"/>
+<text x="68.0" y="115.5" text-anchor="end" font-size="9.8" class="muted">14</text>
+<line x1="114.0" y1="112.0" x2="114.0" y2="434.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="114.0" y="450.0" text-anchor="middle" font-size="10.2" font-weight="600">hPSC / ESC</text>
+<text x="114.0" y="463.0" text-anchor="middle" font-size="9.3" class="muted">(n=2)</text>
+<line x1="275.5" y1="112.0" x2="275.5" y2="434.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="275.5" y="450.0" text-anchor="middle" font-size="10.2" font-weight="600">Day-11 Progenitors</text>
+<text x="275.5" y="463.0" text-anchor="middle" font-size="9.3" class="muted">(n=3)</text>
+<line x1="437.0" y1="112.0" x2="437.0" y2="434.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="437.0" y="450.0" text-anchor="middle" font-size="10.2" font-weight="600">Mature Melanocytes</text>
+<text x="437.0" y="463.0" text-anchor="middle" font-size="9.3" class="muted">(n=19)</text>
+<line x1="76.0" y1="112.0" x2="76.0" y2="434.0" class="axis"/>
+<line x1="76.0" y1="434.0" x2="475.0" y2="434.0" class="axis"/>
+<text x="26" y="273.0" text-anchor="middle" font-size="10.4" class="muted" transform="rotate(-90 26 273.0)">Mean Expression (log2, GPL10904)</text>
+<circle cx="109.5" cy="389.1" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="109.5" cy="380.7" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="109.5" cy="416.0" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="118.5" cy="399.7" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="118.5" cy="381.2" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="118.5" cy="411.6" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="269.5" cy="249.5" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="269.5" cy="318.2" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="269.5" cy="404.7" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="275.5" cy="229.9" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="275.5" cy="309.0" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="275.5" cy="407.8" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="281.5" cy="245.1" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="281.5" cy="323.7" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="281.5" cy="411.6" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="428.5" cy="160.1" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="428.5" cy="312.5" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="428.5" cy="404.3" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="429.4" cy="160.7" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="429.4" cy="310.4" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="429.4" cy="410.7" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="430.4" cy="153.2" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="430.4" cy="310.5" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="430.4" cy="406.2" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="431.3" cy="172.9" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="431.3" cy="307.3" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="431.3" cy="406.4" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="432.3" cy="175.2" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="432.3" cy="314.2" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="432.3" cy="413.8" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="433.2" cy="153.7" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="433.2" cy="305.3" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="433.2" cy="411.8" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="434.2" cy="155.6" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="434.2" cy="306.1" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="434.2" cy="410.8" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="435.1" cy="144.8" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="435.1" cy="297.2" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="435.1" cy="407.0" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="436.1" cy="151.9" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="436.1" cy="300.3" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="436.1" cy="415.2" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="437.0" cy="146.7" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="437.0" cy="297.9" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="437.0" cy="417.3" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="437.9" cy="151.8" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="437.9" cy="296.5" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="437.9" cy="409.9" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="438.9" cy="151.4" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="438.9" cy="306.0" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="438.9" cy="412.4" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="439.8" cy="145.2" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="439.8" cy="295.2" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="439.8" cy="409.3" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="440.8" cy="151.0" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="440.8" cy="302.3" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="440.8" cy="409.3" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="441.7" cy="153.8" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="441.7" cy="299.9" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="441.7" cy="414.0" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="442.7" cy="145.9" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="442.7" cy="296.3" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="442.7" cy="415.8" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="443.6" cy="157.4" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="443.6" cy="299.3" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="443.6" cy="412.7" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="444.6" cy="157.0" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="444.6" cy="301.2" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="444.6" cy="412.4" r="2.7" fill="#64748b" opacity="0.28"/>
+<circle cx="445.5" cy="157.1" r="2.7" fill="#2563eb" opacity="0.28"/>
+<circle cx="445.5" cy="303.0" r="2.7" fill="#059669" opacity="0.28"/>
+<circle cx="445.5" cy="410.2" r="2.7" fill="#64748b" opacity="0.28"/>
+<polyline points="114.0,394.4 275.5,241.5 437.0,155.0" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+<circle cx="114.0" cy="394.4" r="4.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="275.5" cy="241.5" r="4.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="437.0" cy="155.0" r="4.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="447.0" y="151.0" font-size="10.0" font-weight="700" style="fill: #2563eb">MEL_DIFF (4g)</text>
+<text x="447.0" y="162.5" font-size="8.8" class="muted">12.93 log2</text>
+<polyline points="114.0,381.0 275.5,317.0 437.0,303.2" fill="none" stroke="#059669" stroke-width="2.8"/>
+<circle cx="114.0" cy="381.0" r="4.4" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="275.5" cy="317.0" r="4.4" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="437.0" cy="303.2" r="4.4" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<text x="447.0" y="286.2" font-size="10.0" font-weight="700" style="fill: #059669">MCSC_CORE (12g)</text>
+<text x="447.0" y="297.7" font-size="8.8" class="muted">9.25 log2</text>
+<polyline points="114.0,395.3 275.5,309.7 437.0,306.4" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="6,3"/>
+<circle cx="114.0" cy="395.3" r="4.4" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="275.5" cy="309.7" r="4.4" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="437.0" cy="306.4" r="4.4" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+<text x="447.0" y="321.4" font-size="10.0" font-weight="700" style="fill: #0d9488">MCSC_EARLY_6</text>
+<text x="447.0" y="332.9" font-size="8.8" class="muted">9.17 log2</text>
+<polyline points="114.0,407.6 275.5,364.1 437.0,411.2" fill="none" stroke="#d97706" stroke-width="2.1" stroke-dasharray="3,3"/>
+<circle cx="114.0" cy="407.6" r="4.4" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="275.5" cy="364.1" r="4.4" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="437.0" cy="411.2" r="4.4" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<polyline points="114.0,413.8 275.5,408.1 437.0,411.0" fill="none" stroke="#64748b" stroke-width="2.0"/>
+<circle cx="114.0" cy="413.8" r="4.4" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="275.5" cy="408.1" r="4.4" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="437.0" cy="411.0" r="4.4" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<text x="447.0" y="415.0" font-size="10.0" font-weight="700" style="fill: #64748b">S1PR1 (neg. ctrl)</text>
+<text x="447.0" y="426.5" font-size="8.8" class="muted">6.57 log2</text>
+<text x="338.2" y="168.4" text-anchor="middle" font-size="9.5" font-weight="700" style="fill: #2563eb">+2.15 (AUROC 1.00)</text>
+<text x="222.8" y="368.8" text-anchor="middle" font-size="9.2" font-weight="700" style="fill: #059669">+1.59 (12/12)</text>
+<text x="356.2" y="286.7" text-anchor="middle" font-size="9.2" font-weight="600" style="fill: #059669">+0.34 only</text>
+<text x="333.5" y="358.1" text-anchor="middle" font-size="9.1" font-weight="700" style="fill: #d97706">SOX9 peak (+1.08 → -1.17)</text>
+<rect x="24" y="480" width="576" height="48" fill="#ecfdf5" stroke="#6ee7b7" rx="4"/>
+<text x="34" y="499" font-size="10.0" font-weight="700" style="fill: #065f46">M1 PASS: MCSC_CORE surges +1.59 at Day-11 Progenitors (p=0.00024);</text>
+<text x="34" y="517" font-size="9.7" style="fill: #065f46">MEL_DIFF jumps +2.15 on maturation (6.3× larger late step, p=0.00065); S1PR1 flat (6th ctrl).</text>
+<text x="634" y="80" font-size="12.8" font-weight="700">B. Chemical Phenols (GSE31641) vs. Autoimmune IFN-γ (GSE129921)</text>
+<rect x="634" y="92" width="12" height="9" fill="#d97706" rx="2"/>
+<text x="651" y="100" font-size="10.0">4-TBP 250 μM (GSE31641)</text>
+<rect x="806" y="92" width="12" height="9" fill="#dc2626" rx="2"/>
+<text x="823" y="100" font-size="10.0">MBEH 250 μM (GSE31641)</text>
+<rect x="981" y="92" width="12" height="9" fill="#7c3aed" rx="2"/>
+<text x="998" y="100" font-size="10.0">IFN-γ (GSE129921, n=4)</text>
+<line x1="758.0" y1="114.0" x2="758.0" y2="434.0" class="grid"/>
+<text x="758.0" y="449.0" text-anchor="middle" font-size="9.8" class="muted">-2</text>
+<line x1="855.7" y1="114.0" x2="855.7" y2="434.0" class="grid"/>
+<text x="855.7" y="449.0" text-anchor="middle" font-size="9.8" class="muted">0</text>
+<line x1="953.5" y1="114.0" x2="953.5" y2="434.0" class="grid"/>
+<text x="953.5" y="449.0" text-anchor="middle" font-size="9.8" class="muted">+2</text>
+<line x1="1051.2" y1="114.0" x2="1051.2" y2="434.0" class="grid"/>
+<text x="1051.2" y="449.0" text-anchor="middle" font-size="9.8" class="muted">+4</text>
+<line x1="1148.9" y1="114.0" x2="1148.9" y2="434.0" class="grid"/>
+<text x="1148.9" y="449.0" text-anchor="middle" font-size="9.8" class="muted">+6</text>
+<rect x="634" y="119.0" width="582" height="37.5" fill="#fffbeb" opacity="0.85"/>
+<text x="748.0" y="134.0" text-anchor="end" font-size="10.4" font-weight="700">CXCL8</text>
+<text x="748.0" y="147.0" text-anchor="end" font-size="8.9" class="muted">(innate stress)</text>
+<rect x="855.7" y="127.8" width="191.6" height="9.0" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="1051.3" y="135.8" font-size="8.7" font-weight="600" style="fill: #d97706">+3.92</text>
+<rect x="855.7" y="138.8" width="289.9" height="9.0" fill="#dc2626" rx="2" opacity="0.90"/>
+<text x="1149.6" y="146.8" font-size="8.7" font-weight="600" style="fill: #dc2626">+5.93</text>
+<rect x="634" y="158.5" width="582" height="37.5" fill="#fffbeb" opacity="0.85"/>
+<text x="748.0" y="173.5" text-anchor="end" font-size="10.4" font-weight="700">UPR_STRESS_8</text>
+<text x="748.0" y="186.5" text-anchor="end" font-size="8.9" class="muted">(ER stress, 8/8)</text>
+<rect x="855.7" y="167.2" width="41.6" height="9.0" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="901.3" y="175.2" font-size="8.7" font-weight="600" style="fill: #d97706">+0.85</text>
+<rect x="855.7" y="178.2" width="115.2" height="9.0" fill="#dc2626" rx="2" opacity="0.90"/>
+<text x="974.9" y="186.2" font-size="8.7" font-weight="600" style="fill: #dc2626">+2.36</text>
+<rect x="634" y="198.0" width="582" height="37.5" fill="#fffbeb" opacity="0.85"/>
+<text x="748.0" y="213.0" text-anchor="end" font-size="10.4" font-weight="700">IL1B</text>
+<text x="748.0" y="226.0" text-anchor="end" font-size="8.9" class="muted">(innate danger)</text>
+<rect x="855.7" y="206.8" width="41.7" height="9.0" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="901.5" y="214.8" font-size="8.7" font-weight="600" style="fill: #d97706">+0.85</text>
+<rect x="855.7" y="217.8" width="71.6" height="9.0" fill="#dc2626" rx="2" opacity="0.90"/>
+<text x="931.3" y="225.8" font-size="8.7" font-weight="600" style="fill: #dc2626">+1.47</text>
+<rect x="634" y="237.5" width="582" height="37.5" fill="#f5f3ff" opacity="0.85"/>
+<text x="748.0" y="252.5" text-anchor="end" font-size="10.4" font-weight="700">IFN_JAK (16g)</text>
+<text x="748.0" y="265.5" text-anchor="end" font-size="8.9" class="muted">(autoimmune)</text>
+<rect x="855.7" y="240.8" width="12.3" height="9.0" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="872.0" y="248.8" font-size="8.7" font-weight="600" style="fill: #d97706">+0.25</text>
+<rect x="855.7" y="251.8" width="27.2" height="9.0" fill="#dc2626" rx="2" opacity="0.90"/>
+<text x="886.9" y="259.8" font-size="8.7" font-weight="600" style="fill: #dc2626">+0.56</text>
+<rect x="855.7" y="262.8" width="297.7" height="9.0" fill="#7c3aed" rx="2" opacity="0.90"/>
+<text x="1157.4" y="270.8" font-size="8.7" font-weight="600" style="fill: #7c3aed">+6.09</text>
+<rect x="634" y="277.0" width="582" height="37.5" fill="#f5f3ff" opacity="0.85"/>
+<text x="748.0" y="292.0" text-anchor="end" font-size="10.4" font-weight="700">PDE4B</text>
+<text x="748.0" y="305.0" text-anchor="end" font-size="8.9" class="muted">(cAMP barrier)</text>
+<rect x="855.7" y="280.2" width="11.9" height="9.0" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="871.6" y="288.2" font-size="8.7" font-weight="600" style="fill: #d97706">+0.24</text>
+<rect x="855.7" y="291.2" width="54.0" height="9.0" fill="#dc2626" rx="2" opacity="0.90"/>
+<text x="913.8" y="299.2" font-size="8.7" font-weight="600" style="fill: #dc2626">+1.11</text>
+<rect x="855.7" y="302.2" width="124.0" height="9.0" fill="#7c3aed" rx="2" opacity="0.90"/>
+<text x="983.7" y="310.2" font-size="8.7" font-weight="600" style="fill: #7c3aed">+2.54</text>
+<rect x="634" y="316.5" width="582" height="37.5" fill="#f5f3ff" opacity="0.85"/>
+<text x="748.0" y="331.5" text-anchor="end" font-size="10.4" font-weight="700">ITGA6</text>
+<text x="748.0" y="344.5" text-anchor="end" font-size="8.9" class="muted">(LAM332 rec.)</text>
+<rect x="823.6" y="319.8" width="32.1" height="9.0" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="819.6" y="327.8" text-anchor="end" font-size="8.7" font-weight="600" style="fill: #d97706">-0.66</text>
+<rect x="816.5" y="330.8" width="39.2" height="9.0" fill="#dc2626" rx="2" opacity="0.90"/>
+<text x="812.5" y="338.8" text-anchor="end" font-size="8.7" font-weight="600" style="fill: #dc2626">-0.80</text>
+<rect x="855.7" y="341.8" width="73.6" height="9.0" fill="#7c3aed" rx="2" opacity="0.90"/>
+<text x="933.3" y="349.8" font-size="8.7" font-weight="600" style="fill: #7c3aed">+1.51</text>
+<text x="748.0" y="371.0" text-anchor="end" font-size="10.4" font-weight="700">MEL_DIFF (4g)</text>
+<text x="748.0" y="384.0" text-anchor="end" font-size="8.9" class="muted">(pigment)</text>
+<rect x="798.0" y="359.2" width="57.7" height="9.0" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="794.0" y="367.2" text-anchor="end" font-size="8.7" font-weight="600" style="fill: #d97706">-1.18</text>
+<rect x="852.6" y="370.2" width="3.1" height="9.0" fill="#dc2626" rx="2" opacity="0.90"/>
+<text x="848.6" y="378.2" text-anchor="end" font-size="8.7" font-weight="600" style="fill: #dc2626">-0.06</text>
+<rect x="789.7" y="381.2" width="66.0" height="9.0" fill="#7c3aed" rx="2" opacity="0.90"/>
+<text x="785.7" y="389.2" text-anchor="end" font-size="8.7" font-weight="600" style="fill: #7c3aed">-1.35</text>
+<text x="748.0" y="410.5" text-anchor="end" font-size="10.4" font-weight="700">S1PR1</text>
+<text x="748.0" y="423.5" text-anchor="end" font-size="8.9" class="muted">(neg. ctrl floor)</text>
+<rect x="855.7" y="404.2" width="3.9" height="9.0" fill="#d97706" rx="2" opacity="0.90"/>
+<text x="863.7" y="412.2" font-size="8.7" font-weight="600" style="fill: #d97706">+0.08</text>
+<rect x="855.7" y="415.2" width="42.9" height="9.0" fill="#dc2626" rx="2" opacity="0.90"/>
+<text x="902.7" y="423.2" font-size="8.7" font-weight="600" style="fill: #dc2626">+0.88</text>
+<line x1="855.7" y1="114.0" x2="855.7" y2="434.0" class="axis"/>
+<line x1="758.0" y1="434.0" x2="1188.0" y2="434.0" class="axis"/>
+<text x="973.0" y="466.0" text-anchor="middle" font-size="10.4" class="muted">Primary Human Melanocyte Response (log2 Fold-Change vs. Control)</text>
+<rect x="634" y="480" width="582" height="48" fill="#eff6ff" stroke="#93c5fd" rx="4"/>
+<text x="644" y="499" font-size="10.0" font-weight="700" style="fill: #1e3a8a">Pathway Orthogonality: Phenols activate UPR_STRESS_8 (8/8 up, r=+0.65, p=9.5e-07) + CXCL8/IL1B</text>
+<text x="644" y="517" font-size="9.7" style="fill: #1e3a8a">without cell-intrinsic IFN_JAK (+0.25/+0.56), ITGA6 (-0.66/-0.80), or dual-agent PDE4B.</text>
+<text x="24" y="553" font-size="10.0" class="muted">Sources: docs/repigmentation/data/melanocyte-staging-phenol-validation.json (Seal #19) and docs/durability/data/human-perturbation-validation.json (Seal #17).</text>
+<text x="24" y="569" font-size="10.0" class="muted">GSE31641 shows late mean (6 h &amp; 24 h vs 0 h, n=1/timepoint); S1PR1 stays near Affymetrix floor (3.43 log2; 7th non-induced context). GSE129921 shows n=4 paired donors.</text>
+</svg>

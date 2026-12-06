@@ -167,6 +167,12 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_human",
      "shows": "In the randomized Phase 2 TRuE-V mechanism-of-action trial (NCT04896385), ruxolitinib cream reduced serum and lesional CXCL10 (correlating with T-VASI gain, p < 0.001) and increased SOX10+ melanocytes (correlating with F-VASI gain, p < 0.05), confirming melanocyte-lineage recovery tracks clinical repigmentation while bounding whether immune suppression alone suffices where follicular reserves are depleted."
+    },
+    {
+     "ref": "geo:GSE45226",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "Pre-registered developmental staging across 24 human pluripotent stem-cell and primary melanocyte profiles (PREREG-MELANOCYTE-STAGING-PHENOL-2026-V1, PMID 23583175) confirmed that locked 12-gene MCSC_CORE surges +1.59 log2 (12/12 genes up, p = 0.000244) and MCSC_EARLY_6 surges +2.13 log2 already at day-11 melanocyte progenitors (with SOX9 and PAX3 peaking in progenitors and falling on maturation), whereas MEL_DIFF jumps +2.15 log2 (AUROC = 1.000, p = 0.000649, 6.3x larger late step than MCSC_CORE +0.34) in mature melanocytes while S1PR1 stays flat (6.50 -> 6.64 -> 6.57)."
     }
    ],
    "competing": [
@@ -266,6 +272,12 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_vitro",
      "shows": "In primary human neutrophils stimulated with IFN-gamma (PREREG-MULTI-CONTEXT-HUMAN-2026-V1, n = 3 vs 3, PMID 40909278), PDE4B moved in the opposite direction (-1.10 log2, 2,423 -> 1,132, nominal p = 0.0343), bounding IFN-gamma-driven PDE4B induction (+2.54 log2 in GSE129921) as melanocyte-lineage-specific rather than a generic leukocyte IFN response."
+    },
+    {
+     "ref": "geo:GSE31641",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_vitro",
+     "shows": "In primary human melanocytes exposed to chemical-vitiligo phenols 4-TBP and MBEH (PREREG-MELANOCYTE-STAGING-PHENOL-2026-V1, n = 7), canonical UPR_STRESS_8 rose across 8/8 genes in both agents (+0.85 / +2.36 log2, cross-agent r = +0.646, p = 9.52e-07) without dual-agent PDE4B induction (+0.24 in 4-TBP, +1.11 in MBEH) or cell-intrinsic IFN_JAK activation (+0.25 / +0.56), bounding strong melanocyte PDE4B upregulation (+2.54 log2 in GSE129921) as IFN-gamma-driven rather than generic phenolic ER stress."
     }
    ],
    "competing": [
@@ -365,6 +377,12 @@
      "stance": "supports",
      "causal_level": "perturbation_in_vitro",
      "shows": "In 28 ex vivo human skin explants (PREREG-HUMAN-PERTURBATION-2026-V1), exogenous IFN-gamma significantly induced cutaneous IL1B (+2.27 log2, 6.9 -> 27.0 TPM, exact MW p = 0.0286) and IL1RN (+1.77 log2, p = 0.0143), while 67.8% selective JAK1 siRNA knockdown (si3033) failed to suppress IL1B (22.8 TPM, LFC -0.33, p = 0.443)."
+    },
+    {
+     "ref": "geo:GSE31641",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_vitro",
+     "shows": "In primary human melanocytes exposed to chemical-vitiligo phenols 4-TBP and MBEH (PREREG-MELANOCYTE-STAGING-PHENOL-2026-V1, n = 7), sterile phenolic UPR stress directly upregulated innate IL1B (+0.85 / +1.47 log2) and CXCL8 (+3.92 / +5.93 log2) without activating cell-intrinsic IFN_JAK (+0.25 / +0.56), bounding chemical/oxidative ER stress as an IFN-independent upstream trigger of cutaneous IL-1beta signaling."
     }
    ],
    "competing": [
@@ -545,6 +563,12 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_vitro",
      "shows": "In primary human neutrophils stimulated with IFN-gamma (PREREG-MULTI-CONTEXT-HUMAN-2026-V1, n = 3 vs 3, PMID 40909278), LAMC2 dropped -3.29 log2 (nominal p = 0.0409) and ITGA6 stayed flat (-0.09 log2, p = 0.838), bounding IFN-gamma-driven LAMC2/ITGA6 remodeling as skin-resident keratinocyte/melanocyte-specific rather than myeloid."
+    },
+    {
+     "ref": "geo:GSE31641",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_vitro",
+     "shows": "In primary human melanocytes exposed to chemical-vitiligo phenols 4-TBP and MBEH (PREREG-MELANOCYTE-STAGING-PHENOL-2026-V1, n = 7), ITGA6 decreased (-0.66 / -0.80 log2) and LAMC2 remained flat (+0.07 / -0.10 log2) under strong UPR_STRESS_8 induction (+0.85 / +2.36), bounding melanocyte ITGA6 induction (+1.51 log2 in GSE129921) as IFN-gamma-specific rather than generic phenolic stress."
     }
    ],
    "competing": [

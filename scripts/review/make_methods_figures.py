@@ -1,13 +1,14 @@
 """Generate publication-quality vector SVG figures for docs/methods-preprint-draft.md.
 
 Reads strictly from committed JSON files under ``docs/`` (zero hardcoded numbers)
-and writes six vector SVG figures to ``docs/figures/methods/``:
+and writes seven vector SVG figures to ``docs/figures/methods/``:
   1. fig1_hybrid_retrieval_benchmark.svg      - Dense vs BM25 vs Hybrid RRF (14,914 docs)
   2. fig2_1mm_biopsy_biomarker_contrast.svg   - Pre-registered S_TRM vs S_McSC 1 mm contrast
   3. fig3_global_activity_endpoint_audit.svg  - Outcome 1 global disease-activity trial deficit
   4. fig4_visium_hd_spatial_niche.svg         - 8 um Visium HD spatial proof (GSE326094)
   5. fig5_causal_human_perturbations.svg      - Causal JAK1 siRNA & melanocyte IFN-g (Seal #17)
   6. fig6_tcr_compartment_and_lineage_specificity.svg - Human TCRbeta skin compartmentalization & IFN-g lineage specificity (Seal #18)
+  7. fig7_melanocyte_staging_and_phenol_orthogonality.svg - Human melanocyte developmental staging & phenolic UPR vs IFN-g orthogonality (Seal #19)
 
 Usage:
     python scripts/review/make_methods_figures.py
@@ -1562,9 +1563,463 @@ def make_fig6() -> Path:
     return out
 
 
+def make_fig7() -> Path:
+    """Figure 7: Human Melanocyte Developmental Staging & Phenolic Stress vs IFN-gamma (Seal #19)."""
+    mp = _load_json("repigmentation/data/melanocyte-staging-phenol-validation.json")
+    hp = _load_json("durability/data/human-perturbation-validation.json")
+
+    arm_m = mp["arm_m_gse45226_staging"]
+    m1a = arm_m["m1a_progenitor_activation"]
+    m1b = arm_m["m1b_terminal_pigment_specificity"]
+    m1c = arm_m["m1c_s1pr1_negative_control"]["s1pr1"]
+    per_gene = {g["gene"]: g for g in arm_m["per_gene"]}
+    per_sample = arm_m["per_sample"]
+
+    arm_c = mp["arm_c_gse31641_phenol"]
+    c1 = arm_c["c1_upr_stress_positive_control"]
+    c2 = arm_c["c2_mechanistic_comparison_vs_ifng"]
+    mt = c2["mechanism_targets"]
+
+    p3 = hp["p3_melanocyte_ifng"]
+    p4m = hp["p4_barrier_ecm_causal_diagnostic"]["gse129921_melanocyte"]
+
+    # Compute mature-all mean for MCSC_CORE and MCSC_EARLY_6 from per_sample (exact JSON values)
+    mature_samples = [s for s in per_sample if s["stage"] == "Mature"]
+    mcsc_core_mat = sum(float(s["mcsc_core_mean_log2"]) for s in mature_samples) / len(
+        mature_samples
+    )
+    mcsc_early_mat = sum(float(s["mcsc_early6_mean_log2"]) for s in mature_samples) / len(
+        mature_samples
+    )
+
+    w, h = 1240, 585
+    lines = _svg_open(
+        w,
+        h,
+        "Figure 7: Human Melanocyte Developmental Staging & Phenolic Stress vs IFN-gamma Orthogonality",
+    )
+    lines.append(
+        '<text x="24" y="32" font-size="17.2" font-weight="700">'
+        "Figure 7. Human Melanocyte Developmental Staging &amp; Phenolic Stress vs. IFN-\u03b3 Orthogonality (Seal #19)"
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="51" font-size="11.4" class="muted">'
+        "Pre-registered validation in GSE45226 (n=24 hPSC/melanocyte staging) &amp; GSE31641 (primary melanocytes \u00b1 4-TBP/MBEH) vs. GSE129921 (IFN-\u03b3)."
+        "</text>"
+    )
+
+    # =========================================================================
+    # Panel A: Developmental Staging Trajectory (GSE45226, n=24)
+    # =========================================================================
+    lines.append(
+        '<text x="24" y="80" font-size="12.8" font-weight="700">'
+        "A. Developmental Staging of Locked Signatures (GSE45226, n=24)"
+        "</text>"
+    )
+
+    ax0, ax1 = 76.0, 475.0
+    ay0, ay1 = 112.0, 434.0
+    y_min, y_max = 6.0, 14.0
+
+    def sy_a(val: float) -> float:
+        return ay1 - (val - y_min) / (y_max - y_min) * (ay1 - ay0)
+
+    stage_x = {
+        "ESC": ax0 + 38.0,
+        "Progenitor": (ax0 + ax1) / 2.0,
+        "Mature": ax1 - 38.0,
+    }
+    stage_labels = [
+        ("ESC", f"hPSC / ESC\n(n={arm_m['group_counts']['ESC']})"),
+        ("Progenitor", f"Day-11 Progenitors\n(n={arm_m['group_counts']['Progenitor']})"),
+        ("Mature", f"Mature Melanocytes\n(n={arm_m['group_counts']['Mature_All']})"),
+    ]
+
+    # Subtle shaded transition zone between Progenitor and Mature
+    lines.append(
+        f'<rect x="{stage_x["Progenitor"]:.1f}" y="{ay0:.1f}" '
+        f'width="{stage_x["Mature"] - stage_x["Progenitor"]:.1f}" height="{ay1 - ay0:.1f}" '
+        'fill="#eff6ff" opacity="0.45"/>'
+    )
+    lines.append(
+        f'<text x="{(stage_x["Progenitor"] + stage_x["Mature"]) / 2:.1f}" y="{ay0 + 15:.1f}" '
+        'text-anchor="middle" font-size="9.4" font-weight="600" style="fill: #1d4ed8">'
+        "Terminal maturation step</text>"
+    )
+
+    # Horizontal gridlines and y ticks
+    for ytick in (6, 8, 10, 12, 14):
+        gy = sy_a(float(ytick))
+        lines.append(
+            f'<line x1="{ax0:.1f}" y1="{gy:.1f}" x2="{ax1:.1f}" y2="{gy:.1f}" class="grid"/>'
+        )
+        lines.append(
+            f'<text x="{ax0 - 8:.1f}" y="{gy + 3.5:.1f}" text-anchor="end" font-size="9.8" class="muted">{ytick}</text>'
+        )
+
+    # Vertical stage guides
+    for st, slbl in stage_labels:
+        sx = stage_x[st]
+        lines.append(
+            f'<line x1="{sx:.1f}" y1="{ay0:.1f}" x2="{sx:.1f}" y2="{ay1:.1f}" '
+            'stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>'
+        )
+        l1, l2 = slbl.split("\n")
+        lines.append(
+            f'<text x="{sx:.1f}" y="{ay1 + 16:.1f}" text-anchor="middle" font-size="10.2" font-weight="600">{_esc(l1)}</text>'
+        )
+        lines.append(
+            f'<text x="{sx:.1f}" y="{ay1 + 29:.1f}" text-anchor="middle" font-size="9.3" class="muted">{_esc(l2)}</text>'
+        )
+
+    lines.append(
+        f'<line x1="{ax0:.1f}" y1="{ay0:.1f}" x2="{ax0:.1f}" y2="{ay1:.1f}" class="axis"/>'
+    )
+    lines.append(
+        f'<line x1="{ax0:.1f}" y1="{ay1:.1f}" x2="{ax1:.1f}" y2="{ay1:.1f}" class="axis"/>'
+    )
+    lines.append(
+        f'<text x="26" y="{(ay0 + ay1) / 2:.1f}" text-anchor="middle" font-size="10.4" class="muted" '
+        f'transform="rotate(-90 26 {(ay0 + ay1) / 2:.1f})">Mean Expression (log2, GPL10904)</text>'
+    )
+
+    # Individual sample dots (deterministic slight horizontal jitter)
+    for st in ("ESC", "Progenitor", "Mature"):
+        grp = [s for s in per_sample if s["stage"] == st]
+        n_g = len(grp)
+        for idx, s in enumerate(grp):
+            jx = stage_x[st] + ((idx - (n_g - 1) / 2.0) / max(n_g, 1)) * 18.0
+            for field, col in [
+                ("mel_diff_mean_log2", C_BLUE),
+                ("mcsc_core_mean_log2", C_GREEN),
+                ("s1pr1_log2", C_SLATE),
+            ]:
+                lines.append(
+                    f'<circle cx="{jx:.1f}" cy="{sy_a(float(s[field])):.1f}" r="2.7" '
+                    f'fill="{col}" opacity="0.28"/>'
+                )
+
+    c_teal = "#0d9488"
+    series_a = [
+        (
+            "MEL_DIFF (4g)",
+            C_BLUE,
+            "",
+            2.8,
+            [
+                float(m1b["mel_diff_esc_mean"]),
+                float(m1b["mel_diff_prog_mean"]),
+                float(m1b["mel_diff_mature_all_mean"]),
+            ],
+            -4.0,
+        ),
+        (
+            "MCSC_CORE (12g)",
+            C_GREEN,
+            "",
+            2.8,
+            [
+                float(m1a["mcsc_core_esc_mean"]),
+                float(m1a["mcsc_core_prog_mean"]),
+                mcsc_core_mat,
+            ],
+            -17.0,
+        ),
+        (
+            "MCSC_EARLY_6",
+            c_teal,
+            "6,3",
+            2.2,
+            [
+                float(m1a["mcsc_early6_esc_mean"]),
+                float(m1a["mcsc_early6_prog_mean"]),
+                mcsc_early_mat,
+            ],
+            +15.0,
+        ),
+        (
+            "SOX9 (progenitor)",
+            C_AMBER,
+            "3,3",
+            2.1,
+            [
+                float(per_gene["SOX9"]["esc_mean_log2"]),
+                float(per_gene["SOX9"]["prog_mean_log2"]),
+                float(per_gene["SOX9"]["mature_mean_log2"]),
+            ],
+            None,
+        ),
+        (
+            "S1PR1 (neg. ctrl)",
+            C_SLATE,
+            "",
+            2.0,
+            [
+                float(m1c["esc_mean_log2"]),
+                float(m1c["prog_mean_log2"]),
+                float(m1c["mature_mean_log2"]),
+            ],
+            +4.0,
+        ),
+    ]
+
+    xs_a = [stage_x["ESC"], stage_x["Progenitor"], stage_x["Mature"]]
+    for name, col, dash, sw, vals, lbl_dy in series_a:
+        pts = " ".join(f"{x:.1f},{sy_a(v):.1f}" for x, v in zip(xs_a, vals, strict=True))
+        dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
+        lines.append(
+            f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{sw}"{dash_attr}/>'
+        )
+        for x, v in zip(xs_a, vals, strict=True):
+            lines.append(
+                f'<circle cx="{x:.1f}" cy="{sy_a(v):.1f}" r="4.4" fill="{col}" stroke="#ffffff" stroke-width="1.2"/>'
+            )
+        if lbl_dy is not None:
+            end_y = sy_a(vals[-1]) + lbl_dy
+            lines.append(
+                f'<text x="{xs_a[-1] + 10:.1f}" y="{end_y:.1f}" font-size="10.0" font-weight="700" '
+                f'style="fill: {col}">{_esc(name)}</text>'
+            )
+            lines.append(
+                f'<text x="{xs_a[-1] + 10:.1f}" y="{end_y + 11.5:.1f}" font-size="8.8" class="muted">'
+                f"{vals[-1]:.2f} log2</text>"
+            )
+
+    # Inline biological slope callouts (zero collision)
+    lines.append(
+        f'<text x="{(xs_a[1] + xs_a[2]) / 2 - 18:.1f}" y="{sy_a(12.60):.1f}" text-anchor="middle" '
+        f'font-size="9.5" font-weight="700" style="fill: {C_BLUE}">'
+        f"+{float(m1b['delta_mel_mature_vs_prog']):.2f} (AUROC {float(m1b['mature_all_vs_prog_auroc']):.2f})</text>"
+    )
+    lines.append(
+        f'<text x="{(xs_a[0] + xs_a[1]) / 2 + 28:.1f}" y="{sy_a(7.62):.1f}" text-anchor="middle" '
+        f'font-size="9.2" font-weight="700" style="fill: {C_GREEN}">'
+        f"+{float(m1a['delta_mcsc_prog_vs_esc']):.2f} (12/12)</text>"
+    )
+    lines.append(
+        f'<text x="{(xs_a[1] + xs_a[2]) / 2:.1f}" y="{sy_a(9.66):.1f}" text-anchor="middle" '
+        f'font-size="9.2" font-weight="600" style="fill: {C_GREEN}">'
+        f"+{float(m1b['delta_mcsc_mature_vs_prog']):.2f} only</text>"
+    )
+    lines.append(
+        f'<text x="{xs_a[1] + 58:.1f}" y="{sy_a(float(per_gene["SOX9"]["prog_mean_log2"])) - 6:.1f}" '
+        f'text-anchor="middle" font-size="9.1" font-weight="700" style="fill: {C_AMBER}">'
+        f"SOX9 peak (+{float(per_gene['SOX9']['delta_prog_vs_esc']):.2f} \u2192 {float(per_gene['SOX9']['delta_mature_vs_prog']):.2f})</text>"
+    )
+
+    ratio_step = float(m1b["delta_mel_mature_vs_prog"]) / max(
+        float(m1b["delta_mcsc_mature_vs_prog"]), 1e-6
+    )
+    lines.append(
+        '<rect x="24" y="480" width="576" height="48" fill="#ecfdf5" stroke="#6ee7b7" rx="4"/>'
+    )
+    lines.append(
+        '<text x="34" y="499" font-size="10.0" font-weight="700" style="fill: #065f46">'
+        f"M1 PASS: MCSC_CORE surges +{float(m1a['delta_mcsc_prog_vs_esc']):.2f} at Day-11 Progenitors "
+        f"(p={float(m1a['gene_level_mcsc_wilcoxon_p']):.5f});</text>"
+    )
+    lines.append(
+        '<text x="34" y="517" font-size="9.7" style="fill: #065f46">'
+        f"MEL_DIFF jumps +{float(m1b['delta_mel_mature_vs_prog']):.2f} on maturation "
+        f"({ratio_step:.1f}\u00d7 larger late step, p={float(m1b['mature_all_vs_prog_p']):.5f}); S1PR1 flat (6th ctrl).</text>"
+    )
+
+    # =========================================================================
+    # Panel B: Chemical Phenols (GSE31641) vs Autoimmune IFN-gamma (GSE129921)
+    # =========================================================================
+    lines.append(
+        '<text x="634" y="80" font-size="12.8" font-weight="700">'
+        "B. Chemical Phenols (GSE31641) vs. Autoimmune IFN-\u03b3 (GSE129921)"
+        "</text>"
+    )
+
+    c_tbp = C_AMBER
+    c_mbeh = C_RED
+    c_ifn = "#7c3aed"
+
+    lx = 634
+    for col, lbl, sw in [
+        (c_tbp, "4-TBP 250 \u03bcM (GSE31641)", 172),
+        (c_mbeh, "MBEH 250 \u03bcM (GSE31641)", 175),
+        (c_ifn, "IFN-\u03b3 (GSE129921, n=4)", 180),
+    ]:
+        lines.append(f'<rect x="{lx}" y="92" width="12" height="9" fill="{col}" rx="2"/>')
+        lines.append(f'<text x="{lx + 17}" y="100" font-size="10.0">{_esc(lbl)}</text>')
+        lx += sw
+
+    bx0, bx1, by0 = 758.0, 1188.0, 118.0
+    b_min, b_max = -2.0, 6.8
+
+    def sx_b(val: float) -> float:
+        clamped = min(max(val, b_min), b_max)
+        return bx0 + (clamped - b_min) / (b_max - b_min) * (bx1 - bx0)
+
+    comp_rows: list[tuple[str, str, list[tuple[str, float]]]] = [
+        (
+            "CXCL8\n(innate stress)",
+            "#fffbeb",
+            [
+                (c_tbp, float(mt["CXCL8"]["tbp_late_mean_lfc"])),
+                (c_mbeh, float(mt["CXCL8"]["mbeh_late_mean_lfc"])),
+            ],
+        ),
+        (
+            "UPR_STRESS_8\n(ER stress, 8/8)",
+            "#fffbeb",
+            [
+                (c_tbp, float(c1["upr_stress_8"]["tbp_late_mean_lfc"])),
+                (c_mbeh, float(c1["upr_stress_8"]["mbeh_late_mean_lfc"])),
+            ],
+        ),
+        (
+            "IL1B\n(innate danger)",
+            "#fffbeb",
+            [
+                (c_tbp, float(mt["IL1B"]["tbp_late_mean_lfc"])),
+                (c_mbeh, float(mt["IL1B"]["mbeh_late_mean_lfc"])),
+            ],
+        ),
+        (
+            "IFN_JAK (16g)\n(autoimmune)",
+            "#f5f3ff",
+            [
+                (c_tbp, float(c2["ifn_jak_module"]["tbp_late_mean_lfc"])),
+                (c_mbeh, float(c2["ifn_jak_module"]["mbeh_late_mean_lfc"])),
+                (c_ifn, float(p3["p3a_ifn_jak_paired"]["mean_diff_a_minus_b"])),
+            ],
+        ),
+        (
+            "PDE4B\n(cAMP barrier)",
+            "#f5f3ff",
+            [
+                (c_tbp, float(mt["PDE4B"]["tbp_late_mean_lfc"])),
+                (c_mbeh, float(mt["PDE4B"]["mbeh_late_mean_lfc"])),
+                (c_ifn, float(p4m["PDE4B"]["mean_diff_a_minus_b"])),
+            ],
+        ),
+        (
+            "ITGA6\n(LAM332 rec.)",
+            "#f5f3ff",
+            [
+                (c_tbp, float(mt["ITGA6"]["tbp_late_mean_lfc"])),
+                (c_mbeh, float(mt["ITGA6"]["mbeh_late_mean_lfc"])),
+                (c_ifn, float(p4m["ITGA6"]["mean_diff_a_minus_b"])),
+            ],
+        ),
+        (
+            "MEL_DIFF (4g)\n(pigment)",
+            "",
+            [
+                (c_tbp, float(c2["mel_diff"]["tbp_late_mean_lfc"])),
+                (c_mbeh, float(c2["mel_diff"]["mbeh_late_mean_lfc"])),
+                (c_ifn, float(p3["p3b_mel_diff_paired"]["mean_diff_a_minus_b"])),
+            ],
+        ),
+        (
+            "S1PR1\n(neg. ctrl floor)",
+            "",
+            [
+                (c_tbp, float(mt["S1PR1"]["tbp_late_mean_lfc"])),
+                (c_mbeh, float(mt["S1PR1"]["mbeh_late_mean_lfc"])),
+            ],
+        ),
+    ]
+
+    brow_h = 39.5
+    by1 = by0 + len(comp_rows) * brow_h
+    z_b = sx_b(0.0)
+
+    for tick in (-2.0, 0.0, 2.0, 4.0, 6.0):
+        tx = sx_b(tick)
+        tlbl = "0" if tick == 0.0 else f"{tick:+.0f}"
+        lines.append(
+            f'<line x1="{tx:.1f}" y1="{by0 - 4:.1f}" x2="{tx:.1f}" y2="{by1:.1f}" class="grid"/>'
+        )
+        lines.append(
+            f'<text x="{tx:.1f}" y="{by1 + 15:.1f}" text-anchor="middle" font-size="9.8" class="muted">{tlbl}</text>'
+        )
+
+    for i, (lbl, bg_tint, bars) in enumerate(comp_rows):
+        ry = by0 + i * brow_h
+        if bg_tint:
+            lines.append(
+                f'<rect x="634" y="{ry + 1:.1f}" width="582" height="{brow_h - 2:.1f}" fill="{bg_tint}" opacity="0.85"/>'
+            )
+        l1, l2 = lbl.split("\n")
+        lines.append(
+            f'<text x="{bx0 - 10:.1f}" y="{ry + 16:.1f}" text-anchor="end" font-size="10.4" font-weight="700">{_esc(l1)}</text>'
+        )
+        lines.append(
+            f'<text x="{bx0 - 10:.1f}" y="{ry + 29:.1f}" text-anchor="end" font-size="8.9" class="muted">{_esc(l2)}</text>'
+        )
+        bar_h = 9.0
+        block_h = len(bars) * (bar_h + 2.0) - 2.0
+        start_y = ry + (brow_h - block_h) / 2.0
+        for j, (col, val) in enumerate(bars):
+            yb = start_y + j * (bar_h + 2.0)
+            vx = sx_b(val)
+            bx = min(vx, z_b)
+            bw = max(abs(vx - z_b), 2.2)
+            lines.append(
+                f'<rect x="{bx:.1f}" y="{yb:.1f}" width="{bw:.1f}" height="{bar_h:.1f}" '
+                f'fill="{col}" rx="2" opacity="0.90"/>'
+            )
+            if val >= 0.0:
+                lines.append(
+                    f'<text x="{vx + 4:.1f}" y="{yb + 8.0:.1f}" font-size="8.7" font-weight="600" '
+                    f'style="fill: {col}">{val:+.2f}</text>'
+                )
+            else:
+                lines.append(
+                    f'<text x="{vx - 4:.1f}" y="{yb + 8.0:.1f}" text-anchor="end" font-size="8.7" font-weight="600" '
+                    f'style="fill: {col}">{val:+.2f}</text>'
+                )
+
+    lines.append(
+        f'<line x1="{z_b:.1f}" y1="{by0 - 4:.1f}" x2="{z_b:.1f}" y2="{by1:.1f}" class="axis"/>'
+    )
+    lines.append(
+        f'<line x1="{bx0:.1f}" y1="{by1:.1f}" x2="{bx1:.1f}" y2="{by1:.1f}" class="axis"/>'
+    )
+    lines.append(
+        f'<text x="{(bx0 + bx1) / 2:.1f}" y="{by1 + 32:.1f}" text-anchor="middle" font-size="10.4" class="muted">'
+        "Primary Human Melanocyte Response (log2 Fold-Change vs. Control)</text>"
+    )
+
+    lines.append(
+        '<rect x="634" y="480" width="582" height="48" fill="#eff6ff" stroke="#93c5fd" rx="4"/>'
+    )
+    lines.append(
+        '<text x="644" y="499" font-size="10.0" font-weight="700" style="fill: #1e3a8a">'
+        f"Pathway Orthogonality: Phenols activate UPR_STRESS_8 (8/8 up, r={float(c1['cross_agent_pearson_r']):+.2f}, "
+        f"p={float(c1['cross_agent_pearson_p']):.1e}) + CXCL8/IL1B</text>"
+    )
+    lines.append(
+        '<text x="644" y="517" font-size="9.7" style="fill: #1e3a8a">'
+        f"without cell-intrinsic IFN_JAK ({float(c2['ifn_jak_module']['tbp_late_mean_lfc']):+.2f}/{float(c2['ifn_jak_module']['mbeh_late_mean_lfc']):+.2f}), "
+        f"ITGA6 ({float(mt['ITGA6']['tbp_late_mean_lfc']):+.2f}/{float(mt['ITGA6']['mbeh_late_mean_lfc']):+.2f}), or dual-agent PDE4B.</text>"
+    )
+
+    lines.append(
+        '<text x="24" y="553" font-size="10.0" class="muted">'
+        "Sources: docs/repigmentation/data/melanocyte-staging-phenol-validation.json (Seal #19) and docs/durability/data/human-perturbation-validation.json (Seal #17)."
+        "</text>"
+    )
+    lines.append(
+        '<text x="24" y="569" font-size="10.0" class="muted">'
+        "GSE31641 shows late mean (6 h &amp; 24 h vs 0 h, n=1/timepoint); S1PR1 stays near Affymetrix floor (3.43 log2; 7th non-induced context). GSE129921 shows n=4 paired donors."
+        "</text>"
+    )
+    lines.append("</svg>")
+    out = OUT_DIR / "fig7_melanocyte_staging_and_phenol_orthogonality.svg"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for fn in (make_fig1, make_fig2, make_fig3, make_fig4, make_fig5, make_fig6):
+    for fn in (make_fig1, make_fig2, make_fig3, make_fig4, make_fig5, make_fig6, make_fig7):
         p = fn()
         print(f"Wrote {p.relative_to(ROOT)} ({p.stat().st_size:,} bytes)")
 

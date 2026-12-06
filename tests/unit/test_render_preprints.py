@@ -68,7 +68,7 @@ def test_preprocess_preserves_currency_dollars(tmp_path: Path) -> None:
 def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     """Both medRxiv manuscripts inline all SVGs with zero leaked tokens or raw LaTeX."""
     expected_svgs = {
-        "vitiligo-methods-preprint-v1.0": 6,
+        "vitiligo-methods-preprint-v1.1": 7,
         "vitiligo-forecasting-preprint-v0.3": 3,
     }
     for slug, md_path in rp.DEFAULT_PREPRINTS:
@@ -88,11 +88,12 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
         raw_latex = re.findall(r"\\[A-Za-z]+", text_only)
         assert raw_latex == [], f"Unexpected raw LaTeX in {slug}: {raw_latex}"
 
-    # Verify Methods currency figures and Forecasting 19/19 seal sync survived rendering
+    # Verify Methods currency figures, runtime table, and Forecasting 19/19 seal sync survived rendering
     methods_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[0][1])
     assert "$45/year" in methods_html
     assert "$14,658/year" in methods_html
     assert "19/19" in methods_html
+    assert "848.3 MB" in methods_html
 
     forecasting_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[1][1])
     assert "19/19" in forecasting_html

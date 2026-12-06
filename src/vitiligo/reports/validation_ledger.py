@@ -4,11 +4,12 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 17 pre-registration seals
+- Live SHA-256 verification of all 19 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
-  8 um Visium HD spatial) + causal human perturbation validation
+  8 um Visium HD spatial), causal human perturbations, multi-context human
+  TCR/neutrophil/HCQ/skin validation, and melanocyte staging & phenolic stress
 - Outcome 4 deterministic 30-trial CT.gov safety audit
 - Hybrid sparse-dense retrieval benchmark summary
 """

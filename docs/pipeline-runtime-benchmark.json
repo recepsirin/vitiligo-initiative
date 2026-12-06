@@ -1,0 +1,249 @@
+{
+  "generated_at": "2026-12-06T18:15:36.049573+00:00",
+  "environment": {
+    "os": "Darwin 25.1.0",
+    "machine": "arm64",
+    "python": "3.13.1"
+  },
+  "note": "Upstream network-bound ingestion runtimes are aggregated strictly from the SQLite ingestion_runs provenance table across recorded production runs (no live API re-scraping); offline indexing, verification, audit, figure, and PDF stages were timed live on a single read-only pass against data/vitiligo.db.",
+  "sqlite_footprint": {
+    "db_size_bytes": 889532416,
+    "db_size_mb": 848.3,
+    "table_counts": {
+      "document_chunks": 107407,
+      "documents": 14914,
+      "embeddings": 14509,
+      "genetic_associations": 157,
+      "graph_edges": 95238,
+      "graph_entities": 18309,
+      "graph_extractions": 0,
+      "ingestion_runs": 116,
+      "priors": 241,
+      "research_projects": 735,
+      "trials": 5038
+    },
+    "ingestion_runs_completed_total": 110,
+    "ingestion_runs_non_completed": 6,
+    "ingestion_total_recorded_seconds": 5954.7,
+    "ingestion_by_source": [
+      {
+        "source": "fulltext-relations",
+        "completed_runs": 3,
+        "total_fetched": 5479,
+        "total_inserted": 17516,
+        "total_updated": 81316,
+        "total_seconds": 3375.31,
+        "mean_seconds_per_run": 1125.1,
+        "max_run_seconds": 1477.05
+      },
+      {
+        "source": "crossref",
+        "completed_runs": 4,
+        "total_fetched": 161657,
+        "total_inserted": 360,
+        "total_updated": 0,
+        "total_seconds": 1537.17,
+        "mean_seconds_per_run": 384.29,
+        "max_run_seconds": 998.27
+      },
+      {
+        "source": "pubmed",
+        "completed_runs": 8,
+        "total_fetched": 34817,
+        "total_inserted": 1831,
+        "total_updated": 32952,
+        "total_seconds": 288.6,
+        "mean_seconds_per_run": 36.07,
+        "max_run_seconds": 94.5
+      },
+      {
+        "source": "unannotated-relations",
+        "completed_runs": 2,
+        "total_fetched": 1966,
+        "total_inserted": 134,
+        "total_updated": 3038,
+        "total_seconds": 176.05,
+        "mean_seconds_per_run": 88.03,
+        "max_run_seconds": 103.58
+      },
+      {
+        "source": "pmc",
+        "completed_runs": 3,
+        "total_fetched": 5344,
+        "total_inserted": 2757,
+        "total_updated": 2587,
+        "total_seconds": 152.8,
+        "mean_seconds_per_run": 50.93,
+        "max_run_seconds": 80.72
+      },
+      {
+        "source": "ictrp",
+        "completed_runs": 44,
+        "total_fetched": 7575,
+        "total_inserted": 690,
+        "total_updated": 3973,
+        "total_seconds": 149.18,
+        "mean_seconds_per_run": 3.39,
+        "max_run_seconds": 44.95
+      },
+      {
+        "source": "gwas_catalog",
+        "completed_runs": 4,
+        "total_fetched": 628,
+        "total_inserted": 157,
+        "total_updated": 471,
+        "total_seconds": 75.53,
+        "mean_seconds_per_run": 18.88,
+        "max_run_seconds": 26.76
+      },
+      {
+        "source": "pubtator",
+        "completed_runs": 2,
+        "total_fetched": 23407,
+        "total_inserted": 9223,
+        "total_updated": 26743,
+        "total_seconds": 58.59,
+        "mean_seconds_per_run": 29.3,
+        "max_run_seconds": 30.68
+      },
+      {
+        "source": "ctgov",
+        "completed_runs": 7,
+        "total_fetched": 5832,
+        "total_inserted": 3033,
+        "total_updated": 1208,
+        "total_seconds": 51.72,
+        "mean_seconds_per_run": 7.39,
+        "max_run_seconds": 27.54
+      },
+      {
+        "source": "publication",
+        "completed_runs": 19,
+        "total_fetched": 59025,
+        "total_inserted": 1116,
+        "total_updated": 10057,
+        "total_seconds": 33.19,
+        "mean_seconds_per_run": 1.75,
+        "max_run_seconds": 2.33
+      },
+      {
+        "source": "euctr",
+        "completed_runs": 3,
+        "total_fetched": 72,
+        "total_inserted": 25,
+        "total_updated": 47,
+        "total_seconds": 23.21,
+        "mean_seconds_per_run": 7.74,
+        "max_run_seconds": 8.02
+      },
+      {
+        "source": "nih_reporter",
+        "completed_runs": 3,
+        "total_fetched": 2298,
+        "total_inserted": 735,
+        "total_updated": 1563,
+        "total_seconds": 10.83,
+        "mean_seconds_per_run": 3.61,
+        "max_run_seconds": 3.73
+      },
+      {
+        "source": "geo",
+        "completed_runs": 3,
+        "total_fetched": 373,
+        "total_inserted": 314,
+        "total_updated": 59,
+        "total_seconds": 10.64,
+        "mean_seconds_per_run": 3.55,
+        "max_run_seconds": 4.62
+      },
+      {
+        "source": "opentargets",
+        "completed_runs": 1,
+        "total_fetched": 237,
+        "total_inserted": 237,
+        "total_updated": 0,
+        "total_seconds": 9.07,
+        "mean_seconds_per_run": 9.07,
+        "max_run_seconds": 9.07
+      },
+      {
+        "source": "isrctn",
+        "completed_runs": 3,
+        "total_fetched": 24,
+        "total_inserted": 8,
+        "total_updated": 16,
+        "total_seconds": 2.78,
+        "mean_seconds_per_run": 0.93,
+        "max_run_seconds": 1.0
+      },
+      {
+        "source": "drugbank",
+        "completed_runs": 1,
+        "total_fetched": 4,
+        "total_inserted": 4,
+        "total_updated": 0,
+        "total_seconds": 0.01,
+        "mean_seconds_per_run": 0.01,
+        "max_run_seconds": 0.01
+      }
+    ]
+  },
+  "offline_stage_timings": [
+    {
+      "stage": "BM25 lexical index cold build (14,914 docs)",
+      "seconds": 2.002,
+      "detail": "14,914 docs, 81,469 unique terms"
+    },
+    {
+      "stage": "Validation ledger & 19 SHA-256 pre-registration seals",
+      "seconds": 0.006,
+      "detail": "19/19 seals, 6 mechanisms, 8 omics audits"
+    },
+    {
+      "stage": "Outcome 1 global disease-activity trial audit",
+      "seconds": 1.491,
+      "detail": "1,050 registered trials (857 interventional)"
+    },
+    {
+      "stage": "Outcome 4 CT.gov adverse-event safety audit",
+      "seconds": 0.514,
+      "detail": "30 trials with posted AE tables"
+    },
+    {
+      "stage": "Mechanistic hypothesis verification (6/6 hypotheses)",
+      "seconds": 0.44,
+      "ok": true,
+      "detail": "Corpus citation resolution + schema + seal verification"
+    },
+    {
+      "stage": "Knowledge graph full export (18,309 entities, 95,238 edges)",
+      "seconds": 3.657,
+      "ok": true,
+      "detail": "119.5 MB exported JSON"
+    },
+    {
+      "stage": "Methods vector SVG generator (7 figures)",
+      "seconds": 0.049,
+      "ok": true,
+      "detail": "7 zero-dependency pure-Python SVGs from committed JSON"
+    },
+    {
+      "stage": "Forecasting vector SVG generator (3 figures)",
+      "seconds": 0.04,
+      "ok": true,
+      "detail": "3 zero-dependency pure-Python SVGs from committed JSON"
+    },
+    {
+      "stage": "Offline preprint HTML + PDF export (2 manuscripts)",
+      "seconds": 2.81,
+      "ok": true,
+      "detail": "Offline LaTeX math + 10 inlined SVGs + headless Chrome PDF"
+    }
+  ],
+  "retrieval_latency_ms": {
+    "bm25_exact_ms_per_query": 28.4,
+    "hybrid_exact_ms_per_query": 40.8,
+    "dense_exact_ms_per_query": 241.2,
+    "hybrid_eval_ms_per_query": 42.5
+  }
+}
