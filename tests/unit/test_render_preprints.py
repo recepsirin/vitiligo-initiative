@@ -1,0 +1,98 @@
+"""Unit and manuscript-integrity tests for ``scripts/review/render_preprints.py``."""
+
+from __future__ import annotations
+
+import importlib.util
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+SCRIPT_PATH = ROOT / "scripts" / "review" / "render_preprints.py"
+
+_spec = importlib.util.spec_from_file_location("render_preprints", SCRIPT_PATH)
+assert _spec is not None and _spec.loader is not None
+rp = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(rp)
+
+
+def test_render_latex_html_core_constructs() -> None:
+    """Offline LaTeX renderer handles fractions, roots, scripts, operators, and glyphs."""
+    frac = rp.render_latex_html(r"\frac{R_{\text{obs}}}{N_{\text{rand}}}")
+    assert 'class="m-frac"' in frac
+    assert '<span class="m-rm">obs</span>' in frac
+    assert '<span class="m-rm">rand</span>' in frac
+    assert "\\" not in frac
+
+    root = rp.render_latex_html(r"\sqrt{a^2 + b^2}")
+    assert "\u221a" in root
+    assert "<sup>" in root
+
+    bb_complex = rp.render_latex_html(r"\mathbb{C}^{64}")
+    assert "\u2102" in bb_complex
+    assert "<sup>" in bb_complex
+
+    # Non-BMP blackboard indicator uses bold upright fallback so no OS font renders tofu boxes
+    bb_ind = rp.render_latex_html(r"\lambda \cdot \mathbb{I}[\text{loading}_a]")
+    assert "\u03bb" in bb_ind
+    assert '<strong class="m-bf">I</strong>' in bb_ind
+    assert "\U0001d540" not in bb_ind
+
+    cal = rp.render_latex_html(r"\mathcal{N}(-1.5, 1.0)")
+    assert "\U0001d4a9" in cal
+    assert "\u22121.5" in cal
+
+    bar_hat = rp.render_latex_html(r"\bar{E}_{\text{TRM}} + \hat{y}_i")
+    assert 'class="m-bar"' in bar_hat
+    assert 'class="m-hat"' in bar_hat
+
+
+def test_preprocess_preserves_currency_dollars(tmp_path: Path) -> None:
+    """Currency dollar figures on the same line are not misparsed as inline math."""
+    sample = tmp_path / "sample.md"
+    sample.write_text(
+        "# Pricing\n\n"
+        "Tacrolimus ($45/year) vs ruxolitinib ($14,658/year) and $166\u2013$340 against "
+        "$47,747\u2013$100,271, with $p = 1.03 \\times 10^{-3}$.\n",
+        encoding="utf-8",
+    )
+    rendered = rp.render_markdown_to_html(sample)
+    assert "($45/year)" in rendered
+    assert "($14,658/year)" in rendered
+    assert "$166\u2013$340" in rendered
+    assert "$47,747\u2013$100,271" in rendered
+    assert "ZZTOKEN" not in rendered
+    assert "\u00d7" in rendered
+    assert "<sup>" in rendered
+
+
+def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
+    """Both medRxiv manuscripts inline all SVGs with zero leaked tokens or raw LaTeX."""
+    expected_svgs = {
+        "vitiligo-methods-preprint-v1.0": 6,
+        "vitiligo-forecasting-preprint-v0.3": 3,
+    }
+    for slug, md_path in rp.DEFAULT_PREPRINTS:
+        html_out = rp.render_markdown_to_html(md_path)
+        assert html_out.startswith("<!doctype html>")
+        assert html_out.count('<figure class="preprint-figure">') == expected_svgs[slug]
+        assert "<img " not in html_out
+        assert "ZZTOKEN" not in html_out
+        assert "\U0001d540" not in html_out
+
+        # Strip <svg>, <pre>, and <style> before auditing visible prose + inline code for raw LaTeX
+        body = re.search(r"<body>(.*)</body>", html_out, re.S)
+        assert body is not None
+        stripped = re.sub(r"<svg\b.*?</svg>", " ", body.group(1), flags=re.S)
+        stripped = re.sub(r"<pre\b.*?</pre>", " ", stripped, flags=re.S)
+        text_only = re.sub(r"<[^>]+>", " ", stripped)
+        raw_latex = re.findall(r"\\[A-Za-z]+", text_only)
+        assert raw_latex == [], f"Unexpected raw LaTeX in {slug}: {raw_latex}"
+
+    # Verify Methods currency figures and Forecasting 19/19 seal sync survived rendering
+    methods_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[0][1])
+    assert "$45/year" in methods_html
+    assert "$14,658/year" in methods_html
+    assert "19/19" in methods_html
+
+    forecasting_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[1][1])
+    assert "19/19" in forecasting_html
