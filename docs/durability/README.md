@@ -109,6 +109,12 @@ Neither has results, so forecasts sealed now are prospective. Povorcitinib's pha
 
 A concept for an investigator-initiated trial: responders to ruxolitinib cream are randomized to twice-weekly tacrolimus maintenance or to stopping, and the trial runs until 66 losses of response have occurred. That is about 64–185 patients per arm, depending on how often responses are lost after stopping: [`maintenance-trial-concept.md`](maintenance-trial-concept.md). It needs a clinical lead.
 
+## Pre-registered $S_{\text{TRM}}$ cross-cohort assay feasibility (2026-12-06)
+
+Before deploying the sealed 17-gene $T_{\text{RM}}$ signature ([`trm-signature-preregistration.md`](trm-signature-preregistration.md), seal `2c102804`) in a clinical withdrawal biopsy substudy, we pre-registered and ran an out-of-sample bulk skin validation across four independent human cohorts (`GSE311770` 1 mm punch RNA-seq, `GSE65127`, `GSE75819`, `GSE53146`; [`trm-cross-cohort-preregistration.md`](trm-cross-cohort-preregistration.md), [`trm-cross-cohort-result.md`](trm-cross-cohort-result.md)):
+- **Verdict: `ASSAY_DETECTION_FAILURE_1MM` (`full_pass: false`).** Sealed $S_{\text{TRM}}$ replicated strongly in `GSE75819` (`15/15` pairs LS > NL, $g_z = +1.37$, $p = 3.1 \times 10^{-5}$; 4-cohort Stouffer $Z = +2.00$, $p = 0.023$), but failed the 1 mm bulk RNA-seq detection gate in `GSE311770` (`7/11` core genes median CPM ≥ 1; `31.4%` samples detecting ≥ 9/11 core genes at ~4.1M mapped reads; `CXCR6` `0%` ≥ 1 CPM) and exposed dermal vascular `S1PR1` confounding in whole-skin biopsies (in `GSE53146`, core `log_trm` reaches `AUROC = 0.840`, $p = 0.048$, while dermal `log_circ` rises with `AUROC = 0.960`, $p = 0.008$, collapsing sealed $S_{\text{TRM}}$ to `AUROC = 0.440`).
+- **Actionable implication:** Sealed $S_{\text{TRM}}$ remains unmodified for epidermal suction-blister RNA-seq (`GSE203262` domain); 1 mm whole-skin punch substudies require epidermal separation or targeted/deep assay design plus perilesional margin sampling (`PL > LS` in `78.3%` of `GSE311770` triads, $p = 0.0024$ on `score_core_geom`).
+
 ## Who keeps it: patient-level data
 
 "Who keeps their response" needs patient-level data.
