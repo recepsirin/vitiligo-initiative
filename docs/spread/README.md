@@ -33,7 +33,7 @@ Outcome 1 of [what success means](../success.md): no new or growing lesions in p
 
 ## What is coming
 
-Ritlecitinib's other phase 3 trials register "proportion of participants achieving disease stabilization": Tranquillo 2 ([NCT06072183](https://clinicaltrials.gov/study/NCT06072183), to week 104) and Tranquillo LTE ([NCT06163326](https://clinicaltrials.gov/study/NCT06163326)). Neither has posted results.
+Ritlecitinib's other phase 3 trials register "proportion of participants achieving disease stabilization": Tranquillo 2 ([NCT06072183](https://clinicaltrials.gov/study/NCT06072183), to week 104) and Tranquillo LTE ([NCT06163326](https://clinicaltrials.gov/study/NCT06163326)). Neither has posted structured results. Protocol audit (`2026-12-06`): ClinicalTrials.gov records define stabilization only qualitatively ("the difference in the proportion of participants with stable disease at all timepoints"), while EADV 2026 LB-161 already publicized ~75%–80% freedom from progression on ritlecitinib vs ~60% on placebo across Tranquillo/Tranquillo 2; because the operational scoring rubric is undisclosed and headline proportions are partially public, we do not seal a Tranquillo 2 stabilization forecast as prospective.
 
 Not about spread, despite its name: the deucravacitinib trial's primary endpoint "rate of depigmentation" ([NCT06327321](https://clinicaltrials.gov/study/NCT06327321)) is 50% improvement of facial depigmentation, a repigmentation measure.
 

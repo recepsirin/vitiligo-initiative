@@ -132,6 +132,7 @@ def build_snapshot(
         for p in sorted((ROOT / "docs").glob(pattern)):
             _copy_if_exists(p, docs_out / p.name)
     _copy_if_exists(ROOT / "docs" / "figures" / "forecasting", docs_out / "figures" / "forecasting")
+    _copy_if_exists(ROOT / "docs" / "figures" / "methods", docs_out / "figures" / "methods")
     for rel in (
         "durability/README.md",
         "durability/maintenance-trial-concept.md",

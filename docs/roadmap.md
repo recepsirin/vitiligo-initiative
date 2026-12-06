@@ -42,7 +42,7 @@ An outside review of the public repository (2026-10-23) asked whether these part
 | # | Deliverable | Needs | How we will know |
 |---|---|---|---|
 | 0.1 | Seal a baseline forecast beside every model forecast, and score both as results post. The back-test comparison is [done](jak-scenario-model.md#compared-with-simple-baselines) and post hoc; this is the clean test | **Done** (`2026-12-04`) | Sealed `baseline-pooled` & `baseline-effect` across all 9 unreported targets ([pre-registration](baseline-prospective-preregistration.md), `forecasts/baseline-*/`; `vitiligo discover check-forecasts`: 59 verified). If `v0.2`/`v0.5` does not beat them prospectively, the simpler baseline becomes the default |
-| 0.2 | A published corpus snapshot (Zenodo), with the fingerprint the sealed forecasts cite, before either preprint | **Packaged** (upload ready) | [`scripts/release/build_zenodo_snapshot.py`](../scripts/release/build_zenodo_snapshot.py) builds SHA-256-verified `exports/zenodo-snapshot-v1.2.0.tar.gz` (213 files checksummed + `corpus_provenance.json`); ready for Zenodo DOI minting |
+| 0.2 | A published corpus snapshot (Zenodo), with the fingerprint the sealed forecasts cite, before either preprint | **Packaged** (upload ready) | [`scripts/release/build_zenodo_snapshot.py`](../scripts/release/build_zenodo_snapshot.py) builds SHA-256-verified `exports/zenodo-snapshot-v1.2.0.tar.gz` (261 files checksummed + `corpus_provenance.json`); ready for Zenodo DOI minting |
 | 0.3 | Extract baseline severity per arm from the registry (six trials post baseline F-VASI, T-VASI or body-surface area) and pre-register whether adding it to the model improves held-out prediction | **Done** (`2026-12-05`) | Extracted 64 arm-metric rows across 8 vitiligo CT.gov trials (`vitiligo report baseline-severity`, [`src/vitiligo/reports/baseline_severity.py`](../src/vitiligo/reports/baseline_severity.py)), sealed [`docs/model-v0.6-preregistration.md`](model-v0.6-preregistration.md), and evaluated `v0.6` head-to-head vs. matched `v0.2` ([`docs/model-v0.6-result.md`](model-v0.6-result.md)). **Not adopted (`v0.2` stays default):** combined unseen-trial LOTO log score `−2.79` nats vs. `v0.2` (F-VASI `−0.59`, T-VASI `−2.20`); 3–4 controlled trials posting baseline VASI cannot yet identify severity slopes above prior noise |
 
 ### The review's four priorities
@@ -99,7 +99,7 @@ Estimated dates are the sponsors' registry estimates; results usually post month
 | # | Deliverable | Needs | How we will know |
 |---|---|---|---|
 | 3.1 | Score the stopping forecast when Tranquillo LTE posts | Now | Pre-registered: log score for the hazard ratio vs an uninformed forecast; Kaplan–Meier retention at week 52 if reported |
-| 3.2 | Read the two 2026 TRuE-V papers (Kaplan–Meier proportions, treatment duration) through author copies or library access | Now | Evidence map updated. The sealed forecast stays as it is |
+| 3.2 | Read the two 2026 TRuE-V papers (`PMID 41453117` *BJD*; `PMID 41985560` *JAAD* — Kaplan–Meier proportions, treatment duration) through author copies or library access | Now (paywalled) | Evidence map updated with exact PMIDs and open-abstract TRuE-V MoA `PMID 42869214` (`CXCL10` / `SOX10+`); full-text KM tables await library/author copies. The sealed forecast stays as it is |
 | 3.3 | Seal the tapering forecast after Part Ia results, before Part Ib | Now | Scored on Part Ib, as in 3.1 |
 | 3.4 | Send the TRuE-V data request, with the "who keeps it" analysis plan sealed before the data arrive | Biostatistician | Predictors of relapse stated in advance, tested in the data |
 | 3.5 | Turn the trial concept into a protocol synopsis, with an optional 1 mm biopsy at randomization (below) | Clinic | A funding application submitted |
@@ -127,7 +127,7 @@ Estimated dates are the sponsors' registry estimates; results usually post month
 
 | # | Deliverable | Needs | How we will know |
 |---|---|---|---|
-| 1.1 | Find how Tranquillo defines "stabilization" (EADV 2026 late-breaker LB-161, the protocol); if the definition is public, seal a forecast for Tranquillo 2's stabilization endpoint | Now | Sealed before results; scored when posted |
+| 1.1 | Find how Tranquillo defines "stabilization" (EADV 2026 late-breaker LB-161, the protocol); if the definition is public, seal a forecast for Tranquillo 2's stabilization endpoint | **Audited (blocked on rubric / partial disclosure)** | Checked `2026-12-06`: CT.gov (`NCT05583526`, `NCT06072183`) lists stabilization only qualitatively without an operational rubric, while EADV 2026 LB-161 already publicized ~75%–80% vs ~60% freedom from progression; no cleanly prospective Tranquillo 2 stabilization seal is possible |
 | 1.2 | A draft shared definition of arrest in active disease (for example, no new or enlarging lesions over 12 months, with VSAS at entry), circulated for comment | **Drafted** (awaiting Reviewer) | Drafted in [`docs/spread/arrest-definition-draft.md`](spread/arrest-definition-draft.md) alongside the 1,050-trial activity endpoint audit ([`activity-endpoints.json`](spread/data/activity-endpoints.json)); ready to adopt or amend with clinicians |
 
 ## Outcome 4: Safe and reachable
@@ -168,8 +168,8 @@ In order:
 3. ~~**Seal a baseline beside the next model forecast**~~ (Done `2026-12-04`: `baseline-pooled` & `baseline-effect` sealed for all 9 unreported targets, [`baseline-prospective-preregistration.md`](baseline-prospective-preregistration.md)). Now.
 4. ~~**Build and seal the resident-memory score**~~ (Done: [`docs/durability/trm-signature-preregistration.md`](durability/trm-signature-preregistration.md), sealed `2c102804`). Now.
 5. ~~**Build the repigmentation evidence map**~~ (Done: [`docs/repigmentation/README.md`](repigmentation/README.md)). Now.
-6. **Look for Tranquillo's stabilization definition**, and seal 1.1 if it is public (checked `2026-12-04`: `NCT06072183` updated to `ACTIVE_NOT_RECRUITING`, operational threshold still undisclosed on CT.gov). Now.
-7. **Get the two 2026 TRuE-V papers** (3.2) and ~~**cost the maintenance regimen**~~ (Done: evaluated in the [Translational Discovery Suite](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery)). Now.
-8. **Publish a corpus snapshot** (0.2 — SHA-256 snapshot builder built & verified; ready for Zenodo upload) and **finish the methods preprint's Methods** once reviewers have answered ([draft](methods-preprint-draft.md), updated with mechanisms, CellGemma 4-stage audit, and prospective baselines). Now, then Reviewer.
+6. ~~**Look for Tranquillo's stabilization definition**~~ (Audited `2026-12-06`: CT.gov rubric remains qualitative and EADV 2026 LB-161 already publicized ~75%–80% freedom from progression; recorded in [`docs/spread/README.md`](spread/README.md)). Done.
+7. **Get full text of the two paywalled 2026 TRuE-V papers** (`PMID 41453117`, `PMID 41985560`; open-abstract MoA `PMID 42869214` added) and ~~**cost the maintenance regimen**~~ (Done: evaluated in the [Translational Discovery Suite](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery)). Now (library/author copy).
+8. **Upload Zenodo corpus snapshot** (0.2 — SHA-256 snapshot built & verified) and **submit preprints** once reviewers have answered ([methods `v0.6`](methods-preprint-draft.md) and [forecasting `v0.3`](forecasting-preprint-draft.md), both full-text with data-driven vector SVG figures). Reviewer.
 
 **By 2027-01-21 we should know** whether reviewers will engage, whether the memory score is sealed and waiting for its test, and what limits repigmentation on the body and hands. We will have no answer yet to the durability question itself: that waits for Tranquillo LTE.

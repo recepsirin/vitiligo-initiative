@@ -33,7 +33,7 @@ The registry also posts response by visit for patients still assessed.
 - **The by-visit table flatters durability.** It counts only patients still assessed; those who relapsed and took rescue treatment drop out (about 23 of the 57 who stopped were still assessed at week 104). The randomized time-to-event rows are the valid comparison.
 - **Highly selected patients.** These were near-complete responders, the people most likely to keep their response.
 - **Topical only.** We do not know whether stopping an oral drug behaves the same.
-- **Proportions not public.** Kaplan–Meier proportions are in two 2026 papers (Br J Dermatol; J Am Acad Dermatol post hoc analysis of treatment duration), neither open access.
+- **Proportions not public in open access.** Full Kaplan–Meier curves and duration-stratified tables sit in two paywalled 2026 papers (*Br J Dermatol* Apr 2026, `PMID 41453117`; *J Am Acad Dermatol* 2026, `PMID 41985560`, DOI `10.1016/j.jaad.2026.04.012`), which lack PubMed abstracts and still await full-text library/author verification. Separately, the randomized Phase 2 TRuE-V Mechanism-of-Action study (*J Invest Dermatol* 2026, `PMID 42869214`, `NCT04896385`) confirmed in open abstract that ruxolitinib cream significantly reduces serum and lesional `CXCL10` (correlating with T-VASI improvement, $p < 0.001$) and increases `SOX10+` melanocyte counts (correlating with F-VASI improvement, $p < 0.05$).
 
 **No oral JAK inhibitor has posted randomized withdrawal data.** Older maintenance trials of other treatments posted no results: tacrolimus (NCT01841008, terminated), NB-UVB and excimer laser (NCT03384342, NCT03384459, status unknown).
 
