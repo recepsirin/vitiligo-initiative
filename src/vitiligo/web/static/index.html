@@ -23,6 +23,7 @@
         <button class="tab" data-tab="curative">Translational Synergy (GNN)</button>
         <button class="tab" data-tab="graph">Graph</button>
         <button class="tab" data-tab="trials">Trials</button>
+        <button class="tab" data-tab="validations">Validations &amp; Safety</button>
       </nav>
     </div>
   </header>
@@ -275,6 +276,18 @@
         <button type="submit">Filter</button>
       </form>
       <div id="trials-results" class="results"></div>
+    </section>
+
+    <!-- VALIDATIONS & SAFETY -->
+    <section class="panel hidden" id="panel-validations">
+      <h2>Pre-registered validations, mechanisms &amp; safety audit</h2>
+      <p class="hint">
+        Live SHA-256 verification of all pre-registration seals, causal-ladder mechanisms,
+        multi-modality skin/blood/perturbation validations (including negative gates),
+        Outcome 1 activity-endpoint coverage, and Outcome 4 ClinicalTrials.gov safety tables.
+      </p>
+      <div id="validations-summary" class="trial-stats"></div>
+      <div id="validations-content" class="results"></div>
     </section>
   </main>
 

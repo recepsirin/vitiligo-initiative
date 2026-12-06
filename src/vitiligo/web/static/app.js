@@ -8,12 +8,14 @@ const panels = {
   curative: document.getElementById('panel-curative'),
   graph: document.getElementById('panel-graph'),
   trials: document.getElementById('panel-trials'),
+  validations: document.getElementById('panel-validations'),
 };
 
 let candidatesLoaded = false;
 let curativeLoaded = false;
 let curativeData = null;
 let evidenceRows = null;
+let validationsLoaded = false;
 
 tabs.forEach(tab => {
   tab.addEventListener('click', () => {
@@ -35,6 +37,9 @@ tabs.forEach(tab => {
     }
     if (tab.dataset.tab === 'evidence' && evidenceRows === null) {
       loadEvidence();
+    }
+    if (tab.dataset.tab === 'validations' && !validationsLoaded) {
+      loadValidations();
     }
   });
 });
@@ -859,6 +864,121 @@ if (formGnnPredict) {
       showError(out, err.message);
     }
   });
+}
+
+// ---- validations & safety -------------------------------------------
+
+async function loadValidations() {
+  const summaryEl = document.getElementById('validations-summary');
+  const contentEl = document.getElementById('validations-content');
+  if (!summaryEl || !contentEl) return;
+  showLoading(contentEl, 'Verifying SHA-256 seals and loading audit ledgers...');
+  try {
+    const res = await fetch('/api/validations');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    validationsLoaded = true;
+
+    const seals = data.seals || { verified: 0, total: 0, records: [] };
+    const mechs = data.mechanisms || { total: 0, records: [] };
+    const o1 = data.outcome1_activity_audit && data.outcome1_activity_audit.all_registries;
+    const o4 = data.outcome4_safety_audit;
+
+    summaryEl.innerHTML = `
+      <div class="stat-card"><strong>${seals.verified}/${seals.total}</strong><span>SHA-256 Seals Verified</span></div>
+      <div class="stat-card"><strong>${mechs.total}</strong><span>Causal Mechanisms</span></div>
+      <div class="stat-card"><strong>${o1 ? `${o1.activity_trials_interventional}/${o1.total_interventional_vitiligo}` : '—'}</strong><span>Outcome 1 Activity Trials</span></div>
+      <div class="stat-card"><strong>${o4 ? o4.n_trials_with_posted_ae : '—'}</strong><span>CT.gov Safety-Audited Trials</span></div>
+    `;
+
+    const audits = data.biomarker_and_perturbation_audits || [];
+    const safetyRows = (o4 && o4.pooled_summary) ? o4.pooled_summary.filter(r => r.exposure_period === 'primary_controlled') : [];
+
+    contentEl.innerHTML = `
+      <div class="card">
+        <h3>Pre-registered Biomarker &amp; Causal Perturbation Audits</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Domain</th><th>Pre-Reg ID</th><th>Verdict</th><th>Key Quantitative Result</th></tr></thead>
+            <tbody>
+              ${audits.map(a => `
+                <tr>
+                  <td><strong>${escapeHtml(a.domain)}</strong></td>
+                  <td><code>${escapeHtml(a.id)}</code></td>
+                  <td><span class="tag">${escapeHtml(a.verdict)}</span></td>
+                  <td>${escapeHtml(a.summary)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      ${safetyRows.length ? `
+      <div class="card">
+        <h3>Outcome 4: Primary Controlled CT.gov Safety Summary (${o4.n_trials_with_posted_ae} Audited Trials)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Modality</th><th>Arm Role</th><th>Trials / Arms</th><th>SAEs (Affected / At Risk)</th><th>SAE Rate</th><th>Deaths</th></tr></thead>
+            <tbody>
+              ${safetyRows.map(r => `
+                <tr>
+                  <td><code>${escapeHtml(r.modality)}</code></td>
+                  <td>${escapeHtml(r.arm_role)}</td>
+                  <td>${r.n_trials} / ${r.n_arms}</td>
+                  <td>${r.sae_affected} / ${r.sae_at_risk}</td>
+                  <td>${Number(r.sae_rate_pct).toFixed(2)}%</td>
+                  <td>${r.deaths_affected}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : ''}
+
+      <div class="card">
+        <h3>Curated Causal Mechanisms (${mechs.total})</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Outcome</th><th>Status</th><th>Evidence (For / Bounds)</th><th>Claim</th></tr></thead>
+            <tbody>
+              ${(mechs.records || []).map(m => `
+                <tr>
+                  <td><code>${escapeHtml(m.id)}</code></td>
+                  <td>Outcome ${escapeHtml(m.outcome)}</td>
+                  <td><span class="tag">${escapeHtml(m.status)}${m.seal_prefix ? ` (${escapeHtml(m.seal_prefix)})` : ''}</span></td>
+                  <td>${m.supporting_count} / ${m.bounding_count}</td>
+                  <td>${escapeHtml(m.title)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Cryptographic Pre-Registration Seal Ledger (${seals.verified}/${seals.total} Live SHA-256 Verified)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Status</th><th>Scope</th><th>Document</th><th>SHA-256</th><th>Sealed</th></tr></thead>
+            <tbody>
+              ${(seals.records || []).map(s => `
+                <tr>
+                  <td><strong>${s.verified ? 'OK' : 'FAIL'}</strong></td>
+                  <td>${escapeHtml(s.scope)}</td>
+                  <td><code>${escapeHtml(s.document)}</code></td>
+                  <td><code>${escapeHtml(s.sha256_prefix || '—')}</code></td>
+                  <td>${escapeHtml(s.sealed_at || '—')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } catch (err) {
+    showError(contentEl, err.message);
+  }
 }
 
 // ---- init -----------------------------------------------------------

@@ -87,13 +87,18 @@ A hypothesis is sealed when its test names an instrument that can no longer be t
 
 ## The records
 
+Six falsifiable mechanistic hypotheses pass `vitiligo mechanism verify` (`6/6` structure, corpus citations, causal-ladder constraints, and seals):
+
 | ID | Outcome | Claim | Support reaches | Status |
 |---|---|---|---|---|
 | `trm-il15-relapse` | 3. Last | IL-15-dependent resident memory T cells are necessary for depigmentation to restart after treatment stops | Perturbation in animals | **sealed** (`2c102804`) |
 | `follicular-reservoir-limits-repigmentation` | 2. Restore pigment | Where the follicular melanocyte reservoir is absent or unresponsive, suppressing the attack is not enough to repigment | Association | draft |
 | `pde4b-barrier-non-responder` | 2. Restore pigment | Elevated PDE4B hydrolyzes cAMP, uncoupling PKA-CREB-MITF signaling and freezing melanogenesis in refractory lesions | Perturbation in vitro | draft |
+| `nlrp1-il1b-trm-amplification` | 3. Last | Keratinocyte NLRP1 inflammasome / IL-1β signaling amplifies cutaneous IFN-γ + IL-15 $T_{\text{RM}}$ effector programs and resists partial `JAK1`-only knockdown | Perturbation in vitro | draft |
+| `gamma-c-redundancy-il7-escape` | 3. Last | Common $\gamma$-chain cytokines (`IL7`/`IL2`/`IL21`) sustain cutaneous $T_{\text{RM}}$ survival and suppress `Treg` `FOXP3` when `IL15` alone is blocked | Human genetics | draft |
+| `laminin332-melanocyte-dedifferentiation` | 2. Restore pigment | IFN-γ drives cell-autonomous melanocyte dedifferentiation alongside `LAMC2`/`ITGA6` basement-membrane remodeling and `PDE4B` upregulation without requiring T-cell cytolysis | Perturbation in vitro | draft |
 
-All three sit at the honest state of the field: the first rests on a mouse perturbation ([Richmond 2018](https://pubmed.ncbi.nlm.nih.gov/30021889/)) and human data that only bound it; the second rests on association alone; the third rests on paired human lesional RNA-seq (`GSE256271`) and in vitro human melanocyte cAMP perturbations ([PMID 39182565](https://pubmed.ncbi.nlm.nih.gov/39182565/)). The gate makes the evidence tier visible rather than letting a confident sentence hide it.
+All six sit at the honest state of the field: `trm-il15-relapse` rests on mouse perturbation ([Richmond 2018](https://pubmed.ncbi.nlm.nih.gov/30021889/)) with human studies bounding it; `follicular-reservoir-limits-repigmentation` rests on 6-cohort human association (`GSE150954`, `GSE311770`, `GSE65127`, `GSE75819`, `GSE298871`, `GSE326094`), with ruxolitinib cream MoA (`PMID 42869214`, `SOX10+` recovery) tagged as `bounds` because it does not isolate follicular absence; `pde4b-barrier-non-responder` combines `GSE256271`, *in vitro* melanocyte cAMP perturbations ([PMID 39182565](https://pubmed.ncbi.nlm.nih.gov/39182565/)), and direct `5.6x` `PDE4B` induction by IFN-$\gamma$ in primary human melanocytes (`GSE129921`); `nlrp1-il1b-trm-amplification` combines GWAS `NLRP1`, *in vitro* inflammasome perturbations, and bounding `JAK1` siRNA explant non-suppression (`GSE234070`); `gamma-c-redundancy-il7-escape` combines `IL2RA`/`IL7R` human genetics and dual-decoder PBMC evidence bounded by `JAK1` siRNA explant `IL7R`/`IL15RA` partial knockdown (`GSE234070`); and `laminin332-melanocyte-dedifferentiation` links intact epidermal `LAM332` spatial coupling (`GSE326094`), explant `LAMC2` induction (`GSE234070`), and cell-autonomous primary human melanocyte dedifferentiation + `ITGA6` induction (`GSE129921`). The gate makes the evidence tier visible rather than letting a confident sentence hide it.
 
 `trm-il15-relapse` is roadmap item 3.6. Its test is the first use of this layer: the resident-memory score $S_{\text{TRM}}$ is derived from matched lesional/non-lesional scRNA-seq (`GSE203262`, resolved via `!Sample_description`) and mouse vitiligo reference (`GSE169238`), sealed before testing, waiting for skin sampled after treatment stops.
 

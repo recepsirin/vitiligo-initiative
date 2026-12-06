@@ -162,6 +162,7 @@ def build_snapshot(
         "spread/data/blood-biomarker-validation.json",
         "safety-access/README.md",
         "safety-access/data/trial-safety-audit.json",
+        "mechanisms/README.md",
     ):
         _copy_if_exists(ROOT / "docs" / rel, docs_out / rel)
 

@@ -1,0 +1,359 @@
+"""Deterministic verification ledger across pre-registrations, mechanisms, and audits.
+
+Reads strictly from committed repository files (zero LLM calls, zero hardcoded
+statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
+Evidence Engine web UI:
+
+- Live SHA-256 verification of all 17 pre-registration seals
+- Summary of all curated causal-ladder mechanistic hypotheses
+- Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
+- Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
+  8 um Visium HD spatial) + causal human perturbation validation
+- Outcome 4 deterministic 30-trial CT.gov safety audit
+- Hybrid sparse-dense retrieval benchmark summary
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+DEFAULT_ROOT = Path(__file__).resolve().parents[3]
+
+PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
+    (
+        "lab/simulator/PREREGISTRATION.md",
+        "lab/simulator/results/preregistration.sha256",
+        "Mechanistic patient-level simulator (locked exam)",
+    ),
+    (
+        "docs/model-v0.3-preregistration.md",
+        "forecasts/v0.3-preregistration.sha256",
+        "MBMA v0.3 (Phase 3 structure, no toplines)",
+    ),
+    (
+        "docs/model-v0.4-preregistration.md",
+        "forecasts/v0.4-preregistration.sha256",
+        "MBMA v0.4 (v0.3 + oral Phase 3 toplines)",
+    ),
+    (
+        "docs/model-v0.5-preregistration.md",
+        "forecasts/v0.5-preregistration.sha256",
+        "MBMA v0.5 (v0.4 + route-specific placebo baselines)",
+    ),
+    (
+        "docs/model-v0.6-preregistration.md",
+        "forecasts/v0.6-preregistration.sha256",
+        "MBMA v0.6 (arm-level baseline VASI severity slopes)",
+    ),
+    (
+        "docs/model-v0.7-preregistration.md",
+        "forecasts/v0.7-preregistration.sha256",
+        "MBMA v0.7 (separate phototherapy T50_photo)",
+    ),
+    (
+        "docs/model-v0.8-preregistration.md",
+        "forecasts/v0.8-preregistration.sha256",
+        "MBMA v0.8 (T50_photo + week-24-saturated placebo drift)",
+    ),
+    (
+        "docs/voi-preregistration.md",
+        "forecasts/voi-preregistration.sha256",
+        "Retrospective Value-of-Information (VoI) gate",
+    ),
+    (
+        "docs/voi-ranking-preregistration.md",
+        "forecasts/voi-ranking-preregistration.sha256",
+        "Prospective VoI ranking of pending trials",
+    ),
+    (
+        "docs/durability-forecast-preregistration.md",
+        "forecasts/durability-forecast-preregistration.sha256",
+        "Tranquillo LTE oral randomized-withdrawal forecast",
+    ),
+    (
+        "docs/durability/trm-cross-cohort-preregistration.md",
+        "forecasts/trm-cross-cohort-preregistration.sha256",
+        "4-cohort 1 mm punch & bulk S_TRM feasibility validation",
+    ),
+    (
+        "docs/durability/trm-singlecell-deconvolution-preregistration.md",
+        "forecasts/trm-singlecell-deconvolution-preregistration.sha256",
+        "GSE298871 scRNA-seq endothelial S1PR1 & S_McSC deconvolution",
+    ),
+    (
+        "docs/durability/spatial-visium-preregistration.md",
+        "forecasts/spatial-visium-preregistration.sha256",
+        "GSE326094 8 um Visium HD spatial S1PR1 & S_McSC proof",
+    ),
+    (
+        "docs/durability/human-perturbation-preregistration.md",
+        "forecasts/human-perturbation-preregistration.sha256",
+        "GSE234070 JAK1 siRNA explants & GSE129921 melanocytes",
+    ),
+    (
+        "docs/repigmentation/follicular-reservoir-preregistration.md",
+        "forecasts/follicular-reservoir-preregistration.sha256",
+        "12-gene follicular S_McSC 1 mm & 4-cohort bulk validation",
+    ),
+    (
+        "docs/spread/blood-biomarker-preregistration.md",
+        "forecasts/blood-biomarker-preregistration.sha256",
+        "4-cohort peripheral blood / PBMC biomarker replication",
+    ),
+    (
+        "docs/baseline-prospective-preregistration.md",
+        "forecasts/baseline-prospective-preregistration.sha256",
+        "Prospective simple log-odds baselines (9 targets)",
+    ),
+)
+
+
+def _read_json_optional(path: Path) -> dict[str, Any] | None:
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data if isinstance(data, dict) else None
+
+
+def verify_preregistration_seals(root: Path = DEFAULT_ROOT) -> list[dict[str, Any]]:
+    """Verify every sealed pre-registration SHA-256 digest against its document."""
+    rows: list[dict[str, Any]] = []
+    for doc_rel, seal_rel, scope in PREREGISTRATION_SEALS:
+        doc_path = root / doc_rel
+        seal_path = root / seal_rel
+        if not doc_path.is_file() or not seal_path.is_file():
+            rows.append(
+                {
+                    "document": doc_rel,
+                    "seal_file": seal_rel,
+                    "scope": scope,
+                    "verified": False,
+                    "sha256_prefix": None,
+                    "sealed_at": None,
+                }
+            )
+            continue
+        text = doc_path.read_text(encoding="utf-8")
+        tokens = seal_path.read_text(encoding="utf-8").strip().split()
+        sealed_hash = tokens[0] if tokens else ""
+        sealed_at = tokens[-1] if len(tokens) >= 2 else ""
+        original = re.sub(r"## Amendments\n\n[\s\S]*\Z", "## Amendments\n\nNone yet.\n", text)
+        actual = hashlib.sha256(original.encode("utf-8")).hexdigest()
+        rows.append(
+            {
+                "document": doc_rel,
+                "seal_file": seal_rel,
+                "scope": scope,
+                "verified": actual == sealed_hash,
+                "sha256_prefix": sealed_hash[:12],
+                "sealed_at": sealed_at,
+            }
+        )
+    return rows
+
+
+def _summarize_mechanisms(root: Path) -> list[dict[str, Any]]:
+    data = _read_json_optional(root / "curation" / "mechanisms.json")
+    if not data or not isinstance(data.get("mechanisms"), list):
+        return []
+    out: list[dict[str, Any]] = []
+    for m in data["mechanisms"]:
+        ev = m.get("evidence") or []
+        n_sup = sum(1 for e in ev if e.get("stance") == "supports")
+        n_bnd = sum(1 for e in ev if e.get("stance") == "bounds")
+        n_opp = sum(1 for e in ev if e.get("stance") == "opposes")
+        seal = m.get("seal") or {}
+        out.append(
+            {
+                "id": m.get("id"),
+                "title": m.get("title"),
+                "outcome": m.get("outcome"),
+                "status": m.get("status"),
+                "supporting_count": n_sup,
+                "bounding_count": n_bnd,
+                "opposing_count": n_opp,
+                "seal_prefix": str(seal.get("sha256"))[:8] if seal.get("sha256") else None,
+            }
+        )
+    return out
+
+
+def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
+    audits: list[dict[str, Any]] = []
+
+    trm_bulk = _read_json_optional(root / "docs/durability/data/trm-cross-cohort-validation.json")
+    if trm_bulk:
+        f1 = trm_bulk.get("feasibility_1mm_gse311770", {})
+        meta = trm_bulk.get("cross_cohort_meta_sealed_s_trm", {})
+        audits.append(
+            {
+                "id": trm_bulk.get("preregistration_id"),
+                "domain": "Outcome 3 · Bulk 1 mm Skin S_TRM",
+                "verdict": trm_bulk.get("decision", {}).get("verdict"),
+                "passed": bool(trm_bulk.get("decision", {}).get("full_pass")),
+                "summary": (
+                    f"{f1.get('core_genes_median_cpm_ge1_in_ls_or_pl')}/{f1.get('total_core_genes')} "
+                    f"core genes >=1 CPM in 1 mm punches; 4-cohort Stouffer Z="
+                    f"{float(meta.get('stouffer_z', 0.0)):+.2f} (p={float(meta.get('stouffer_p_one_sided', 1.0)):.4f})"
+                ),
+            }
+        )
+
+    mcsc = _read_json_optional(
+        root / "docs/repigmentation/data/follicular-reservoir-validation.json"
+    )
+    if mcsc:
+        f1 = mcsc.get("feasibility_1mm_gse311770", {})
+        meta = mcsc.get("cross_cohort_meta_s_mcsc", {})
+        audits.append(
+            {
+                "id": mcsc.get("preregistration_id"),
+                "domain": "Outcome 2 · Bulk 1 mm Follicular S_McSC",
+                "verdict": mcsc.get("decision", {}).get("verdict"),
+                "passed": bool(mcsc.get("decision", {}).get("full_pass")),
+                "summary": (
+                    f"{f1.get('core_genes_median_cpm_ge1_in_ls_or_pl')}/{f1.get('total_core_genes')} "
+                    f"core genes >=1 CPM; 4/4 bulk cohorts depleted, Stouffer Z="
+                    f"{float(meta.get('stouffer_z', 0.0)):+.2f} (p={float(meta.get('stouffer_p_one_sided', 1.0)):.2e})"
+                ),
+            }
+        )
+
+    sc = _read_json_optional(root / "docs/durability/data/trm-singlecell-deconvolution.json")
+    if sc:
+        h1 = sc.get("h1_endothelial_s1pr1", {})
+        h3 = sc.get("h3_mcsc_replication", {})
+        audits.append(
+            {
+                "id": sc.get("preregistration_id"),
+                "domain": "Outcome 3/2 · scRNA-seq Whole Skin (GSE298871)",
+                "verdict": sc.get("decision", {}).get("trm_verdict"),
+                "passed": bool(h1.get("h1a_pass") and h3.get("h3_pass")),
+                "summary": (
+                    f"{float(h1.get('pooled_endothelial_share', 0.0)):.1%} of skin S1PR1 UMIs in vascular endothelium "
+                    f"vs {float(h1.get('pooled_t_cell_share', 0.0)):.1%} T cell; S_McSC AUROC="
+                    f"{float(h3.get('epidermal_proxy_ls_vs_hc', {}).get('auroc', 0.0)):.3f} (5th cohort)"
+                ),
+            }
+        )
+
+    blood = _read_json_optional(root / "docs/spread/data/blood-biomarker-validation.json")
+    if blood:
+        b1 = blood.get("b1_peripheral_ifn_jak", {})
+        b2 = blood.get("b2_peripheral_treg_depletion", {})
+        audits.append(
+            {
+                "id": blood.get("preregistration_id"),
+                "domain": "Outcome 1 · 4-Cohort Peripheral Blood Audit",
+                "verdict": blood.get("decision", {}).get("outcome1_blood_verdict"),
+                "passed": bool(b1.get("pass")),
+                "summary": (
+                    f"IFN_JAK Stouffer Z={float(b1.get('stouffer_z', 0.0)):+.2f} "
+                    f"(p={float(b1.get('stouffer_p_one_sided', 1.0)):.3f}); "
+                    f"Treg Z={float(b2.get('stouffer_z', 0.0)):+.2f} (0/4 bulk cohorts -> blood exploratory)"
+                ),
+            }
+        )
+
+    spatial = _read_json_optional(root / "docs/durability/data/spatial-visium-validation.json")
+    if spatial:
+        s1a = spatial.get("s1_spatial_s1pr1", {}).get("s1a_zone_enrichment", {})
+        s1b = spatial.get("s1_spatial_s1pr1", {}).get("s1b_8um_subcellular_coexpression", {})
+        s1c = spatial.get("s1_spatial_s1pr1", {}).get("s1c_epidermal_exclusion_and_depth", {})
+        audits.append(
+            {
+                "id": spatial.get("preregistration_id"),
+                "domain": "Outcome 3/2 · 8 um Visium HD Spatial (GSE326094)",
+                "verdict": spatial.get("decision", {}).get("s1_spatial_s1pr1_verdict"),
+                "passed": bool(spatial.get("s1_spatial_s1pr1", {}).get("pass_all")),
+                "summary": (
+                    f"S1PR1 {float(s1a.get('fold_vasc_over_epi', 0.0)):.1f}x vascular/epi; "
+                    f"{s1b.get('discordant_endo_only')}/{s1b.get('discordant_tcell_only')} endo vs T-cell 8 um bins "
+                    f"(p={float(s1b.get('mcnemar_binom_p_one_sided', 1.0)):.1e}); med depth "
+                    f"{float(s1c.get('median_dist_to_epidermis_um', 0.0)):.0f} um; S_McSC 6th cohort"
+                ),
+            }
+        )
+
+    perturb = _read_json_optional(root / "docs/durability/data/human-perturbation-validation.json")
+    if perturb:
+        p1 = perturb.get("p1_jak1_sirna_pd", {})
+        p3 = perturb.get("p3_melanocyte_ifng", {})
+        p4m = perturb.get("p4_barrier_ecm_causal_diagnostic", {}).get("gse129921_melanocyte", {})
+        audits.append(
+            {
+                "id": perturb.get("preregistration_id"),
+                "domain": "Outcome 3/2 · Causal Human Perturbations (GSE234070 & GSE129921)",
+                "verdict": (
+                    f"{perturb.get('decision', {}).get('jak1_pd_verdict')} / "
+                    f"{perturb.get('decision', {}).get('melanocyte_verdict')}"
+                ),
+                "passed": bool(p3.get("p3a_pass") and p3.get("p3b_mel_diff_pass")),
+                "summary": (
+                    f"Explant JAK1 KD LFC={float(p1.get('p1a_jak_family_stim', {}).get('JAK1', {}).get('log2fc_a_minus_b', 0.0)):+.2f} "
+                    f"({float(p1.get('p1b_reversal_fraction', 0.0)):.1%} IFN_JAK rev.); "
+                    f"Melanocyte MEL_DIFF={float(p3.get('p3b_mel_diff_paired', {}).get('mean_diff_a_minus_b', 0.0)):+.2f}, "
+                    f"PDE4B={float(p4m.get('PDE4B', {}).get('mean_diff_a_minus_b', 0.0)):+.2f} (p={float(p4m.get('PDE4B', {}).get('p_two_sided', 1.0)):.4f})"
+                ),
+            }
+        )
+
+    return audits
+
+
+def build_validation_ledger(root: Path = DEFAULT_ROOT) -> dict[str, Any]:
+    """Assemble the complete deterministic validation, seal, mechanism, and safety ledger."""
+    seals = verify_preregistration_seals(root)
+    mechanisms = _summarize_mechanisms(root)
+    audits = _biomarker_audits(root)
+
+    activity = _read_json_optional(root / "docs/spread/data/activity-endpoints.json")
+    safety = _read_json_optional(root / "docs/safety-access/data/trial-safety-audit.json")
+    retrieval = _read_json_optional(root / "docs/hybrid-retrieval-benchmark.json")
+
+    return {
+        "seals": {
+            "total": len(seals),
+            "verified": sum(1 for s in seals if s["verified"]),
+            "all_verified": all(s["verified"] for s in seals) and len(seals) > 0,
+            "records": seals,
+        },
+        "mechanisms": {
+            "total": len(mechanisms),
+            "records": mechanisms,
+        },
+        "biomarker_and_perturbation_audits": audits,
+        "outcome1_activity_audit": (
+            {
+                "all_registries": activity.get("all_registries"),
+                "ctgov": activity.get("ctgov"),
+            }
+            if activity
+            else None
+        ),
+        "outcome4_safety_audit": (
+            {
+                "n_trials_with_posted_ae": safety.get("n_vitiligo_trials_with_posted_ae"),
+                "n_targeted_immunomodulator_trials": safety.get(
+                    "n_targeted_immunomodulator_trials"
+                ),
+                "pooled_summary": safety.get("pooled_summary", []),
+                "aesi_counts_by_modality": safety.get("aesi_counts_by_modality", {}),
+            }
+            if safety
+            else None
+        ),
+        "retrieval_benchmark": (
+            {
+                "corpus": retrieval.get("corpus"),
+                "exact_summary": retrieval.get("exact_identifier_benchmark", {}).get("summary"),
+                "mouse_decoy_guard": retrieval.get("mouse_decoy_guard"),
+            }
+            if retrieval
+            else None
+        ),
+    }

@@ -144,7 +144,7 @@ Contents:
   jak/forecasts/            — sealed forecasts and scoreboard (README.md), topline check,
                               model evaluations, povorcitinib check, evidence ranking (voi/),
                               watch triage
-  jak/docs/methods-preprint-draft.md — methods manuscript draft v0.7 (+ 4 vector SVG figures)
+  jak/docs/methods-preprint-draft.md — methods manuscript draft v0.8 (+ 5 vector SVG figures)
   jak/docs/forecasting-preprint-draft.md — forecasting manuscript draft v0.3 (+ 3 vector SVG figures)
   jak/docs/*preregistration.md — every pre-registration, sealed before its first result
   jak/docs/durability/      — sealed S_TRM feasibility, scRNA-seq, 8 um Visium HD spatial & causal human perturbation validations

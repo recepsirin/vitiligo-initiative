@@ -143,6 +143,30 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_human",
      "shows": "TRuE-V1: suppressing the immune attack with ruxolitinib cream repigmented the face in a minority of patients by week 24 and more by week 52, so immune suppression alone is enough for some skin. The claim is about the skin where it is not."
+    },
+    {
+     "ref": "geo:GSE311770",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "Pre-registered 1 mm punch RNA-seq validation (PREREG-MCSC-2026-V1) confirmed 12/12 follicular S_McSC core genes detected at median CPM >= 1 (92.2% of LS/PL biopsies >= 10/12), strong lesional depletion (LS vs HC AUROC 0.941; 4-cohort Stouffer Z = +6.17, p = 3.5e-10), and perilesional enrichment (PL > LS, p = 0.00013) with KIT/MITF/EDNRB/LGR5/SOX9 remaining quantifiable where mature pigment hits zero."
+    },
+    {
+     "ref": "geo:GSE298871",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "Pre-registered single-cell validation across 17 human whole-skin biopsies (PREREG-TRM-SC-DECONV-2026-V1, 24,634 QC cells) independently replicated S_McSC depletion in a 5th cohort (AUROC 0.944 whole-skin, 0.972 epidermal proxy; 5/5 paired LS < NL, p = 0.03125)."
+    },
+    {
+     "ref": "geo:GSE326094",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "Pre-registered 8 um Visium HD spatial validation (PREREG-SPATIAL-NICHE-2026-V1, 117,559 bins) confirmed epidermal localization of S_McSC in a 6th cohort (256 um paired block p = 1.62e-06) and showed SOX9 (8.7x higher mean CP10K) and LGR5 (2.0x higher) persist inside 789 pigment-depleted epidermal tiles."
+    },
+    {
+     "ref": "pubmed:42869214",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_human",
+     "shows": "In the randomized Phase 2 TRuE-V mechanism-of-action trial (NCT04896385), ruxolitinib cream reduced serum and lesional CXCL10 (correlating with T-VASI gain, p < 0.001) and increased SOX10+ melanocytes (correlating with F-VASI gain, p < 0.05), confirming melanocyte-lineage recovery tracks clinical repigmentation while bounding whether immune suppression alone suffices where follicular reserves are depleted."
     }
    ],
    "competing": [
@@ -224,6 +248,18 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_human",
      "shows": "In this open-label exploratory Phase 2 study (N = 55; PMID 41386328), week-12 slower responders (<T-VASI25, n = 35) who added NB-UVB to ruxolitinib 1.5% cream BID achieved T-VASI50 in 57.7% (15/26) and F-VASI75 in 84.6% (22/26) at week 48, bounding whether immune suppression plus pro-melanogenic stimulation overcomes monotherapy ceilings (non-blinded add-on design; no randomized parallel comparison to monotherapy from baseline)."
+    },
+    {
+     "ref": "geo:GSE129921",
+     "stance": "supports",
+     "causal_level": "perturbation_in_vitro",
+     "shows": "Pre-registered causal validation in 4 matched primary human melanocyte donors (PREREG-HUMAN-PERTURBATION-2026-V1) proved that IFN-gamma directly induces PDE4B +2.54 log2 (9.6 -> 53.7 TPM, 5.6x, 4/4 donors, paired p = 0.00188) concurrently with cell-autonomous suppression of MITF (-0.69), DCT (-2.85), PMEL (-2.31), TYR (-1.07), KIT (-1.14), and EDNRB (-0.87) with zero T cells present."
+    },
+    {
+     "ref": "geo:GSE234070",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_vitro",
+     "shows": "In 28 ex vivo human skin explants (PREREG-HUMAN-PERTURBATION-2026-V1), 67.8% selective JAK1 siRNA knockdown (si3033, p = 0.0143) did not reduce bulk PDE4B expression (+0.07 log2 vs siNTC stimulated, p = 0.757), bounding whether partial single-axis JAK1 silencing clears cutaneous PDE4B without direct PDE4 inhibition."
     }
    ],
    "competing": [
@@ -317,6 +353,12 @@
      "stance": "bounds",
      "causal_level": "human_genetics",
      "shows": "A meta-analysis of 19 case-control studies evaluating candidate NLRP1 polymorphisms (rs12150220, rs2670660, rs6502867) found no statistically significant main effect in vitiligo cases vs controls across most genetic models (p > 0.05), bounding the contribution of common NLRP1 variants alone."
+    },
+    {
+     "ref": "geo:GSE234070",
+     "stance": "supports",
+     "causal_level": "perturbation_in_vitro",
+     "shows": "In 28 ex vivo human skin explants (PREREG-HUMAN-PERTURBATION-2026-V1), exogenous IFN-gamma significantly induced cutaneous IL1B (+2.27 log2, 6.9 -> 27.0 TPM, exact MW p = 0.0286) and IL1RN (+1.77 log2, p = 0.0143), while 67.8% selective JAK1 siRNA knockdown (si3033) failed to suppress IL1B (22.8 TPM, LFC -0.33, p = 0.443)."
     }
    ],
    "competing": [
@@ -410,6 +452,12 @@
      "stance": "bounds",
      "causal_level": "perturbation_in_human",
      "shows": "Isolated anti-IL-15 antibody monotherapy (AMG 714) missed its primary Week 24 F-VASI35 induction endpoint (15.0% vs 5.3%, p = 0.41). Because it tested induction rather than post-repigmentation relapse prevention, it bounds whether blocking IL-15 alone is insufficient due to gamma-c redundancy vs trial timing."
+    },
+    {
+     "ref": "geo:GSE234070",
+     "stance": "bounds",
+     "causal_level": "perturbation_in_vitro",
+     "shows": "In 28 ex vivo human skin explants (PREREG-HUMAN-PERTURBATION-2026-V1), IFN-gamma significantly co-induced IL15RA (+3.26 log2), IL15 (+1.94), IL7R (+1.20), and IL7 (+0.96, all p = 0.0143); selective JAK1 siRNA (si3033) lowered IL15RA (-32%, p = 0.0143) and IL7R (-28%, p = 0.0286) while leaving IL7 ligand (-0.07, p = 0.343) and IL15 ligand (-0.23, p = 0.171) unreversed, bounding single-axis JAK1 knockdown without directly perturbing IL-7 vs IL-15."
     }
    ],
    "competing": [
@@ -432,8 +480,73 @@
     "new_data": "Primary human lesional skin explant perturbation data testing saturating anti-IL-15 +/- IL-7 / anti-IL-7R do not exist in public GEO repositories."
    },
    "uncertainty": "Ritlecitinib inhibits both JAK3 and TEC family kinases (so NCT03715829 cannot isolate gamma-c blockade from TEC inhibition), and AMG 714's negative Phase 2a trial tested induction rather than withdrawal relapse. CellGemma's in-silico finding that IL2 (+0.77 LFC), IL7 (+0.67 LFC), and IL21 (+0.36 LFC) independently drive the IFN/JAK module in human PBMCs sits below perturbation_in_vitro.",
-   "last_reviewed": "2026-12-02",
-   "note": "Synthesized from PREREG-CELLGEMMA-CURE-2026-V3 (docs/vitiligo-cure-pathway-synthesis.md). Complements sealed hypothesis trm-il15-relapse by specifying the gamma-c escape mechanism for Outcome 3 durability."
+   "last_reviewed": "2026-12-06",
+   "note": "Synthesized from PREREG-CELLGEMMA-CURE-2026-V3 (docs/vitiligo-cure-pathway-synthesis.md) and updated with GSE234070 human explant evidence (PREREG-HUMAN-PERTURBATION-2026-V1). Complements sealed hypothesis trm-il15-relapse by specifying the gamma-c escape mechanism for Outcome 3 durability."
+  },
+  {
+   "id": "laminin332-melanocyte-dedifferentiation",
+   "title": "IFN-gamma-driven Laminin-332 and integrin alpha-6 remodeling locks epidermal melanocytes in a dedifferentiated state",
+   "status": "draft",
+   "outcome": 2,
+   "biological_state": "In vitiligo epidermis exposed to IFN-gamma, keratinocytes upregulate basement-membrane Laminin-332 subunits (LAMB3, LAMC2) while epidermal melanocytes upregulate integrin alpha-6 (ITGA6) and downregulate mature pigment and follicular-lineage differentiation programs (PMEL, TYR, DCT, MITF, SOX10, KIT, EDNRB).",
+   "mechanistic_claim": "Aberrant IFN-gamma-induced Laminin-332 / integrin-alpha-6 extracellular-matrix signaling acts synergistically with intrinsic melanocyte dedifferentiation to impair melanocyte adhesion and repigmentation recovery even when T-cell killing subsides.",
+   "intervention": "Modulate aberrant Laminin-332 / integrin-alpha-6 adhesion signaling or combine complete IFN-gamma/JAK pathway clearance with pro-differentiation cues (NB-UVB / cAMP-PDE4 modulation) to restore melanocyte differentiation.",
+   "experimental_outcome": "Normalized Laminin-332 / ITGA6 signaling restores MITF, SOX10, DCT, TYR, and PMEL expression and epidermal melanocyte retention in human vitiligo skin explants and primary melanocytes.",
+   "clinical_outcome": "Accelerated and more complete repigmentation (higher T-VASI50 and F-VASI75 rates) on refractory body lesions.",
+   "context": {
+    "subtype": "non-segmental",
+    "tissue": "lesional and perilesional vitiligo epidermis and dermo-epidermal junction",
+    "cell_type": "epidermal melanocytes and basal keratinocytes",
+    "disease_stage": "active and chronic depigmented lesions"
+   },
+   "upstream": [
+    "Cutaneous IFN-gamma exposure at the dermo-epidermal junction",
+    "Keratinocyte upregulation of Laminin-332 subunits (LAMB3, LAMC2)",
+    "Melanocyte upregulation of integrin alpha-6 (ITGA6) and PDE4B"
+   ],
+   "downstream": [
+    "Suppression of MITF, SOX10, DCT, KIT, EDNRB, and PMEL/TYR/MLANA",
+    "Melanocyte dedifferentiation and altered basement-membrane anchoring",
+    "Delayed or incomplete epidermal repigmentation"
+   ],
+   "evidence": [
+    {
+     "ref": "geo:GSE326094",
+     "stance": "supports",
+     "causal_level": "association",
+     "shows": "In 2026 8 um Visium HD human vitiligo spatial transcriptomics (PREREG-SPATIAL-NICHE-2026-V1, 117,559 bins), Laminin-332 (LAMA3/LAMB3/LAMC2) is enriched 2.91x in epidermis vs dermal stroma (256 um paired block p = 1.03e-03) and shows consistent positive block-level spatial coupling with S_McSC (rho = +0.308, p = 0.053) and MEL_DIFF (rho = +0.298, p = 0.062)."
+    },
+    {
+     "ref": "geo:GSE234070",
+     "stance": "supports",
+     "causal_level": "perturbation_in_vitro",
+     "shows": "In 28 ex vivo human skin explants (PREREG-HUMAN-PERTURBATION-2026-V1), exogenous IFN-gamma causally induced LAMC2 (+1.23 log2, 27.3 -> 62.4 TPM, p = 0.0143) and LAMB3 (+0.65 log2, 108.4 -> 170.4 TPM, p = 0.0143) alongside MEL_DIFF loss (-0.99 log2), while 67.8% JAK1-only siRNA knockdown (si3033) left LAMC2 unreversed (-0.06 log2, p = 0.343)."
+    },
+    {
+     "ref": "geo:GSE129921",
+     "stance": "supports",
+     "causal_level": "perturbation_in_vitro",
+     "shows": "In 4 matched primary human melanocyte donors (PREREG-HUMAN-PERTURBATION-2026-V1), direct IFN-gamma exposure (zero T cells) causally induced the Laminin-332 receptor ITGA6 (+1.51 log2, 0.73 -> 4.49 TPM, 6.2x, 4/4 donors, paired p = 0.042) concurrently with cell-autonomous dedifferentiation across MEL_DIFF (-1.35 log2, p = 0.0014) and MCSC_CORE (-0.64 log2, p = 0.0013)."
+    }
+   ],
+   "competing": [
+    {
+     "explanation": "LAMB3/LAMC2 and ITGA6 induction is a non-causal wound-repair or stress response to IFN-gamma, while melanocyte dedifferentiation is driven purely by STAT1/IRF1 transcriptional repression of MITF independent of extracellular-matrix adhesion.",
+     "distinguished_by": "Culture primary human melanocytes under IFN-gamma on Laminin-332-coated vs control matrices with and without functional ITGA6/laminin-332 perturbation; if blocking aberrant Laminin-332/ITGA6 signaling fails to rescue MITF/DCT/PMEL despite identical STAT1 activity, matrix remodeling is a bystander effect."
+    }
+   ],
+   "test": {
+    "question": "In IFN-gamma-stressed human skin explants and primary human melanocytes, does blocking aberrant Laminin-332 / ITGA6 signaling rescue MITF, DCT, and PMEL expression independently of STAT1 phosphorylation?",
+    "data": "Primary human melanocyte and ex vivo skin explant perturbation assays comparing IFN-gamma +/- Laminin-332/ITGA6 perturbation +/- JAK inhibition, measuring pSTAT1, MITF/DCT/PMEL/TYR transcripts, and basal melanocyte retention.",
+    "if_correct": "Targeted Laminin-332 / ITGA6 modulation restores >=30% of MITF/DCT/PMEL expression and basal melanocyte retention without altering pSTAT1.",
+    "if_incorrect": "No recovery of MITF/DCT/PMEL or melanocyte retention upon Laminin-332 / ITGA6 modulation under IFN-gamma.",
+    "decides": "Confirmed rescue adds extracellular-matrix remodeling as a tractable Outcome 2 co-target alongside immune suppression; null rescue attributes dedifferentiation strictly to intracellular IFN-gamma/STAT1/PDE4B signaling.",
+    "needs_new_data": true,
+    "new_data": "Targeted human perturbation data directly modulating Laminin-332 or ITGA6 under IFN-gamma in primary human melanocytes or vitiligo skin explants are not yet in public GEO repositories."
+   },
+   "uncertainty": "GSE326094 contributes a single Visium HD tissue section in public GEO raw files, and neither GSE234070 nor GSE129921 directly perturbed Laminin-332 or ITGA6 independently of IFN-gamma; causal necessity of ECM remodeling over intracellular STAT1/PDE4B repression therefore requires direct matrix-perturbation assays.",
+   "last_reviewed": "2026-12-06",
+   "note": "Synthesized from PREREG-SPATIAL-NICHE-2026-V1 (docs/durability/spatial-visium-result.md) and PREREG-HUMAN-PERTURBATION-2026-V1 (docs/durability/human-perturbation-result.md). Directly addresses Outcome 2 repigmentation."
   }
  ]
 }

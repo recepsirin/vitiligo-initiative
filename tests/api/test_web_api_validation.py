@@ -265,3 +265,17 @@ def test_the_discovery_view_counts_the_graph_its_screen_ran_on(
     monkeypatch.chdir(tmp_path)
     body = api_client.get("/api/gnn/discovery?top_k=5").json()
     assert body["graph"] == {"entities": 18309, "relations": 95238}
+
+
+def test_validations_endpoint_serves_verified_seals_and_audits(api_client: TestClient) -> None:
+    """GET /api/validations serves live SHA-256 seal checks, mechanisms, and audit summaries."""
+    resp = api_client.get("/api/validations")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["seals"]["total"] == 17
+    assert body["seals"]["verified"] == 17
+    assert body["seals"]["all_verified"] is True
+    assert body["mechanisms"]["total"] == 6
+    assert len(body["biomarker_and_perturbation_audits"]) == 6
+    assert body["outcome1_activity_audit"]["all_registries"]["activity_trials_interventional"] == 83
+    assert body["outcome4_safety_audit"]["n_trials_with_posted_ae"] == 30
