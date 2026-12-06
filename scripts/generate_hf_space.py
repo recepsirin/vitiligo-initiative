@@ -52,7 +52,22 @@ SOURCES = {
     "maintenance-cost.json": "docs/durability/data/maintenance-cost.json",
     "trm_signature.json": "docs/durability/data/trm-signature-reference.json",
     "validation_ledger.json": "exports/validation_ledger.json",
+    "cross_seal_synthesis.json": "docs/cross-seal-evidence-synthesis.json",
 }
+
+
+def _fresh_validation_ledger_bytes() -> bytes:
+    """Serialize the live validation ledger deterministically to catch stale exports."""
+    from vitiligo.reports.validation_ledger import build_validation_ledger
+
+    payload = {
+        "title": "Vitiligo Initiative — Pre-Registration, Mechanism & Safety Validation Ledger",
+        "produced_by": "scripts/export_space_validations.py (vitiligo.reports.validation_ledger)",
+        **build_validation_ledger(root=ROOT),
+    }
+    return (json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode(
+        "utf-8"
+    )
 
 
 def loaded_files() -> list[str]:
@@ -86,6 +101,18 @@ def main() -> None:
     problems: list[str] = []
     compared = 0
     uncompared: list[str] = []
+
+    # Keep exports/validation_ledger.json guaranteed fresh against live seals & JSON audits.
+    ledger_origin = ROOT / "exports" / "validation_ledger.json"
+    fresh_ledger = _fresh_validation_ledger_bytes()
+    if args.sync:
+        ledger_origin.parent.mkdir(parents=True, exist_ok=True)
+        ledger_origin.write_bytes(fresh_ledger)
+    elif ledger_origin.is_file() and ledger_origin.read_bytes() != fresh_ledger:
+        problems.append(
+            "exports/validation_ledger.json is stale vs live seals/audits (run with --sync)"
+        )
+
     for name, source in SOURCES.items():
         origin = ROOT / source
         if not origin.is_file():

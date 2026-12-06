@@ -68,3 +68,31 @@ def test_cross_seal_synthesis_degrades_gracefully_on_empty_root(tmp_path: Path) 
     assert syn["preregistration_seals"]["verified"] == 0
     assert syn["preregistration_seals"]["all_verified"] is False
     assert len(syn["s1pr1_16_context_ledger"]) == 16
+
+
+def test_cli_report_validations_and_synthesis(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    from vitiligo.cli import app
+
+    runner = CliRunner()
+    val_json = tmp_path / "val.json"
+    res_val = runner.invoke(app, ["report", "validations", "--json", str(val_json)])
+    assert res_val.exit_code == 0, res_val.output
+    assert "23/23" in res_val.output
+    assert json.loads(val_json.read_text(encoding="utf-8"))["seals"]["verified"] == 23
+
+    syn_json = tmp_path / "syn.json"
+    syn_md = tmp_path / "syn.md"
+    res_syn = runner.invoke(
+        app, ["report", "synthesis", "--json", str(syn_json), "--markdown", str(syn_md)]
+    )
+    assert res_syn.exit_code == 0, res_syn.output
+    assert "40" in res_syn.output
+    assert (
+        json.loads(syn_json.read_text(encoding="utf-8"))["corpus_completion"][
+            "n_total_corpus_geos_accounted"
+        ]
+        == 57
+    )
+    assert "Cross-Seal Translational Evidence Synthesis" in syn_md.read_text(encoding="utf-8")

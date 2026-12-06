@@ -3094,6 +3094,79 @@ def report_baseline_severity_cmd(
         console.print(f"[green]Wrote[/green] {json_path}")
 
 
+@report_app.command("validations")
+def report_validations_cmd(
+    json_out: str | None = typer.Option(None, "--json", help="Write full validation ledger JSON."),
+) -> None:
+    """Verify all SHA-256 pre-registration seals, mechanisms, and translational audits."""
+    from vitiligo.reports.validation_ledger import build_validation_ledger
+
+    ledger = build_validation_ledger()
+    seals = ledger["seals"]
+    mechs = ledger["mechanisms"]
+    audits = ledger["biomarker_and_perturbation_audits"]
+    console.rule("[bold]Validation ledger[/bold] — SHA-256 seals, mechanisms & audits")
+    console.print(
+        f"SHA-256 seals: [cyan]{seals['verified']}/{seals['total']}[/cyan] verified · "
+        f"Mechanisms: [cyan]{mechs['total']}[/cyan] · "
+        f"Omics/proteomics audits: [cyan]{len(audits)}[/cyan]"
+    )
+    table = Table(title="Pre-registered Biomarker & Perturbation Audits")
+    table.add_column("Domain", style="bold")
+    table.add_column("Pre-Reg ID")
+    table.add_column("Verdict")
+    for audit in audits:
+        table.add_row(str(audit["domain"]), str(audit["id"]), str(audit["verdict"]))
+    console.print(table)
+    if json_out:
+        out_path = Path(json_out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(ledger, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        console.print(f"[green]Wrote[/green] {out_path}")
+    if not seals["all_verified"]:
+        raise typer.Exit(code=1)
+
+
+@report_app.command("synthesis")
+def report_synthesis_cmd(
+    json_out: str | None = typer.Option(None, "--json", help="Write cross-seal synthesis JSON."),
+    md_out: str | None = typer.Option(
+        None, "--markdown", help="Write cross-seal synthesis Markdown report."
+    ),
+) -> None:
+    """Compile the deterministic 57-GEO cross-seal translational synthesis."""
+    from vitiligo.reports.cross_seal_synthesis import (
+        build_cross_seal_synthesis,
+        render_cross_seal_markdown,
+    )
+
+    syn = build_cross_seal_synthesis()
+    seals = syn["preregistration_seals"]
+    cc = syn["corpus_completion"]
+    va = syn["verdict_accounting"]
+    console.rule("[bold]Cross-seal synthesis[/bold] — 57-GEO corpus & S1PR1/McSC ledger")
+    console.print(
+        f"Seals: [cyan]{seals['verified']}/{seals['total']}[/cyan] · "
+        f"Audited viable GEOs: [cyan]{cc['n_total_audited_viable_geos']}[/cyan] "
+        f"(+{cc['n_excluded_or_wrapper_geos']} excluded/wrappers = "
+        f"[cyan]{cc['n_total_corpus_geos_accounted']}[/cyan]) · "
+        f"Species: [cyan]{', '.join(cc['mammalian_species'])}[/cyan] · "
+        f"Verdicts: [cyan]{va['total_mechanical_verdicts_across_12_seals']}[/cyan]"
+    )
+    if json_out:
+        out_path = Path(json_out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(syn, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        console.print(f"[green]Wrote[/green] {out_path}")
+    if md_out:
+        out_md = Path(md_out)
+        out_md.parent.mkdir(parents=True, exist_ok=True)
+        out_md.write_text(render_cross_seal_markdown(syn), encoding="utf-8")
+        console.print(f"[green]Wrote[/green] {out_md}")
+    if not seals["all_verified"]:
+        raise typer.Exit(code=1)
+
+
 def _paper_tables(pmcids: list[str]) -> dict[str, Any]:
     from vitiligo.reports.paper_results import parse_tables
     from vitiligo.sources.pmc import PMCClient

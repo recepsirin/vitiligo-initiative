@@ -51,6 +51,12 @@ jobs:
       - name: Ruff format
         run: ruff format --check src tests
 
+      - name: Verify cryptographic pre-registration seals
+        run: python scripts/model/verify_preregistrations.py
+
+      - name: Verify mechanism structure & seals
+        run: vitiligo mechanism verify --structure-only
+
       - name: Pytest (unit + integration)
         run: pytest tests/ -q -m "not corpus and not smoke and not confidence"
 

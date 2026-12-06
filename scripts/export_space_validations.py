@@ -3,11 +3,12 @@
     python scripts/export_space_validations.py
     python scripts/export_space_validations.py --out exports/validation_ledger.json
 
-Assembles the live SHA-256 verification of all 17 pre-registration seals, all
-curated causal-ladder mechanistic hypotheses, all 6 biomarker / spatial /
-perturbation / blood audits, the Outcome 1 global disease-activity endpoint
-audit, the Outcome 4 30-trial CT.gov safety audit, and the hybrid retrieval
-benchmark into strict RFC 8259 JSON (``allow_nan=False``).
+Assembles the live SHA-256 verification of all pre-registration seals, all
+curated causal-ladder mechanistic hypotheses, all pre-registered biomarker /
+proteomics / repertoire / spatial / perturbation / blood audits, the Outcome 1
+global disease-activity endpoint audit, the Outcome 4 30-trial CT.gov safety
+audit, and the hybrid retrieval benchmark into strict RFC 8259 JSON
+(``allow_nan=False``).
 
 Run ``python scripts/generate_hf_space.py --sync`` afterward to copy
 ``exports/validation_ledger.json`` into ``exports/hf_space/`` and verify every

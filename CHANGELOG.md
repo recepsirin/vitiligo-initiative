@@ -6,6 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versioning foll
 
 ## [Unreleased]
 
+### Added
+
+- **Interactive Cross-Seal Synthesis in Local Web UI & Static HF Space, Automatic Freshness Guard, CLI `report validations`/`synthesis`, & CI Cryptographic Seal Gate** (`src/vitiligo/web/static/app.js`, `scripts/generate_hf_space.py`, `scripts/export_space_validations.py`, `src/vitiligo/cli.py`, `tests/unit/test_cross_seal_synthesis.py`, `.github/workflows/ci.yml`, `docs/roadmap.md`): surfaced the deterministic `57/57` GEO cross-seal synthesis (`16`-context `S1PR1` ledger, `4` endothelium-free `CD8+` $T_{\text{RM}}$ proofs, `9`-context causal target specificity matrix) interactively in both the local Evidence Engine `Validations & Safety` tab (`/api/validations` + `/api/synthesis`) and the static Hugging Face Space (`exports/hf_space/` `#methods-validations` & `#methods-data` with CSV downloads); hardened `scripts/generate_hf_space.py` so `--sync` automatically regenerates fresh `exports/validation_ledger.json` + syncs `cross_seal_synthesis.json` (`27` Space files, `14` pipeline-verified) and check mode fails immediately if `validation_ledger.json` drifts from live seals/audits; added `vitiligo report validations` and `vitiligo report synthesis` CLI commands; and added `verify_preregistrations.py` + `vitiligo mechanism verify --structure-only` to GitHub Actions CI.
+
 ## [1.2.0] - 2026-12-06
 
 ### Added

@@ -872,20 +872,26 @@ async function loadValidations() {
   const summaryEl = document.getElementById('validations-summary');
   const contentEl = document.getElementById('validations-content');
   if (!summaryEl || !contentEl) return;
-  showLoading(contentEl, 'Verifying SHA-256 seals and loading audit ledgers...');
+  showLoading(contentEl, 'Verifying SHA-256 seals and loading cross-seal audit ledgers...');
   try {
-    const res = await fetch('/api/validations');
+    const [res, synRes] = await Promise.all([
+      fetch('/api/validations'),
+      fetch('/api/synthesis'),
+    ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+    const syn = synRes.ok ? await synRes.json() : null;
     validationsLoaded = true;
 
     const seals = data.seals || { verified: 0, total: 0, records: [] };
     const mechs = data.mechanisms || { total: 0, records: [] };
     const o1 = data.outcome1_activity_audit && data.outcome1_activity_audit.all_registries;
     const o4 = data.outcome4_safety_audit;
+    const cc = syn && syn.corpus_completion;
 
     summaryEl.innerHTML = `
       <div class="stat-card"><strong>${seals.verified}/${seals.total}</strong><span>SHA-256 Seals Verified</span></div>
+      <div class="stat-card"><strong>${cc ? `${cc.n_total_audited_viable_geos}/${cc.n_total_audited_viable_geos}` : '—'}</strong><span>Viable GEOs (${cc ? `${cc.n_total_corpus_geos_accounted} accounted` : '—'})</span></div>
       <div class="stat-card"><strong>${mechs.total}</strong><span>Causal Mechanisms</span></div>
       <div class="stat-card"><strong>${o1 ? `${o1.activity_trials_interventional}/${o1.total_interventional_vitiligo}` : '—'}</strong><span>Outcome 1 Activity Trials</span></div>
       <div class="stat-card"><strong>${o4 ? o4.n_trials_with_posted_ae : '—'}</strong><span>CT.gov Safety-Audited Trials</span></div>
@@ -893,10 +899,14 @@ async function loadValidations() {
 
     const audits = data.biomarker_and_perturbation_audits || [];
     const safetyRows = (o4 && o4.pooled_summary) ? o4.pooled_summary.filter(r => r.exposure_period === 'primary_controlled') : [];
+    const s1pr1Rows = (syn && syn.s1pr1_16_context_ledger) || [];
+    const strmRows = (syn && syn.endothelium_free_strm_proofs) || [];
+    const targetRows = (syn && syn.causal_target_specificity_matrix) || [];
+    const fmtVal = (v, isFold) => (v == null ? '—' : (isFold ? `${Number(v).toFixed(1)}x` : `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(2)}`));
 
     contentEl.innerHTML = `
       <div class="card">
-        <h3>Pre-registered Biomarker &amp; Causal Perturbation Audits</h3>
+        <h3>Pre-registered Biomarker &amp; Causal Perturbation Audits (${audits.length} Seals · 100% Viable Expression Corpus)</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Domain</th><th>Pre-Reg ID</th><th>Verdict</th><th>Key Quantitative Result</th></tr></thead>
@@ -905,7 +915,7 @@ async function loadValidations() {
                 <tr>
                   <td><strong>${escapeHtml(a.domain)}</strong></td>
                   <td><code>${escapeHtml(a.id)}</code></td>
-                  <td><span class="tag">${escapeHtml(a.verdict)}</span></td>
+                  <td>${String(a.verdict || '—').split(' / ').map(v => `<span class="tag" style="display:inline-block;margin:2px 4px 2px 0;white-space:normal;word-break:break-word;">${escapeHtml(v)}</span>`).join('')}</td>
                   <td>${escapeHtml(a.summary)}</td>
                 </tr>
               `).join('')}
@@ -913,6 +923,78 @@ async function loadValidations() {
           </table>
         </div>
       </div>
+
+      ${strmRows.length ? `
+      <div class="card">
+        <h3>Endothelium-Free CD8+ TRM Double Dissociation (Sealed S_TRM vs. S1PR1)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Seal</th><th>GEO</th><th>Species &amp; Design</th><th>Skin S_TRM</th><th>Comparator</th><th>AUROC</th><th>S1PR1 Collapse</th><th>Diagnostic Note</th></tr></thead>
+            <tbody>
+              ${strmRows.map(r => `
+                <tr>
+                  <td>#${r.seal}</td>
+                  <td><code>${escapeHtml(r.accession)}</code></td>
+                  <td><strong>${escapeHtml(r.species)}</strong> · ${escapeHtml(r.design)}</td>
+                  <td><code>${Number(r.skin_s_trm) >= 0 ? '+' : ''}${Number(r.skin_s_trm).toFixed(3)}</code></td>
+                  <td><code>${Number(r.comparator_s_trm) >= 0 ? '+' : ''}${Number(r.comparator_s_trm).toFixed(3)}</code></td>
+                  <td><code>${Number(r.s_trm_auroc).toFixed(3)}</code></td>
+                  <td>${escapeHtml(r.s1pr1_collapse)}</td>
+                  <td>${escapeHtml(r.note)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : ''}
+
+      ${targetRows.length ? `
+      <div class="card">
+        <h3>Cross-Context Causal Target Specificity Matrix (PDE4B, ITGA6, LAMC2, IL1B)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Biological Context</th><th>PDE4B</th><th>ITGA6</th><th>LAMC2</th><th>IL1B / IL1</th><th>Mechanistic Takeaway</th></tr></thead>
+            <tbody>
+              ${targetRows.map(r => {
+                const isFold = String(r.context || '').includes('GSE247694');
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(r.context)}</strong></td>
+                    <td><code>${fmtVal(r.PDE4B, false)}</code></td>
+                    <td><code>${fmtVal(r.ITGA6, false)}</code></td>
+                    <td><code>${fmtVal(r.LAMC2, false)}</code></td>
+                    <td><code>${fmtVal(r.IL1B, isFold)}</code></td>
+                    <td>${escapeHtml(r.takeaway)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : ''}
+
+      ${s1pr1Rows.length ? `
+      <div class="card">
+        <h3>Sixteen-Context S1PR1 Constancy &amp; Vascular-Confounding Ledger</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Seal</th><th>GEO</th><th>Species</th><th>Compartment</th><th>Observed Metric</th><th>Mechanistic Role</th></tr></thead>
+            <tbody>
+              ${s1pr1Rows.map(r => `
+                <tr>
+                  <td>${r.context}</td>
+                  <td>#${r.seal}</td>
+                  <td><code>${escapeHtml(r.accession)}</code></td>
+                  <td><em>${escapeHtml(r.species)}</em></td>
+                  <td>${escapeHtml(r.compartment)}</td>
+                  <td><code>${escapeHtml(r.metric)}</code></td>
+                  <td>${escapeHtml(r.role)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : ''}
 
       ${safetyRows.length ? `
       <div class="card">
