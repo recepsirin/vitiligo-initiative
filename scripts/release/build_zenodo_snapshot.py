@@ -131,6 +131,8 @@ def build_snapshot(
         "pipeline-runtime-benchmark.json",
         "cross-seal-evidence-synthesis.json",
         "cross-seal-evidence-synthesis.md",
+        "target-convergence-matrix.json",
+        "target-convergence-matrix.md",
     ):
         for p in sorted((ROOT / "docs").glob(pattern)):
             _copy_if_exists(p, docs_out / p.name)

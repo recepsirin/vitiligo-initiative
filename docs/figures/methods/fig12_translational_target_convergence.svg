@@ -1,0 +1,626 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1072" width="1260" height="1072" role="img" aria-label="Figure 12: 6-Layer Translational Target Evidence Convergence Matrix Across 33 Vitiligo Targets">
+<title>Figure 12: 6-Layer Translational Target Evidence Convergence Matrix Across 33 Vitiligo Targets</title>
+<style>
+  text { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #111827; }
+  .muted { fill: #6b7280; }
+  .axis { stroke: #374151; stroke-width: 1.2; }
+  .grid { stroke: #e5e7eb; stroke-width: 1; }
+</style>
+<rect width="1260" height="1072" fill="#ffffff" />
+<text x="24" y="28" font-size="15.5" font-weight="700">Figure 12. 6-Layer Translational Target Evidence Convergence Matrix (33 Canonical Vitiligo Targets)</text>
+<text x="24" y="46" font-size="10.4" class="muted">Unifying 157 GWAS loci, 200 Open Targets priors, 95,238 KG edges, 23/23 SHA-256 seals (40 viable GEO cohorts), and 3 mammalian species (H. sapiens, M. musculus, C. lupus familiaris).</text>
+<rect x="24.0" y="58" width="14" height="12" fill="#1d4ed8" stroke="#cbd5e1" stroke-width="0.9" rx="2"/>
+<text x="43.0" y="67.5" font-size="9.3" font-weight="600" style="fill: #334155">Tier 3: Strong / Validated</text>
+<rect x="203.6" y="58" width="14" height="12" fill="#60a5fa" stroke="#cbd5e1" stroke-width="0.9" rx="2"/>
+<text x="222.6" y="67.5" font-size="9.3" font-weight="600" style="fill: #334155">Tier 2: Replicated / Significant</text>
+<rect x="416.8" y="58" width="14" height="12" fill="#dbeafe" stroke="#cbd5e1" stroke-width="0.9" rx="2"/>
+<text x="435.8" y="67.5" font-size="9.3" font-weight="600" style="fill: #334155">Tier 1: Measured / Supportive</text>
+<rect x="613.2" y="58" width="14" height="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9" rx="2"/>
+<text x="632.2" y="67.5" font-size="9.3" font-weight="600" style="fill: #334155">Tier 0: Absent / Unmeasured</text>
+<rect x="798.4" y="58" width="14" height="12" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.9" rx="2"/>
+<text x="817.4" y="67.5" font-size="9.3" font-weight="600" style="fill: #334155">Neg. Control (Confounder)</text>
+<rect x="972.4" y="58" width="14" height="12" fill="#ffedd5" stroke="#ea580c" stroke-width="0.9" rx="2"/>
+<text x="991.4" y="67.5" font-size="9.3" font-weight="600" style="fill: #334155">White Space (0 KG Drugs)</text>
+<rect x="24.0" y="92.0" width="212.0" height="28.0" fill="#0f172a" rx="3"/>
+<text x="32.0" y="104.2" text-anchor="start" font-size="9.2" font-weight="700" style="fill: #ffffff">Target &amp; Role</text>
+<text x="32.0" y="115.0" text-anchor="start" font-size="7.7" style="fill: #cbd5e1">33 canonical vitiligo genes</text>
+<rect x="240.0" y="92.0" width="108.0" height="28.0" fill="#0f172a" rx="3"/>
+<text x="294.0" y="104.2" text-anchor="middle" font-size="9.2" font-weight="700" style="fill: #ffffff">L1: GWAS</text>
+<text x="294.0" y="115.0" text-anchor="middle" font-size="7.7" style="fill: #cbd5e1">157 Catalog hits</text>
+<rect x="352.0" y="92.0" width="82.0" height="28.0" fill="#0f172a" rx="3"/>
+<text x="393.0" y="104.2" text-anchor="middle" font-size="9.2" font-weight="700" style="fill: #ffffff">L2: OT Prior</text>
+<text x="393.0" y="115.0" text-anchor="middle" font-size="7.7" style="fill: #cbd5e1">EFO_0004208</text>
+<rect x="438.0" y="92.0" width="178.0" height="28.0" fill="#0f172a" rx="3"/>
+<text x="527.0" y="104.2" text-anchor="middle" font-size="9.2" font-weight="700" style="fill: #ffffff">L3: Human Tissue</text>
+<text x="527.0" y="115.0" text-anchor="middle" font-size="7.7" style="fill: #cbd5e1">Skin / Blister / scRNA / Visium</text>
+<rect x="620.0" y="92.0" width="184.0" height="28.0" fill="#0f172a" rx="3"/>
+<text x="712.0" y="104.2" text-anchor="middle" font-size="9.2" font-weight="700" style="fill: #ffffff">L4: Perturbation</text>
+<text x="712.0" y="115.0" text-anchor="middle" font-size="7.7" style="fill: #cbd5e1">Explant / Mel / Neut / UVB</text>
+<rect x="808.0" y="92.0" width="126.0" height="28.0" fill="#0f172a" rx="3"/>
+<text x="871.0" y="104.2" text-anchor="middle" font-size="9.2" font-weight="700" style="fill: #ffffff">L5: Species</text>
+<text x="871.0" y="115.0" text-anchor="middle" font-size="7.7" style="fill: #cbd5e1">Human / Mouse / Dog</text>
+<rect x="938.0" y="92.0" width="146.0" height="28.0" fill="#0f172a" rx="3"/>
+<text x="1011.0" y="104.2" text-anchor="middle" font-size="9.2" font-weight="700" style="fill: #ffffff">L6: Clinical (KG)</text>
+<text x="1011.0" y="115.0" text-anchor="middle" font-size="7.7" style="fill: #cbd5e1">Vitiligo stage &amp; KG drugs</text>
+<rect x="1088.0" y="92.0" width="148.0" height="28.0" fill="#0f172a" rx="3"/>
+<text x="1162.0" y="104.2" text-anchor="middle" font-size="9.2" font-weight="700" style="fill: #ffffff">Translational Class</text>
+<text x="1162.0" y="115.0" text-anchor="middle" font-size="7.7" style="fill: #cbd5e1">Portfolio triage</text>
+<rect x="24" y="124.0" width="1212" height="18.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7" rx="2"/>
+<text x="32" y="136.6" font-size="8.8" font-weight="700" style="fill: #1e293b">IFN-γ / JAK-STAT (9)</text>
+<rect x="24" y="143.5" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="157.1" font-size="9.3" font-weight="700" style="fill: #0f172a">JAK1</text>
+<text x="90" y="156.9" font-size="7.7" class="muted">IFN-g / cytokine kinase</text>
+<rect x="240" y="143.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="157.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="143.5" width="82" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="393" y="157.0" text-anchor="middle" font-size="8.3" font-weight="700" style="fill: #ffffff">0.482</text>
+<rect x="438" y="143.5" width="178" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="527" y="156.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">Explant 67.4</text>
+<rect x="620" y="143.5" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="156.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">siJAK1 -1.59 (p=0.014)</text>
+<rect x="808" y="143.5" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="157.0" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="143.5" width="146" height="20.0" fill="#1e40af" stroke="#1e3a8a" stroke-width="0.7" rx="2"/>
+<text x="1011" y="157.0" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #ffffff">Approved (37 KG)</text>
+<rect x="1088" y="144.0" width="148" height="19.0" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.9" rx="9"/>
+<text x="1162" y="156.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #1e40af">Clinically Validated</text>
+<rect x="24" y="165.0" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="178.6" font-size="9.3" font-weight="700" style="fill: #0f172a">JAK2</text>
+<text x="90" y="178.4" font-size="7.7" class="muted">IFNGR signaling kinase</text>
+<rect x="240" y="165.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="178.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="165.0" width="82" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="393" y="178.5" text-anchor="middle" font-size="8.3" font-weight="700" style="fill: #ffffff">0.472</text>
+<rect x="438" y="165.0" width="178" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="527" y="178.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #1e3a8a">Explant 16.7</text>
+<rect x="620" y="165.0" width="184" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="712" y="178.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">siJAK1 -0.55 (p=0.057)</text>
+<rect x="808" y="165.0" width="126" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="871" y="178.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #1e3a8a">1/3 Human</text>
+<rect x="938" y="165.0" width="146" height="20.0" fill="#1e40af" stroke="#1e3a8a" stroke-width="0.7" rx="2"/>
+<text x="1011" y="178.5" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #ffffff">Approved (20 KG)</text>
+<rect x="1088" y="165.5" width="148" height="19.0" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.9" rx="9"/>
+<text x="1162" y="178.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #1e40af">Clinically Validated</text>
+<rect x="24" y="186.5" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="200.1" font-size="9.3" font-weight="700" style="fill: #0f172a">JAK3</text>
+<text x="90" y="199.9" font-size="7.7" class="muted">Common-gamma-c kinase</text>
+<rect x="240" y="186.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="200.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="186.5" width="82" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="393" y="200.0" text-anchor="middle" font-size="8.3" font-weight="700" style="fill: #ffffff">0.505</text>
+<rect x="438" y="186.5" width="178" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="527" y="199.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #1e3a8a">Explant 23.0</text>
+<rect x="620" y="186.5" width="184" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="712" y="199.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">siJAK1 -0.29 (p=0.029)</text>
+<rect x="808" y="186.5" width="126" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="871" y="200.0" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #1e3a8a">1/3 Human</text>
+<rect x="938" y="186.5" width="146" height="20.0" fill="#1e40af" stroke="#1e3a8a" stroke-width="0.7" rx="2"/>
+<text x="1011" y="200.0" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #ffffff">Approved (18 KG)</text>
+<rect x="1088" y="187.0" width="148" height="19.0" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.9" rx="9"/>
+<text x="1162" y="199.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #1e40af">Clinically Validated</text>
+<rect x="24" y="208.0" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="221.6" font-size="9.3" font-weight="700" style="fill: #0f172a">TYK2</text>
+<text x="90" y="221.4" font-size="7.7" class="muted">Type I IFN / IL-12/23 kinase</text>
+<rect x="240" y="208.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="221.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="208.0" width="82" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="393" y="221.5" text-anchor="middle" font-size="8.3" font-weight="700" style="fill: #ffffff">0.472</text>
+<rect x="438" y="208.0" width="178" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="527" y="221.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #1e3a8a">Explant 37.9</text>
+<rect x="620" y="208.0" width="184" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="712" y="221.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #1e3a8a">siJAK1 spared +0.07 (p=0.83)</text>
+<rect x="808" y="208.0" width="126" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="871" y="221.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #1e3a8a">1/3 Human</text>
+<rect x="938" y="208.0" width="146" height="20.0" fill="#1e40af" stroke="#1e3a8a" stroke-width="0.7" rx="2"/>
+<text x="1011" y="221.5" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #ffffff">Approved (29 KG)</text>
+<rect x="1088" y="208.5" width="148" height="19.0" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.9" rx="9"/>
+<text x="1162" y="221.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #1e40af">Clinically Validated</text>
+<rect x="24" y="229.5" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="243.1" font-size="9.3" font-weight="700" style="fill: #0f172a">IFNG</text>
+<text x="90" y="242.9" font-size="7.7" class="muted">Cytotoxic effector cytokine</text>
+<rect x="240" y="229.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="243.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="229.5" width="82" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="393" y="243.0" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #1e3a8a">0.111</text>
+<rect x="438" y="229.5" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="242.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Blister +1.57; CD8 10.3%</text>
+<rect x="620" y="229.5" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="242.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">MEL -1.35; McSC -0.64</text>
+<rect x="808" y="229.5" width="126" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="871" y="243.0" text-anchor="middle" font-size="8.0" font-weight="700" style="fill: #ffffff">3/3 H + M + Dog</text>
+<rect x="938" y="229.5" width="146" height="20.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.7" rx="2"/>
+<text x="1011" y="243.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #92400e">None (61 KG)</text>
+<rect x="1088" y="230.0" width="148" height="19.0" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" rx="9"/>
+<text x="1162" y="242.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #92400e">White Space (0 Clin)</text>
+<rect x="24" y="251.0" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="264.6" font-size="9.3" font-weight="700" style="fill: #0f172a">STAT1</text>
+<text x="90" y="264.4" font-size="7.7" class="muted">IFN-g transcription factor</text>
+<rect x="240" y="251.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="264.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="251.0" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="264.5" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="251.0" width="178" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="527" y="264.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">Neut IFN-g +1.22</text>
+<rect x="620" y="251.0" width="184" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="712" y="264.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">IFN-gamma +1.22</text>
+<rect x="808" y="251.0" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="264.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="251.0" width="146" height="20.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.7" rx="2"/>
+<text x="1011" y="264.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #92400e">None (12 KG)</text>
+<rect x="1088" y="251.5" width="148" height="19.0" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" rx="9"/>
+<text x="1162" y="264.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #92400e">White Space (0 Clin)</text>
+<rect x="24" y="272.5" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="286.1" font-size="9.3" font-weight="700" style="fill: #0f172a">CXCL9</text>
+<text x="90" y="285.9" font-size="7.7" class="muted">CXCR3+ T-cell chemokine</text>
+<rect x="240" y="272.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="286.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="272.5" width="82" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="393" y="286.0" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #1e3a8a">0.103</text>
+<rect x="438" y="272.5" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="285.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Blister +1.77 + 1mm</text>
+<rect x="620" y="272.5" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="285.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Mel IFN-g +9.75; Neut -1.57</text>
+<rect x="808" y="272.5" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="286.0" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="272.5" width="146" height="20.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.7" rx="2"/>
+<text x="1011" y="286.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #92400e">None (14 KG)</text>
+<rect x="1088" y="273.0" width="148" height="19.0" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" rx="9"/>
+<text x="1162" y="285.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #92400e">White Space (0 Clin)</text>
+<rect x="24" y="294.0" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="307.6" font-size="9.3" font-weight="700" style="fill: #0f172a">CXCL10</text>
+<text x="90" y="307.4" font-size="7.7" class="muted">CXCR3+ T-cell chemokine</text>
+<rect x="240" y="294.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="307.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="294.0" width="82" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="393" y="307.5" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #1e3a8a">0.100</text>
+<rect x="438" y="294.0" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="307.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">1mm LFC -0.92 + blister/Vis</text>
+<rect x="620" y="294.0" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="307.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Mel IFN-g +12.05; Neut +9.12</text>
+<rect x="808" y="294.0" width="126" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="871" y="307.5" text-anchor="middle" font-size="8.0" font-weight="700" style="fill: #ffffff">3/3 H + M + Dog</text>
+<rect x="938" y="294.0" width="146" height="20.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.7" rx="2"/>
+<text x="1011" y="307.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #92400e">None (25 KG)</text>
+<rect x="1088" y="294.5" width="148" height="19.0" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" rx="9"/>
+<text x="1162" y="307.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #92400e">White Space (0 Clin)</text>
+<rect x="24" y="315.5" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="329.1" font-size="9.3" font-weight="700" style="fill: #0f172a">GZMB</text>
+<text x="90" y="328.9" font-size="7.7" class="muted">CD8+ cytotoxic protease</text>
+<rect x="240" y="315.5" width="108" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="294" y="329.0" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #ffffff">2x (9e-16)</text>
+<rect x="352" y="315.5" width="82" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="393" y="329.0" text-anchor="middle" font-size="8.3" font-weight="700" style="fill: #0f172a">0.365</text>
+<rect x="438" y="315.5" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="328.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Skin CD8 19.0%; 1mm det 43%</text>
+<rect x="620" y="315.5" width="184" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="712" y="328.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">Pmel 40.0% vs LN 56.7%</text>
+<rect x="808" y="315.5" width="126" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="871" y="329.0" text-anchor="middle" font-size="8.0" font-weight="700" style="fill: #ffffff">3/3 H + M + Dog</text>
+<rect x="938" y="315.5" width="146" height="20.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.7" rx="2"/>
+<text x="1011" y="329.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #92400e">None (13 KG)</text>
+<rect x="1088" y="316.0" width="148" height="19.0" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" rx="9"/>
+<text x="1162" y="328.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #92400e">White Space (0 Clin)</text>
+<rect x="24" y="341.0" width="1212" height="18.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7" rx="2"/>
+<text x="32" y="353.6" font-size="8.8" font-weight="700" style="fill: #1e293b">TRM &amp; γc Niche (9)</text>
+<rect x="24" y="360.5" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="374.1" font-size="9.3" font-weight="700" style="fill: #0f172a">IL15</text>
+<text x="90" y="373.9" font-size="7.7" class="muted">TRM survival cytokine</text>
+<rect x="240" y="360.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="374.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="360.5" width="82" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="393" y="374.0" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #1e3a8a">0.086</text>
+<rect x="438" y="360.5" width="178" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="527" y="373.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">Blister +0.61 (p=0.062)</text>
+<rect x="620" y="360.5" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="373.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Explant +1.94; siJAK1 -0.23 esc</text>
+<rect x="808" y="360.5" width="126" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="871" y="374.0" text-anchor="middle" font-size="8.0" font-weight="700" style="fill: #ffffff">3/3 H + M + Dog</text>
+<rect x="938" y="360.5" width="146" height="20.0" fill="#0f766e" stroke="#115e59" stroke-width="0.7" rx="2"/>
+<text x="1011" y="374.0" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #ffffff">Phase 2 (6 KG)</text>
+<rect x="1088" y="361.0" width="148" height="19.0" fill="#ccfbf1" stroke="#2dd4bf" stroke-width="0.9" rx="9"/>
+<text x="1162" y="373.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #115e59">Phase 2 Repurposing</text>
+<rect x="24" y="382.0" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="395.6" font-size="9.3" font-weight="700" style="fill: #0f172a">IL15RA</text>
+<text x="90" y="395.4" font-size="7.7" class="muted">IL-15 trans-presentation</text>
+<rect x="240" y="382.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="395.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="382.0" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="395.5" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="382.0" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="395.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Blister +0.70 (p=.0005) + 1mm</text>
+<rect x="620" y="382.0" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="395.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Explant +3.26 (siJAK1 -0.58); Neu…</text>
+<rect x="808" y="382.0" width="126" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="871" y="395.5" text-anchor="middle" font-size="8.0" font-weight="700" style="fill: #ffffff">3/3 H + M + Dog</text>
+<rect x="938" y="382.0" width="146" height="20.0" fill="#ffedd5" stroke="#f97316" stroke-width="0.7" rx="2"/>
+<text x="1011" y="395.5" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #9a3412">None (0 KG)</text>
+<rect x="1088" y="382.5" width="148" height="19.0" fill="#ffedd5" stroke="#ea580c" stroke-width="0.9" rx="9"/>
+<text x="1162" y="395.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #9a3412">WHITE SPACE (0 KG)</text>
+<rect x="24" y="403.5" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="417.1" font-size="9.3" font-weight="700" style="fill: #0f172a">IL2RB</text>
+<text x="90" y="416.9" font-size="7.7" class="muted">IL-2/IL-15 beta (CD122)</text>
+<rect x="240" y="403.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="417.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="403.5" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="417.0" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="403.5" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="416.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Skin CD8 19.0%; 1mm det 84%</text>
+<rect x="620" y="403.5" width="184" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="712" y="416.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">Pmel skin 47.2% (LN 42.4%)</text>
+<rect x="808" y="403.5" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="417.0" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="403.5" width="146" height="20.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.7" rx="2"/>
+<text x="1011" y="417.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #92400e">None (1 KG)</text>
+<rect x="1088" y="404.0" width="148" height="19.0" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" rx="9"/>
+<text x="1162" y="416.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #92400e">White Space (0 Clin)</text>
+<rect x="24" y="425.0" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="438.6" font-size="9.3" font-weight="700" style="fill: #0f172a">IL7</text>
+<text x="90" y="438.4" font-size="7.7" class="muted">Homeostatic TRM cytokine</text>
+<rect x="240" y="425.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="438.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="425.0" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="438.5" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="425.0" width="178" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="527" y="438.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">Blister +0.23 (p=0.055)</text>
+<rect x="620" y="425.0" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="438.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Explant +0.96; siJAK1 -0.07 esc</text>
+<rect x="808" y="425.0" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="438.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="425.0" width="146" height="20.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.7" rx="2"/>
+<text x="1011" y="438.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #92400e">None (1 KG)</text>
+<rect x="1088" y="425.5" width="148" height="19.0" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" rx="9"/>
+<text x="1162" y="438.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #92400e">White Space (0 Clin)</text>
+<rect x="24" y="446.5" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="460.1" font-size="9.3" font-weight="700" style="fill: #0f172a">IL7R</text>
+<text x="90" y="459.9" font-size="7.7" class="muted">IL-7 alpha (CD127) TRM</text>
+<rect x="240" y="446.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="460.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="446.5" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="460.0" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="446.5" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="459.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Skin CD8 77.5% (dom.)</text>
+<rect x="620" y="446.5" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="459.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Explant +1.20 (siJAK1 -0.43); Neu…</text>
+<rect x="808" y="446.5" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="460.0" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="446.5" width="146" height="20.0" fill="#ffedd5" stroke="#f97316" stroke-width="0.7" rx="2"/>
+<text x="1011" y="460.0" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #9a3412">None (0 KG)</text>
+<rect x="1088" y="447.0" width="148" height="19.0" fill="#ffedd5" stroke="#ea580c" stroke-width="0.9" rx="9"/>
+<text x="1162" y="459.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #9a3412">WHITE SPACE (0 KG)</text>
+<rect x="24" y="468.0" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="481.6" font-size="9.3" font-weight="700" style="fill: #0f172a">IL2RG</text>
+<text x="90" y="481.4" font-size="7.7" class="muted">Common gamma-c (CD132)</text>
+<rect x="240" y="468.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="481.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="468.0" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="481.5" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="468.0" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="481.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Skin CD8 72.3% (ubiq.)</text>
+<rect x="620" y="468.0" width="184" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="712" y="481.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">Pmel skin 79.2%</text>
+<rect x="808" y="468.0" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="481.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="468.0" width="146" height="20.0" fill="#ffedd5" stroke="#f97316" stroke-width="0.7" rx="2"/>
+<text x="1011" y="481.5" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #9a3412">None (0 KG)</text>
+<rect x="1088" y="468.5" width="148" height="19.0" fill="#ffedd5" stroke="#ea580c" stroke-width="0.9" rx="9"/>
+<text x="1162" y="481.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #9a3412">WHITE SPACE (0 KG)</text>
+<rect x="24" y="489.5" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="503.1" font-size="9.3" font-weight="700" style="fill: #0f172a">IL2RA</text>
+<text x="90" y="502.9" font-size="7.7" class="muted">IL-2 alpha (CD25) tolerance</text>
+<rect x="240" y="489.5" width="108" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="294" y="503.0" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #ffffff">2x (7e-27)</text>
+<rect x="352" y="489.5" width="82" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="393" y="503.0" text-anchor="middle" font-size="8.3" font-weight="700" style="fill: #ffffff">0.431</text>
+<rect x="438" y="489.5" width="178" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="527" y="502.9" text-anchor="middle" font-size="7.6" font-weight="400" style="fill: #94a3b8">GWAS locus only</text>
+<rect x="620" y="489.5" width="184" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="712" y="502.9" text-anchor="middle" font-size="7.6" font-weight="400" style="fill: #94a3b8">Not perturbed</text>
+<rect x="808" y="489.5" width="126" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="871" y="503.0" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #1e3a8a">1/3 Human</text>
+<rect x="938" y="489.5" width="146" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7" rx="2"/>
+<text x="1011" y="503.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #64748b">None (4 KG)</text>
+<rect x="1088" y="490.0" width="148" height="19.0" fill="#f3e8ff" stroke="#c084fc" stroke-width="0.9" rx="9"/>
+<text x="1162" y="502.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #6b21a8">Genetic Prior Only</text>
+<rect x="24" y="511.0" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="524.6" font-size="9.3" font-weight="700" style="fill: #0f172a">IL21R</text>
+<text x="90" y="524.4" font-size="7.7" class="muted">Common-gamma-c IL-21R</text>
+<rect x="240" y="511.0" width="108" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="294" y="524.5" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #0f172a">1x (9e-9)</text>
+<rect x="352" y="511.0" width="82" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="393" y="524.5" text-anchor="middle" font-size="8.3" font-weight="700" style="fill: #0f172a">0.321</text>
+<rect x="438" y="511.0" width="178" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="527" y="524.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #1e3a8a">OT 0.321; canine skin</text>
+<rect x="620" y="511.0" width="184" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="712" y="524.4" text-anchor="middle" font-size="7.6" font-weight="400" style="fill: #94a3b8">Not perturbed</text>
+<rect x="808" y="511.0" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="524.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Dog (1.00)</text>
+<rect x="938" y="511.0" width="146" height="20.0" fill="#ffedd5" stroke="#f97316" stroke-width="0.7" rx="2"/>
+<text x="1011" y="524.5" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #9a3412">None (0 KG)</text>
+<rect x="1088" y="511.5" width="148" height="19.0" fill="#ffedd5" stroke="#ea580c" stroke-width="0.9" rx="9"/>
+<text x="1162" y="524.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #9a3412">WHITE SPACE (0 KG)</text>
+<rect x="24" y="532.5" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="546.1" font-size="9.3" font-weight="700" style="fill: #0f172a">CXCL16</text>
+<text x="90" y="545.9" font-size="7.7" class="muted">Myeloid CXCR6+ TRM anchor</text>
+<rect x="240" y="532.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="546.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="532.5" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="546.0" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="532.5" width="178" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="527" y="545.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">CD11c myeloid +5.75 vs CD8 (AUC…</text>
+<rect x="620" y="532.5" width="184" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="712" y="545.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">HA suppressed -0.22 (p=0.036)</text>
+<rect x="808" y="532.5" width="126" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="871" y="546.0" text-anchor="middle" font-size="8.0" font-weight="700" style="fill: #ffffff">3/3 H + M + Dog</text>
+<rect x="938" y="532.5" width="146" height="20.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.7" rx="2"/>
+<text x="1011" y="546.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #92400e">None (2 KG)</text>
+<rect x="1088" y="533.0" width="148" height="19.0" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" rx="9"/>
+<text x="1162" y="545.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #92400e">White Space (0 Clin)</text>
+<rect x="24" y="558.0" width="1212" height="18.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7" rx="2"/>
+<text x="32" y="570.6" font-size="8.8" font-weight="700" style="fill: #1e293b">Innate Inflammasome (4)</text>
+<rect x="24" y="577.5" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="591.1" font-size="9.3" font-weight="700" style="fill: #0f172a">IL1B</text>
+<text x="90" y="590.9" font-size="7.7" class="muted">Myeloid JAK1-escape IL-1b</text>
+<rect x="240" y="577.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="591.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="577.5" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="591.0" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="577.5" width="178" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="527" y="590.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">Explant + UVB (6.55 CP10K, 10.8x)</text>
+<rect x="620" y="577.5" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="590.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Explant +2.27 (JAK1 esc); UVB +1.…</text>
+<rect x="808" y="577.5" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="591.0" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="577.5" width="146" height="20.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.7" rx="2"/>
+<text x="1011" y="591.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #92400e">None (30 KG)</text>
+<rect x="1088" y="578.0" width="148" height="19.0" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" rx="9"/>
+<text x="1162" y="590.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #92400e">White Space (0 Clin)</text>
+<rect x="24" y="599.0" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="612.6" font-size="9.3" font-weight="700" style="fill: #0f172a">IL1RN</text>
+<text x="90" y="612.4" font-size="7.7" class="muted">Endogenous IL-1R antagonist</text>
+<rect x="240" y="599.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="612.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="599.0" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="612.5" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="599.0" width="178" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="527" y="612.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">Explant + CD11c (+1.03)</text>
+<rect x="620" y="599.0" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="612.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Explant +1.77 (siJAK1 -0.41)</text>
+<rect x="808" y="599.0" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="612.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="599.0" width="146" height="20.0" fill="#ffedd5" stroke="#f97316" stroke-width="0.7" rx="2"/>
+<text x="1011" y="612.5" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #9a3412">None (0 KG)</text>
+<rect x="1088" y="599.5" width="148" height="19.0" fill="#ffedd5" stroke="#ea580c" stroke-width="0.9" rx="9"/>
+<text x="1162" y="612.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #9a3412">WHITE SPACE (0 KG)</text>
+<rect x="24" y="620.5" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="634.1" font-size="9.3" font-weight="700" style="fill: #0f172a">NLRP1</text>
+<text x="90" y="633.9" font-size="7.7" class="muted">Cutaneous inflammasome</text>
+<rect x="240" y="620.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="634.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="620.5" width="82" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="393" y="634.0" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #1e3a8a">0.086</text>
+<rect x="438" y="620.5" width="178" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="527" y="633.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #1e3a8a">Neut + M. myeloid</text>
+<rect x="620" y="620.5" width="184" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="712" y="633.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #1e3a8a">Neut IFN-g -1.19</text>
+<rect x="808" y="620.5" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="634.0" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="620.5" width="146" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7" rx="2"/>
+<text x="1011" y="634.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #64748b">None (3 KG)</text>
+<rect x="1088" y="621.0" width="148" height="19.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9" rx="9"/>
+<text x="1162" y="633.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #475569">Exploratory</text>
+<rect x="24" y="642.0" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="655.6" font-size="9.3" font-weight="700" style="fill: #0f172a">IL1RAPL1</text>
+<text x="90" y="655.4" font-size="7.7" class="muted">IL-1R family GWAS locus</text>
+<rect x="240" y="642.0" width="108" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="294" y="655.5" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #0f172a">1x (7e-10)</text>
+<rect x="352" y="642.0" width="82" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="393" y="655.5" text-anchor="middle" font-size="8.3" font-weight="700" style="fill: #0f172a">0.264</text>
+<rect x="438" y="642.0" width="178" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="527" y="655.4" text-anchor="middle" font-size="7.6" font-weight="400" style="fill: #94a3b8">GWAS prior only</text>
+<rect x="620" y="642.0" width="184" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="712" y="655.4" text-anchor="middle" font-size="7.6" font-weight="400" style="fill: #94a3b8">Not perturbed</text>
+<rect x="808" y="642.0" width="126" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="871" y="655.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #1e3a8a">1/3 Human</text>
+<rect x="938" y="642.0" width="146" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7" rx="2"/>
+<text x="1011" y="655.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #64748b">None (0 KG)</text>
+<rect x="1088" y="642.5" width="148" height="19.0" fill="#f3e8ff" stroke="#c084fc" stroke-width="0.9" rx="9"/>
+<text x="1162" y="655.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #6b21a8">Genetic Prior Only</text>
+<rect x="24" y="667.5" width="1212" height="18.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7" rx="2"/>
+<text x="32" y="680.1" font-size="8.8" font-weight="700" style="fill: #1e293b">Intrinsic Barriers (3)</text>
+<rect x="24" y="687.0" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="700.6" font-size="9.3" font-weight="700" style="fill: #0f172a">PDE4B</text>
+<text x="90" y="700.4" font-size="7.7" class="muted">cAMP melanogenic barrier</text>
+<rect x="240" y="687.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="700.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="687.0" width="82" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="393" y="700.5" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #1e3a8a">0.092</text>
+<rect x="438" y="687.0" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="700.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Skin CD8 37.9% + Vis/hPSC</text>
+<rect x="620" y="687.0" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="700.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Mel IFN-g +2.54; MBEH +1.11</text>
+<rect x="808" y="687.0" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="700.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="687.0" width="146" height="20.0" fill="#0f766e" stroke="#115e59" stroke-width="0.7" rx="2"/>
+<text x="1011" y="700.5" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #ffffff">Phase 2 (6 KG)</text>
+<rect x="1088" y="687.5" width="148" height="19.0" fill="#ccfbf1" stroke="#2dd4bf" stroke-width="0.9" rx="9"/>
+<text x="1162" y="700.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #115e59">Phase 2 Repurposing</text>
+<rect x="24" y="708.5" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="722.1" font-size="9.3" font-weight="700" style="fill: #0f172a">ITGA6</text>
+<text x="90" y="721.9" font-size="7.7" class="muted">Laminin-332 adhesion rec.</text>
+<rect x="240" y="708.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="722.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="708.5" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="722.0" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="708.5" width="178" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="527" y="721.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">hPSC lineage + Visium HD</text>
+<rect x="620" y="708.5" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="721.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Mel IFN-g +1.51 (p=0.021)</text>
+<rect x="808" y="708.5" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="722.0" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="708.5" width="146" height="20.0" fill="#ffedd5" stroke="#f97316" stroke-width="0.7" rx="2"/>
+<text x="1011" y="722.0" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #9a3412">None (0 KG)</text>
+<rect x="1088" y="709.0" width="148" height="19.0" fill="#ffedd5" stroke="#ea580c" stroke-width="0.9" rx="9"/>
+<text x="1162" y="721.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #9a3412">WHITE SPACE (0 KG)</text>
+<rect x="24" y="730.0" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="743.6" font-size="9.3" font-weight="700" style="fill: #0f172a">LAMC2</text>
+<text x="90" y="743.4" font-size="7.7" class="muted">Epidermal laminin-332</text>
+<rect x="240" y="730.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="743.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="730.0" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="743.5" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="730.0" width="178" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="527" y="743.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">Visium LAM332 (r=0.37)</text>
+<rect x="620" y="730.0" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="743.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Explant +1.23 (JAK1 esc)</text>
+<rect x="808" y="730.0" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="743.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="730.0" width="146" height="20.0" fill="#ffedd5" stroke="#f97316" stroke-width="0.7" rx="2"/>
+<text x="1011" y="743.5" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #9a3412">None (0 KG)</text>
+<rect x="1088" y="730.5" width="148" height="19.0" fill="#ffedd5" stroke="#ea580c" stroke-width="0.9" rx="9"/>
+<text x="1162" y="743.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #9a3412">WHITE SPACE (0 KG)</text>
+<rect x="24" y="755.5" width="1212" height="18.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7" rx="2"/>
+<text x="32" y="768.1" font-size="8.8" font-weight="700" style="fill: #1e293b">Follicular &amp; Pigment (7)</text>
+<rect x="24" y="775.0" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="788.6" font-size="9.3" font-weight="700" style="fill: #0f172a">MITF</text>
+<text x="90" y="788.4" font-size="7.7" class="muted">Master McSC TF</text>
+<rect x="240" y="775.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="788.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="775.0" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="788.5" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="775.0" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="788.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">1mm -0.69; Vis 5.8%</text>
+<rect x="620" y="775.0" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="788.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Mel IFN-g -0.69; Mitf+/- McSC -1.…</text>
+<rect x="808" y="775.0" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="788.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="775.0" width="146" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7" rx="2"/>
+<text x="1011" y="788.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #64748b">None (40 KG)</text>
+<rect x="1088" y="775.5" width="148" height="19.0" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="0.9" rx="9"/>
+<text x="1162" y="788.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #065f46">Reservoir / Lineage</text>
+<rect x="24" y="796.5" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="810.1" font-size="9.3" font-weight="700" style="fill: #0f172a">KIT</text>
+<text x="90" y="809.9" font-size="7.7" class="muted">McSC migration kinase</text>
+<rect x="240" y="796.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="810.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="796.5" width="82" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="393" y="810.0" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #1e3a8a">0.087</text>
+<rect x="438" y="796.5" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="809.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">1mm -1.10; Vis 1.8%</text>
+<rect x="620" y="796.5" width="184" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="712" y="809.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">Mel IFN-g -1.14</text>
+<rect x="808" y="796.5" width="126" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="871" y="810.0" text-anchor="middle" font-size="8.0" font-weight="700" style="fill: #ffffff">3/3 H + M + Dog</text>
+<rect x="938" y="796.5" width="146" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7" rx="2"/>
+<text x="1011" y="810.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #64748b">None (12 KG)</text>
+<rect x="1088" y="797.0" width="148" height="19.0" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="0.9" rx="9"/>
+<text x="1162" y="809.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #065f46">Reservoir / Lineage</text>
+<rect x="24" y="818.0" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="831.6" font-size="9.3" font-weight="700" style="fill: #0f172a">EDNRB</text>
+<text x="90" y="831.4" font-size="7.7" class="muted">Endothelin B McSC rec.</text>
+<rect x="240" y="818.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="831.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="818.0" width="82" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="393" y="831.5" text-anchor="middle" font-size="8.3" font-weight="700" style="fill: #0f172a">0.281</text>
+<rect x="438" y="818.0" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="831.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">1mm -1.06; Vis 1.1%</text>
+<rect x="620" y="818.0" width="184" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="712" y="831.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #0f172a">Mel IFN-g -0.87</text>
+<rect x="808" y="818.0" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="831.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="818.0" width="146" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7" rx="2"/>
+<text x="1011" y="831.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #64748b">None (5 KG)</text>
+<rect x="1088" y="818.5" width="148" height="19.0" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="0.9" rx="9"/>
+<text x="1162" y="831.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #065f46">Reservoir / Lineage</text>
+<rect x="24" y="839.5" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="853.1" font-size="9.3" font-weight="700" style="fill: #0f172a">DCT</text>
+<text x="90" y="852.9" font-size="7.7" class="muted">McSC &amp; melanoblast marker</text>
+<rect x="240" y="839.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="853.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="839.5" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="853.0" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="839.5" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="852.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">1mm -6.63; Vis 5.1%</text>
+<rect x="620" y="839.5" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="852.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Mel IFN-g -2.85; NB-UVB -1.31</text>
+<rect x="808" y="839.5" width="126" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="871" y="853.0" text-anchor="middle" font-size="8.0" font-weight="700" style="fill: #ffffff">3/3 H + M + Dog</text>
+<rect x="938" y="839.5" width="146" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7" rx="2"/>
+<text x="1011" y="853.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #64748b">None (13 KG)</text>
+<rect x="1088" y="840.0" width="148" height="19.0" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="0.9" rx="9"/>
+<text x="1162" y="852.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #065f46">Reservoir / Lineage</text>
+<rect x="24" y="861.0" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="874.6" font-size="9.3" font-weight="700" style="fill: #0f172a">SOX9</text>
+<text x="90" y="874.4" font-size="7.7" class="muted">Bulge progenitor regulator</text>
+<rect x="240" y="861.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="874.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="861.0" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="874.5" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="861.0" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="874.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">1mm -0.44; Vis 4.7%; peak +1.08</text>
+<rect x="620" y="861.0" width="184" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="712" y="874.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #1e3a8a">hPSC peak +1.08 -&gt; mature -1.17</text>
+<rect x="808" y="861.0" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="874.5" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="861.0" width="146" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7" rx="2"/>
+<text x="1011" y="874.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #64748b">None (1 KG)</text>
+<rect x="1088" y="861.5" width="148" height="19.0" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="0.9" rx="9"/>
+<text x="1162" y="874.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #065f46">Reservoir / Lineage</text>
+<rect x="24" y="882.5" width="212" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="896.1" font-size="9.3" font-weight="700" style="fill: #0f172a">LGR5</text>
+<text x="90" y="895.9" font-size="7.7" class="muted">Bulge stem-cell marker</text>
+<rect x="240" y="882.5" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="896.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="882.5" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="896.0" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="882.5" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="895.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">1mm -0.17; Vis 1.0%</text>
+<rect x="620" y="882.5" width="184" height="20.0" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6" rx="2"/>
+<text x="712" y="895.9" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #1e3a8a">hPSC progenitor +0.08 (bulge nich…</text>
+<rect x="808" y="882.5" width="126" height="20.0" fill="#60a5fa" stroke="#3b82f6" stroke-width="0.6" rx="2"/>
+<text x="871" y="896.0" text-anchor="middle" font-size="8.0" font-weight="500" style="fill: #0f172a">2/3 H + Mouse</text>
+<rect x="938" y="882.5" width="146" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7" rx="2"/>
+<text x="1011" y="896.0" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #64748b">None (0 KG)</text>
+<rect x="1088" y="883.0" width="148" height="19.0" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="0.9" rx="9"/>
+<text x="1162" y="895.9" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #065f46">Reservoir / Lineage</text>
+<rect x="24" y="904.0" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="917.6" font-size="9.3" font-weight="700" style="fill: #0f172a">TYR</text>
+<text x="90" y="917.4" font-size="7.7" class="muted">Melanin synthesis enzyme</text>
+<rect x="240" y="904.0" width="108" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="294" y="917.5" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #ffffff">5x (1e-43)</text>
+<rect x="352" y="904.0" width="82" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="393" y="917.5" text-anchor="middle" font-size="8.3" font-weight="700" style="fill: #ffffff">0.592</text>
+<rect x="438" y="904.0" width="178" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="527" y="917.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">1mm -2.34; mat +3.69</text>
+<rect x="620" y="904.0" width="184" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="712" y="917.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #ffffff">Mel IFN-g -1.07 (p=0.018); NB-UVB…</text>
+<rect x="808" y="904.0" width="126" height="20.0" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.6" rx="2"/>
+<text x="871" y="917.5" text-anchor="middle" font-size="8.0" font-weight="700" style="fill: #ffffff">3/3 H + M + Dog</text>
+<rect x="938" y="904.0" width="146" height="20.0" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="0.7" rx="2"/>
+<text x="1011" y="917.5" text-anchor="middle" font-size="8.1" font-weight="700" style="fill: #075985">Appr (depig.) (117 KG)</text>
+<rect x="1088" y="904.5" width="148" height="19.0" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="0.9" rx="9"/>
+<text x="1162" y="917.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #065f46">Reservoir / Lineage</text>
+<rect x="24" y="929.5" width="1212" height="18.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7" rx="2"/>
+<text x="32" y="942.1" font-size="8.8" font-weight="700" style="fill: #1e293b">Vascular Negative Control (1)</text>
+<rect x="24" y="949.0" width="212" height="20.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.5" rx="2"/>
+<text x="31" y="962.6" font-size="9.3" font-weight="700" style="fill: #0f172a">S1PR1</text>
+<text x="90" y="962.4" font-size="7.7" class="muted">Endothelial confounder</text>
+<rect x="240" y="949.0" width="108" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="294" y="962.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="352" y="949.0" width="82" height="20.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="393" y="962.5" text-anchor="middle" font-size="8.3" font-weight="500" style="fill: #94a3b8">—</text>
+<rect x="438" y="949.0" width="178" height="20.0" fill="#fee2e2" stroke="#fca5a5" stroke-width="0.6" rx="2"/>
+<text x="527" y="962.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #991b1b">90.7% Endo UMI; 4.7% CD8</text>
+<rect x="620" y="949.0" width="184" height="20.0" fill="#fee2e2" stroke="#fca5a5" stroke-width="0.6" rx="2"/>
+<text x="712" y="962.4" text-anchor="middle" font-size="7.6" font-weight="600" style="fill: #991b1b">Invariant (16 contexts)</text>
+<rect x="808" y="949.0" width="126" height="20.0" fill="#fee2e2" stroke="#fca5a5" stroke-width="0.6" rx="2"/>
+<text x="871" y="962.5" text-anchor="middle" font-size="8.0" font-weight="700" style="fill: #991b1b">Neg. Ctrl (H+M)</text>
+<rect x="938" y="949.0" width="146" height="20.0" fill="#fee2e2" stroke="#fca5a5" stroke-width="0.7" rx="2"/>
+<text x="1011" y="962.5" text-anchor="middle" font-size="8.1" font-weight="500" style="fill: #991b1b">None (1 KG)</text>
+<rect x="1088" y="949.5" width="148" height="19.0" fill="#fee2e2" stroke="#ef4444" stroke-width="0.9" rx="9"/>
+<text x="1162" y="962.4" text-anchor="middle" font-size="7.9" font-weight="700" style="fill: #991b1b">Vascular Neg. Ctrl</text>
+<rect x="24" y="980.5" width="1212" height="56.0" fill="#fff7ed" stroke="#fb923c" stroke-width="1.0" rx="4"/>
+<text x="36" y="998.5" font-size="9.8" font-weight="700" style="fill: #9a3412">Translational White Space &amp; Genetics Dissociation (4 Validated | 2 Phase 2 | 16 White Space, 7 with 0 KG Drugs | 9 3-Species Conserved):</text>
+<text x="36" y="1014.5" font-size="8.9" style="fill: #7c2d12">Zero-KG-drug white space (IL15RA, IL7R, IL2RG, IL21R, IL1RN, ITGA6, LAMC2) combines human skin/perturbation/3-species proof with 0 clinical vitiligo drugs; 0/4 approved JAKs carry GWAS hits while GZMB (9e-16) &amp; IL21R (9e-9) bridge genetics to canine skin.</text>
+<text x="36" y="1029.0" font-size="8.8" style="fill: #7c2d12">3-species core (IFNG, CXCL10, GZMB, IL15, IL15RA, CXCL16, KIT, DCT, TYR) anchors cross-species durability; S1PR1 fails cleanly across 16 contexts (90.7% Endo UMI; 4.7% CD8) as an explicit negative control.</text>
+<text x="24" y="1054.5" font-size="9.4" class="muted">Source: docs/target-convergence-matrix.json (data/vitiligo.db + curation/mechanisms.json + 12 committed omics/proteomics seals across 40 viable GEO cohorts).</text>
+</svg>

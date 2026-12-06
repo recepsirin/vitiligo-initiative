@@ -291,3 +291,17 @@ def test_synthesis_endpoint_serves_cross_seal_evidence_ledger(api_client: TestCl
     assert body["corpus_completion"]["n_total_corpus_geos_accounted"] == 57
     assert len(body["s1pr1_16_context_ledger"]) == 16
     assert len(body["endothelium_free_strm_proofs"]) == 4
+
+
+def test_target_matrix_endpoint_serves_6_layer_convergence(api_client: TestClient) -> None:
+    """GET /api/targets/matrix serves the deterministic 33-target x 6-layer evidence matrix."""
+    resp = api_client.get("/api/targets/matrix")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["preregistration_seals"]["verified"] == 23
+    assert body["summary"]["n_targets"] == 33
+    assert body["summary"]["n_axes"] == 6
+    assert set(body["summary"]["clinically_validated_targets"]) == {"JAK1", "JAK2", "JAK3", "TYK2"}
+    assert "IL7R" in body["summary"]["zero_kg_drug_white_space_targets"]
+    assert "IL15RA" in body["summary"]["zero_kg_drug_white_space_targets"]
+    assert len(body["targets"]) == 33

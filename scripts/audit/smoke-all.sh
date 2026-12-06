@@ -41,6 +41,7 @@ run_cli graph search ruxolitinib --limit 3
 run_cli mechanism verify   # citations resolve, claims do not outrank their evidence
 run_cli report validations
 run_cli report synthesis
+run_cli report target-matrix
 
 echo "==> Confidence regression (pytest)"
 if "${ROOT}/.venv/bin/python" "${ROOT}/scripts/test/build_regression_db.py" --output /tmp/vitiligo-regression-audit.db \

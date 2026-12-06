@@ -874,13 +874,15 @@ async function loadValidations() {
   if (!summaryEl || !contentEl) return;
   showLoading(contentEl, 'Verifying SHA-256 seals and loading cross-seal audit ledgers...');
   try {
-    const [res, synRes] = await Promise.all([
+    const [res, synRes, tmRes] = await Promise.all([
       fetch('/api/validations'),
       fetch('/api/synthesis'),
+      fetch('/api/targets/matrix'),
     ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const syn = synRes.ok ? await synRes.json() : null;
+    const tmat = tmRes.ok ? await tmRes.json() : null;
     validationsLoaded = true;
 
     const seals = data.seals || { verified: 0, total: 0, records: [] };
@@ -902,6 +904,8 @@ async function loadValidations() {
     const s1pr1Rows = (syn && syn.s1pr1_16_context_ledger) || [];
     const strmRows = (syn && syn.endothelium_free_strm_proofs) || [];
     const targetRows = (syn && syn.causal_target_specificity_matrix) || [];
+    const tmatRows = (tmat && tmat.targets) || [];
+    const tmatSum = (tmat && tmat.summary) || null;
     const fmtVal = (v, isFold) => (v == null ? '—' : (isFold ? `${Number(v).toFixed(1)}x` : `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(2)}`));
 
     contentEl.innerHTML = `
@@ -923,6 +927,37 @@ async function loadValidations() {
           </table>
         </div>
       </div>
+
+      ${tmatRows.length ? `
+      <div class="card">
+        <h3>6-Layer Translational Target Evidence Convergence Matrix (${tmatRows.length} Targets · ${tmatSum ? `${tmatSum.n_white_space_targets} White Space (${tmatSum.n_zero_kg_drug_white_space} Zero-KG-Drug) · ${tmatSum.n_three_species_conserved} 3-Species` : ''})</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Target</th><th>Axis</th><th>Class</th><th>L1: GWAS</th><th>L2: OT Prior</th><th>L3: Human Tissue</th><th>L4: Perturbation</th><th>L5: Species</th><th>L6: Clinical (KG)</th></tr></thead>
+            <tbody>
+              ${tmatRows.map(r => {
+                const cd = r.clinical_drug || {};
+                const stageMap = { APPROVAL: 'Approved', APPROVAL_DEPIGMENTING: 'Appr. (depig.)', PHASE_3: 'Phase 3', PHASE_2: 'Phase 2', PHASE_1: 'Phase 1', NONE: 'None' };
+                const stLbl = stageMap[cd.highest_vitiligo_stage] || cd.highest_vitiligo_stage || 'None';
+                const badge = (r.is_white_space && cd.kg_direct_drug_count === 0) ? 'WHITE SPACE (0 KG)' : (r.is_white_space ? 'White Space' : r.translational_class);
+                return `
+                  <tr>
+                    <td><strong><code>${escapeHtml(r.symbol)}</code></strong></td>
+                    <td>${escapeHtml(r.axis)}</td>
+                    <td><span class="tag">${escapeHtml(badge)}</span></td>
+                    <td>${escapeHtml(r.gwas && r.gwas.label || 'None')}</td>
+                    <td><code>${escapeHtml(r.open_targets && r.open_targets.label || 'None')}</code></td>
+                    <td>${escapeHtml(r.human_tissue && r.human_tissue.label || '—')}</td>
+                    <td>${escapeHtml(r.causal_perturbation && r.causal_perturbation.label || '—')}</td>
+                    <td>${escapeHtml(r.species_conservation && r.species_conservation.label || '—')}</td>
+                    <td><code>${escapeHtml(stLbl)} (${cd.kg_direct_drug_count ?? 0} KG)</code></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : ''}
 
       ${strmRows.length ? `
       <div class="card">

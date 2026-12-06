@@ -57,7 +57,7 @@ To keep the repository clean and developer-focused, the computational pharmacolo
 
 ### 3. Pre-registrations & Cryptographic Seals
 
-To eliminate post-hoc data fitting, all model priors, forecast evaluation rules, and omics/proteomics/perturbation analyses are pre-registered and cryptographically hashed before outcome unblinding (`scripts/model/verify_preregistrations.py`: **`23/23` verified SHA-256 seals**, completing **100%** of all `40` viable vitiligo/melanocyte/$T_{\text{RM}}$ expression GEO cohorts across `12` omics/proteomics seals; see unified deterministic master ledger in [`cross-seal-evidence-synthesis.md`](cross-seal-evidence-synthesis.md) / [`cross-seal-evidence-synthesis.json`](cross-seal-evidence-synthesis.json)):
+To eliminate post-hoc data fitting, all model priors, forecast evaluation rules, and omics/proteomics/perturbation analyses are pre-registered and cryptographically hashed before outcome unblinding (`scripts/model/verify_preregistrations.py`: **`23/23` verified SHA-256 seals**, completing **100%** of all `40` viable vitiligo/melanocyte/$T_{\text{RM}}$ expression GEO cohorts across `12` omics/proteomics seals; see unified deterministic master ledgers in [`cross-seal-evidence-synthesis.md`](cross-seal-evidence-synthesis.md) / [`cross-seal-evidence-synthesis.json`](cross-seal-evidence-synthesis.json) and the 6-layer 33-target translational evidence convergence matrix in [`target-convergence-matrix.md`](target-convergence-matrix.md) / [`target-convergence-matrix.json`](target-convergence-matrix.json)):
 
 | Pre-registration | Registered Scope | Cryptographic Verification |
 |---|---|---|
@@ -102,9 +102,9 @@ Specialized submodules containing domain-specific concept notes and health-econo
 
 ### 5. Working Manuscript Drafts
 
-Internal working drafts documenting the underlying methodology (rendered offline to HTML + print-ready PDF via `scripts/review/render_preprints.py`, `14` pure-Python vector SVG figures total):
+Internal working drafts documenting the underlying methodology (rendered offline to HTML + print-ready PDF via `scripts/review/render_preprints.py`, `15` pure-Python vector SVG figures total):
 
-* **[`methods-preprint-draft.md`](methods-preprint-draft.md):** Technical manuscript draft (`v1.5`, `11` vector SVGs + runtime benchmark) describing the multi-registry evidence engine, hybrid retrieval, relation graph, and all `12` pre-registered translational validation seals.
+* **[`methods-preprint-draft.md`](methods-preprint-draft.md):** Technical manuscript draft (`v1.6`, `12` vector SVGs + runtime benchmark) describing the multi-registry evidence engine, hybrid retrieval, relation graph, all `12` pre-registered translational validation seals, and the 6-layer 33-target translational convergence matrix.
 * **[`forecasting-preprint-draft.md`](forecasting-preprint-draft.md):** Methodological draft (`v0.3`, `3` vector SVGs) detailing sealed Bayesian forecasting, prospective baselines, and registry evaluation (`23/23` verified seals).
 
 ---

@@ -40,6 +40,7 @@ from vitiligo.reports import build_candidate_report
 from vitiligo.reports import report_to_dict as candidate_report_to_dict
 from vitiligo.reports.clinical import build_evidence_rows, evidence_to_dict
 from vitiligo.reports.cross_seal_synthesis import build_cross_seal_synthesis
+from vitiligo.reports.target_convergence import load_or_build_target_convergence_matrix
 from vitiligo.reports.validation_ledger import build_validation_ledger
 from vitiligo.storage import TrialSourceKind, init_db
 from vitiligo.trials import TrialFilter, list_trials, summarize_trials
@@ -540,6 +541,11 @@ def create_app() -> FastAPI:
     def synthesis_endpoint() -> dict[str, Any]:
         """Return deterministic cross-seal synthesis across all 12 omics/proteomics seals (57 GEOs)."""
         return build_cross_seal_synthesis()
+
+    @app.get("/api/targets/matrix")
+    def target_matrix_endpoint() -> dict[str, Any]:
+        """Return the deterministic 6-layer translational target evidence convergence matrix."""
+        return load_or_build_target_convergence_matrix()
 
     app.mount(
         "/static",

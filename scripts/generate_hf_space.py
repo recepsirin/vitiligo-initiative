@@ -53,6 +53,7 @@ SOURCES = {
     "trm_signature.json": "docs/durability/data/trm-signature-reference.json",
     "validation_ledger.json": "exports/validation_ledger.json",
     "cross_seal_synthesis.json": "docs/cross-seal-evidence-synthesis.json",
+    "target_convergence_matrix.json": "docs/target-convergence-matrix.json",
 }
 
 

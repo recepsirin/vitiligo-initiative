@@ -3167,6 +3167,46 @@ def report_synthesis_cmd(
         raise typer.Exit(code=1)
 
 
+@report_app.command("target-matrix")
+def report_target_matrix_cmd(
+    json_out: str | None = typer.Option(None, "--json", help="Write 6-layer target matrix JSON."),
+    md_out: str | None = typer.Option(
+        None, "--markdown", help="Write 6-layer target matrix Markdown report."
+    ),
+) -> None:
+    """Compile the deterministic 6-layer translational target evidence convergence matrix."""
+    from vitiligo.reports.target_convergence import (
+        load_or_build_target_convergence_matrix,
+        render_target_convergence_markdown,
+    )
+
+    matrix = load_or_build_target_convergence_matrix()
+    s = matrix["summary"]
+    seals = matrix["preregistration_seals"]
+    console.rule("[bold]Translational target convergence matrix[/bold] — 33 targets x 6 layers")
+    console.print(
+        f"Seals: [cyan]{seals['verified']}/{seals['total']}[/cyan] · "
+        f"Targets: [cyan]{s['n_targets']}[/cyan] ({s['n_axes']} axes) · "
+        f"Validated: [cyan]{s['n_clinically_validated']}[/cyan] · "
+        f"Phase 2: [cyan]{s['n_clinical_repurposing']}[/cyan] · "
+        f"White space: [yellow]{s['n_white_space_targets']}[/yellow] "
+        f"([yellow]{s['n_zero_kg_drug_white_space']} zero-KG-drug[/yellow]) · "
+        f"3-species: [cyan]{s['n_three_species_conserved']}[/cyan]"
+    )
+    if json_out:
+        out_path = Path(json_out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(matrix, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        console.print(f"[green]Wrote[/green] {out_path}")
+    if md_out:
+        out_md = Path(md_out)
+        out_md.parent.mkdir(parents=True, exist_ok=True)
+        out_md.write_text(render_target_convergence_markdown(matrix), encoding="utf-8")
+        console.print(f"[green]Wrote[/green] {out_md}")
+    if not seals["all_ok"]:
+        raise typer.Exit(code=1)
+
+
 def _paper_tables(pmcids: list[str]) -> dict[str, Any]:
     from vitiligo.reports.paper_results import parse_tables
     from vitiligo.sources.pmc import PMCClient
