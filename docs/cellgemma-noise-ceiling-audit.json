@@ -1,0 +1,505 @@
+{
+  "schema_version": "1.0",
+  "title": "Biological Split-Half Noise-Ceiling Audit Across Vitiligo Perturbation & Tissue Cohorts",
+  "methodology": "Model-free split-half reproducibility r_tot = corr(d_p^A, d_p^B) across disjoint biological replicates/plates/donors with Spearman-Brown full-sample ceiling r_SB = 2*r / (1 + r) and 0.15 resolution gate (aligned with alex00010/cellgemma-measured reproducibility-ceiling methodology on google/cellgemma-e4b Discussion #19).",
+  "reference_gate_r_tot": 0.15,
+  "source_mode": "live_raw_geo",
+  "summary": {
+    "gse272551_crisaborole_deg_ceiling_sb": 0.9588,
+    "gse272551_pf07038124_deg_ceiling_sb": 0.9246,
+    "gse272551_max_cellgemma_crisa_pct_ceiling": 8.8,
+    "gse272551_max_cellgemma_pf_pct_ceiling": 3.7,
+    "gse129921_ifng_expr_r_tot": 0.8853,
+    "gse234070_ifng_expr_r_tot": 0.8399,
+    "gse234070_jak1_sirna_expr_r_tot": 0.2366,
+    "gse234070_vehicle_null_r_tot": 0.0187,
+    "gse203262_suction_blister_ls_nl_r_tot": 0.2564,
+    "gse231794_unstim_blood_pbmc_r_tot": -0.1207,
+    "gse231794_unstim_blood_cd8_r_tot": -0.1231
+  },
+  "cohorts": {
+    "GSE272551": {
+      "accession": "GSE272551",
+      "system": "3D pigmented human skin equivalent (MatTek MEL-300-B) +/- PDE4i (72h)",
+      "n_samples": 24,
+      "arms": {
+        "crisaborole": {
+          "cross_plate_expr": {
+            "n_splits": 1,
+            "n_genes": 19436,
+            "median_pearson_r": 0.4536,
+            "mean_pearson_r": 0.4536,
+            "min_pearson_r": 0.4536,
+            "max_pearson_r": 0.4536,
+            "median_spearman_rho": 0.3857,
+            "spearman_brown_ceiling": 0.6241,
+            "n_positive": 1,
+            "passes_015_gate": true
+          },
+          "cross_plate_degs": {
+            "n_splits": 1,
+            "n_genes": 298,
+            "median_pearson_r": 0.9209,
+            "mean_pearson_r": 0.9209,
+            "min_pearson_r": 0.9209,
+            "max_pearson_r": 0.9209,
+            "median_spearman_rho": 0.9392,
+            "spearman_brown_ceiling": 0.9588,
+            "n_positive": 1,
+            "passes_015_gate": true
+          },
+          "plate_stratified_81_expr": {
+            "n_splits": 81,
+            "n_genes": 19436,
+            "median_pearson_r": 0.4577,
+            "mean_pearson_r": 0.4548,
+            "min_pearson_r": 0.3564,
+            "max_pearson_r": 0.5074,
+            "median_spearman_rho": 0.3753,
+            "spearman_brown_ceiling": 0.628,
+            "n_positive": 81,
+            "passes_015_gate": true
+          },
+          "plate_stratified_81_degs": {
+            "n_splits": 81,
+            "n_genes": 298,
+            "median_pearson_r": 0.9252,
+            "mean_pearson_r": 0.925,
+            "min_pearson_r": 0.8799,
+            "max_pearson_r": 0.9505,
+            "median_spearman_rho": 0.9344,
+            "spearman_brown_ceiling": 0.9612,
+            "n_positive": 81,
+            "passes_015_gate": true
+          }
+        },
+        "PF-07038124": {
+          "cross_plate_expr": {
+            "n_splits": 1,
+            "n_genes": 19436,
+            "median_pearson_r": 0.4421,
+            "mean_pearson_r": 0.4421,
+            "min_pearson_r": 0.4421,
+            "max_pearson_r": 0.4421,
+            "median_spearman_rho": 0.4002,
+            "spearman_brown_ceiling": 0.6131,
+            "n_positive": 1,
+            "passes_015_gate": true
+          },
+          "cross_plate_degs": {
+            "n_splits": 1,
+            "n_genes": 410,
+            "median_pearson_r": 0.8598,
+            "mean_pearson_r": 0.8598,
+            "min_pearson_r": 0.8598,
+            "max_pearson_r": 0.8598,
+            "median_spearman_rho": 0.8944,
+            "spearman_brown_ceiling": 0.9246,
+            "n_positive": 1,
+            "passes_015_gate": true
+          },
+          "plate_stratified_81_expr": {
+            "n_splits": 81,
+            "n_genes": 19436,
+            "median_pearson_r": 0.4948,
+            "mean_pearson_r": 0.4915,
+            "min_pearson_r": 0.4372,
+            "max_pearson_r": 0.5327,
+            "median_spearman_rho": 0.43,
+            "spearman_brown_ceiling": 0.662,
+            "n_positive": 81,
+            "passes_015_gate": true
+          },
+          "plate_stratified_81_degs": {
+            "n_splits": 81,
+            "n_genes": 410,
+            "median_pearson_r": 0.9064,
+            "mean_pearson_r": 0.9037,
+            "min_pearson_r": 0.8592,
+            "max_pearson_r": 0.945,
+            "median_spearman_rho": 0.92,
+            "spearman_brown_ceiling": 0.9509,
+            "n_positive": 81,
+            "passes_015_gate": true
+          }
+        }
+      },
+      "cross_drug_pde4i": {
+        "crisa_vs_pf_full_expr_r": 0.7721,
+        "crisa_vs_pf_union_degs_r": 0.9662,
+        "n_union_degs": 584,
+        "within_class_residual_expr_r_esp": 0.0524,
+        "within_class_residual_union_degs_r_esp": -0.0451
+      },
+      "negative_control_0h_baseline": {
+        "n_splits": 1,
+        "n_genes": 19436,
+        "median_pearson_r": 0.1373,
+        "mean_pearson_r": 0.1373,
+        "min_pearson_r": 0.1373,
+        "max_pearson_r": 0.1373,
+        "median_spearman_rho": 0.1228,
+        "spearman_brown_ceiling": 0.2415,
+        "n_positive": 1,
+        "passes_015_gate": false
+      },
+      "gate3a_decoder_vs_ceiling": [
+        {
+          "decoder": "tahoe",
+          "drug_name": "crisaborole",
+          "n_overlap_degs_benchmark": 254,
+          "n_overlap_degs_ceiling": 252,
+          "exact_decoder_universe": true,
+          "model_pearson_r": 0.0509,
+          "model_spearman_rho": 0.0052,
+          "ceiling_cross_plate_r": 0.9306,
+          "ceiling_cross_plate_rho": 0.9483,
+          "ceiling_spearman_brown_r": 0.9641,
+          "pct_of_ceiling_achieved": 5.3,
+          "decoder_universe_all_expr_n": 13364,
+          "decoder_universe_all_expr_r_cp": 0.5454
+        },
+        {
+          "decoder": "tahoe",
+          "drug_name": "PF-07038124",
+          "n_overlap_degs_benchmark": 364,
+          "n_overlap_degs_ceiling": 360,
+          "exact_decoder_universe": true,
+          "model_pearson_r": -0.096,
+          "model_spearman_rho": -0.1871,
+          "ceiling_cross_plate_r": 0.8843,
+          "ceiling_cross_plate_rho": 0.9071,
+          "ceiling_spearman_brown_r": 0.9386,
+          "pct_of_ceiling_achieved": -10.2,
+          "decoder_universe_all_expr_n": 13364,
+          "decoder_universe_all_expr_r_cp": 0.48
+        },
+        {
+          "decoder": "l1000",
+          "drug_name": "crisaborole",
+          "n_overlap_degs_benchmark": 168,
+          "n_overlap_degs_ceiling": 168,
+          "exact_decoder_universe": true,
+          "model_pearson_r": 0.0269,
+          "model_spearman_rho": 0.1123,
+          "ceiling_cross_plate_r": 0.9398,
+          "ceiling_cross_plate_rho": 0.9427,
+          "ceiling_spearman_brown_r": 0.969,
+          "pct_of_ceiling_achieved": 2.8,
+          "decoder_universe_all_expr_n": 9288,
+          "decoder_universe_all_expr_r_cp": 0.5932
+        },
+        {
+          "decoder": "l1000",
+          "drug_name": "PF-07038124",
+          "n_overlap_degs_benchmark": 266,
+          "n_overlap_degs_ceiling": 266,
+          "exact_decoder_universe": true,
+          "model_pearson_r": 0.034,
+          "model_spearman_rho": 0.0614,
+          "ceiling_cross_plate_r": 0.8678,
+          "ceiling_cross_plate_rho": 0.9048,
+          "ceiling_spearman_brown_r": 0.9292,
+          "pct_of_ceiling_achieved": 3.7,
+          "decoder_universe_all_expr_n": 9288,
+          "decoder_universe_all_expr_r_cp": 0.4922
+        },
+        {
+          "decoder": "emeraldbay",
+          "drug_name": "crisaborole",
+          "n_overlap_degs_benchmark": 254,
+          "n_overlap_degs_ceiling": 252,
+          "exact_decoder_universe": true,
+          "model_pearson_r": 0.081,
+          "model_spearman_rho": -0.0976,
+          "ceiling_cross_plate_r": 0.9306,
+          "ceiling_cross_plate_rho": 0.9483,
+          "ceiling_spearman_brown_r": 0.9641,
+          "pct_of_ceiling_achieved": 8.4,
+          "decoder_universe_all_expr_n": 13426,
+          "decoder_universe_all_expr_r_cp": 0.545
+        },
+        {
+          "decoder": "emeraldbay",
+          "drug_name": "PF-07038124",
+          "n_overlap_degs_benchmark": 365,
+          "n_overlap_degs_ceiling": 361,
+          "exact_decoder_universe": true,
+          "model_pearson_r": -0.0114,
+          "model_spearman_rho": -0.0903,
+          "ceiling_cross_plate_r": 0.8849,
+          "ceiling_cross_plate_rho": 0.9078,
+          "ceiling_spearman_brown_r": 0.939,
+          "pct_of_ceiling_achieved": -1.2,
+          "decoder_universe_all_expr_n": 13426,
+          "decoder_universe_all_expr_r_cp": 0.4792
+        },
+        {
+          "decoder": "sciplex",
+          "drug_name": "crisaborole",
+          "n_overlap_degs_benchmark": 247,
+          "n_overlap_degs_ceiling": 245,
+          "exact_decoder_universe": true,
+          "model_pearson_r": 0.0852,
+          "model_spearman_rho": 0.0868,
+          "ceiling_cross_plate_r": 0.9298,
+          "ceiling_cross_plate_rho": 0.947,
+          "ceiling_spearman_brown_r": 0.9636,
+          "pct_of_ceiling_achieved": 8.8,
+          "decoder_universe_all_expr_n": 12922,
+          "decoder_universe_all_expr_r_cp": 0.5447
+        },
+        {
+          "decoder": "sciplex",
+          "drug_name": "PF-07038124",
+          "n_overlap_degs_benchmark": 353,
+          "n_overlap_degs_ceiling": 349,
+          "exact_decoder_universe": true,
+          "model_pearson_r": -0.0453,
+          "model_spearman_rho": 0.0316,
+          "ceiling_cross_plate_r": 0.8838,
+          "ceiling_cross_plate_rho": 0.9077,
+          "ceiling_spearman_brown_r": 0.9383,
+          "pct_of_ceiling_achieved": -4.8,
+          "decoder_universe_all_expr_n": 12922,
+          "decoder_universe_all_expr_r_cp": 0.479
+        }
+      ]
+    },
+    "GSE129921": {
+      "accession": "GSE129921",
+      "system": "Primary human melanocytes +/- IFN-gamma (4 matched donors) & DMSO (3 matched donors)",
+      "n_samples": 12,
+      "ifng_vs_pbs_2v2_expr": {
+        "n_splits": 3,
+        "n_genes": 11427,
+        "median_pearson_r": 0.8853,
+        "mean_pearson_r": 0.8885,
+        "min_pearson_r": 0.8794,
+        "max_pearson_r": 0.9007,
+        "median_spearman_rho": 0.7868,
+        "spearman_brown_ceiling": 0.9392,
+        "n_positive": 3,
+        "passes_015_gate": true
+      },
+      "ifng_vs_pbs_2v2_degs": {
+        "n_splits": 3,
+        "n_genes": 1637,
+        "median_pearson_r": 0.9552,
+        "mean_pearson_r": 0.9502,
+        "min_pearson_r": 0.9373,
+        "max_pearson_r": 0.9581,
+        "median_spearman_rho": 0.8582,
+        "spearman_brown_ceiling": 0.9771,
+        "n_positive": 3,
+        "passes_015_gate": true
+      },
+      "pairwise_single_donor_ifng_median_r": 0.784,
+      "pairwise_single_donor_dmso_median_r": 0.3373
+    },
+    "GSE234070": {
+      "accession": "GSE234070",
+      "system": "Ex vivo human skin explants +/- IFN-gamma x +/- JAK1 siRNA si3033 (4 reps/arm)",
+      "n_samples": 28,
+      "contrasts": {
+        "ifng_sintc": {
+          "label": "IFN-gamma induction (siNTC Stim vs Unstim)",
+          "expr_ge1": {
+            "n_splits": 9,
+            "n_genes": 15137,
+            "median_pearson_r": 0.8399,
+            "mean_pearson_r": 0.8129,
+            "min_pearson_r": 0.7093,
+            "max_pearson_r": 0.8541,
+            "median_spearman_rho": 0.8312,
+            "spearman_brown_ceiling": 0.913,
+            "n_positive": 9,
+            "passes_015_gate": true
+          },
+          "active_degs_lfc1": {
+            "n_splits": 9,
+            "n_genes": 2986,
+            "median_pearson_r": 0.9043,
+            "mean_pearson_r": 0.8964,
+            "min_pearson_r": 0.8464,
+            "max_pearson_r": 0.9194,
+            "median_spearman_rho": 0.6577,
+            "spearman_brown_ceiling": 0.9498,
+            "n_positive": 9,
+            "passes_015_gate": true
+          }
+        },
+        "ifng_pbs": {
+          "label": "IFN-gamma induction (PBS Stim vs Unstim)",
+          "expr_ge1": {
+            "n_splits": 9,
+            "n_genes": 15137,
+            "median_pearson_r": 0.8168,
+            "mean_pearson_r": 0.8282,
+            "min_pearson_r": 0.7856,
+            "max_pearson_r": 0.8748,
+            "median_spearman_rho": 0.8075,
+            "spearman_brown_ceiling": 0.8992,
+            "n_positive": 9,
+            "passes_015_gate": true
+          },
+          "active_degs_lfc1": {
+            "n_splits": 9,
+            "n_genes": 4176,
+            "median_pearson_r": 0.8803,
+            "mean_pearson_r": 0.8866,
+            "min_pearson_r": 0.8577,
+            "max_pearson_r": 0.9151,
+            "median_spearman_rho": 0.5888,
+            "spearman_brown_ceiling": 0.9364,
+            "n_positive": 9,
+            "passes_015_gate": true
+          }
+        },
+        "jak1_sirna_stim": {
+          "label": "JAK1 siRNA PD (si3033 vs siNTC Stim)",
+          "expr_ge1": {
+            "n_splits": 9,
+            "n_genes": 15137,
+            "median_pearson_r": 0.2366,
+            "mean_pearson_r": 0.2286,
+            "min_pearson_r": 0.0209,
+            "max_pearson_r": 0.3688,
+            "median_spearman_rho": 0.2543,
+            "spearman_brown_ceiling": 0.3826,
+            "n_positive": 9,
+            "passes_015_gate": true
+          },
+          "active_degs_lfc1": {
+            "n_splits": 9,
+            "n_genes": 151,
+            "median_pearson_r": 0.6013,
+            "mean_pearson_r": 0.5823,
+            "min_pearson_r": 0.529,
+            "max_pearson_r": 0.6264,
+            "median_spearman_rho": 0.4988,
+            "spearman_brown_ceiling": 0.751,
+            "n_positive": 9,
+            "passes_015_gate": true
+          }
+        },
+        "jak1_sirna_unstim": {
+          "label": "JAK1 siRNA basal (si3033 vs siNTC Unstim)",
+          "expr_ge1": {
+            "n_splits": 9,
+            "n_genes": 15137,
+            "median_pearson_r": 0.273,
+            "mean_pearson_r": 0.2727,
+            "min_pearson_r": 0.1152,
+            "max_pearson_r": 0.3929,
+            "median_spearman_rho": 0.3276,
+            "spearman_brown_ceiling": 0.4289,
+            "n_positive": 9,
+            "passes_015_gate": true
+          },
+          "active_degs_lfc1": {
+            "n_splits": 9,
+            "n_genes": 167,
+            "median_pearson_r": 0.5775,
+            "mean_pearson_r": 0.5395,
+            "min_pearson_r": 0.3914,
+            "max_pearson_r": 0.682,
+            "median_spearman_rho": 0.5069,
+            "spearman_brown_ceiling": 0.7322,
+            "n_positive": 9,
+            "passes_015_gate": true
+          }
+        },
+        "vehicle_null": {
+          "label": "Vehicle null control (siNTC vs PBS Unstim)",
+          "expr_ge1": {
+            "n_splits": 9,
+            "n_genes": 15137,
+            "median_pearson_r": 0.0187,
+            "mean_pearson_r": -0.0131,
+            "min_pearson_r": -0.3155,
+            "max_pearson_r": 0.1395,
+            "median_spearman_rho": -0.0388,
+            "spearman_brown_ceiling": 0.0368,
+            "n_positive": 5,
+            "passes_015_gate": false
+          },
+          "active_degs_lfc1": {
+            "n_splits": 9,
+            "n_genes": 115,
+            "median_pearson_r": 0.439,
+            "mean_pearson_r": 0.4439,
+            "min_pearson_r": 0.3552,
+            "max_pearson_r": 0.5221,
+            "median_spearman_rho": 0.4677,
+            "spearman_brown_ceiling": 0.6101,
+            "n_positive": 9,
+            "passes_015_gate": true
+          }
+        }
+      }
+    },
+    "GSE203262": {
+      "accession": "GSE203262",
+      "system": "Human vitiligo suction-blister skin (6 paired patients, Lesional -2 vs Non-Lesional -1)",
+      "n_patients": 6,
+      "n_cells": 19550,
+      "ls_vs_nl_3v3_expr": {
+        "n_splits": 10,
+        "n_genes": 1900,
+        "median_pearson_r": 0.2564,
+        "mean_pearson_r": 0.2477,
+        "min_pearson_r": 0.1142,
+        "max_pearson_r": 0.4033,
+        "median_spearman_rho": 0.182,
+        "spearman_brown_ceiling": 0.4082,
+        "n_positive": 10,
+        "passes_015_gate": true
+      },
+      "ls_vs_nl_3v3_degs": {
+        "n_splits": 10,
+        "n_genes": 38,
+        "median_pearson_r": 0.608,
+        "mean_pearson_r": 0.5881,
+        "min_pearson_r": 0.3582,
+        "max_pearson_r": 0.7317,
+        "median_spearman_rho": 0.4248,
+        "spearman_brown_ceiling": 0.7562,
+        "n_positive": 10,
+        "passes_015_gate": true
+      }
+    },
+    "GSE231794": {
+      "accession": "GSE231794",
+      "system": "Unstimulated peripheral human PBMCs (5 progressive vitiligo vs 3 healthy donors, 135,256 cells)",
+      "n_pv_donors": 5,
+      "n_hc_donors": 3,
+      "subsets": {
+        "pbmc": {
+          "n_splits": 30,
+          "n_genes": 2887,
+          "median_pearson_r": -0.1207,
+          "mean_pearson_r": -0.1163,
+          "min_pearson_r": -0.423,
+          "max_pearson_r": 0.1975,
+          "median_spearman_rho": -0.075,
+          "spearman_brown_ceiling": null,
+          "n_positive": 7,
+          "passes_015_gate": false
+        },
+        "cd8": {
+          "n_splits": 30,
+          "n_genes": 2788,
+          "median_pearson_r": -0.1231,
+          "mean_pearson_r": -0.1324,
+          "min_pearson_r": -0.4634,
+          "max_pearson_r": 0.178,
+          "median_spearman_rho": -0.0412,
+          "spearman_brown_ceiling": null,
+          "n_positive": 7,
+          "passes_015_gate": false
+        }
+      }
+    }
+  }
+}

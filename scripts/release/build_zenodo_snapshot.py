@@ -133,6 +133,8 @@ def build_snapshot(
         "cross-seal-evidence-synthesis.md",
         "target-convergence-matrix.json",
         "target-convergence-matrix.md",
+        "cellgemma-noise-ceiling-audit.json",
+        "cellgemma-noise-ceiling-audit.md",
     ):
         for p in sorted((ROOT / "docs").glob(pattern)):
             _copy_if_exists(p, docs_out / p.name)
