@@ -101,7 +101,7 @@ See the complete index and table of contents in **[`docs/README.md`](docs/README
 
 ## Status
 
-v1.2.0 is tagged. The Evidence Engine runs local-first (`vitiligo serve`), while the static [Translational Discovery Suite](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery) is live on Hugging Face Spaces. The test suite is the quality gate: CI runs everything that needs no local corpus, and `./scripts/audit/smoke-all.sh` runs the full local gate.
+v1.2.1 is tagged. The Evidence Engine runs local-first (`vitiligo serve`), while the static [Translational Discovery Suite](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery) is live on Hugging Face Spaces. The test suite is the quality gate: CI runs everything that needs no local corpus, and `./scripts/audit/smoke-all.sh` runs the full local gate.
 
 ## Community and citation
 

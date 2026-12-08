@@ -54,6 +54,7 @@ SOURCES = {
     "validation_ledger.json": "exports/validation_ledger.json",
     "cross_seal_synthesis.json": "docs/cross-seal-evidence-synthesis.json",
     "target_convergence_matrix.json": "docs/target-convergence-matrix.json",
+    "cellgemma_noise_ceiling_audit.json": "docs/cellgemma-noise-ceiling-audit.json",
 }
 
 

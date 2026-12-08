@@ -8,7 +8,7 @@ directory and `.tar.gz` archive ready for Zenodo DOI minting.
 
 Usage:
     python scripts/release/build_zenodo_snapshot.py
-    python scripts/release/build_zenodo_snapshot.py --version 1.2.0 --tarball
+    python scripts/release/build_zenodo_snapshot.py --version 1.2.1 --tarball
     python scripts/release/build_zenodo_snapshot.py --include-db --tarball
 """
 
@@ -93,7 +93,7 @@ def _copy_if_exists(src: Path, dst: Path) -> bool:
 
 def build_snapshot(
     *,
-    version: str = "1.2.0",
+    version: str = "1.2.1",
     out_dir: Path | None = None,
     db_path: Path = DEFAULT_DB,
     include_db: bool = False,
@@ -281,7 +281,7 @@ vitiligo mechanism verify
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--version", default="1.2.0", help="Release / snapshot semantic version.")
+    parser.add_argument("--version", default="1.2.1", help="Release / snapshot semantic version.")
     parser.add_argument("--out-dir", default=None, help="Override output directory.")
     parser.add_argument(
         "--include-db",
