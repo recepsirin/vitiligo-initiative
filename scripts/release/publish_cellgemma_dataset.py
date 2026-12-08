@@ -177,9 +177,9 @@ configs:
 
 # Vitiligo CellGemma 8-Decoder Benchmark & Dual-Decoder Immunome Atlas
 
-Pre-registered, reproducible empirical benchmark and cell-type/donor perturbation atlas of Google DeepMind's [`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b) across **8 of 13 pretrained ExpressionDecoders** (`parse`, `dong`, `tahoe`, `l1000`, `emeraldbay`, `sciplex`, `jurkat`, `tisch`), **three primary human vitiligo cohorts** (`GSE272551`, `GSE231794` [135,256 single PBMCs across 6 lineages and 8 individual donors `PV1-PV5` vs `HC1-HC3`], `GSE203262`), and **{n_all} unified scored perturbation runs** (plus the official `Panobinostat` A549 sanity check).
+Pre-registered empirical benchmark and immune-lineage perturbation atlas of Google DeepMind's [`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b). It spans **8 of 13 pretrained ExpressionDecoders** (`parse`, `dong`, `tahoe`, `l1000`, `emeraldbay`, `sciplex`, `jurkat`, `tisch`), **three primary human vitiligo cohorts** (`GSE272551`, `GSE231794` [135,256 single PBMCs across 6 lineages and 8 donors], `GSE203262`), and **{n_all} unified scored perturbation runs** (plus the official `Panobinostat` A549 sanity check and a 5-cohort biological split-half noise-ceiling audit).
 
-Built by **[The Vitiligo Initiative](https://github.com/recepsirin/vitiligo-initiative)** to establish empirically **where CellGemma generalizes cleanly, where assay/lineage mismatch breaks zero-shot transfer, and where multi-cytokine combinatorial prompts exhibit stochastic mode-switching** in primary autoimmune skin and blood cells.
+Built by **[The Vitiligo Initiative](https://github.com/recepsirin/vitiligo-initiative)** to map **where CellGemma generalizes cleanly, where lineage or assay mismatch breaks zero-shot transfer, and where multi-cytokine prompts show stochastic mode-switching** in primary human skin and blood cells.
 
 - **Interactive Space:** [re-cep/vitiligo-curative-discovery](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#combinations-cytokines)
 - **Vitiligo Knowledge Graph:** [re-cep/vitiligo-knowledge-graph](https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph)
@@ -192,16 +192,16 @@ Built by **[The Vitiligo Initiative](https://github.com/recepsirin/vitiligo-init
 
 | Decoder | Modality | Primary Vitiligo Target | Pre-Registered Verdict | Key Metric |
 |---|---|---|---|---|
-| **`parse`** | Single PBMC cytokines | `GSE231794` healthy PBMCs | **PASS** (Gate 2A & V3 Axis 3A) | **AUROC `1.000`** ($p = 0.0286$) on `IFN_JAK_MODULE` & sealed $\\Delta S_{{\\text{{TRM}}}}$; `IL17A`/`TNF` negative-calibrated |
-| **`dong`** | Single & combinatorial PBMC cytokines | `GSE231794` healthy PBMCs | **Calibration PASS; 2.7x Lower Var** (Gate 3B) | **AUROC `1.000`** ($p = 0.0286$); triple-storm rescue SD `0.139` vs. `parse` `0.376` (`0/5` cytotoxic); Stage-1 `IL1RN` bimodality still non-significant ($p = 0.242$) |
-| **`tahoe`** | Small molecules (cancer scRNA) | `GSE272551` 3D skin + melanocytes | **FAIL** (Gate 1 / Track 3A) | Crisaborole $r = +0.051$ ($p = 0.42$); `PF-07038124` $r = -0.096$; JAKi AUROC `0.35-0.56` |
-| **`l1000`** | Small molecules (bulk cancer lines) | `GSE272551` 3D skin + melanocytes | **FAIL** (Track 3A) | Crisaborole $r = +0.027$ ($p = 0.73$); `PF-07038124` $r = +0.034$; neg Haloperidol $r = +0.037$ |
-| **`emeraldbay`** | Small molecules (cancer scRNA) | `GSE272551` 3D skin + melanocytes | **FAIL** (Track 3A) | Crisaborole $r = +0.081$ ($p = 0.20$); `PF-07038124` $r = -0.011$; neg Haloperidol $r = +0.035$ |
-| **`sciplex`** | Small molecules (cancer scRNA) | `GSE272551` 3D skin + melanocytes | **FAIL** (Track 3A) | Crisaborole $r = +0.085$ ($p = 0.18$); `PF-07038124` $r = -0.045$; neg Haloperidol $r = +0.095$ |
-| **`jurkat`** | T-cell CRISPRi (CD4+ leukemia) | `GSE231794` PV CD8+ T cells | **FAIL** (Gate 2B) | Pos vs. skin-only neg AUROC `0.479`; unexpressed `KRT14`/`EDNRB` caused Jurkat baseline regression |
-| **`tisch`** | Clinical TME therapies | `GSE231794` HC CD8+ T cells | **FAIL / Non-Transfer** (Track 3C) | `0/16` IFN/JAK hits across `Anti-PD-1`, `Anti-PD-1 + Anti-CTLA-4`, `Chemotherapy`, `Cisplatin`; PV CD8+ $r = +0.021$ to $-0.096$ |
+| **`parse`** | Single PBMC cytokines | `GSE231794` healthy PBMCs | **PASS** | **AUROC `1.000`** ($p = 0.0286$) on `IFN_JAK_MODULE` & sealed $\\Delta S_{{\\text{{TRM}}}}$; failed targets (`IL17A`, `TNF`) ranked at bottom |
+| **`dong`** | Single & combinatorial PBMC cytokines | `GSE231794` healthy PBMCs | **PASS (2.7x lower variance)** | **AUROC `1.000`** ($p = 0.0286$); triple-storm rescue SD `0.139` vs. `parse` `0.376`; Stage-1 `IL1RN` rescue remains non-significant ($p = 0.242$) |
+| **`tahoe`** | Small molecules (cancer scRNA) | `GSE272551` 3D human skin | **FAIL** | Crisaborole $r = +0.051$ ($p = 0.42$); `PF-07038124` $r = -0.096$; JAKi AUROC `0.35-0.56` |
+| **`l1000`** | Small molecules (bulk cancer lines) | `GSE272551` 3D human skin | **FAIL** | Crisaborole $r = +0.027$ ($p = 0.73$); `PF-07038124` $r = +0.034$; negative control Haloperidol $r = +0.037$ |
+| **`emeraldbay`** | Small molecules (cancer scRNA) | `GSE272551` 3D human skin | **FAIL** | Crisaborole $r = +0.081$ ($p = 0.20$); `PF-07038124` $r = -0.011$; negative control Haloperidol $r = +0.035$ |
+| **`sciplex`** | Small molecules (cancer scRNA) | `GSE272551` 3D human skin | **FAIL** | Crisaborole $r = +0.085$ ($p = 0.18$); `PF-07038124` $r = -0.045$; negative control Haloperidol $r = +0.095$ |
+| **`jurkat`** | T-cell CRISPRi (CD4+ leukemia) | `GSE231794` PV CD8+ T cells | **FAIL** | Positive vs. skin-only negative AUROC `0.479`; unexpressed `KRT14`/`EDNRB` caused baseline regression |
+| **`tisch`** | Clinical TME therapies | `GSE231794` HC CD8+ T cells | **FAIL (no transfer)** | `0/16` IFN/JAK hits across `Anti-PD-1`, `Anti-PD-1 + Anti-CTLA-4`, `Chemotherapy`, `Cisplatin`; PV CD8+ $r = +0.021$ to $-0.096$ |
 
-Official pipeline sanity check (`tahoe` Panobinostat `0.5 uM` on `controls_sample.json` A549 cell 0) **PASSED** (`249 up / 256 down`, reproducing 7/8 canonical HDACi markers: `+H3-3B`, `+H1-0`, `+HSPA5`, `+CALR`, `+H1-2`, `+H1-4`, `-MDM2`), confirming that negative transfer verdicts reflect biological/assay domain shift rather than implementation bugs.
+The official pipeline sanity check (`tahoe` Panobinostat `0.5 uM` on `controls_sample.json` A549 cell 0) **PASSED** (`249 up / 256 down`, reproducing 7/8 canonical HDACi markers: `+H3-3B`, `+H1-0`, `+HSPA5`, `+CALR`, `+H1-2`, `+H1-4`, `-MDM2`), confirming that negative transfer verdicts reflect biological and assay domain shift rather than implementation bugs.
 
 ---
 
@@ -209,24 +209,24 @@ Official pipeline sanity check (`tahoe` Panobinostat `0.5 uM` on `controls_sampl
 
 | Config | File | Rows | Description |
 |---|---|---:|---|
-| **`default`** | `data/all_benchmark_runs.jsonl` | **{counts["all_benchmark_runs"]}** | **Unified master table** spanning all 8 benchmarked CellGemma decoders, stages (Gates 1-3, V3, V4, Phase B V6), 6 immune cell lineages, 8 individual human donors, perturbations, seeds, and module LFCs |
-| `gate1_gse272551_ground_truth` | `data/gate1_gse272551.jsonl` | {counts["gate1_gse272551"]} | Gate 1 Track 1A (`tahoe` on `GSE272551` `MEL-300-B` DESeq2 ground truth) |
-| `gate1_small_molecules` | `data/gate1_small_molecules.jsonl` | {counts["gate1_small_molecules"]} | Gate 1 Track 1B (14 locked drugs x 3 vitiligo scRNA-seq baselines) |
-| `gate2_pbmc_cytokines` | `data/gate2_pbmc_cytokines.jsonl` | {counts["gate2_pbmc_cytokines"]} | Gate 2 Track 2A (8 cytokines x 2 `GSE231794` PBMC baselines under `parse`) |
-| `gate2_jurkat_crispri` | `data/gate2_jurkat_crispri.jsonl` | {counts["gate2_jurkat_crispri"]} | Gate 2 Track 2B (30 CRISPRi knockdowns on `GSE231794` PV CD8+ T cells under `jurkat`) |
-| `cure_escape_drivers` | `data/cure_escape_drivers.jsonl` | {counts["cure_escape_drivers"]} | Screen V3 Axis 3A (16 single cytokines triangulated with `GSE311770`, `GSE298871`, GWAS, KG) |
-| `cure_combinatorial_rescues` | `data/cure_combinatorial_rescues.jsonl` | {counts["cure_combinatorial_rescues"]} | Archived single-seed (`seed=42`) `IFNG+IL15+X` rescues (superseded by V4 & V5 multi-seed splits) |
-| `cure_pv_reprogramming` | `data/cure_pv_reprogramming.jsonl` | {counts["cure_pv_reprogramming"]} | Direct single-cytokine perturbations on progressive vitiligo patient PBMCs (`PV1-PV5`) |
-| `robustness_multiseed_arms` | `data/robustness_multiseed_arms.jsonl` | {counts["robustness_multiseed_arms"]} | Audit V4 (`parse`) 5-seed arm-level summaries (Mean, SD, 95% CI, Welch p) |
-| `robustness_multiseed_runs` | `data/robustness_multiseed_runs.jsonl` | {counts["robustness_multiseed_runs"]} | Audit V4 (`parse`) individual per-seed runs (8 arms x 5 seeds) |
-| `multidecoder_small_molecules` | `data/multidecoder_small_molecules.jsonl` | {counts["multidecoder_small_molecules"]} | Gate 3 Track 3A (all 4 small-molecule decoders `tahoe`/`l1000`/`emeraldbay`/`sciplex` on `GSE272551`) |
-| `multidecoder_dong_calibration` | `data/multidecoder_dong_calibration.jsonl` | {counts["multidecoder_dong_calibration"]} | Gate 3 Track 3B-1 (`dong` 8-cytokine calibration on `GSE231794` PBMCs; AUROC 1.000) |
-| `multidecoder_dong_multiseed_runs` | `data/multidecoder_dong_multiseed_runs.jsonl` | {counts["multidecoder_dong_multiseed_runs"]} | Gate 3 Track 3B-2 (`dong` 7 combinatorial arms x 5 seeds = 35 runs) |
-| `multidecoder_tisch_clinical` | `data/multidecoder_tisch_clinical.jsonl` | {counts["multidecoder_tisch_clinical"]} | Gate 3 Track 3C (`tisch` clinical checkpoint therapies on healthy CD8+ T cells) |
-| `immunome_lineage_atlas` | `data/immunome_lineage_atlas.jsonl` | {counts["immunome_lineage_atlas"]} | Phase B V6 Track 4A (6 PBMC lineages x 2 disease states x 7 cytokines x 2 decoders `parse`+`dong`; H-I1 r=+0.751, p=1.92e-16) |
-| `immunome_donor_priming` | `data/immunome_donor_priming.jsonl` | {counts["immunome_donor_priming"]} | Phase B V6 Track 4B (8 individual donors `PV1-PV5` vs `HC1-HC3` across PBMCs & CD8+ T cells in `parse`+`dong`; CD8+ IL15 S_TRM ceiling blunting g=-4.26, p=0.026) |
-| `noise_ceiling_cohorts` | `data/noise_ceiling_cohorts.jsonl` | {counts["noise_ceiling_cohorts"]} | Model-free biological split-half reproducibility ceilings (`r_tot`, Spearman-Brown `r_SB`, `0.15` gate) across 5 primary human cohorts (`GSE129921`, `GSE234070`, `GSE272551`, `GSE203262`, `GSE231794`) |
-| `noise_ceiling_gate3a` | `data/noise_ceiling_gate3a.jsonl` | {counts["noise_ceiling_gate3a"]} | Gene-for-gene Gate 3A decoder-universe biological ceilings vs. CellGemma scores on `GSE272551` (`tahoe`/`l1000`/`emeraldbay`/`sciplex` x Crisaborole & `PF-07038124`: `-10.2%` to `+8.8%` of ceiling) |
+| **`default`** | `data/all_benchmark_runs.jsonl` | **{counts["all_benchmark_runs"]}** | **Unified master table** spanning all 8 benchmarked decoders, evaluation stages, 6 immune lineages, 8 human donors, perturbations, seeds, sign-collapse QC, and module LFCs |
+| `gate1_gse272551_ground_truth` | `data/gate1_gse272551.jsonl` | {counts["gate1_gse272551"]} | Small-molecule ground-truth check (`tahoe` vs. `GSE272551` `MEL-300-B` DESeq2 DEGs) |
+| `gate1_small_molecules` | `data/gate1_small_molecules.jsonl` | {counts["gate1_small_molecules"]} | Locked small-molecule panel (14 drugs x 3 vitiligo scRNA-seq baselines) |
+| `gate2_pbmc_cytokines` | `data/gate2_pbmc_cytokines.jsonl` | {counts["gate2_pbmc_cytokines"]} | In-distribution PBMC cytokine calibration (8 cytokines x 2 `GSE231794` baselines under `parse`) |
+| `gate2_jurkat_crispri` | `data/gate2_jurkat_crispri.jsonl` | {counts["gate2_jurkat_crispri"]} | CRISPRi knockdowns on `GSE231794` PV CD8+ T cells under `jurkat` (30 perturbations) |
+| `cure_escape_drivers` | `data/cure_escape_drivers.jsonl` | {counts["cure_escape_drivers"]} | Single-cytokine escape-driver map (16 cytokines triangulated with `GSE311770`, `GSE298871`, GWAS, and KG) |
+| `cure_combinatorial_rescues` | `data/cure_combinatorial_rescues.jsonl` | {counts["cure_combinatorial_rescues"]} | Archived single-seed (`seed=42`) `IFNG+IL15+X` rescues (superseded by 5-seed robustness splits) |
+| `cure_pv_reprogramming` | `data/cure_pv_reprogramming.jsonl` | {counts["cure_pv_reprogramming"]} | Direct single-cytokine perturbations on progressive-vitiligo patient PBMCs (`PV1-PV5`) |
+| `robustness_multiseed_arms` | `data/robustness_multiseed_arms.jsonl` | {counts["robustness_multiseed_arms"]} | Five-seed arm-level summaries under `parse` (Mean, SD, 95% CI, Welch p) |
+| `robustness_multiseed_runs` | `data/robustness_multiseed_runs.jsonl` | {counts["robustness_multiseed_runs"]} | Individual per-seed runs under `parse` (8 arms x 5 seeds) |
+| `multidecoder_small_molecules` | `data/multidecoder_small_molecules.jsonl` | {counts["multidecoder_small_molecules"]} | All 4 small-molecule decoders (`tahoe`, `l1000`, `emeraldbay`, `sciplex`) on `GSE272551` 3D human skin |
+| `multidecoder_dong_calibration` | `data/multidecoder_dong_calibration.jsonl` | {counts["multidecoder_dong_calibration"]} | Independent 8-cytokine PBMC calibration under `dong` (`GSE231794`, AUROC `1.000`) |
+| `multidecoder_dong_multiseed_runs` | `data/multidecoder_dong_multiseed_runs.jsonl` | {counts["multidecoder_dong_multiseed_runs"]} | Combinatorial 5-seed robustness runs under `dong` (7 arms x 5 seeds = 35 runs) |
+| `multidecoder_tisch_clinical` | `data/multidecoder_tisch_clinical.jsonl` | {counts["multidecoder_tisch_clinical"]} | Clinical checkpoint and chemotherapy mirror (`tisch`) on healthy CD8+ T cells |
+| `immunome_lineage_atlas` | `data/immunome_lineage_atlas.jsonl` | {counts["immunome_lineage_atlas"]} | Dual-decoder lineage atlas (6 PBMC lineages x 2 disease states x 7 cytokines x `parse`+`dong`; `r = +0.751`, `p = 1.92e-16`) |
+| `immunome_donor_priming` | `data/immunome_donor_priming.jsonl` | {counts["immunome_donor_priming"]} | Individual donor priming (`PV1-PV5` vs. `HC1-HC3` across PBMCs & CD8+ T cells in `parse`+`dong`; CD8+ IL15 S_TRM ceiling blunting `g = -4.26`, `p = 0.026`) |
+| `noise_ceiling_cohorts` | `data/noise_ceiling_cohorts.jsonl` | {counts["noise_ceiling_cohorts"]} | Model-free biological split-half reproducibility ceilings (`r_tot`, Spearman-Brown `r_SB`, `0.15` floor) across 5 primary human cohorts (`GSE129921`, `GSE234070`, `GSE272551`, `GSE203262`, `GSE231794`) |
+| `noise_ceiling_gate3a` | `data/noise_ceiling_gate3a.jsonl` | {counts["noise_ceiling_gate3a"]} | Gene-for-gene decoder-universe biological ceilings vs. CellGemma scores on `GSE272551` (`tahoe`/`l1000`/`emeraldbay`/`sciplex` x Crisaborole & `PF-07038124`: `-10.2%` to `+8.8%` of ceiling) |
 
 Full nested audit JSON payloads are archived under `raw/`.
 
