@@ -60,6 +60,8 @@ for f in \
   docs/cellgemma-multidecoder-result.md \
   docs/cellgemma-immunome-atlas-preregistration.md \
   docs/cellgemma-immunome-atlas-result.md \
+  docs/cellgemma-noise-ceiling-audit.md \
+  docs/cellgemma-noise-ceiling-audit.json \
   exports/cellgemma-gate1-report.md \
   exports/cellgemma-immune-report.md \
   exports/cellgemma-cure-pathway-report.md \
@@ -89,7 +91,10 @@ mkdir -p "$OUT/jak/docs/durability/data" "$OUT/jak/docs/repigmentation/data" \
 cp docs/findings.md docs/jak-scenario-model.md docs/discovery-loop-plan.md \
   docs/methods-preprint-draft.md docs/forecasting-preprint-draft.md \
   docs/*preregistration.md docs/model-v*-result.md \
-  docs/hybrid-retrieval-benchmark.json "$OUT/jak/docs/"
+  docs/hybrid-retrieval-benchmark.json docs/pipeline-runtime-benchmark.json \
+  docs/cross-seal-evidence-synthesis.md docs/cross-seal-evidence-synthesis.json \
+  docs/target-convergence-matrix.md docs/target-convergence-matrix.json \
+  docs/cellgemma-noise-ceiling-audit.md docs/cellgemma-noise-ceiling-audit.json "$OUT/jak/docs/"
 cp docs/figures/forecasting/*.svg "$OUT/jak/docs/figures/forecasting/"
 cp docs/figures/methods/*.svg "$OUT/jak/docs/figures/methods/"
 cp docs/durability/README.md docs/durability/maintenance-trial-concept.md \
@@ -103,19 +108,31 @@ cp docs/durability/README.md docs/durability/maintenance-trial-concept.md \
   docs/durability/human-perturbation-preregistration.md \
   docs/durability/human-perturbation-result.md \
   docs/durability/multi-context-human-preregistration.md \
-  docs/durability/multi-context-human-result.md "$OUT/jak/docs/durability/"
+  docs/durability/multi-context-human-result.md \
+  docs/durability/lineage-blister-trm-specificity-preregistration.md \
+  docs/durability/lineage-blister-trm-specificity-result.md \
+  docs/durability/human-trm-fluoxetine-microbiome-preregistration.md \
+  docs/durability/human-trm-fluoxetine-microbiome-result.md \
+  docs/durability/pmel-sctrm-tolerance-uvb-canine-preregistration.md \
+  docs/durability/pmel-sctrm-tolerance-uvb-canine-result.md "$OUT/jak/docs/durability/"
 cp docs/durability/data/trm-cross-cohort-validation.json \
   docs/durability/data/trm-singlecell-deconvolution.json \
   docs/durability/data/spatial-visium-validation.json \
   docs/durability/data/human-perturbation-validation.json \
-  docs/durability/data/multi-context-human-validation.json "$OUT/jak/docs/durability/data/"
+  docs/durability/data/multi-context-human-validation.json \
+  docs/durability/data/lineage-blister-trm-specificity-validation.json \
+  docs/durability/data/human-trm-fluoxetine-microbiome-validation.json \
+  docs/durability/data/pmel-sctrm-tolerance-uvb-canine-validation.json "$OUT/jak/docs/durability/data/"
 cp docs/repigmentation/README.md \
   docs/repigmentation/follicular-reservoir-preregistration.md \
   docs/repigmentation/follicular-reservoir-result.md \
   docs/repigmentation/melanocyte-staging-phenol-preregistration.md \
-  docs/repigmentation/melanocyte-staging-phenol-result.md "$OUT/jak/docs/repigmentation/"
+  docs/repigmentation/melanocyte-staging-phenol-result.md \
+  docs/repigmentation/mitf-niche-uvb-vitiligo-preregistration.md \
+  docs/repigmentation/mitf-niche-uvb-vitiligo-result.md "$OUT/jak/docs/repigmentation/"
 cp docs/repigmentation/data/follicular-reservoir-validation.json \
-  docs/repigmentation/data/melanocyte-staging-phenol-validation.json "$OUT/jak/docs/repigmentation/data/"
+  docs/repigmentation/data/melanocyte-staging-phenol-validation.json \
+  docs/repigmentation/data/mitf-niche-uvb-vitiligo-validation.json "$OUT/jak/docs/repigmentation/data/"
 cp docs/spread/README.md docs/spread/arrest-definition-draft.md \
   docs/spread/blood-biomarker-preregistration.md \
   docs/spread/blood-biomarker-result.md "$OUT/jak/docs/spread/"
@@ -141,8 +158,8 @@ Contents:
   candidate-report.json     — machine-readable candidate report
   candidate-intents.json    — research intents used for per-intent rankings
   dossiers/                 — translational dossiers (cascade, formulation, protocol bridges, cytokine rescue)
-  cellgemma/                — pre-registered 8-decoder CellGemma benchmarks & Phase B 6-lineage/8-donor immunome atlas (Gates 1-3, V3-V6)
-  mechanisms-verified.txt   — automated causal-ladder verification of all curated mechanistic hypotheses
+  cellgemma/                — pre-registered 8-decoder CellGemma benchmarks, Phase B 6-lineage/8-donor immunome atlas (Gates 1-3, V3-V6) & 5-cohort split-half noise-ceiling audit
+  mechanisms-verified.txt   — automated causal-ladder verification of all curated mechanistic hypotheses (6/6)
   jak/docs/findings.md      — START HERE for the JAK work: what we found, what we need checked
   jak/jak-atlas.*           — every registered JAK-inhibitor vitiligo trial, with posted results
   jak/jak-arms.*            — harmonized arm x endpoint x week table (+ curated paper rows)
@@ -150,11 +167,14 @@ Contents:
   jak/forecasts/            — sealed forecasts and scoreboard (README.md), topline check,
                               model evaluations, povorcitinib check, evidence ranking (voi/),
                               watch triage
-  jak/docs/methods-preprint-draft.md — methods manuscript draft v1.0 (+ 6 vector SVG figures)
+  jak/docs/methods-preprint-draft.md — methods manuscript draft v1.6 (+ 12 vector SVG figures & runtime benchmark)
   jak/docs/forecasting-preprint-draft.md — forecasting manuscript draft v0.3 (+ 3 vector SVG figures)
-  jak/docs/*preregistration.md — every pre-registration, sealed before its first result (19 SHA-256 seals)
-  jak/docs/durability/      — sealed S_TRM feasibility, scRNA-seq, 8 um Visium HD spatial, causal perturbations & multi-context TCR/neutrophil/HCQ/skin validations
-  jak/docs/repigmentation/  — repigmentation map, sealed 12-gene S_McSC validation (6/6 cohorts) & GSE45226 staging / GSE31641 phenolic-stress validation
+  jak/docs/cross-seal-evidence-synthesis.{md,json} — deterministic 57/57 GEO reconciliation (40 viable + 17 excluded/wrappers) across all 12 omics/proteomics seals
+  jak/docs/target-convergence-matrix.{md,json} — 6-layer translational target evidence convergence matrix (33 canonical targets)
+  jak/docs/cellgemma-noise-ceiling-audit.{md,json} — 5-cohort model-free biological split-half noise-ceiling audit
+  jak/docs/*preregistration.md — every pre-registration, sealed before its first result (23 SHA-256 seals)
+  jak/docs/durability/      — sealed S_TRM feasibility, scRNA-seq, 8 um Visium HD spatial, causal perturbations, multi-context TCR/neutrophil/HCQ, blister proteomics, FACS/scTRM & canine conservation validations
+  jak/docs/repigmentation/  — repigmentation map, sealed 12-gene S_McSC validation (6/6 cohorts), GSE45226/GSE31641 staging & phenol audit, & GSE102271/GSE180647/GSE247532/GSE302067 Mitf-ISG/niche/UVB/hairless audit
   jak/docs/spread/          — Outcome 1 activity-endpoint audit (83/857 trials), arrest definition & 4-cohort blood biomarker audit
   jak/docs/safety-access/   — Outcome 4 30-trial CT.gov safety audit (SAEs, AESIs, MK-6194) & global access map
   jak/docs/hybrid-retrieval-benchmark.json — dense vs BM25 vs hybrid RRF retrieval benchmark (14,914 docs)
