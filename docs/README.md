@@ -57,7 +57,7 @@ To keep the repository clean and developer-focused, the computational pharmacolo
 
 ### 3. Pre-registrations & Cryptographic Seals
 
-To prevent post-hoc data fitting, every model prior, forecast evaluation rule, and omics/proteomics/perturbation analysis is pre-registered and SHA-256 hashed before evaluation (`scripts/model/verify_preregistrations.py`: **`23/23` verified seals**, covering all `40` viable expression GEO cohorts across `12` omics/proteomics audits). For cross-cohort summaries, see the [cross-seal synthesis](cross-seal-evidence-synthesis.md) ([JSON](cross-seal-evidence-synthesis.json)), the [6-layer 33-target convergence matrix](target-convergence-matrix.md) ([JSON](target-convergence-matrix.json)), and the [5-cohort biological split-half noise-ceiling audit](cellgemma-noise-ceiling-audit.md) ([JSON](cellgemma-noise-ceiling-audit.json)):
+To prevent post-hoc data fitting, every model prior, forecast evaluation rule, omics/proteomics/perturbation analysis, and *in silico* signaling audit is pre-registered and SHA-256 hashed before evaluation (`scripts/model/verify_preregistrations.py`: **`24/24` verified seals**, covering all `40` viable expression GEO cohorts across `12` omics/proteomics audits plus the pre-registered AlphaFold Kinome Ser/Thr audit under `CC BY-NC 4.0`). For cross-cohort summaries, see the [cross-seal synthesis](cross-seal-evidence-synthesis.md) ([JSON](cross-seal-evidence-synthesis.json)), the [6-layer 33-target convergence matrix](target-convergence-matrix.md) ([JSON](target-convergence-matrix.json)), the [5-cohort biological split-half noise-ceiling audit](cellgemma-noise-ceiling-audit.md) ([JSON](cellgemma-noise-ceiling-audit.json)), and the [AlphaFold Kinome signaling audit](kinome/alphafold-kinome-vitiligo-result.md) ([JSON](kinome/data/alphafold-kinome-vitiligo-validation.json)):
 
 | Pre-registration | Registered Scope | Cryptographic Verification |
 |---|---|---|
@@ -85,6 +85,7 @@ To prevent post-hoc data fitting, every model prior, forecast evaluation rule, a
 | [`spread/blood-biomarker-preregistration.md`](spread/blood-biomarker-preregistration.md) | Multi-cohort peripheral blood replication (`GSE186928`, `GSE205751`, `GSE282793` vs `GSE231794`): `0/4` bulk replication -> `KEEP_BLOOD_EXPLORATORY_IN_OUTCOME1`. | Sealed `blood-biomarker` |
 | [`voi-preregistration.md`](voi-preregistration.md) | Value-of-Information (VoI) acquisition function for prioritizing evidence collection. | Sealed VoI |
 | [`voi-ranking-preregistration.md`](voi-ranking-preregistration.md) | Frozen trial ranking criteria based on expected epistemic uncertainty reduction. | Sealed Ranking |
+| [`kinome/alphafold-kinome-vitiligo-preregistration.md`](kinome/alphafold-kinome-vitiligo-preregistration.md) | **AlphaFold Kinome Ser/Thr Vitiligo Audit (`CC BY-NC 4.0`, `< perturbation_in_vitro`):** Gate 1 calibration (`7/12` top-15, median rank `9.0`, $p = 0.00195$, `0` Tyr), Gate 2 human–mouse conservation (`17` pairs, `OR = 52.8`, $p = 1.79 \times 10^{-11}$), Gate 3 skin expression pruning (removes retinal `GRK1`, testis `GRK4`), and exploratory `score >= 0.25` white-space/conflict map ([result](kinome/alphafold-kinome-vitiligo-result.md)). | Sealed `alphafold-kinome` |
 
 ---
 
@@ -111,7 +112,7 @@ Internal working drafts documenting the underlying methodology (rendered offline
 
 ### 6. Public Exploration & Data Downloads
 
-Code, models, and the static Space are released under **Apache 2.0**; the knowledge graph dataset is released under **CC BY 4.0** (with ChEMBL/DrugCentral subsets under **CC BY-SA 4.0** and WHO ICTRP subsets under WHO's non-commercial terms):
+Code, models, and the static Space are released under **Apache 2.0**; the knowledge graph dataset is released under **CC BY 4.0** (with ChEMBL/DrugCentral subsets under **CC BY-SA 4.0** and WHO ICTRP subsets under WHO's non-commercial terms). Pre-registered AlphaFold Kinome audit outputs under [`docs/kinome/`](kinome/alphafold-kinome-vitiligo-result.md) derive from EMBL-EBI / Google DeepMind AlphaFold Kinome data licensed under **CC BY-NC 4.0** (non-commercial research only) and are strictly excluded from the Apache-2.0 / CC BY 4.0 Knowledge Graph and Zenodo releases:
 * **Live Discovery Space:** [https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery)
 * **Knowledge Graph Dataset:** [https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph](https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph)
 * **CellGemma Perturbation Benchmark Dataset:** [https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark](https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark)

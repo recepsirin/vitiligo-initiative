@@ -37,6 +37,7 @@ SEALS = {
     "docs/repigmentation/mitf-niche-uvb-vitiligo-preregistration.md": "forecasts/mitf-niche-uvb-vitiligo-preregistration.sha256",
     "docs/spread/blood-biomarker-preregistration.md": "forecasts/blood-biomarker-preregistration.sha256",
     "docs/baseline-prospective-preregistration.md": "forecasts/baseline-prospective-preregistration.sha256",
+    "docs/kinome/alphafold-kinome-vitiligo-preregistration.md": "forecasts/alphafold-kinome-vitiligo-preregistration.sha256",
 }
 
 

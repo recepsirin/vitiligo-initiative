@@ -4,7 +4,7 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 23 pre-registration seals
+- Live SHA-256 verification of all 24 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
@@ -145,6 +145,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/baseline-prospective-preregistration.md",
         "forecasts/baseline-prospective-preregistration.sha256",
         "Prospective simple log-odds baselines (9 targets)",
+    ),
+    (
+        "docs/kinome/alphafold-kinome-vitiligo-preregistration.md",
+        "forecasts/alphafold-kinome-vitiligo-preregistration.sha256",
+        "AlphaFold Kinome Ser/Thr vitiligo signaling & conservation audit (CC BY-NC 4.0)",
     ),
 )
 
@@ -574,6 +579,42 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"GSE247694 UVB myeloid Il1b {float(s1.get('wtuv_myeloid_over_tcell_fold', 0.0)):.1f}x T cells "
                     f"(p=5.9e-50); GSE154024 canine IFN_ISG_4 +{float(c1.get('IFN_ISG_4_cp10k', {}).get('delta_mean', 0.0)):.2f} "
                     f"(AUROC=1.000, p=0.0179)"
+                ),
+            }
+        )
+
+    kinome = _read_json_optional(
+        root / "docs/kinome/data/alphafold-kinome-vitiligo-validation.json"
+    )
+    if kinome:
+        g1 = kinome.get("arm1_gate1_calibration", {})
+        g2 = kinome.get("arm2_gate2_proteome_conservation", {})
+        g3 = kinome.get("arm3_gate3_compartment_expression", {})
+        g4 = kinome.get("arm4_gate4_druggability_and_conflicts", {})
+        sens = kinome.get("exploratory_calibrated_sensitivity_025", {})
+        sg2 = sens.get("proteome_conservation", {})
+        sg4 = sens.get("druggability_and_conflicts", {})
+        audits.append(
+            {
+                "id": kinome.get("preregistration", {}).get("prereg_id"),
+                "domain": "In Silico Signaling · AlphaFold Kinome Ser/Thr Audit (CC BY-NC 4.0)",
+                "license": kinome.get("license", {}).get("spdx", "CC BY-NC 4.0"),
+                "causal_ladder_rung": "in_silico_structural_prediction",
+                "verdict": f"{g1.get('verdict')} / {g2.get('verdict')}",
+                "passed": bool(g1.get("k1a_pass") and g1.get("k1b_pass") and g2.get("k2_pass")),
+                "summary": (
+                    f"Gate 1: {g1.get('n_recovered_top15')}/{g1.get('n_primary_controls')} canonical "
+                    f"Ser/Thr controls top-15 (median rank {g1.get('median_best_canonical_rank')}, "
+                    f"Wilcoxon p={float(g1.get('wilcoxon_percentile_gt_05_p', 1.0)):.5f}, 0 Tyr); "
+                    f"Gate 2 (>=0.50): {g2.get('n_conserved_substrate_kinase_pairs')} conserved H/M pairs "
+                    f"(OR={float(g2.get('conservation_odds_ratio', 0.0)):.1f}, "
+                    f"p={float(g2.get('conservation_fisher_p', 1.0)):.2e}); "
+                    f"Gate 3: pruned {g3.get('n_conserved_pruned_pairs')}/{g3.get('n_conserved_pairs_total')} "
+                    f"conserved non-skin kinases (retinal GRK1, testis GRK4), retained "
+                    f"{g4.get('n_conserved_expressed_kinases')} skin-expressed; "
+                    f"Exploratory (>=0.25): {sg2.get('n_conserved_substrate_kinase_pairs')} pairs, "
+                    f"{len(sg2.get('zero_kg_whitespace_coverage', {}).get('with_conserved_kinases', []))}/7 "
+                    f"white-space targets bridged, {sg4.get('n_with_structured_kg_inhibitors')} structured KG hits"
                 ),
             }
         )
