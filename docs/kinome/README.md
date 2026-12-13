@@ -13,6 +13,7 @@
 | [`kinome-chembl-repurposing-preregistration.md`](kinome-chembl-repurposing-preregistration.md) | **Seal #25 (`PREREG-KINOME-CHEMBL-REPURPOSING-2026-V1`):** Locked 4-arm ChEMBL 37 (`11,764` clinical small molecules) × Open Targets `26.09` repurposing, topicality, oncology-exclusion, and 50-kinase selectivity protocol. | SHA-256 verified (`f553fe5c9436`) |
 | [`kinome-chembl-repurposing-result.md`](kinome-chembl-repurposing-result.md) · [JSON](data/kinome-chembl-repurposing-validation.json) | **Seal #25 Results:** `46/50` kinases (`11.5x` vs. local KG) with `132` Ph$\ge 2$ inhibitors, `43` oncology-only excluded, **`8`** strict `Zero-Onc` clean immune `MAPK14` drugs (`BMS-582949`, `losmapimod`, `ARRY-797`), **`7`** strict `Zero-Onc` clean regenerative drugs (`netarsudil`, `ripasudil`, `tideglusib`, `indirubin`), white-space PKC bridges (`sotrastaurin`, `ruboxistaurin`), & `24/50` Open Targets chemical probes. | Reproducible offline (`--offline`) |
 | [`kinome-preclinical-assay-cascade.md`](kinome-preclinical-assay-cascade.md) | **Protocol `VAL-KINOME-2026-V1`:** Laboratory-ready 3-stage wet-lab falsification cascade (primary human melanocytes -> *ex vivo* human skin explants -> skin `CD8+` $T_{\text{RM}}$ co-culture) with explicit go/no-go criteria and dual-axis conflict counter-screens. | Ready for wet-lab review |
+| [`kinome-hardening-audit.md`](kinome-hardening-audit.md) · [JSON](data/kinome-hardening-audit.json) | **Peer-Review Hardening Audit:** Full-proteome ChEMBL 37 off-target selectivity across all `22` `Zero-Onc`/systemic leads (`18/22` confirmed on-target; demotes `decernotinib` [`JAK3`], `tanzisertib` [`JNK`], `VX-702`) + Needleman–Wunsch exact human–mouse residue alignment (`17/17` [`100%`] primary exact `0 aa`; `94/112` [`83.9%`] sensitivity exact; catches `0/5` low-stringency white-space edges including extracellular `ITGA6 592T`). | Reproducible offline (`--offline`) |
 | [`figures/fig_kinome_signaling_and_repurposing.svg`](figures/fig_kinome_signaling_and_repurposing.svg) | Pure-Python data-driven 3-panel vector figure generated deterministically by `scripts/kinome/make_kinome_figure.py`. | Visually verified |
 
 ## Reproducibility Commands
@@ -23,6 +24,9 @@ python scripts/kinome/validate_alphafold_kinome.py --offline
 
 # Re-run Seal #25 offline from cached ChEMBL 37 + Open Targets 26.09 responses
 python scripts/kinome/validate_kinome_repurposing.py --offline
+
+# Run the peer-review hardening audit offline (full-proteome selectivity + residue alignment)
+python scripts/kinome/run_hardening_audit.py --offline
 
 # Regenerate the 3-panel vector SVG figure
 python scripts/kinome/make_kinome_figure.py

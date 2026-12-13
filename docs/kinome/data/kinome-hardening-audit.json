@@ -1,0 +1,2154 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-13T00:23:57Z",
+  "license": {
+    "summary": "CC BY-NC 4.0 (upstream AlphaFold Kinome) / CC BY-SA 3.0 (ChEMBL 37)",
+    "causal_ladder_rung": "in_silico_peer_review_hardening_audit",
+    "excluded_from_apache_kg": true
+  },
+  "check1_full_proteome_selectivity": {
+    "n_drugs_audited": 22,
+    "classification_counts": {
+      "ON_TARGET_SELECTIVE_LEAD": 18,
+      "ON_TARGET_BROAD_POLYPHARMACOLOGY": 1,
+      "EXTERNAL_PRIMARY_TARGET_REPURPOSING": 3
+    },
+    "drug_profiles": [
+      {
+        "pref_name": "ARRY-797",
+        "molecule_chembl_id": "CHEMBL1088750",
+        "max_phase": 3.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "MAPK14",
+        "seal25_peak_pchembl": 8.35,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 8.35,
+        "n_total_human_single_proteins_pchembl_ge_65": 1,
+        "n_external_coengaged_within_10x": 0,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [],
+        "clinical_caveats": [
+          "Oral p38alpha inhibitors showed tachyphylaxis / modest monotherapy efficacy or LFT elevations in systemic RA/COPD trials; vitiligo rationale specifically tests localized topical delivery and sub-maximal JAK1 combination (STAT1 S727 bypass)."
+        ]
+      },
+      {
+        "pref_name": "LOSMAPIMOD",
+        "molecule_chembl_id": "CHEMBL1088752",
+        "max_phase": 3.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "MAPK14",
+        "seal25_peak_pchembl": 8.07,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [
+          "MAPK11 (INHIBITOR)"
+        ],
+        "global_peak_pchembl": 8.07,
+        "n_total_human_single_proteins_pchembl_ge_65": 4,
+        "n_external_coengaged_within_10x": 3,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [
+          {
+            "target_chembl_id": "CHEMBL5082",
+            "target_label": "STK24",
+            "pref_name": "Serine/threonine-protein kinase 24",
+            "pchembl": 7.96
+          },
+          {
+            "target_chembl_id": "CHEMBL3961",
+            "target_label": "MAPK11",
+            "pref_name": "Mitogen-activated protein kinase 11",
+            "pchembl": 7.6
+          },
+          {
+            "target_chembl_id": "CHEMBL2208",
+            "target_label": "MAPKAPK2",
+            "pref_name": "MAP kinase-activated protein kinase 2",
+            "pchembl": 7.57
+          }
+        ],
+        "clinical_caveats": [
+          "Oral p38alpha inhibitors showed tachyphylaxis / modest monotherapy efficacy or LFT elevations in systemic RA/COPD trials; vitiligo rationale specifically tests localized topical delivery and sub-maximal JAK1 combination (STAT1 S727 bypass)."
+        ]
+      },
+      {
+        "pref_name": "PH-797804",
+        "molecule_chembl_id": "CHEMBL1088751",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "MAPK14",
+        "seal25_peak_pchembl": 8.41,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 8.41,
+        "n_total_human_single_proteins_pchembl_ge_65": 2,
+        "n_external_coengaged_within_10x": 0,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [],
+        "clinical_caveats": [
+          "Oral p38alpha inhibitors showed tachyphylaxis / modest monotherapy efficacy or LFT elevations in systemic RA/COPD trials; vitiligo rationale specifically tests localized topical delivery and sub-maximal JAK1 combination (STAT1 S727 bypass)."
+        ]
+      },
+      {
+        "pref_name": "VX-702",
+        "molecule_chembl_id": "CHEMBL1090090",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "MAPK14",
+        "seal25_peak_pchembl": 8.29,
+        "full_proteome_selectivity_class": "EXTERNAL_PRIMARY_TARGET_REPURPOSING",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 9.52,
+        "n_total_human_single_proteins_pchembl_ge_65": 7,
+        "n_external_coengaged_within_10x": 3,
+        "external_stronger_by_gt_05_pchembl": [
+          {
+            "target_chembl_id": "CHEMBL2208",
+            "target_label": "MAPKAPK2",
+            "pref_name": "MAP kinase-activated protein kinase 2",
+            "pchembl": 9.52
+          }
+        ],
+        "top_external_coengaged_10x": [
+          {
+            "target_chembl_id": "CHEMBL2208",
+            "target_label": "MAPKAPK2",
+            "pref_name": "MAP kinase-activated protein kinase 2",
+            "pchembl": 9.52
+          },
+          {
+            "target_chembl_id": "CHEMBL4247",
+            "target_label": "ALK",
+            "pref_name": "ALK tyrosine kinase receptor",
+            "pchembl": 8.7
+          },
+          {
+            "target_chembl_id": "CHEMBL2428",
+            "target_label": "MYLK",
+            "pref_name": "Myosin light chain kinase, smooth muscle",
+            "pchembl": 8.52
+          }
+        ],
+        "clinical_caveats": [
+          "Oral p38alpha inhibitors showed tachyphylaxis / modest monotherapy efficacy or LFT elevations in systemic RA/COPD trials; vitiligo rationale specifically tests localized topical delivery and sub-maximal JAK1 combination (STAT1 S727 bypass)."
+        ]
+      },
+      {
+        "pref_name": "BMS-582949",
+        "molecule_chembl_id": "CHEMBL1230065",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "MAPK14",
+        "seal25_peak_pchembl": 7.89,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 7.89,
+        "n_total_human_single_proteins_pchembl_ge_65": 2,
+        "n_external_coengaged_within_10x": 1,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [
+          {
+            "target_chembl_id": "CHEMBL3961",
+            "target_label": "MAPK11",
+            "pref_name": "Mitogen-activated protein kinase 11",
+            "pchembl": 7.21
+          }
+        ],
+        "clinical_caveats": [
+          "Oral p38alpha inhibitors showed tachyphylaxis / modest monotherapy efficacy or LFT elevations in systemic RA/COPD trials; vitiligo rationale specifically tests localized topical delivery and sub-maximal JAK1 combination (STAT1 S727 bypass)."
+        ]
+      },
+      {
+        "pref_name": "ACUMAPIMOD",
+        "molecule_chembl_id": "CHEMBL5314397",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "MAPK14",
+        "seal25_peak_pchembl": null,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": null,
+        "n_total_human_single_proteins_pchembl_ge_65": 0,
+        "n_external_coengaged_within_10x": 0,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [],
+        "clinical_caveats": [
+          "Oral p38alpha inhibitors showed tachyphylaxis / modest monotherapy efficacy or LFT elevations in systemic RA/COPD trials; vitiligo rationale specifically tests localized topical delivery and sub-maximal JAK1 combination (STAT1 S727 bypass)."
+        ]
+      },
+      {
+        "pref_name": "DILMAPIMOD",
+        "molecule_chembl_id": "CHEMBL2103838",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "MAPK14",
+        "seal25_peak_pchembl": null,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": null,
+        "n_total_human_single_proteins_pchembl_ge_65": 0,
+        "n_external_coengaged_within_10x": 0,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [],
+        "clinical_caveats": [
+          "Oral p38alpha inhibitors showed tachyphylaxis / modest monotherapy efficacy or LFT elevations in systemic RA/COPD trials; vitiligo rationale specifically tests localized topical delivery and sub-maximal JAK1 combination (STAT1 S727 bypass)."
+        ]
+      },
+      {
+        "pref_name": "MW-150",
+        "molecule_chembl_id": "CHEMBL4129018",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "MAPK14",
+        "seal25_peak_pchembl": 6.64,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": false,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 6.64,
+        "n_total_human_single_proteins_pchembl_ge_65": 1,
+        "n_external_coengaged_within_10x": 0,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [],
+        "clinical_caveats": [
+          "Oral p38alpha inhibitors showed tachyphylaxis / modest monotherapy efficacy or LFT elevations in systemic RA/COPD trials; vitiligo rationale specifically tests localized topical delivery and sub-maximal JAK1 combination (STAT1 S727 bypass)."
+        ]
+      },
+      {
+        "pref_name": "NETARSUDIL",
+        "molecule_chembl_id": "CHEMBL4594250",
+        "max_phase": 4.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+        "seal25_topical_class": "TOPICAL_APPROVED_OR_FORMULATED",
+        "seal25_peak_kinase": "ROCK2",
+        "seal25_peak_pchembl": 8.1,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 8.1,
+        "n_total_human_single_proteins_pchembl_ge_65": 2,
+        "n_external_coengaged_within_10x": 0,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [],
+        "clinical_caveats": []
+      },
+      {
+        "pref_name": "RIPASUDIL",
+        "molecule_chembl_id": "CHEMBL3426621",
+        "max_phase": 3.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "ROCK2",
+        "seal25_peak_pchembl": 7.72,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 7.72,
+        "n_total_human_single_proteins_pchembl_ge_65": 3,
+        "n_external_coengaged_within_10x": 0,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [],
+        "clinical_caveats": []
+      },
+      {
+        "pref_name": "FASUDIL",
+        "molecule_chembl_id": "CHEMBL38380",
+        "max_phase": 3.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "ROCK2",
+        "seal25_peak_pchembl": 6.8,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 7.0,
+        "n_total_human_single_proteins_pchembl_ge_65": 4,
+        "n_external_coengaged_within_10x": 2,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [
+          {
+            "target_chembl_id": "CHEMBL3627581",
+            "target_label": "PKN3",
+            "pref_name": "Serine/threonine-protein kinase N3",
+            "pchembl": 7.0
+          },
+          {
+            "target_chembl_id": "CHEMBL4224",
+            "target_label": "CLK1",
+            "pref_name": "Dual specificity protein kinase CLK1",
+            "pchembl": 6.82
+          }
+        ],
+        "clinical_caveats": []
+      },
+      {
+        "pref_name": "VEROSUDIL",
+        "molecule_chembl_id": "CHEMBL3545065",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "ROCK2",
+        "seal25_peak_pchembl": 8.7,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 8.7,
+        "n_total_human_single_proteins_pchembl_ge_65": 2,
+        "n_external_coengaged_within_10x": 0,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [],
+        "clinical_caveats": []
+      },
+      {
+        "pref_name": "TIDEGLUSIB",
+        "molecule_chembl_id": "CHEMBL3545157",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "GSK3B",
+        "seal25_peak_pchembl": 7.22,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 7.22,
+        "n_total_human_single_proteins_pchembl_ge_65": 1,
+        "n_external_coengaged_within_10x": 0,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [],
+        "clinical_caveats": [
+          "Open Targets flags GSK3B carcinogenicity/mitochondrial liabilities; restrict initial testing to localized topical pulsing with strict melanocyte viability & proliferation checks."
+        ]
+      },
+      {
+        "pref_name": "INDIRUBIN",
+        "molecule_chembl_id": "CHEMBL1276127",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "GSK3B",
+        "seal25_peak_pchembl": 8.35,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": false,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 8.52,
+        "n_total_human_single_proteins_pchembl_ge_65": 2,
+        "n_external_coengaged_within_10x": 1,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [
+          {
+            "target_chembl_id": "CHEMBL301",
+            "target_label": "CDK2",
+            "pref_name": "Cyclin-dependent kinase 2",
+            "pchembl": 8.52
+          }
+        ],
+        "clinical_caveats": [
+          "Natural-product dye (Indigo naturalis) with purple/red skin staining liability and multi-CDK off-target activity; formulate carefully or use non-staining GSK3B comparator."
+        ]
+      },
+      {
+        "pref_name": "TANZISERTIB",
+        "molecule_chembl_id": "CHEMBL1950289",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "GAK",
+        "seal25_peak_pchembl": 6.81,
+        "full_proteome_selectivity_class": "EXTERNAL_PRIMARY_TARGET_REPURPOSING",
+        "has_curated_moa_on_panel50": false,
+        "external_curated_moas": [
+          "MAPK8 (INHIBITOR)",
+          "MAPK9 (INHIBITOR)",
+          "MAPK10 (INHIBITOR)"
+        ],
+        "global_peak_pchembl": 8.22,
+        "n_total_human_single_proteins_pchembl_ge_65": 4,
+        "n_external_coengaged_within_10x": 2,
+        "external_stronger_by_gt_05_pchembl": [
+          {
+            "target_chembl_id": "CHEMBL2637",
+            "target_label": "MAPK10",
+            "pref_name": "Mitogen-activated protein kinase 10",
+            "pchembl": 8.22
+          },
+          {
+            "target_chembl_id": "CHEMBL4179",
+            "target_label": "MAPK9",
+            "pref_name": "Mitogen-activated protein kinase 9",
+            "pchembl": 8.15
+          }
+        ],
+        "top_external_coengaged_10x": [
+          {
+            "target_chembl_id": "CHEMBL2637",
+            "target_label": "MAPK10",
+            "pref_name": "Mitogen-activated protein kinase 10",
+            "pchembl": 8.22
+          },
+          {
+            "target_chembl_id": "CHEMBL4179",
+            "target_label": "MAPK9",
+            "pref_name": "Mitogen-activated protein kinase 9",
+            "pchembl": 8.15
+          }
+        ],
+        "clinical_caveats": []
+      },
+      {
+        "pref_name": "RUBOXISTAURIN",
+        "molecule_chembl_id": "CHEMBL91829",
+        "max_phase": 3.0,
+        "seal25_selectivity_class": "POLYPHARMACOLOGY_DUAL_AXIS_CONFLICT",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "PRKCB",
+        "seal25_peak_pchembl": 8.23,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 8.6,
+        "n_total_human_single_proteins_pchembl_ge_65": 33,
+        "n_external_coengaged_within_10x": 3,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [
+          {
+            "target_chembl_id": "CHEMBL3920",
+            "target_label": "PRKCQ",
+            "pref_name": "Protein kinase C theta type",
+            "pchembl": 8.6
+          },
+          {
+            "target_chembl_id": "CHEMBL3582",
+            "target_label": "PRKCE",
+            "pref_name": "Protein kinase C epsilon type",
+            "pchembl": 7.96
+          },
+          {
+            "target_chembl_id": "CHEMBL5407",
+            "target_label": "PIM3",
+            "pref_name": "Serine/threonine-protein kinase pim-3",
+            "pchembl": 7.92
+          }
+        ],
+        "clinical_caveats": [
+          "Bridges IL2RG + ITGA6 via PRKCB/PRKCA with Seal #24 CTNNB1 dual-axis conflict liability."
+        ]
+      },
+      {
+        "pref_name": "SOTRASTAURIN",
+        "molecule_chembl_id": "CHEMBL565612",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "POLYPHARMACOLOGY_DUAL_AXIS_CONFLICT",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "PRKCD",
+        "seal25_peak_pchembl": 8.89,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 9.0,
+        "n_total_human_single_proteins_pchembl_ge_65": 12,
+        "n_external_coengaged_within_10x": 4,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [
+          {
+            "target_chembl_id": "CHEMBL3920",
+            "target_label": "PRKCQ",
+            "pref_name": "Protein kinase C theta type",
+            "pchembl": 9.0
+          },
+          {
+            "target_chembl_id": "CHEMBL2595",
+            "target_label": "PRKD3",
+            "pref_name": "Serine/threonine-protein kinase D3",
+            "pchembl": 8.68
+          },
+          {
+            "target_chembl_id": "CHEMBL3582",
+            "target_label": "PRKCE",
+            "pref_name": "Protein kinase C epsilon type",
+            "pchembl": 8.21
+          },
+          {
+            "target_chembl_id": "CHEMBL3616",
+            "target_label": "PRKCH",
+            "pref_name": "Protein kinase C eta type",
+            "pchembl": 8.21
+          }
+        ],
+        "clinical_caveats": [
+          "Bridges zero-KG white-space targets IL2RG + ITGA6 + JAK1/NLRP3, but carries Seal #24 CTNNB1 dual-axis conflict liability; requires Stage 1 melanocyte MEL_DIFF counter-screen."
+        ]
+      },
+      {
+        "pref_name": "SAR-407899 FREE BASE",
+        "molecule_chembl_id": "CHEMBL1667969",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "POLYPHARMACOLOGY_DUAL_AXIS_CONFLICT",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "PRKG1",
+        "seal25_peak_pchembl": 8.4,
+        "full_proteome_selectivity_class": "ON_TARGET_BROAD_POLYPHARMACOLOGY",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 8.4,
+        "n_total_human_single_proteins_pchembl_ge_65": 12,
+        "n_external_coengaged_within_10x": 7,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [
+          {
+            "target_chembl_id": "CHEMBL3032",
+            "target_label": "PKN2",
+            "pref_name": "Serine/threonine-protein kinase N2",
+            "pchembl": 8.1
+          },
+          {
+            "target_chembl_id": "CHEMBL4516",
+            "target_label": "CDC42BPA",
+            "pref_name": "Serine/threonine-protein kinase MRCK alpha",
+            "pchembl": 8.0
+          },
+          {
+            "target_chembl_id": "CHEMBL3830",
+            "target_label": "AAK1",
+            "pref_name": "AP2-associated protein kinase 1",
+            "pchembl": 7.92
+          },
+          {
+            "target_chembl_id": "CHEMBL4105933",
+            "target_label": "Uncharacterized protein FLJ45252",
+            "pref_name": "Uncharacterized protein FLJ45252",
+            "pchembl": 7.89
+          },
+          {
+            "target_chembl_id": "CHEMBL4522",
+            "target_label": "BMP2K",
+            "pref_name": "BMP-2-inducible protein kinase",
+            "pchembl": 7.89
+          },
+          {
+            "target_chembl_id": "CHEMBL5052",
+            "target_label": "CDC42BPB",
+            "pref_name": "Serine/threonine-protein kinase MRCK beta",
+            "pchembl": 7.8
+          }
+        ],
+        "clinical_caveats": []
+      },
+      {
+        "pref_name": "DECERNOTINIB",
+        "molecule_chembl_id": "CHEMBL3039513",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "POLYPHARMACOLOGY_DUAL_AXIS_CONFLICT",
+        "seal25_topical_class": "TOPICAL_PHYSCHEM_FEASIBLE",
+        "seal25_peak_kinase": "PRKCD",
+        "seal25_peak_pchembl": 7.17,
+        "full_proteome_selectivity_class": "EXTERNAL_PRIMARY_TARGET_REPURPOSING",
+        "has_curated_moa_on_panel50": false,
+        "external_curated_moas": [
+          "JAK3 (INHIBITOR)"
+        ],
+        "global_peak_pchembl": 8.6,
+        "n_total_human_single_proteins_pchembl_ge_65": 14,
+        "n_external_coengaged_within_10x": 4,
+        "external_stronger_by_gt_05_pchembl": [
+          {
+            "target_chembl_id": "CHEMBL2148",
+            "target_label": "JAK3",
+            "pref_name": "Tyrosine-protein kinase JAK3",
+            "pchembl": 8.6
+          },
+          {
+            "target_chembl_id": "CHEMBL3553",
+            "target_label": "TYK2",
+            "pref_name": "Non-receptor tyrosine-protein kinase TYK2",
+            "pchembl": 7.96
+          },
+          {
+            "target_chembl_id": "CHEMBL2835",
+            "target_label": "JAK1",
+            "pref_name": "Tyrosine-protein kinase JAK1",
+            "pchembl": 7.79
+          },
+          {
+            "target_chembl_id": "CHEMBL2971",
+            "target_label": "JAK2",
+            "pref_name": "Tyrosine-protein kinase JAK2",
+            "pchembl": 7.755
+          }
+        ],
+        "top_external_coengaged_10x": [
+          {
+            "target_chembl_id": "CHEMBL2148",
+            "target_label": "JAK3",
+            "pref_name": "Tyrosine-protein kinase JAK3",
+            "pchembl": 8.6
+          },
+          {
+            "target_chembl_id": "CHEMBL3553",
+            "target_label": "TYK2",
+            "pref_name": "Non-receptor tyrosine-protein kinase TYK2",
+            "pchembl": 7.96
+          },
+          {
+            "target_chembl_id": "CHEMBL2835",
+            "target_label": "JAK1",
+            "pref_name": "Tyrosine-protein kinase JAK1",
+            "pchembl": 7.79
+          },
+          {
+            "target_chembl_id": "CHEMBL2971",
+            "target_label": "JAK2",
+            "pref_name": "Tyrosine-protein kinase JAK2",
+            "pchembl": 7.755
+          }
+        ],
+        "clinical_caveats": []
+      },
+      {
+        "pref_name": "NEFLAMAPIMOD",
+        "molecule_chembl_id": "CHEMBL119385",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+        "seal25_topical_class": "SYSTEMIC_HEAVY_OR_POLAR",
+        "seal25_peak_kinase": "MAPK14",
+        "seal25_peak_pchembl": 7.77,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 7.77,
+        "n_total_human_single_proteins_pchembl_ge_65": 3,
+        "n_external_coengaged_within_10x": 1,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [
+          {
+            "target_chembl_id": "CHEMBL3961",
+            "target_label": "MAPK11",
+            "pref_name": "Mitogen-activated protein kinase 11",
+            "pchembl": 6.965
+          }
+        ],
+        "clinical_caveats": [
+          "Oral p38alpha inhibitors showed tachyphylaxis / modest monotherapy efficacy or LFT elevations in systemic RA/COPD trials; vitiligo rationale specifically tests localized topical delivery and sub-maximal JAK1 combination (STAT1 S727 bypass)."
+        ]
+      },
+      {
+        "pref_name": "OFIRNOFLAST",
+        "molecule_chembl_id": "CHEMBL5750400",
+        "max_phase": 2.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+        "seal25_topical_class": "SYSTEMIC_HEAVY_OR_POLAR",
+        "seal25_peak_kinase": "NEK7",
+        "seal25_peak_pchembl": 6.65,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": false,
+        "external_curated_moas": [],
+        "global_peak_pchembl": 6.65,
+        "n_total_human_single_proteins_pchembl_ge_65": 1,
+        "n_external_coengaged_within_10x": 0,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [],
+        "clinical_caveats": []
+      },
+      {
+        "pref_name": "BARDOXOLONE METHYL",
+        "molecule_chembl_id": "CHEMBL1762621",
+        "max_phase": 3.0,
+        "seal25_selectivity_class": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+        "seal25_topical_class": "SYSTEMIC_HEAVY_OR_POLAR",
+        "seal25_peak_kinase": "IKBKB",
+        "seal25_peak_pchembl": null,
+        "full_proteome_selectivity_class": "ON_TARGET_SELECTIVE_LEAD",
+        "has_curated_moa_on_panel50": true,
+        "external_curated_moas": [
+          "PPARG (ANTAGONIST)",
+          "NFE2L2 (INHIBITOR)"
+        ],
+        "global_peak_pchembl": null,
+        "n_total_human_single_proteins_pchembl_ge_65": 0,
+        "n_external_coengaged_within_10x": 0,
+        "external_stronger_by_gt_05_pchembl": [],
+        "top_external_coengaged_10x": [],
+        "clinical_caveats": []
+      }
+    ]
+  },
+  "check2_human_mouse_residue_homology": {
+    "n_ortholog_pairs_aligned": 18,
+    "ortholog_identities_pct": {
+      "CTNNB1": 99.9,
+      "EDNRB": 88.7,
+      "IL1B": 68.0,
+      "IL2RG": 70.9,
+      "IL7R": 64.3,
+      "ITGA6": 89.9,
+      "JAK1": 94.4,
+      "KIT": 82.4,
+      "LGR5": 85.8,
+      "MITF": 94.5,
+      "NLRP3": 82.7,
+      "PDE4B": 97.1,
+      "S1PR1": 94.2,
+      "SOX10": 98.5,
+      "SOX9": 97.1,
+      "STAT1": 92.3,
+      "STAT3": 99.9,
+      "TYK2": 79.1
+    },
+    "primary_ge_050": {
+      "min_score": 0.5,
+      "n_conserved_pairs": 17,
+      "n_exact_homologous_residue": 17,
+      "pct_exact_homologous": 100.0,
+      "n_motif_window_homologous": 0,
+      "n_exact_or_motif_homologous": 17,
+      "pct_exact_or_motif": 100.0,
+      "n_non_homologous_different_site": 0,
+      "pair_rows": [
+        {
+          "substrate": "JAK1",
+          "kinase_symbol": "PRKCA",
+          "ortholog_identity_pct": 94.4,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "228S",
+          "matched_mouse_site": "228S",
+          "expected_mouse_pos_from_alignment": 228,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "JAK1",
+          "kinase_symbol": "PRKCB",
+          "ortholog_identity_pct": 94.4,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "228S",
+          "matched_mouse_site": "228S",
+          "expected_mouse_pos_from_alignment": 228,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "JAK1",
+          "kinase_symbol": "PRKCI",
+          "ortholog_identity_pct": 94.4,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "228S",
+          "matched_mouse_site": "228S",
+          "expected_mouse_pos_from_alignment": 228,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "JAK1",
+          "kinase_symbol": "PRKCZ",
+          "ortholog_identity_pct": 94.4,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "228S",
+          "matched_mouse_site": "228S",
+          "expected_mouse_pos_from_alignment": 228,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "PLK1",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "735S",
+          "matched_mouse_site": "735S",
+          "expected_mouse_pos_from_alignment": 735,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "EDNRB",
+          "kinase_symbol": "GRK1",
+          "ortholog_identity_pct": 88.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "435S",
+          "matched_mouse_site": "435S",
+          "expected_mouse_pos_from_alignment": 435,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "EDNRB",
+          "kinase_symbol": "GRK2",
+          "ortholog_identity_pct": 88.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "435S",
+          "matched_mouse_site": "435S",
+          "expected_mouse_pos_from_alignment": 435,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "EDNRB",
+          "kinase_symbol": "GRK4",
+          "ortholog_identity_pct": 88.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "435S",
+          "matched_mouse_site": "435S",
+          "expected_mouse_pos_from_alignment": 435,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "EDNRB",
+          "kinase_symbol": "GRK5",
+          "ortholog_identity_pct": 88.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "435S",
+          "matched_mouse_site": "435S",
+          "expected_mouse_pos_from_alignment": 435,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "EDNRB",
+          "kinase_symbol": "GRK6",
+          "ortholog_identity_pct": 88.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "435S",
+          "matched_mouse_site": "435S",
+          "expected_mouse_pos_from_alignment": 435,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "S1PR1",
+          "kinase_symbol": "GRK2",
+          "ortholog_identity_pct": 94.2,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "351S",
+          "matched_mouse_site": "351S",
+          "expected_mouse_pos_from_alignment": 351,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "S1PR1",
+          "kinase_symbol": "GRK3",
+          "ortholog_identity_pct": 94.2,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "351S",
+          "matched_mouse_site": "351S",
+          "expected_mouse_pos_from_alignment": 351,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "S1PR1",
+          "kinase_symbol": "GRK4",
+          "ortholog_identity_pct": 94.2,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "351S",
+          "matched_mouse_site": "351S",
+          "expected_mouse_pos_from_alignment": 351,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "S1PR1",
+          "kinase_symbol": "GRK5",
+          "ortholog_identity_pct": 94.2,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "351S",
+          "matched_mouse_site": "351S",
+          "expected_mouse_pos_from_alignment": 351,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "S1PR1",
+          "kinase_symbol": "GRK6",
+          "ortholog_identity_pct": 94.2,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "353S",
+          "matched_mouse_site": "353S",
+          "expected_mouse_pos_from_alignment": 353,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "CSNK1A1",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "45S",
+          "matched_mouse_site": "45S",
+          "expected_mouse_pos_from_alignment": 45,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "CSNK1D",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "45S",
+          "matched_mouse_site": "45S",
+          "expected_mouse_pos_from_alignment": 45,
+          "is_zero_kg_whitespace": false
+        }
+      ]
+    },
+    "sensitivity_ge_025": {
+      "min_score": 0.25,
+      "n_conserved_pairs": 112,
+      "n_exact_homologous_residue": 94,
+      "pct_exact_homologous": 83.9,
+      "n_motif_window_homologous": 0,
+      "n_exact_or_motif_homologous": 94,
+      "pct_exact_or_motif": 83.9,
+      "n_non_homologous_different_site": 18,
+      "pair_rows": [
+        {
+          "substrate": "JAK1",
+          "kinase_symbol": "PRKCA",
+          "ortholog_identity_pct": 94.4,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "228S",
+          "matched_mouse_site": "228S",
+          "expected_mouse_pos_from_alignment": 228,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "JAK1",
+          "kinase_symbol": "PRKCB",
+          "ortholog_identity_pct": 94.4,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "228S",
+          "matched_mouse_site": "228S",
+          "expected_mouse_pos_from_alignment": 228,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "JAK1",
+          "kinase_symbol": "PRKCI",
+          "ortholog_identity_pct": 94.4,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "228S",
+          "matched_mouse_site": "228S",
+          "expected_mouse_pos_from_alignment": 228,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "JAK1",
+          "kinase_symbol": "PRKCZ",
+          "ortholog_identity_pct": 94.4,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "228S",
+          "matched_mouse_site": "228S",
+          "expected_mouse_pos_from_alignment": 228,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "TYK2",
+          "kinase_symbol": "PRKCA",
+          "ortholog_identity_pct": 79.1,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 275,
+          "matched_human_site": "580S",
+          "matched_mouse_site": "855S",
+          "expected_mouse_pos_from_alignment": 580,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "CHUK",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "745S",
+          "matched_mouse_site": "744S",
+          "expected_mouse_pos_from_alignment": 744,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "IKBKB",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "745S",
+          "matched_mouse_site": "744S",
+          "expected_mouse_pos_from_alignment": 744,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "IKBKE",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "745S",
+          "matched_mouse_site": "744S",
+          "expected_mouse_pos_from_alignment": 744,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "MAPK1",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "727S",
+          "matched_mouse_site": "727S",
+          "expected_mouse_pos_from_alignment": 727,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "MAPK13",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "727S",
+          "matched_mouse_site": "727S",
+          "expected_mouse_pos_from_alignment": 727,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "MAPK14",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 195,
+          "matched_human_site": "532S",
+          "matched_mouse_site": "727S",
+          "expected_mouse_pos_from_alignment": 532,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "MAPK3",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "727S",
+          "matched_mouse_site": "727S",
+          "expected_mouse_pos_from_alignment": 727,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "NEK2",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "720T",
+          "matched_mouse_site": "720T",
+          "expected_mouse_pos_from_alignment": 720,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "PLK1",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "720T",
+          "matched_mouse_site": "720T",
+          "expected_mouse_pos_from_alignment": 720,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "PLK2",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "735S",
+          "matched_mouse_site": "735S",
+          "expected_mouse_pos_from_alignment": 735,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "PLK3",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "735S",
+          "matched_mouse_site": "735S",
+          "expected_mouse_pos_from_alignment": 735,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "PLK4",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 608,
+          "matched_human_site": "127S",
+          "matched_mouse_site": "735S",
+          "expected_mouse_pos_from_alignment": 127,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "PRKAA1",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "719T",
+          "matched_mouse_site": "719T",
+          "expected_mouse_pos_from_alignment": 719,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "RPS6KA2",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "719T",
+          "matched_mouse_site": "719T",
+          "expected_mouse_pos_from_alignment": 719,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT1",
+          "kinase_symbol": "TBK1",
+          "ortholog_identity_pct": 92.3,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "745S",
+          "matched_mouse_site": "744S",
+          "expected_mouse_pos_from_alignment": 744,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "IL7R",
+          "kinase_symbol": "PRKAA1",
+          "ortholog_identity_pct": 64.3,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 74,
+          "matched_human_site": "366S",
+          "matched_mouse_site": "292T",
+          "expected_mouse_pos_from_alignment": 366,
+          "is_zero_kg_whitespace": true
+        },
+        {
+          "substrate": "IL2RG",
+          "kinase_symbol": "PRKCA",
+          "ortholog_identity_pct": 70.9,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 26,
+          "matched_human_site": "326S",
+          "matched_mouse_site": "352S",
+          "expected_mouse_pos_from_alignment": 326,
+          "is_zero_kg_whitespace": true
+        },
+        {
+          "substrate": "IL2RG",
+          "kinase_symbol": "PRKCB",
+          "ortholog_identity_pct": 70.9,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 26,
+          "matched_human_site": "326S",
+          "matched_mouse_site": "352S",
+          "expected_mouse_pos_from_alignment": 326,
+          "is_zero_kg_whitespace": true
+        },
+        {
+          "substrate": "IL2RG",
+          "kinase_symbol": "PRKCG",
+          "ortholog_identity_pct": 70.9,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 26,
+          "matched_human_site": "326S",
+          "matched_mouse_site": "352S",
+          "expected_mouse_pos_from_alignment": 326,
+          "is_zero_kg_whitespace": true
+        },
+        {
+          "substrate": "IL1B",
+          "kinase_symbol": "CHUK",
+          "ortholog_identity_pct": 68.0,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "133S",
+          "matched_mouse_site": "134S",
+          "expected_mouse_pos_from_alignment": 134,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "IL1B",
+          "kinase_symbol": "IKBKB",
+          "ortholog_identity_pct": 68.0,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "133S",
+          "matched_mouse_site": "134S",
+          "expected_mouse_pos_from_alignment": 134,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "IL1B",
+          "kinase_symbol": "IKBKE",
+          "ortholog_identity_pct": 68.0,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "133S",
+          "matched_mouse_site": "134S",
+          "expected_mouse_pos_from_alignment": 134,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "IL1B",
+          "kinase_symbol": "TBK1",
+          "ortholog_identity_pct": 68.0,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "133S",
+          "matched_mouse_site": "134S",
+          "expected_mouse_pos_from_alignment": 134,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "PDE4B",
+          "kinase_symbol": "NEK6",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "323T",
+          "matched_mouse_site": "323T",
+          "expected_mouse_pos_from_alignment": 323,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "PDE4B",
+          "kinase_symbol": "NEK7",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "323T",
+          "matched_mouse_site": "323T",
+          "expected_mouse_pos_from_alignment": 323,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "PDE4B",
+          "kinase_symbol": "PRKCI",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "323T",
+          "matched_mouse_site": "323T",
+          "expected_mouse_pos_from_alignment": 323,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "PDE4B",
+          "kinase_symbol": "PRKCZ",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "323T",
+          "matched_mouse_site": "323T",
+          "expected_mouse_pos_from_alignment": 323,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "ITGA6",
+          "kinase_symbol": "PRKCA",
+          "ortholog_identity_pct": 89.9,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 497,
+          "matched_human_site": "592T",
+          "matched_mouse_site": "1050S",
+          "expected_mouse_pos_from_alignment": 553,
+          "is_zero_kg_whitespace": true
+        },
+        {
+          "substrate": "MITF",
+          "kinase_symbol": "CSNK1A1",
+          "ortholog_identity_pct": 94.5,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "508S",
+          "matched_mouse_site": "508S",
+          "expected_mouse_pos_from_alignment": 508,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "MITF",
+          "kinase_symbol": "CSNK1D",
+          "ortholog_identity_pct": 94.5,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "508S",
+          "matched_mouse_site": "508S",
+          "expected_mouse_pos_from_alignment": 508,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "MITF",
+          "kinase_symbol": "CSNK1E",
+          "ortholog_identity_pct": 94.5,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "508S",
+          "matched_mouse_site": "508S",
+          "expected_mouse_pos_from_alignment": 508,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "MITF",
+          "kinase_symbol": "GRK2",
+          "ortholog_identity_pct": 94.5,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "522T",
+          "matched_mouse_site": "522T",
+          "expected_mouse_pos_from_alignment": 522,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "MITF",
+          "kinase_symbol": "GRK3",
+          "ortholog_identity_pct": 94.5,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "522T",
+          "matched_mouse_site": "522T",
+          "expected_mouse_pos_from_alignment": 522,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "KIT",
+          "kinase_symbol": "PAK1",
+          "ortholog_identity_pct": 82.4,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 52,
+          "matched_human_site": "741S",
+          "matched_mouse_site": "691S",
+          "expected_mouse_pos_from_alignment": 743,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "KIT",
+          "kinase_symbol": "PAK2",
+          "ortholog_identity_pct": 82.4,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 52,
+          "matched_human_site": "741S",
+          "matched_mouse_site": "691S",
+          "expected_mouse_pos_from_alignment": 743,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "KIT",
+          "kinase_symbol": "PAK3",
+          "ortholog_identity_pct": 82.4,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 52,
+          "matched_human_site": "741S",
+          "matched_mouse_site": "691S",
+          "expected_mouse_pos_from_alignment": 743,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "EDNRB",
+          "kinase_symbol": "GRK1",
+          "ortholog_identity_pct": 88.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "435S",
+          "matched_mouse_site": "435S",
+          "expected_mouse_pos_from_alignment": 435,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "EDNRB",
+          "kinase_symbol": "GRK2",
+          "ortholog_identity_pct": 88.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "435S",
+          "matched_mouse_site": "435S",
+          "expected_mouse_pos_from_alignment": 435,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "EDNRB",
+          "kinase_symbol": "GRK4",
+          "ortholog_identity_pct": 88.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "435S",
+          "matched_mouse_site": "435S",
+          "expected_mouse_pos_from_alignment": 435,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "EDNRB",
+          "kinase_symbol": "GRK5",
+          "ortholog_identity_pct": 88.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "435S",
+          "matched_mouse_site": "435S",
+          "expected_mouse_pos_from_alignment": 435,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "EDNRB",
+          "kinase_symbol": "GRK6",
+          "ortholog_identity_pct": 88.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "435S",
+          "matched_mouse_site": "435S",
+          "expected_mouse_pos_from_alignment": 435,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX9",
+          "kinase_symbol": "CSNK1A1",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "219S",
+          "matched_mouse_site": "219S",
+          "expected_mouse_pos_from_alignment": 219,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX9",
+          "kinase_symbol": "CSNK1D",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "219S",
+          "matched_mouse_site": "219S",
+          "expected_mouse_pos_from_alignment": 219,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX9",
+          "kinase_symbol": "GSK3A",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 4,
+          "matched_human_site": "223S",
+          "matched_mouse_site": "219S",
+          "expected_mouse_pos_from_alignment": 223,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX9",
+          "kinase_symbol": "GSK3B",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "219S",
+          "matched_mouse_site": "219S",
+          "expected_mouse_pos_from_alignment": 219,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX9",
+          "kinase_symbol": "MAP3K8",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "219S",
+          "matched_mouse_site": "219S",
+          "expected_mouse_pos_from_alignment": 219,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX9",
+          "kinase_symbol": "MAPK13",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 190,
+          "matched_human_site": "33S",
+          "matched_mouse_site": "223S",
+          "expected_mouse_pos_from_alignment": 33,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX9",
+          "kinase_symbol": "PRKACB",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "181S",
+          "matched_mouse_site": "181S",
+          "expected_mouse_pos_from_alignment": 181,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX9",
+          "kinase_symbol": "PRKDC",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "231S",
+          "matched_mouse_site": "231S",
+          "expected_mouse_pos_from_alignment": 231,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX9",
+          "kinase_symbol": "RPS6KA2",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "181S",
+          "matched_mouse_site": "181S",
+          "expected_mouse_pos_from_alignment": 181,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX9",
+          "kinase_symbol": "RPS6KA3",
+          "ortholog_identity_pct": 97.1,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "181S",
+          "matched_mouse_site": "181S",
+          "expected_mouse_pos_from_alignment": 181,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "LGR5",
+          "kinase_symbol": "CAMK2A",
+          "ortholog_identity_pct": 85.8,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "854S",
+          "matched_mouse_site": "854S",
+          "expected_mouse_pos_from_alignment": 854,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "LGR5",
+          "kinase_symbol": "CSNK2A1",
+          "ortholog_identity_pct": 85.8,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "854S",
+          "matched_mouse_site": "854S",
+          "expected_mouse_pos_from_alignment": 854,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "LGR5",
+          "kinase_symbol": "GRK2",
+          "ortholog_identity_pct": 85.8,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "854S",
+          "matched_mouse_site": "854S",
+          "expected_mouse_pos_from_alignment": 854,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "S1PR1",
+          "kinase_symbol": "GRK2",
+          "ortholog_identity_pct": 94.2,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "351S",
+          "matched_mouse_site": "351S",
+          "expected_mouse_pos_from_alignment": 351,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "S1PR1",
+          "kinase_symbol": "GRK3",
+          "ortholog_identity_pct": 94.2,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "351S",
+          "matched_mouse_site": "351S",
+          "expected_mouse_pos_from_alignment": 351,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "S1PR1",
+          "kinase_symbol": "GRK4",
+          "ortholog_identity_pct": 94.2,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "351S",
+          "matched_mouse_site": "351S",
+          "expected_mouse_pos_from_alignment": 351,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "S1PR1",
+          "kinase_symbol": "GRK5",
+          "ortholog_identity_pct": 94.2,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "351S",
+          "matched_mouse_site": "351S",
+          "expected_mouse_pos_from_alignment": 351,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "S1PR1",
+          "kinase_symbol": "GRK6",
+          "ortholog_identity_pct": 94.2,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "351S",
+          "matched_mouse_site": "351S",
+          "expected_mouse_pos_from_alignment": 351,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "ATR",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "60S",
+          "matched_mouse_site": "60S",
+          "expected_mouse_pos_from_alignment": 60,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "CHUK",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 12,
+          "matched_human_site": "33S",
+          "matched_mouse_site": "45S",
+          "expected_mouse_pos_from_alignment": 33,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "CSNK1A1",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "41T",
+          "matched_mouse_site": "41T",
+          "expected_mouse_pos_from_alignment": 41,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "CSNK1D",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "41T",
+          "matched_mouse_site": "41T",
+          "expected_mouse_pos_from_alignment": 41,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "CSNK1E",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "45S",
+          "matched_mouse_site": "45S",
+          "expected_mouse_pos_from_alignment": 45,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "GAK",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "551T",
+          "matched_mouse_site": "551T",
+          "expected_mouse_pos_from_alignment": 551,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "GSK3B",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "41T",
+          "matched_mouse_site": "41T",
+          "expected_mouse_pos_from_alignment": 41,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "NEK2",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "681S",
+          "matched_mouse_site": "681S",
+          "expected_mouse_pos_from_alignment": 681,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "NEK6",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "681S",
+          "matched_mouse_site": "681S",
+          "expected_mouse_pos_from_alignment": 681,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PAK1",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "551T",
+          "matched_mouse_site": "551T",
+          "expected_mouse_pos_from_alignment": 551,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PAK2",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "675S",
+          "matched_mouse_site": "675S",
+          "expected_mouse_pos_from_alignment": 675,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PAK3",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "675S",
+          "matched_mouse_site": "675S",
+          "expected_mouse_pos_from_alignment": 675,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PAK4",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "675S",
+          "matched_mouse_site": "675S",
+          "expected_mouse_pos_from_alignment": 675,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PAK5",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "675S",
+          "matched_mouse_site": "675S",
+          "expected_mouse_pos_from_alignment": 675,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PLK1",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "60S",
+          "matched_mouse_site": "60S",
+          "expected_mouse_pos_from_alignment": 60,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PLK2",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "60S",
+          "matched_mouse_site": "60S",
+          "expected_mouse_pos_from_alignment": 60,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PLK3",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "60S",
+          "matched_mouse_site": "60S",
+          "expected_mouse_pos_from_alignment": 60,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PRKACA",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "552S",
+          "matched_mouse_site": "552S",
+          "expected_mouse_pos_from_alignment": 552,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PRKACB",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "552S",
+          "matched_mouse_site": "552S",
+          "expected_mouse_pos_from_alignment": 552,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PRKCA",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "179S",
+          "matched_mouse_site": "179S",
+          "expected_mouse_pos_from_alignment": 179,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PRKCB",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "179S",
+          "matched_mouse_site": "179S",
+          "expected_mouse_pos_from_alignment": 179,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PRKCD",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "179S",
+          "matched_mouse_site": "179S",
+          "expected_mouse_pos_from_alignment": 179,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PRKCG",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "179S",
+          "matched_mouse_site": "179S",
+          "expected_mouse_pos_from_alignment": 179,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PRKCI",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "681S",
+          "matched_mouse_site": "681S",
+          "expected_mouse_pos_from_alignment": 681,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PRKCQ",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "179S",
+          "matched_mouse_site": "179S",
+          "expected_mouse_pos_from_alignment": 179,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PRKCZ",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 34,
+          "matched_human_site": "715S",
+          "matched_mouse_site": "681S",
+          "expected_mouse_pos_from_alignment": 715,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PRKDC",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 496,
+          "matched_human_site": "556T",
+          "matched_mouse_site": "60S",
+          "expected_mouse_pos_from_alignment": 556,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "PRKG1",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "552S",
+          "matched_mouse_site": "552S",
+          "expected_mouse_pos_from_alignment": 552,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "ROCK1",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "551T",
+          "matched_mouse_site": "551T",
+          "expected_mouse_pos_from_alignment": 551,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "ROCK2",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "551T",
+          "matched_mouse_site": "551T",
+          "expected_mouse_pos_from_alignment": 551,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "TBK1",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "33S",
+          "matched_mouse_site": "33S",
+          "expected_mouse_pos_from_alignment": 33,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "CTNNB1",
+          "kinase_symbol": "ULK1",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "681S",
+          "matched_mouse_site": "681S",
+          "expected_mouse_pos_from_alignment": 681,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX10",
+          "kinase_symbol": "CSNK1A1",
+          "ortholog_identity_pct": 98.5,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "30S",
+          "matched_mouse_site": "30S",
+          "expected_mouse_pos_from_alignment": 30,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX10",
+          "kinase_symbol": "CSNK1D",
+          "ortholog_identity_pct": 98.5,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "30S",
+          "matched_mouse_site": "30S",
+          "expected_mouse_pos_from_alignment": 30,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX10",
+          "kinase_symbol": "CSNK1E",
+          "ortholog_identity_pct": 98.5,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 423,
+          "matched_human_site": "453T",
+          "matched_mouse_site": "30S",
+          "expected_mouse_pos_from_alignment": 453,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX10",
+          "kinase_symbol": "PRKAA1",
+          "ortholog_identity_pct": 98.5,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "27S",
+          "matched_mouse_site": "27S",
+          "expected_mouse_pos_from_alignment": 27,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "SOX10",
+          "kinase_symbol": "PRKAA2",
+          "ortholog_identity_pct": 98.5,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "27S",
+          "matched_mouse_site": "27S",
+          "expected_mouse_pos_from_alignment": 27,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT3",
+          "kinase_symbol": "CAMK2A",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "721T",
+          "matched_mouse_site": "721T",
+          "expected_mouse_pos_from_alignment": 721,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT3",
+          "kinase_symbol": "CAMK2B",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "721T",
+          "matched_mouse_site": "721T",
+          "expected_mouse_pos_from_alignment": 721,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT3",
+          "kinase_symbol": "IKBKB",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "NON_HOMOLOGOUS_DIFFERENT_SITE",
+          "aligned_residue_delta": 573,
+          "matched_human_site": "181S",
+          "matched_mouse_site": "754S",
+          "expected_mouse_pos_from_alignment": 181,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT3",
+          "kinase_symbol": "MAPK1",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "727S",
+          "matched_mouse_site": "727S",
+          "expected_mouse_pos_from_alignment": 727,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT3",
+          "kinase_symbol": "MAPK13",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "727S",
+          "matched_mouse_site": "727S",
+          "expected_mouse_pos_from_alignment": 727,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT3",
+          "kinase_symbol": "MAPK3",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "727S",
+          "matched_mouse_site": "727S",
+          "expected_mouse_pos_from_alignment": 727,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "STAT3",
+          "kinase_symbol": "PDPK1",
+          "ortholog_identity_pct": 99.9,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "721T",
+          "matched_mouse_site": "721T",
+          "expected_mouse_pos_from_alignment": 721,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "NLRP3",
+          "kinase_symbol": "PRKACA",
+          "ortholog_identity_pct": 82.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "295S",
+          "matched_mouse_site": "291S",
+          "expected_mouse_pos_from_alignment": 291,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "NLRP3",
+          "kinase_symbol": "PRKACB",
+          "ortholog_identity_pct": 82.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "295S",
+          "matched_mouse_site": "291S",
+          "expected_mouse_pos_from_alignment": 291,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "NLRP3",
+          "kinase_symbol": "PRKD1",
+          "ortholog_identity_pct": 82.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "295S",
+          "matched_mouse_site": "291S",
+          "expected_mouse_pos_from_alignment": 291,
+          "is_zero_kg_whitespace": false
+        },
+        {
+          "substrate": "NLRP3",
+          "kinase_symbol": "PRKD2",
+          "ortholog_identity_pct": 82.7,
+          "homology_status": "EXACT_HOMOLOGOUS_RESIDUE",
+          "aligned_residue_delta": 0,
+          "matched_human_site": "295S",
+          "matched_mouse_site": "291S",
+          "expected_mouse_pos_from_alignment": 291,
+          "is_zero_kg_whitespace": false
+        }
+      ]
+    }
+  }
+}
