@@ -15,7 +15,8 @@
     "hf_dataset_url": "https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit",
     "protocol_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-preclinical-assay-cascade.md",
     "hardening_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-hardening-audit.md",
-    "seal26_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-singlecell-spatial-result.md"
+    "seal26_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-singlecell-spatial-result.md",
+    "clinical_safety_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-clinical-safety-audit.md"
   },
   "headline": {
     "seal24_verdict": "AF_KINOME_VITILIGO_CALIBRATED / HUMAN_MOUSE_KINOME_CONSERVED",
@@ -64,7 +65,14 @@
     "seal26_sc3_prkcq_tcell_restricted": true,
     "seal26_sc3_prkcb_tcell_restricted": true,
     "seal26_sc3_tier1a_ls_pass": 4,
-    "seal26_sc4_regen_epi_over_vasc": 2.691
+    "seal26_sc4_regen_epi_over_vasc": 2.691,
+    "clinical_ae_leads_with_results": 13,
+    "clinical_ae_leads_total": 18,
+    "clinical_ae_unique_trials": 69,
+    "clinical_ae_active_n": 11466,
+    "clinical_ae_control_n": 7089,
+    "clinical_ae_active_pigment_events": 3,
+    "clinical_ae_control_pigment_events": 0
   },
   "zero_onc_leads": [
     {
@@ -84,7 +92,18 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "None (0)",
       "assay_tier": "Tier 1A-3 (Topical Immune)",
-      "watchpoint": "Ph3; 0 ext hits <=10x (4.5 nM MAPK14); ultra-selective topical p38alpha comparator."
+      "watchpoint": "Ph3; 0 ext hits <=10x (4.5 nM MAPK14); ultra-selective topical p38alpha comparator.",
+      "ctgov_posted_trials": 3,
+      "ctgov_active_n": 54,
+      "ctgov_active_sae_pct": 29.63,
+      "ctgov_control_sae_pct": 56.76,
+      "ctgov_lft_events": 1,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 6,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "LOW_DERM_AND_LFT_SIGNAL_IN_POSTED_TRIALS"
+      ]
     },
     {
       "pref_name": "LOSMAPIMOD",
@@ -105,7 +124,22 @@
       ],
       "top_external_coengaged_summary": "STK24 (8.0), MAPK11 (7.6), MAPKAPK2 (7.6)",
       "assay_tier": "Tier 1A-2 (Topical Immune)",
-      "watchpoint": "Ph3; MAPK11/STK24/MAPKAPK2 <=10x (MK2 via p38alpha complex); test topical STAT1 pS727."
+      "watchpoint": "Ph3; MAPK11/STK24/MAPKAPK2 <=10x (MK2 via p38alpha complex); test topical STAT1 pS727.",
+      "ctgov_posted_trials": 12,
+      "ctgov_active_n": 3333,
+      "ctgov_active_sae_pct": 16.5,
+      "ctgov_control_sae_pct": 16.16,
+      "ctgov_lft_events": 21,
+      "ctgov_pigment_events": 2,
+      "ctgov_non_ocular_rash_events": 49,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "PIGMENTATION_SIGNAL(2)",
+        "LFT_HEPATIC(21)",
+        "SKIN_RASH_DERM(49)",
+        "CARDIAC_FLUID_SAE(123)",
+        "SERIOUS_INFECTION_SAE(65)"
+      ]
     },
     {
       "pref_name": "PH-797804",
@@ -124,7 +158,19 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "None (0)",
       "assay_tier": "Tier 1A Backup (Immune)",
-      "watchpoint": "Ph2; 0 ext hits <=10x (3.9 nM MAPK14); oral p38alpha class tachyphylaxis -> topical only."
+      "watchpoint": "Ph2; 0 ext hits <=10x (3.9 nM MAPK14); oral p38alpha class tachyphylaxis -> topical only.",
+      "ctgov_posted_trials": 1,
+      "ctgov_active_n": 227,
+      "ctgov_active_sae_pct": 6.17,
+      "ctgov_control_sae_pct": 1.33,
+      "ctgov_lft_events": 0,
+      "ctgov_pigment_events": 1,
+      "ctgov_non_ocular_rash_events": 34,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "PIGMENTATION_SIGNAL(1)",
+        "SKIN_RASH_DERM(34)"
+      ]
     },
     {
       "pref_name": "VX-702",
@@ -143,7 +189,16 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "MAPKAPK2 (9.5), ALK (8.7), MYLK (8.5)",
       "assay_tier": "Demoted (Kinobeads Caution)",
-      "watchpoint": "Demoted by mechanical rule: Kinobeads MAPKAPK2 (9.5, p38alpha-MK2 co-complex pulldown) + ALK (8.7) / MYLK (8.5)."
+      "watchpoint": "Demoted by mechanical rule: Kinobeads MAPKAPK2 (9.5, p38alpha-MK2 co-complex pulldown) + ALK (8.7) / MYLK (8.5).",
+      "ctgov_posted_trials": null,
+      "ctgov_active_n": null,
+      "ctgov_active_sae_pct": null,
+      "ctgov_control_sae_pct": null,
+      "ctgov_lft_events": null,
+      "ctgov_pigment_events": null,
+      "ctgov_non_ocular_rash_events": null,
+      "ctgov_oncology_trials": null,
+      "ctgov_safety_flags": []
     },
     {
       "pref_name": "BMS-582949",
@@ -162,7 +217,18 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "MAPK11 (7.2)",
       "assay_tier": "Tier 1A-1 (Topical Immune)",
-      "watchpoint": "Ph2 psoriasis/RA; 1 ext hit (MAPK11 7.2); test topical +/- 100 nM ruxolitinib on STAT1 pS727."
+      "watchpoint": "Ph2 psoriasis/RA; 1 ext hit (MAPK11 7.2); test topical +/- 100 nM ruxolitinib on STAT1 pS727.",
+      "ctgov_posted_trials": 0,
+      "ctgov_active_n": 0,
+      "ctgov_active_sae_pct": null,
+      "ctgov_control_sae_pct": null,
+      "ctgov_lft_events": 0,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 0,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "NO_CTGOV_POSTED_RESULTS"
+      ]
     },
     {
       "pref_name": "ACUMAPIMOD",
@@ -181,7 +247,20 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "None (0)",
       "assay_tier": "Tier 1A Backup (Immune)",
-      "watchpoint": "Ph2; MoA-only p38alpha; confirm direct potency & skin permeation."
+      "watchpoint": "Ph2; MoA-only p38alpha; confirm direct potency & skin permeation.",
+      "ctgov_posted_trials": 3,
+      "ctgov_active_n": 376,
+      "ctgov_active_sae_pct": 19.41,
+      "ctgov_control_sae_pct": 22.6,
+      "ctgov_lft_events": 16,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 11,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "LFT_HEPATIC(16)",
+        "SKIN_RASH_DERM(11)",
+        "SERIOUS_INFECTION_SAE(12)"
+      ]
     },
     {
       "pref_name": "DILMAPIMOD",
@@ -200,7 +279,18 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "None (0)",
       "assay_tier": "Tier 1A Backup (Immune)",
-      "watchpoint": "Ph2; MoA-only p38alpha; oral COPD class caveat -> topical only."
+      "watchpoint": "Ph2; MoA-only p38alpha; oral COPD class caveat -> topical only.",
+      "ctgov_posted_trials": 0,
+      "ctgov_active_n": 0,
+      "ctgov_active_sae_pct": null,
+      "ctgov_control_sae_pct": null,
+      "ctgov_lft_events": 0,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 0,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "NO_CTGOV_POSTED_RESULTS"
+      ]
     },
     {
       "pref_name": "MW-150",
@@ -219,7 +309,18 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "None (0)",
       "assay_tier": "Tier 1A Backup (Immune)",
-      "watchpoint": "Ph2; 0 ext hits <=10x; lower potency (pChEMBL 6.64) p38alpha backup."
+      "watchpoint": "Ph2; 0 ext hits <=10x; lower potency (pChEMBL 6.64) p38alpha backup.",
+      "ctgov_posted_trials": 0,
+      "ctgov_active_n": 0,
+      "ctgov_active_sae_pct": null,
+      "ctgov_control_sae_pct": null,
+      "ctgov_lft_events": 0,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 0,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "NO_CTGOV_POSTED_RESULTS"
+      ]
     },
     {
       "pref_name": "NETARSUDIL",
@@ -238,7 +339,19 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "None (0)",
       "assay_tier": "Tier 1B-1 (FDA Topical Regen)",
-      "watchpoint": "FDA-approved topical ROCK2/ROCK1 (0 ext <=10x); test melanocyte dendrite/adhesion & CTNNB1 sign."
+      "watchpoint": "FDA-approved topical ROCK2/ROCK1 (0 ext <=10x); test melanocyte dendrite/adhesion & CTNNB1 sign.",
+      "ctgov_posted_trials": 23,
+      "ctgov_active_n": 3758,
+      "ctgov_active_sae_pct": 1.94,
+      "ctgov_control_sae_pct": 2.54,
+      "ctgov_lft_events": 0,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 2,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "LOCAL_OCULAR_HYPERAEMIA(3220)",
+        "CARDIAC_FLUID_SAE(16)"
+      ]
     },
     {
       "pref_name": "RIPASUDIL",
@@ -257,7 +370,18 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "None (0)",
       "assay_tier": "Tier 1B-2 (Topical Regen)",
-      "watchpoint": "Ph3 / Japan-approved topical ROCK2/ROCK1 (0 ext <=10x; cLogP 1.75 comparator to netarsudil)."
+      "watchpoint": "Ph3 / Japan-approved topical ROCK2/ROCK1 (0 ext <=10x; cLogP 1.75 comparator to netarsudil).",
+      "ctgov_posted_trials": 2,
+      "ctgov_active_n": 602,
+      "ctgov_active_sae_pct": 1.83,
+      "ctgov_control_sae_pct": 1.05,
+      "ctgov_lft_events": 0,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 0,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "LOCAL_OCULAR_HYPERAEMIA(84)"
+      ]
     },
     {
       "pref_name": "FASUDIL",
@@ -276,7 +400,18 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "PKN3 (7.0), CLK1 (6.8)",
       "assay_tier": "Tier 1B Backup (Regen)",
-      "watchpoint": "Approved (Japan); lower ROCK2 potency (6.80) with PKN3/CLK1 <=10x."
+      "watchpoint": "Approved (Japan); lower ROCK2 potency (6.80) with PKN3/CLK1 <=10x.",
+      "ctgov_posted_trials": 3,
+      "ctgov_active_n": 61,
+      "ctgov_active_sae_pct": 0.0,
+      "ctgov_control_sae_pct": 0.0,
+      "ctgov_lft_events": 0,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 0,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "LOW_DERM_AND_LFT_SIGNAL_IN_POSTED_TRIALS"
+      ]
     },
     {
       "pref_name": "VEROSUDIL",
@@ -295,7 +430,18 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "None (0)",
       "assay_tier": "Tier 1B Backup (Topical Regen)",
-      "watchpoint": "Ph2 topical ROCK2 (pChEMBL 8.70, 0 ext <=10x); high-potency ROCK backup."
+      "watchpoint": "Ph2 topical ROCK2 (pChEMBL 8.70, 0 ext <=10x); high-potency ROCK backup.",
+      "ctgov_posted_trials": 0,
+      "ctgov_active_n": 0,
+      "ctgov_active_sae_pct": null,
+      "ctgov_control_sae_pct": null,
+      "ctgov_lft_events": 0,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 0,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "NO_CTGOV_POSTED_RESULTS"
+      ]
     },
     {
       "pref_name": "TIDEGLUSIB",
@@ -314,7 +460,18 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "None (0)",
       "assay_tier": "Tier 1B-4 (GSK3B Sign Test)",
-      "watchpoint": "Ph2 non-ATP-competitive GSK3B (0 ext <=10x); Open Targets flags carcinogenicity/mitochondria -> pulsed topical only."
+      "watchpoint": "Ph2 non-ATP-competitive GSK3B (0 ext <=10x); Open Targets flags carcinogenicity/mitochondria -> pulsed topical only.",
+      "ctgov_posted_trials": 2,
+      "ctgov_active_n": 44,
+      "ctgov_active_sae_pct": 2.27,
+      "ctgov_control_sae_pct": 0.0,
+      "ctgov_lft_events": 0,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 3,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "LOW_DERM_AND_LFT_SIGNAL_IN_POSTED_TRIALS"
+      ]
     },
     {
       "pref_name": "INDIRUBIN",
@@ -333,7 +490,18 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "CDK2 (8.5)",
       "assay_tier": "Tier 1B-3 (GSK3B Sign Test)",
-      "watchpoint": "Ph2 psoriasis; GSK3B 8.35 vs CDK2 8.5 off-target + purple/red dye staining caveat."
+      "watchpoint": "Ph2 psoriasis; GSK3B 8.35 vs CDK2 8.5 off-target + purple/red dye staining caveat.",
+      "ctgov_posted_trials": 1,
+      "ctgov_active_n": 33,
+      "ctgov_active_sae_pct": 0.0,
+      "ctgov_control_sae_pct": 0.0,
+      "ctgov_lft_events": 0,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 0,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "LOW_DERM_AND_LFT_SIGNAL_IN_POSTED_TRIALS"
+      ]
     },
     {
       "pref_name": "TANZISERTIB",
@@ -356,7 +524,16 @@
       ],
       "top_external_coengaged_summary": "MAPK10 (8.2), MAPK9 (8.2)",
       "assay_tier": "Demoted (External JNK1/2/3)",
-      "watchpoint": "Demoted out of Ser/Thr tier: primary curated targets are MAPK8/9/10 (pChEMBL 8.2 vs GAK 6.8)."
+      "watchpoint": "Demoted out of Ser/Thr tier: primary curated targets are MAPK8/9/10 (pChEMBL 8.2 vs GAK 6.8).",
+      "ctgov_posted_trials": null,
+      "ctgov_active_n": null,
+      "ctgov_active_sae_pct": null,
+      "ctgov_control_sae_pct": null,
+      "ctgov_lft_events": null,
+      "ctgov_pigment_events": null,
+      "ctgov_non_ocular_rash_events": null,
+      "ctgov_oncology_trials": null,
+      "ctgov_safety_flags": []
     },
     {
       "pref_name": "RUBOXISTAURIN",
@@ -375,7 +552,19 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "PRKCQ (8.6), PRKCE (8.0), PIM3 (7.9)",
       "assay_tier": "Tier 2-2 (PKCbeta/PRKCQ Immune-Biased)",
-      "watchpoint": "Ph3; Seal #26 proves PRKCB (0.9% Mel, 6.4x T/Mel) & PRKCQ (0.0% Mel) spare melanocytes -> predicted wider Stage 1 safety window vs sotrastaurin."
+      "watchpoint": "Ph3; Seal #26 proves PRKCB (0.9% Mel, 6.4x T/Mel) & PRKCQ (0.0% Mel) spare melanocytes -> predicted wider Stage 1 safety window vs sotrastaurin.",
+      "ctgov_posted_trials": 4,
+      "ctgov_active_n": 1068,
+      "ctgov_active_sae_pct": 30.99,
+      "ctgov_control_sae_pct": 31.65,
+      "ctgov_lft_events": 1,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 0,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "CARDIAC_FLUID_SAE(98)",
+        "SERIOUS_INFECTION_SAE(98)"
+      ]
     },
     {
       "pref_name": "SOTRASTAURIN",
@@ -394,7 +583,20 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "PRKCQ (9.0), PRKD3 (8.7), PRKCE (8.2), PRKCH (8.2)",
       "assay_tier": "Tier 2-1 (Dual-Axis Conflict)",
-      "watchpoint": "Ph2 psoriasis/uveitis; co-engages T-cell PRKCQ (9.0) + JAK1 228S (0 aa) vs CTNNB1 conflict -> Stage 1 MEL_DIFF gate."
+      "watchpoint": "Ph2 psoriasis/uveitis; co-engages T-cell PRKCQ (9.0) + JAK1 228S (0 aa) vs CTNNB1 conflict -> Stage 1 MEL_DIFF gate.",
+      "ctgov_posted_trials": 1,
+      "ctgov_active_n": 38,
+      "ctgov_active_sae_pct": 50.0,
+      "ctgov_control_sae_pct": null,
+      "ctgov_lft_events": 20,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 60,
+      "ctgov_oncology_trials": 1,
+      "ctgov_safety_flags": [
+        "ONCOLOGY_TRIAL_CONFOUNDED(1)",
+        "LFT_HEPATIC(20)",
+        "SKIN_RASH_DERM(60)"
+      ]
     },
     {
       "pref_name": "SAR-407899 FREE BASE",
@@ -413,7 +615,16 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "PKN2 (8.1), CDC42BPA (8.0), AAK1 (7.9), Uncharacterized protein FLJ45252 (7.9)",
       "assay_tier": "Broad Polypharmacology",
-      "watchpoint": "Ph2 PRKG1/ROCK2 with 7 external kinases <=10x (PKN2, CDC42BPA, AAK1) + dual-axis conflict."
+      "watchpoint": "Ph2 PRKG1/ROCK2 with 7 external kinases <=10x (PKN2, CDC42BPA, AAK1) + dual-axis conflict.",
+      "ctgov_posted_trials": null,
+      "ctgov_active_n": null,
+      "ctgov_active_sae_pct": null,
+      "ctgov_control_sae_pct": null,
+      "ctgov_lft_events": null,
+      "ctgov_pigment_events": null,
+      "ctgov_non_ocular_rash_events": null,
+      "ctgov_oncology_trials": null,
+      "ctgov_safety_flags": []
     },
     {
       "pref_name": "DECERNOTINIB",
@@ -434,7 +645,16 @@
       ],
       "top_external_coengaged_summary": "JAK3 (8.6), TYK2 (8.0), JAK1 (7.8), JAK2 (7.8)",
       "assay_tier": "Demoted (External JAK3)",
-      "watchpoint": "Demoted out of Ser/Thr tier: primary curated target is JAK3 (pChEMBL 8.6 vs PRKCD 7.2)."
+      "watchpoint": "Demoted out of Ser/Thr tier: primary curated target is JAK3 (pChEMBL 8.6 vs PRKCD 7.2).",
+      "ctgov_posted_trials": null,
+      "ctgov_active_n": null,
+      "ctgov_active_sae_pct": null,
+      "ctgov_control_sae_pct": null,
+      "ctgov_lft_events": null,
+      "ctgov_pigment_events": null,
+      "ctgov_non_ocular_rash_events": null,
+      "ctgov_oncology_trials": null,
+      "ctgov_safety_flags": []
     },
     {
       "pref_name": "NEFLAMAPIMOD",
@@ -453,7 +673,18 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "MAPK11 (7.0)",
       "assay_tier": "Systemic Immune Comparator",
-      "watchpoint": "Ph2 oral MAPK14 (1 ext MAPK11 7.0); systemic reference against topical p38alpha leads."
+      "watchpoint": "Ph2 oral MAPK14 (1 ext MAPK11 7.0); systemic reference against topical p38alpha leads.",
+      "ctgov_posted_trials": 6,
+      "ctgov_active_n": 384,
+      "ctgov_active_sae_pct": 8.33,
+      "ctgov_control_sae_pct": 6.94,
+      "ctgov_lft_events": 8,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 0,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "LFT_HEPATIC(8)"
+      ]
     },
     {
       "pref_name": "OFIRNOFLAST",
@@ -472,7 +703,18 @@
       "external_curated_moas": [],
       "top_external_coengaged_summary": "None (0)",
       "assay_tier": "Tier 1A-6 (NEK7 / PDE4B)",
-      "watchpoint": "Ph2 systemic NEK7/NLRP3 (0 ext <=10x); tests NEK7 regulation of melanocyte PDE4B / IL1B."
+      "watchpoint": "Ph2 systemic NEK7/NLRP3 (0 ext <=10x); tests NEK7 regulation of melanocyte PDE4B / IL1B.",
+      "ctgov_posted_trials": 0,
+      "ctgov_active_n": 0,
+      "ctgov_active_sae_pct": null,
+      "ctgov_control_sae_pct": null,
+      "ctgov_lft_events": 0,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 0,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "NO_CTGOV_POSTED_RESULTS"
+      ]
     },
     {
       "pref_name": "BARDOXOLONE METHYL",
@@ -494,7 +736,21 @@
       ],
       "top_external_coengaged_summary": "None (0)",
       "assay_tier": "Systemic Immune Comparator",
-      "watchpoint": "Ph3; ChEMBL lists NFE2L2 (INHIBITOR) — pharmacologically KEAP1 covalent inhibitor / NRF2 activator + IKBKB."
+      "watchpoint": "Ph3; ChEMBL lists NFE2L2 (INHIBITOR) — pharmacologically KEAP1 covalent inhibitor / NRF2 activator + IKBKB.",
+      "ctgov_posted_trials": 9,
+      "ctgov_active_n": 1488,
+      "ctgov_active_sae_pct": 17.74,
+      "ctgov_control_sae_pct": 11.08,
+      "ctgov_lft_events": 448,
+      "ctgov_pigment_events": 0,
+      "ctgov_non_ocular_rash_events": 62,
+      "ctgov_oncology_trials": 0,
+      "ctgov_safety_flags": [
+        "LFT_HEPATIC(448)",
+        "SKIN_RASH_DERM(62)",
+        "CARDIAC_FLUID_SAE(23)",
+        "SERIOUS_INFECTION_SAE(75)"
+      ]
     }
   ],
   "assay_cascade_stages": [

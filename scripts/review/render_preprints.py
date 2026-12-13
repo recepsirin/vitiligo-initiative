@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Render medRxiv-ready standalone HTML and vector-embedded PDF preprints.
 
-Converts ``docs/methods-preprint-draft.md`` and ``docs/forecasting-preprint-draft.md``
+Converts ``docs/methods-preprint-draft.md``, ``docs/forecasting-preprint-draft.md``,
+and the segregated CC BY-NC 4.0 companion ``docs/kinome/kinome-preprint-draft.md``
 into self-contained HTML (inlined vector SVGs + deterministic offline LaTeX math
 rendering, zero external CDN calls) and optional print-ready PDFs via headless
 Google Chrome into local gitignored ``exports/preprints/``.
@@ -26,8 +27,9 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_OUT = ROOT / "exports" / "preprints"
 DEFAULT_PREPRINTS: tuple[tuple[str, Path], ...] = (
-    ("vitiligo-methods-preprint-v1.6", ROOT / "docs" / "methods-preprint-draft.md"),
+    ("vitiligo-methods-preprint-v1.7", ROOT / "docs" / "methods-preprint-draft.md"),
     ("vitiligo-forecasting-preprint-v0.3", ROOT / "docs" / "forecasting-preprint-draft.md"),
+    ("vitiligo-kinome-technical-note-v1.0", ROOT / "docs" / "kinome" / "kinome-preprint-draft.md"),
 )
 
 CHROME_CANDIDATES: tuple[str, ...] = (
@@ -57,6 +59,9 @@ LATEX_SYMBOLS: dict[str, str] = {
     "Delta": "\u0394",
     "Phi": "\u03a6",
     "times": "\u00d7",
+    "pm": "\u00b1",
+    "rightarrow": "\u2192",
+    "to": "\u2192",
     "cdot": "\u00b7",
     "le": "\u2264",
     "leq": "\u2264",

@@ -67,10 +67,11 @@ def test_preprocess_preserves_currency_dollars(tmp_path: Path) -> None:
 
 
 def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
-    """Both medRxiv manuscripts inline all SVGs with zero leaked tokens or raw LaTeX."""
+    """All three manuscripts inline every SVG with zero leaked tokens or raw LaTeX."""
     expected_svgs = {
-        "vitiligo-methods-preprint-v1.6": 12,
+        "vitiligo-methods-preprint-v1.7": 12,
         "vitiligo-forecasting-preprint-v0.3": 3,
+        "vitiligo-kinome-technical-note-v1.0": 2,
     }
     for slug, md_path in rp.DEFAULT_PREPRINTS:
         html_out = rp.render_markdown_to_html(md_path)
@@ -89,21 +90,32 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
         raw_latex = re.findall(r"\\[A-Za-z]+", text_only)
         assert raw_latex == [], f"Unexpected raw LaTeX in {slug}: {raw_latex}"
 
-    # Verify Methods currency figures, runtime table, and Forecasting 23/23 seal sync survived rendering
+    # Verify Methods currency figures, runtime table, Forecasting 2026-12-13 sync, and Kinome AE table
     methods_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[0][1])
     assert "$45/year" in methods_html
     assert "$14,658/year" in methods_html
     assert "23/23" in methods_html
+    assert "26/26" in methods_html
     assert "848.3 MB" in methods_html
+    assert "14.64 s" in methods_html
 
     forecasting_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[1][1])
     assert "23/23" in forecasting_html
+    assert "2026-12-13" in forecasting_html
+
+    kinome_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[2][1])
+    assert "CC BY-NC 4.0" in kinome_html
+    assert "11,466" in kinome_html
+    assert "NCT01801358" in kinome_html
 
 
 def test_all_committed_figure_svgs_are_valid_xml() -> None:
-    """Every committed preprint SVG parses strictly as well-formed XML."""
-    svgs = sorted((ROOT / "docs" / "figures").rglob("*.svg"))
-    assert len(svgs) == 15
+    """Every committed preprint and Kinome SVG parses strictly as well-formed XML."""
+    svgs = sorted(
+        list((ROOT / "docs" / "figures").rglob("*.svg"))
+        + list((ROOT / "docs" / "kinome" / "figures").rglob("*.svg"))
+    )
+    assert len(svgs) == 17
     for svg in svgs:
         root = ET.parse(svg).getroot()
         assert root.tag.endswith("svg"), f"Unexpected root tag in {svg}: {root.tag}"

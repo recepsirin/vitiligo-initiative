@@ -180,13 +180,13 @@ Contents:
   jak/forecasts/            — sealed forecasts and scoreboard (README.md), topline check,
                               model evaluations, povorcitinib check, evidence ranking (voi/),
                               watch triage
-  jak/docs/methods-preprint-draft.md — methods manuscript draft v1.6 (+ 12 vector SVG figures & runtime benchmark)
-  jak/docs/forecasting-preprint-draft.md — forecasting manuscript draft v0.3 (+ 3 vector SVG figures)
+  jak/docs/methods-preprint-draft.md — methods manuscript draft v1.7 (+ 12 vector SVG figures & runtime benchmark)
+  jak/docs/forecasting-preprint-draft.md — forecasting manuscript draft v0.3 (+ 3 vector SVG figures, 2026-12-13 watch sync)
   jak/docs/cross-seal-evidence-synthesis.{md,json} — deterministic 57/57 GEO reconciliation (40 viable + 17 excluded/wrappers) across all 12 omics/proteomics seals
   jak/docs/target-convergence-matrix.{md,json} — 6-layer translational target evidence convergence matrix (33 canonical targets)
   jak/docs/cellgemma-noise-ceiling-audit.{md,json} — 5-cohort model-free biological split-half noise-ceiling audit
-  jak/docs/*preregistration.md — every pre-registration, sealed before its first result (25 SHA-256 seals total: 23 Apache-2.0/CC-BY + 2 segregated CC BY-NC 4.0 Kinome seals)
-  kinome_cc_by_nc/          — SEGREGATED CC BY-NC 4.0 / CC BY-SA 3.0 (non-commercial only): Seals #24-#25 AlphaFold Kinome x ChEMBL 37 audit, Hardening Checks 1-4, 3-panel SVG, & VAL-KINOME-2026-V1 assay cascade
+  jak/docs/*preregistration.md — every pre-registration, sealed before its first result (26 SHA-256 seals total: 23 Apache-2.0/CC-BY + 3 segregated CC BY-NC 4.0 Kinome seals)
+  kinome_cc_by_nc/          — SEGREGATED CC BY-NC 4.0 / CC BY-SA 3.0 (non-commercial only): Seals #24-#26 AlphaFold Kinome x ChEMBL 37 + single-cell/8 um Visium HD audit, Hardening Checks 1-4, 69-trial CT.gov AE safety audit, two 3-panel SVGs, VAL-KINOME-2026-V1 assay cascade, & standalone Technical Note draft v1.0
   jak/docs/durability/      — sealed S_TRM feasibility, scRNA-seq, 8 um Visium HD spatial, causal perturbations, multi-context TCR/neutrophil/HCQ, blister proteomics, FACS/scTRM & canine conservation validations
   jak/docs/repigmentation/  — repigmentation map, sealed 12-gene S_McSC validation (6/6 cohorts), GSE45226/GSE31641 staging & phenol audit, & GSE102271/GSE180647/GSE247532/GSE302067 Mitf-ISG/niche/UVB/hairless audit
   jak/docs/spread/          — Outcome 1 activity-endpoint audit (83/857 trials), arrest definition & 4-cohort blood biomarker audit

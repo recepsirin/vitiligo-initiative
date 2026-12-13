@@ -253,7 +253,7 @@ def build_snapshot(
 - **Git commit:** `{provenance["git_commit"]}`
 - **Repository:** {provenance["repository"]}
 - **License:** Apache-2.0 (see `LICENSE` and `NOTICE`)
-- **Non-Commercial Segregation:** AlphaFold Kinome x ChEMBL 37 artifacts (`docs/kinome/` and Seals #24-#25, `CC BY-NC 4.0 / CC BY-SA 3.0`) are deliberately excluded from this Apache-2.0 archive and published separately at https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit .
+- **Non-Commercial Segregation:** AlphaFold Kinome x ChEMBL 37 artifacts (`docs/kinome/` and Seals #24-#26, `CC BY-NC 4.0 / CC BY-SA 3.0`) are deliberately excluded from this Apache-2.0 archive and published separately at https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit .
 
 ## Verification Commands
 

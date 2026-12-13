@@ -26,6 +26,7 @@ SEAL24_JSON = ROOT / "docs" / "kinome" / "data" / "alphafold-kinome-vitiligo-val
 SEAL25_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-chembl-repurposing-validation.json"
 HARDENING_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-hardening-audit.json"
 SEAL26_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-singlecell-spatial-validation.json"
+CLINICAL_AE_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-clinical-safety-audit.json"
 FIGURE_SVG = ROOT / "docs" / "kinome" / "figures" / "fig_kinome_signaling_and_repurposing.svg"
 FIGURE_SEAL26_SVG = ROOT / "docs" / "kinome" / "figures" / "fig_kinome_singlecell_spatial.svg"
 
@@ -39,11 +40,12 @@ def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> int:
 
 
 def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
-    """Assemble all 6 viewer-ready JSONL configs, raw JSONs, SVG figures, and README."""
+    """Assemble all 7 viewer-ready JSONL configs, raw JSONs, SVG figures, and README."""
     d24 = json.loads(SEAL24_JSON.read_text(encoding="utf-8"))
     d25 = json.loads(SEAL25_JSON.read_text(encoding="utf-8"))
     dh = json.loads(HARDENING_JSON.read_text(encoding="utf-8"))
     d26 = json.loads(SEAL26_JSON.read_text(encoding="utf-8"))
+    dae = json.loads(CLINICAL_AE_JSON.read_text(encoding="utf-8"))
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -231,7 +233,42 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
             }
         )
 
-    # 6. audit_summary_gates (14 rows)
+    # 6. clinical_trial_ae_safety (18 on-target Zero-Onc / systemic leads)
+    ae_rows: list[dict[str, Any]] = []
+    for r in dae["drug_safety_profiles"]:
+        act_ae = r["active_ae_event_counts"]
+        ctrl_ae = r["control_ae_event_counts"]
+        ae_rows.append(
+            {
+                "pref_name": r["pref_name"],
+                "peak_kinase": r["peak_kinase"],
+                "seal25_axis": r["seal25_axis"],
+                "n_posted_ctgov_trials": int(r["n_posted_ctgov_trials"]),
+                "n_oncology_trials": int(r["n_oncology_trials"]),
+                "sample_nct_ids": ", ".join(r["sample_nct_ids"]),
+                "top_indications": ", ".join(r["top_indications"]),
+                "active_at_risk": int(r["active_at_risk"]),
+                "active_sae_affected": int(r["active_sae_affected"]),
+                "active_sae_rate_pct": r["active_sae_rate_pct"],
+                "active_deaths": int(r["active_deaths"]),
+                "control_at_risk": int(r["control_at_risk"]),
+                "control_sae_affected": int(r["control_sae_affected"]),
+                "control_sae_rate_pct": r["control_sae_rate_pct"],
+                "control_deaths": int(r["control_deaths"]),
+                "active_pigmentation_or_vitiligo": int(act_ae["pigmentation_or_vitiligo"]),
+                "control_pigmentation_or_vitiligo": int(ctrl_ae["pigmentation_or_vitiligo"]),
+                "active_non_ocular_rash_dermatitis": int(act_ae["cutaneous_rash_dermatitis"]),
+                "active_ocular_local_tolerability": int(act_ae["ocular_local_tolerability"]),
+                "active_hepatic_lft_elevation": int(act_ae["hepatic_lft_elevation"]),
+                "active_serious_infection_sae": int(act_ae["serious_infection_sae"]),
+                "active_cardiac_or_fluid_sae": int(act_ae["cardiac_or_fluid_sae"]),
+                "active_malignancy_sae": int(act_ae["malignancy_sae"]),
+                "safety_flags": ", ".join(r["safety_flags"]),
+            }
+        )
+
+    # 7. audit_summary_gates (15 rows)
+    ae_sum = dae["summary"]
     a1_26 = d26["arm1_gate_sc1_vascular_control"]
     a2_26 = d26["arm2_gate_sc2_edge_coresidency"]
     a3_26 = d26["arm3_gate_sc3_drug_target_safety"]
@@ -332,6 +369,12 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
             "verdict": a4_26["verdict"],
             "metric": f"Regen CTNNB1/SOX9-(CSNK1/GSK3B/ROCK) {a4_26['pooled_regenerative_epi_vs_vasc']['ratio_a_over_b']}x epidermis/vascular (MW p={a4_26['pooled_regenerative_epi_vs_vasc']['mw_p_greater']:.2e}, 256 um block p={a4_26['pooled_regenerative_epi_vs_vasc']['block_wilcoxon_p_greater']:.4f})",
         },
+        {
+            "seal": "Clinical AE",
+            "gate": "ClinicalTrials.gov v2 Posted AE Safety Audit (18 On-Target Leads)",
+            "verdict": "HUMAN_SAFETY_DENOMINATORS_AUDITED",
+            "metric": f"{ae_sum['n_leads_with_posted_ctgov_ae']}/{ae_sum['n_leads_audited']} leads across {ae_sum['unique_posted_trials_audited']} unique trials ({ae_sum['total_active_participants_at_risk']:,} active vs {ae_sum['total_control_participants_at_risk']:,} ctrl; {ae_sum['total_active_pigmentation_or_vitiligo_events']} active vs {ae_sum['total_control_pigmentation_or_vitiligo_events']} ctrl pigment; topical ROCKi 0 LFT/0 pigment; sotrastaurin NCT01801358 uveal-melanoma MEK-combo caveat)",
+        },
     ]
 
     counts = {
@@ -350,6 +393,9 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
         "zero_onc_drug_selectivity": _write_jsonl(
             out_dir / "data" / "zero_onc_drug_selectivity.jsonl", sel_rows
         ),
+        "clinical_trial_ae_safety": _write_jsonl(
+            out_dir / "data" / "clinical_trial_ae_safety.jsonl", ae_rows
+        ),
         "priority_kinase_dossier": _write_jsonl(
             out_dir / "data" / "priority_kinase_dossier.jsonl", k_rows
         ),
@@ -358,7 +404,7 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
     # Copy raw structured JSONs & 3-panel SVG assets
     raw_dir = out_dir / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    for src in (SEAL24_JSON, SEAL25_JSON, HARDENING_JSON, SEAL26_JSON):
+    for src in (SEAL24_JSON, SEAL25_JSON, HARDENING_JSON, SEAL26_JSON, CLINICAL_AE_JSON):
         shutil.copy2(src, raw_dir / src.name)
     assets_dir = out_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
@@ -407,6 +453,10 @@ configs:
     data_files:
       - split: train
         path: data/singlecell_spatial_coresidency.jsonl
+  - config_name: clinical_trial_ae_safety
+    data_files:
+      - split: train
+        path: data/clinical_trial_ae_safety.jsonl
 ---
 
 # Vitiligo AlphaFold Kinome & ChEMBL 37 Pre-Registered Signaling Audit
@@ -434,8 +484,9 @@ Two cryptographically pre-registered empirical stress tests (**Seal #24** `PRERE
 | Config | Rows | Description |
 |---|---:|---|
 | `default` (`conserved_kinome_edges`) | `112` | All human-mouse conserved (`>= 0.25`) vitiligo substrate-kinase edges with primary flag, skin expression, exact Needleman-Wunsch residue homology (`delta_aa`), and automated UniProtKB membrane/secretory topology verdicts. |
-| `audit_summary_gates` | `14` | Headline mechanical verdicts across Seals #24-#26 and Hardening Checks 1-4. |
+| `audit_summary_gates` | `15` | Headline mechanical verdicts across Seals #24-#26, Hardening Checks 1-4, and ClinicalTrials.gov v2 AE safety audit. |
 | `singlecell_spatial_coresidency` | `111` | **Seal #26:** Single-cell (`43,635` human skin cells: `GSE298871` + `GSE203262`) target vs. stromal co-residency across all `111` topology-accessible conserved edges (`16/16` `VAL` leads validated; `11` bulk-skin edges reclassified; `PRKCQ`/`PRKCB` immune-restricted vs `PRKCA`/`PRKCD`/`PRKD1` in melanocytes). |
+| `clinical_trial_ae_safety` | `18` | **ClinicalTrials.gov v2 AE Safety Audit:** Deterministic posted human trial safety denominators across all `18` `ON_TARGET_SELECTIVE_LEAD` drugs (`13/18` leads, `69` unique trials, `11,466` active vs. `7,089` comparator exposures, pigmentation/rash/LFT/infection/cardiac counts, and `NCT01801358` oncology-combo flag). |
 | `gate1_calibration_controls` | `16` | `12` locked primary + `4` exploratory UniProtKB canonical Ser/Thr calibration sites. |
 | `zero_onc_drug_selectivity` | `22` | Full-proteome ChEMBL 37 selectivity, topicality (`MW`/`cLogP`/`PSA`), and clinical caveats for all `19` strict `Zero-Onc` topical + `3` systemic leads. |
 | `priority_kinase_dossier` | `50` | Complete 50-kinase dossier pairing clinical inhibitors with Open Targets `26.09` validated chemical probes (`24/50`) and target safety liabilities (`31/50`). |
@@ -459,7 +510,7 @@ def push_dataset(out_dir: Path, repo_id: str) -> str:
         folder_path=str(out_dir),
         repo_id=repo_id,
         repo_type="dataset",
-        commit_message="Add Seal #26 single-cell & 8 um Visium HD spatial co-residency config & 3-panel SVG",
+        commit_message="Add ClinicalTrials.gov v2 posted AE safety audit config (7th config, 69 trials, 11,466 active N)",
         delete_patterns=["*.jsonl", "raw/*.json", "assets/*.svg"],
     )
     return str(commit.oid)

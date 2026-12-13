@@ -1,0 +1,1183 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-13T13:10:28Z",
+  "cache_fetched_at_utc": "2026-12-13T13:06:30Z",
+  "license": {
+    "summary": "CC BY-NC 4.0 (upstream AlphaFold Kinome) / CC BY-SA 3.0 (ChEMBL 37)",
+    "ctgov_source_license": "US Public Domain (ClinicalTrials.gov API v2)",
+    "causal_ladder_rung": "clinical_safety_prior_non_vitiligo",
+    "excluded_from_apache_kg": true
+  },
+  "summary": {
+    "n_leads_audited": 18,
+    "n_leads_with_posted_ctgov_ae": 13,
+    "unique_posted_trials_audited": 69,
+    "total_posted_trials_audited": 70,
+    "total_active_participants_at_risk": 11466,
+    "total_control_participants_at_risk": 7089,
+    "total_active_pigmentation_or_vitiligo_events": 3,
+    "total_control_pigmentation_or_vitiligo_events": 0
+  },
+  "drug_safety_profiles": [
+    {
+      "pref_name": "ARRY-797",
+      "peak_kinase": "MAPK14",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+      "n_posted_ctgov_trials": 3,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [
+        "NCT02351856",
+        "NCT03439514",
+        "NCT05286281"
+      ],
+      "sample_nct_ids": [
+        "NCT02351856",
+        "NCT03439514",
+        "NCT05286281"
+      ],
+      "top_indications": [
+        "Dilated Cardiomyopathy",
+        "Healthy",
+        "LMNA-Related Dilated Cardiomyopathy",
+        "Lamin A/C Gene Mutation"
+      ],
+      "active_at_risk": 54,
+      "active_sae_affected": 16,
+      "active_sae_rate_pct": 29.63,
+      "active_deaths": 3,
+      "control_at_risk": 37,
+      "control_sae_affected": 21,
+      "control_sae_rate_pct": 56.76,
+      "control_deaths": 3,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 6,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 1,
+        "serious_infection_sae": 2,
+        "cardiac_or_fluid_sae": 6,
+        "malignancy_sae": 2
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 1,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 1,
+        "cardiac_or_fluid_sae": 10,
+        "malignancy_sae": 1
+      },
+      "top_active_terms_by_category": {
+        "cutaneous_rash_dermatitis": [
+          "Dermatitis (5)",
+          "Urticaria (1)"
+        ],
+        "hepatic_lft_elevation": [
+          "Liver function test increased (1)"
+        ],
+        "serious_infection_sae": [
+          "Clostridium difficile infection (1)",
+          "Urinary tract infection (1)"
+        ],
+        "cardiac_or_fluid_sae": [
+          "Cardiac failure acute (2)",
+          "Cardiac failure congestive (2)",
+          "Atrial fibrillation (1)"
+        ],
+        "malignancy_sae": [
+          "Papillary thyroid cancer (1)",
+          "Prostate cancer (1)"
+        ]
+      },
+      "safety_flags": [
+        "LOW_DERM_AND_LFT_SIGNAL_IN_POSTED_TRIALS"
+      ]
+    },
+    {
+      "pref_name": "LOSMAPIMOD",
+      "peak_kinase": "MAPK14",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+      "n_posted_ctgov_trials": 12,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [
+        "NCT00633022",
+        "NCT00910962",
+        "NCT00976560",
+        "NCT01218126",
+        "NCT02000440",
+        "NCT02145468",
+        "NCT02299375",
+        "NCT04003974",
+        "NCT04004000",
+        "NCT04264442",
+        "NCT04511819",
+        "NCT05397470"
+      ],
+      "sample_nct_ids": [
+        "NCT00633022",
+        "NCT00910962",
+        "NCT00976560",
+        "NCT01218126",
+        "NCT02000440",
+        "NCT02145468"
+      ],
+      "top_indications": [
+        "Facioscapulohumeral Muscular Dystrophy (FSHD)",
+        "Acute Coronary Syndrome",
+        "Pulmonary Disease, Chronic Obstructive",
+        "Atherosclerosis"
+      ],
+      "active_at_risk": 3333,
+      "active_sae_affected": 550,
+      "active_sae_rate_pct": 16.5,
+      "active_deaths": 77,
+      "control_at_risk": 2426,
+      "control_sae_affected": 392,
+      "control_sae_rate_pct": 16.16,
+      "control_deaths": 78,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 2,
+        "cutaneous_rash_dermatitis": 49,
+        "ocular_local_tolerability": 2,
+        "hepatic_lft_elevation": 21,
+        "serious_infection_sae": 65,
+        "cardiac_or_fluid_sae": 123,
+        "malignancy_sae": 13
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 6,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 7,
+        "serious_infection_sae": 46,
+        "cardiac_or_fluid_sae": 61,
+        "malignancy_sae": 12
+      },
+      "top_active_terms_by_category": {
+        "pigmentation_or_vitiligo": [
+          "Skin depigmentation (1)",
+          "Skin hyperpigmentation (1)"
+        ],
+        "cutaneous_rash_dermatitis": [
+          "Rash (23)",
+          "Eczema (8)",
+          "Dry Skin (6)"
+        ],
+        "ocular_local_tolerability": [
+          "Erythema of eyelid (1)",
+          "Eye irritation (1)"
+        ],
+        "hepatic_lft_elevation": [
+          "Alanine aminotransferase increased (9)",
+          "Aspartate aminotransferase increased (3)",
+          "Drug-induced liver injury (3)"
+        ],
+        "serious_infection_sae": [
+          "Pneumonia (29)",
+          "Urinary tract infection (6)",
+          "Cellulitis (5)"
+        ],
+        "cardiac_or_fluid_sae": [
+          "Acute myocardial infarction (27)",
+          "Atrial fibrillation (27)",
+          "Cardiac failure (17)"
+        ],
+        "malignancy_sae": [
+          "Gastric cancer (2)",
+          "Adrenocortical carcinoma (1)",
+          "Breast cancer (1)"
+        ]
+      },
+      "safety_flags": [
+        "PIGMENTATION_SIGNAL(2)",
+        "LFT_HEPATIC(21)",
+        "SKIN_RASH_DERM(49)",
+        "CARDIAC_FLUID_SAE(123)",
+        "SERIOUS_INFECTION_SAE(65)"
+      ]
+    },
+    {
+      "pref_name": "PH-797804",
+      "peak_kinase": "MAPK14",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+      "n_posted_ctgov_trials": 1,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [
+        "NCT00383188"
+      ],
+      "sample_nct_ids": [
+        "NCT00383188"
+      ],
+      "top_indications": [
+        "Arthritis, Rheumatoid"
+      ],
+      "active_at_risk": 227,
+      "active_sae_affected": 14,
+      "active_sae_rate_pct": 6.17,
+      "active_deaths": 0,
+      "control_at_risk": 75,
+      "control_sae_affected": 1,
+      "control_sae_rate_pct": 1.33,
+      "control_deaths": 0,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 1,
+        "cutaneous_rash_dermatitis": 34,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 3,
+        "cardiac_or_fluid_sae": 3,
+        "malignancy_sae": 0
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 5,
+        "ocular_local_tolerability": 1,
+        "hepatic_lft_elevation": 1,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "top_active_terms_by_category": {
+        "pigmentation_or_vitiligo": [
+          "Skin discolouration (1)"
+        ],
+        "cutaneous_rash_dermatitis": [
+          "Rash (8)",
+          "Pruritus (7)",
+          "Dermatitis allergic (5)"
+        ],
+        "serious_infection_sae": [
+          "Pneumonia (1)",
+          "Urinary tract infection (1)",
+          "Viral infection (1)"
+        ],
+        "cardiac_or_fluid_sae": [
+          "Myocardial infarction (2)",
+          "Atrial fibrillation (1)"
+        ]
+      },
+      "safety_flags": [
+        "PIGMENTATION_SIGNAL(1)",
+        "SKIN_RASH_DERM(34)"
+      ]
+    },
+    {
+      "pref_name": "BMS-582949",
+      "peak_kinase": "MAPK14",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+      "n_posted_ctgov_trials": 0,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [],
+      "sample_nct_ids": [],
+      "top_indications": [],
+      "active_at_risk": 0,
+      "active_sae_affected": 0,
+      "active_sae_rate_pct": null,
+      "active_deaths": 0,
+      "control_at_risk": 0,
+      "control_sae_affected": 0,
+      "control_sae_rate_pct": null,
+      "control_deaths": 0,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "top_active_terms_by_category": {},
+      "safety_flags": [
+        "NO_CTGOV_POSTED_RESULTS"
+      ]
+    },
+    {
+      "pref_name": "ACUMAPIMOD",
+      "peak_kinase": "MAPK14",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+      "n_posted_ctgov_trials": 3,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [
+        "NCT01332097",
+        "NCT01336959",
+        "NCT02700919"
+      ],
+      "sample_nct_ids": [
+        "NCT01332097",
+        "NCT01336959",
+        "NCT02700919"
+      ],
+      "top_indications": [
+        "Acute Kidney Injury",
+        "Chronic Obstructive Pulmonary Disease",
+        "Pulmonary Disease, Chronic Obstructive"
+      ],
+      "active_at_risk": 376,
+      "active_sae_affected": 73,
+      "active_sae_rate_pct": 19.41,
+      "active_deaths": 11,
+      "control_at_risk": 177,
+      "control_sae_affected": 40,
+      "control_sae_rate_pct": 22.6,
+      "control_deaths": 2,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 11,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 16,
+        "serious_infection_sae": 12,
+        "cardiac_or_fluid_sae": 9,
+        "malignancy_sae": 1
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 5,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 11,
+        "serious_infection_sae": 5,
+        "cardiac_or_fluid_sae": 2,
+        "malignancy_sae": 1
+      },
+      "top_active_terms_by_category": {
+        "cutaneous_rash_dermatitis": [
+          "Pruritus (3)",
+          "Rash (3)",
+          "Dermatitis acneiform (2)"
+        ],
+        "hepatic_lft_elevation": [
+          "Alanine aminotransferase increased (6)",
+          "Aspartate aminotransferase increased (5)",
+          "Gamma-glutamyltransferase increased (4)"
+        ],
+        "serious_infection_sae": [
+          "Pneumonia (6)",
+          "Bacteraemia (2)",
+          "Infection (1)"
+        ],
+        "cardiac_or_fluid_sae": [
+          "Atrial fibrillation (3)",
+          "Cardiac failure congestive (3)",
+          "Cardiac Failure Acute (2)"
+        ],
+        "malignancy_sae": [
+          "Bladder cancer (1)"
+        ]
+      },
+      "safety_flags": [
+        "LFT_HEPATIC(16)",
+        "SKIN_RASH_DERM(11)",
+        "SERIOUS_INFECTION_SAE(12)"
+      ]
+    },
+    {
+      "pref_name": "DILMAPIMOD",
+      "peak_kinase": "MAPK14",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+      "n_posted_ctgov_trials": 0,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [],
+      "sample_nct_ids": [],
+      "top_indications": [],
+      "active_at_risk": 0,
+      "active_sae_affected": 0,
+      "active_sae_rate_pct": null,
+      "active_deaths": 0,
+      "control_at_risk": 0,
+      "control_sae_affected": 0,
+      "control_sae_rate_pct": null,
+      "control_deaths": 0,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "top_active_terms_by_category": {},
+      "safety_flags": [
+        "NO_CTGOV_POSTED_RESULTS"
+      ]
+    },
+    {
+      "pref_name": "MW-150",
+      "peak_kinase": "MAPK14",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+      "n_posted_ctgov_trials": 0,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [],
+      "sample_nct_ids": [],
+      "top_indications": [],
+      "active_at_risk": 0,
+      "active_sae_affected": 0,
+      "active_sae_rate_pct": null,
+      "active_deaths": 0,
+      "control_at_risk": 0,
+      "control_sae_affected": 0,
+      "control_sae_rate_pct": null,
+      "control_deaths": 0,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "top_active_terms_by_category": {},
+      "safety_flags": [
+        "NO_CTGOV_POSTED_RESULTS"
+      ]
+    },
+    {
+      "pref_name": "NETARSUDIL",
+      "peak_kinase": "ROCK2",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+      "n_posted_ctgov_trials": 23,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [
+        "NCT01528787",
+        "NCT01731002",
+        "NCT02057575",
+        "NCT02207491",
+        "NCT02207621",
+        "NCT02246764",
+        "NCT02558374",
+        "NCT02558400",
+        "NCT02674854",
+        "NCT02874846",
+        "NCT03233308",
+        "NCT03248037",
+        "NCT03284853",
+        "NCT03310580",
+        "NCT03808688",
+        "NCT03844945",
+        "NCT03971357",
+        "NCT04051463",
+        "NCT04498169",
+        "NCT04620135",
+        "NCT05283395",
+        "NCT06394973",
+        "NCT06449352"
+      ],
+      "sample_nct_ids": [
+        "NCT01528787",
+        "NCT01731002",
+        "NCT02057575",
+        "NCT02207491",
+        "NCT02207621",
+        "NCT02246764"
+      ],
+      "top_indications": [
+        "Ocular Hypertension",
+        "Open Angle Glaucoma",
+        "Open-angle Glaucoma",
+        "Glaucoma"
+      ],
+      "active_at_risk": 3758,
+      "active_sae_affected": 73,
+      "active_sae_rate_pct": 1.94,
+      "active_deaths": 6,
+      "control_at_risk": 2201,
+      "control_sae_affected": 56,
+      "control_sae_rate_pct": 2.54,
+      "control_deaths": 1,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 2,
+        "ocular_local_tolerability": 3220,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 6,
+        "cardiac_or_fluid_sae": 16,
+        "malignancy_sae": 12
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 732,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 10,
+        "cardiac_or_fluid_sae": 11,
+        "malignancy_sae": 4
+      },
+      "top_active_terms_by_category": {
+        "cutaneous_rash_dermatitis": [
+          "Dermatitis Allergic (2)"
+        ],
+        "ocular_local_tolerability": [
+          "Conjunctival Hyperaemia (1224)",
+          "Instillation Site Pain (437)",
+          "Cornea Verticillata (378)"
+        ],
+        "serious_infection_sae": [
+          "Cellulitis (2)",
+          "Pneumonia (2)",
+          "Cellulitis Lower Left Extremity (1)"
+        ],
+        "cardiac_or_fluid_sae": [
+          "Atrial Fibrillation (5)",
+          "Myocardial Infarction (4)",
+          "Cardiac Arrest (2)"
+        ],
+        "malignancy_sae": [
+          "Breast Cancer (2)",
+          "Prostate Cancer (2)",
+          "Acute Leukaemia (1)"
+        ]
+      },
+      "safety_flags": [
+        "LOCAL_OCULAR_HYPERAEMIA(3220)",
+        "CARDIAC_FLUID_SAE(16)"
+      ]
+    },
+    {
+      "pref_name": "RIPASUDIL",
+      "peak_kinase": "ROCK2",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+      "n_posted_ctgov_trials": 2,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [
+        "NCT04620135",
+        "NCT05528172"
+      ],
+      "sample_nct_ids": [
+        "NCT04620135",
+        "NCT05528172"
+      ],
+      "top_indications": [
+        "Corneal Edema After Cataract Surgery",
+        "Ocular Hypertension",
+        "Primary Open Angle Glaucoma"
+      ],
+      "active_at_risk": 602,
+      "active_sae_affected": 11,
+      "active_sae_rate_pct": 1.83,
+      "active_deaths": 1,
+      "control_at_risk": 381,
+      "control_sae_affected": 4,
+      "control_sae_rate_pct": 1.05,
+      "control_deaths": 0,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 84,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 74,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 1,
+        "cardiac_or_fluid_sae": 1,
+        "malignancy_sae": 1
+      },
+      "top_active_terms_by_category": {
+        "ocular_local_tolerability": [
+          "Conjunctival hyperaemia (77)",
+          "Eye irritation (7)"
+        ]
+      },
+      "safety_flags": [
+        "LOCAL_OCULAR_HYPERAEMIA(84)"
+      ]
+    },
+    {
+      "pref_name": "FASUDIL",
+      "peak_kinase": "ROCK2",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+      "n_posted_ctgov_trials": 3,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [
+        "NCT00498615",
+        "NCT00670202",
+        "NCT03404843"
+      ],
+      "sample_nct_ids": [
+        "NCT00498615",
+        "NCT00670202",
+        "NCT03404843"
+      ],
+      "top_indications": [
+        "Cardiovascular Diseases",
+        "Carotid Stenosis",
+        "Raynaud",
+        "Scleroderma"
+      ],
+      "active_at_risk": 61,
+      "active_sae_affected": 0,
+      "active_sae_rate_pct": 0.0,
+      "active_deaths": 0,
+      "control_at_risk": 42,
+      "control_sae_affected": 0,
+      "control_sae_rate_pct": 0.0,
+      "control_deaths": 0,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "top_active_terms_by_category": {},
+      "safety_flags": [
+        "LOW_DERM_AND_LFT_SIGNAL_IN_POSTED_TRIALS"
+      ]
+    },
+    {
+      "pref_name": "VEROSUDIL",
+      "peak_kinase": "ROCK2",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+      "n_posted_ctgov_trials": 0,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [],
+      "sample_nct_ids": [],
+      "top_indications": [],
+      "active_at_risk": 0,
+      "active_sae_affected": 0,
+      "active_sae_rate_pct": null,
+      "active_deaths": 0,
+      "control_at_risk": 0,
+      "control_sae_affected": 0,
+      "control_sae_rate_pct": null,
+      "control_deaths": 0,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "top_active_terms_by_category": {},
+      "safety_flags": [
+        "NO_CTGOV_POSTED_RESULTS"
+      ]
+    },
+    {
+      "pref_name": "TIDEGLUSIB",
+      "peak_kinase": "GSK3B",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+      "n_posted_ctgov_trials": 2,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [
+        "NCT02858908",
+        "NCT03692312"
+      ],
+      "sample_nct_ids": [
+        "NCT02858908",
+        "NCT03692312"
+      ],
+      "top_indications": [
+        "Congenital Myotonic Dystrophy",
+        "Myotonic Dystrophy 1"
+      ],
+      "active_at_risk": 44,
+      "active_sae_affected": 1,
+      "active_sae_rate_pct": 2.27,
+      "active_deaths": 0,
+      "control_at_risk": 25,
+      "control_sae_affected": 0,
+      "control_sae_rate_pct": 0.0,
+      "control_deaths": 0,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 3,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "top_active_terms_by_category": {
+        "cutaneous_rash_dermatitis": [
+          "Eczema (1)",
+          "Erythema (1)",
+          "Rash papular (1)"
+        ]
+      },
+      "safety_flags": [
+        "LOW_DERM_AND_LFT_SIGNAL_IN_POSTED_TRIALS"
+      ]
+    },
+    {
+      "pref_name": "INDIRUBIN",
+      "peak_kinase": "GSK3B",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_REGENERATIVE",
+      "n_posted_ctgov_trials": 1,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [
+        "NCT01445886"
+      ],
+      "sample_nct_ids": [
+        "NCT01445886"
+      ],
+      "top_indications": [
+        "Nail Psoriasis"
+      ],
+      "active_at_risk": 33,
+      "active_sae_affected": 0,
+      "active_sae_rate_pct": 0.0,
+      "active_deaths": 0,
+      "control_at_risk": 33,
+      "control_sae_affected": 0,
+      "control_sae_rate_pct": 0.0,
+      "control_deaths": 0,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "top_active_terms_by_category": {},
+      "safety_flags": [
+        "LOW_DERM_AND_LFT_SIGNAL_IN_POSTED_TRIALS"
+      ]
+    },
+    {
+      "pref_name": "RUBOXISTAURIN",
+      "peak_kinase": "PRKCB",
+      "seal25_axis": "POLYPHARMACOLOGY_DUAL_AXIS_CONFLICT",
+      "n_posted_ctgov_trials": 4,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [
+        "NCT00090519",
+        "NCT00133952",
+        "NCT00266695",
+        "NCT00604383"
+      ],
+      "sample_nct_ids": [
+        "NCT00090519",
+        "NCT00133952",
+        "NCT00266695",
+        "NCT00604383"
+      ],
+      "top_indications": [
+        "Diabetic Retinopathy",
+        "Diabetic Macular Edema"
+      ],
+      "active_at_risk": 1068,
+      "active_sae_affected": 331,
+      "active_sae_rate_pct": 30.99,
+      "active_deaths": 0,
+      "control_at_risk": 853,
+      "control_sae_affected": 270,
+      "control_sae_rate_pct": 31.65,
+      "control_deaths": 0,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 1,
+        "serious_infection_sae": 98,
+        "cardiac_or_fluid_sae": 98,
+        "malignancy_sae": 15
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 1,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 84,
+        "cardiac_or_fluid_sae": 94,
+        "malignancy_sae": 22
+      },
+      "top_active_terms_by_category": {
+        "hepatic_lft_elevation": [
+          "Hepatic failure (1)"
+        ],
+        "serious_infection_sae": [
+          "Pneumonia (26)",
+          "Cellulitis (19)",
+          "Urinary tract infection (6)"
+        ],
+        "cardiac_or_fluid_sae": [
+          "Cardiac failure congestive (34)",
+          "Myocardial infarction (13)",
+          "Cerebrovascular accident (11)"
+        ],
+        "malignancy_sae": [
+          "Colon cancer (2)",
+          "Metastatic malignant melanoma (2)",
+          "Pancreatic carcinoma (2)"
+        ]
+      },
+      "safety_flags": [
+        "CARDIAC_FLUID_SAE(98)",
+        "SERIOUS_INFECTION_SAE(98)"
+      ]
+    },
+    {
+      "pref_name": "SOTRASTAURIN",
+      "peak_kinase": "PRKCD",
+      "seal25_axis": "POLYPHARMACOLOGY_DUAL_AXIS_CONFLICT",
+      "n_posted_ctgov_trials": 1,
+      "n_oncology_trials": 1,
+      "oncology_nct_ids": [
+        "NCT01801358"
+      ],
+      "all_nct_ids": [
+        "NCT01801358"
+      ],
+      "sample_nct_ids": [
+        "NCT01801358"
+      ],
+      "top_indications": [
+        "Uveal Melanoma"
+      ],
+      "active_at_risk": 38,
+      "active_sae_affected": 19,
+      "active_sae_rate_pct": 50.0,
+      "active_deaths": 0,
+      "control_at_risk": 0,
+      "control_sae_affected": 0,
+      "control_sae_rate_pct": null,
+      "control_deaths": 0,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 60,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 20,
+        "serious_infection_sae": 3,
+        "cardiac_or_fluid_sae": 1,
+        "malignancy_sae": 0
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "top_active_terms_by_category": {
+        "cutaneous_rash_dermatitis": [
+          "RASH (15)",
+          "DERMATITIS ACNEIFORM (11)",
+          "PRURITUS (8)"
+        ],
+        "hepatic_lft_elevation": [
+          "ASPARTATE AMINOTRANSFERASE INCREASED (12)",
+          "ALANINE AMINOTRANSFERASE INCREASED (5)",
+          "HEPATIC FAILURE (2)"
+        ],
+        "serious_infection_sae": [
+          "ESCHERICHIA BACTERAEMIA (1)",
+          "INFECTION (1)",
+          "URINARY TRACT INFECTION (1)"
+        ],
+        "cardiac_or_fluid_sae": [
+          "PULMONARY EMBOLISM (1)"
+        ]
+      },
+      "safety_flags": [
+        "ONCOLOGY_TRIAL_CONFOUNDED(1)",
+        "LFT_HEPATIC(20)",
+        "SKIN_RASH_DERM(60)"
+      ]
+    },
+    {
+      "pref_name": "NEFLAMAPIMOD",
+      "peak_kinase": "MAPK14",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+      "n_posted_ctgov_trials": 6,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [
+        "NCT02423122",
+        "NCT02423200",
+        "NCT03402659",
+        "NCT03980938",
+        "NCT04001517",
+        "NCT05869669"
+      ],
+      "sample_nct_ids": [
+        "NCT02423122",
+        "NCT02423200",
+        "NCT03402659",
+        "NCT03980938",
+        "NCT04001517",
+        "NCT05869669"
+      ],
+      "top_indications": [
+        "Alzheimer's Disease",
+        "Alzheimer Disease",
+        "Dementia With Lewy Bodies",
+        "Dementia With Lewy Bodies (DLB)"
+      ],
+      "active_at_risk": 384,
+      "active_sae_affected": 32,
+      "active_sae_rate_pct": 8.33,
+      "active_deaths": 2,
+      "control_at_risk": 216,
+      "control_sae_affected": 15,
+      "control_sae_rate_pct": 6.94,
+      "control_deaths": 4,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 8,
+        "serious_infection_sae": 5,
+        "cardiac_or_fluid_sae": 1,
+        "malignancy_sae": 2
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 1,
+        "serious_infection_sae": 2,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 2
+      },
+      "top_active_terms_by_category": {
+        "hepatic_lft_elevation": [
+          "Alanine aminotransferase increased (8)"
+        ],
+        "serious_infection_sae": [
+          "Urinary tract infection (3)",
+          "Meningitis (1)",
+          "Pneumonia (1)"
+        ],
+        "cardiac_or_fluid_sae": [
+          "Ischemic stroke (1)"
+        ],
+        "malignancy_sae": [
+          "Basal cell carcinoma (1)",
+          "Malignant melanoma (1)"
+        ]
+      },
+      "safety_flags": [
+        "LFT_HEPATIC(8)"
+      ]
+    },
+    {
+      "pref_name": "OFIRNOFLAST",
+      "peak_kinase": "NEK7",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+      "n_posted_ctgov_trials": 0,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [],
+      "sample_nct_ids": [],
+      "top_indications": [],
+      "active_at_risk": 0,
+      "active_sae_affected": 0,
+      "active_sae_rate_pct": null,
+      "active_deaths": 0,
+      "control_at_risk": 0,
+      "control_sae_affected": 0,
+      "control_sae_rate_pct": null,
+      "control_deaths": 0,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 0,
+        "ocular_local_tolerability": 0,
+        "hepatic_lft_elevation": 0,
+        "serious_infection_sae": 0,
+        "cardiac_or_fluid_sae": 0,
+        "malignancy_sae": 0
+      },
+      "top_active_terms_by_category": {},
+      "safety_flags": [
+        "NO_CTGOV_POSTED_RESULTS"
+      ]
+    },
+    {
+      "pref_name": "BARDOXOLONE METHYL",
+      "peak_kinase": "IKBKB",
+      "seal25_axis": "CLEAN_AXIS_SELECTIVE_IMMUNE",
+      "n_posted_ctgov_trials": 9,
+      "n_oncology_trials": 0,
+      "oncology_nct_ids": [],
+      "all_nct_ids": [
+        "NCT02036970",
+        "NCT02657356",
+        "NCT03019185",
+        "NCT03068130",
+        "NCT03366337",
+        "NCT03749447",
+        "NCT03918447",
+        "NCT04494646",
+        "NCT04702997"
+      ],
+      "sample_nct_ids": [
+        "NCT02036970",
+        "NCT02657356",
+        "NCT03019185",
+        "NCT03068130",
+        "NCT03366337",
+        "NCT03749447"
+      ],
+      "top_indications": [
+        "Autosomal Dominant Polycystic Kidney",
+        "Alport Syndrome",
+        "Chronic Kidney Diseases",
+        "Pulmonary Hypertension"
+      ],
+      "active_at_risk": 1488,
+      "active_sae_affected": 264,
+      "active_sae_rate_pct": 17.74,
+      "active_deaths": 21,
+      "control_at_risk": 623,
+      "control_sae_affected": 69,
+      "control_sae_rate_pct": 11.08,
+      "control_deaths": 5,
+      "active_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 62,
+        "ocular_local_tolerability": 2,
+        "hepatic_lft_elevation": 448,
+        "serious_infection_sae": 75,
+        "cardiac_or_fluid_sae": 23,
+        "malignancy_sae": 9
+      },
+      "control_ae_event_counts": {
+        "pigmentation_or_vitiligo": 0,
+        "cutaneous_rash_dermatitis": 12,
+        "ocular_local_tolerability": 1,
+        "hepatic_lft_elevation": 20,
+        "serious_infection_sae": 21,
+        "cardiac_or_fluid_sae": 4,
+        "malignancy_sae": 4
+      },
+      "top_active_terms_by_category": {
+        "cutaneous_rash_dermatitis": [
+          "Alopecia (14)",
+          "Rash (13)",
+          "Dry skin (7)"
+        ],
+        "ocular_local_tolerability": [
+          "Conjunctival hyperaemia (1)",
+          "Ocular hyperaemia (1)"
+        ],
+        "hepatic_lft_elevation": [
+          "Alanine aminotransferase increased (193)",
+          "Aspartate aminotransferase increased (121)",
+          "Hepatic enzyme increased (63)"
+        ],
+        "serious_infection_sae": [
+          "Pneumonia (20)",
+          "Cellulitis (7)",
+          "Sepsis (6)"
+        ],
+        "cardiac_or_fluid_sae": [
+          "Atrial fibrillation (4)",
+          "Cardiac failure (4)",
+          "Cardiac failure acute (3)"
+        ],
+        "malignancy_sae": [
+          "Breast cancer (2)",
+          "Invasive ductal breast carcinoma (2)",
+          "Basal cell carcinoma (1)"
+        ]
+      },
+      "safety_flags": [
+        "LFT_HEPATIC(448)",
+        "SKIN_RASH_DERM(62)",
+        "CARDIAC_FLUID_SAE(23)",
+        "SERIOUS_INFECTION_SAE(75)"
+      ]
+    }
+  ]
+}

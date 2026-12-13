@@ -193,7 +193,8 @@ def _benchmark_offline_stages(db_path: Path) -> list[dict[str, Any]]:
         # 7. Vector SVG figure generation (dynamic count)
         n_methods_svgs = len(list((ROOT / "docs" / "figures" / "methods").glob("*.svg")))
         n_forecast_svgs = len(list((ROOT / "docs" / "figures" / "forecasting").glob("*.svg")))
-        n_total_svgs = n_methods_svgs + n_forecast_svgs
+        n_kinome_svgs = len(list((ROOT / "docs" / "kinome" / "figures").glob("*.svg")))
+        n_total_svgs = n_methods_svgs + n_forecast_svgs + n_kinome_svgs
 
         fig_m = _time_subprocess(
             f"Methods vector SVG generator ({n_methods_svgs} figures)",
@@ -211,7 +212,7 @@ def _benchmark_offline_stages(db_path: Path) -> list[dict[str, Any]]:
 
         # 8. Offline preprint HTML + Chrome headless PDF export (into temp dir)
         pdf_res = _time_subprocess(
-            "Offline preprint HTML + PDF export (2 manuscripts)",
+            "Offline preprint HTML + PDF export (3 manuscripts)",
             [py, "scripts/review/render_preprints.py", "--out-dir", tmpd],
         )
         pdf_res["detail"] = (

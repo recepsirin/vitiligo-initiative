@@ -21,6 +21,7 @@ SEAL24_JSON = ROOT / "docs" / "kinome" / "data" / "alphafold-kinome-vitiligo-val
 SEAL25_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-chembl-repurposing-validation.json"
 HARDENING_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-hardening-audit.json"
 SEAL26_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-singlecell-spatial-validation.json"
+CLINICAL_AE_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-clinical-safety-audit.json"
 DEFAULT_OUT = ROOT / "docs" / "kinome" / "data" / "kinome-space-summary.json"
 
 ASSAY_TIER_MAP: dict[str, tuple[str, str]] = {
@@ -121,6 +122,9 @@ def build_kinome_space_summary() -> dict[str, Any]:
     d25 = json.loads(SEAL25_JSON.read_text(encoding="utf-8"))
     dh = json.loads(HARDENING_JSON.read_text(encoding="utf-8"))
     d26 = json.loads(SEAL26_JSON.read_text(encoding="utf-8"))
+    dae = json.loads(CLINICAL_AE_JSON.read_text(encoding="utf-8"))
+    ae_by_drug = {r["pref_name"]: r for r in dae["drug_safety_profiles"]}
+    ae_sum = dae["summary"]
 
     g1 = d24["arm1_gate1_calibration"]
     g2 = d24["arm2_gate2_proteome_conservation"]
@@ -150,6 +154,8 @@ def build_kinome_space_summary() -> dict[str, Any]:
             f"{x['target_label']} ({x['pchembl']:.1f})"
             for x in (row.get("top_external_coengaged_10x") or [])[:4]
         ]
+        ae_row = ae_by_drug.get(row["pref_name"])
+        ae_counts = (ae_row or {}).get("active_ae_event_counts") or {}
         leads.append(
             {
                 "pref_name": row["pref_name"],
@@ -169,6 +175,15 @@ def build_kinome_space_summary() -> dict[str, Any]:
                 "top_external_coengaged_summary": ", ".join(ext_hits) if ext_hits else "None (0)",
                 "assay_tier": tier,
                 "watchpoint": watchpoint,
+                "ctgov_posted_trials": (ae_row or {}).get("n_posted_ctgov_trials"),
+                "ctgov_active_n": (ae_row or {}).get("active_at_risk"),
+                "ctgov_active_sae_pct": (ae_row or {}).get("active_sae_rate_pct"),
+                "ctgov_control_sae_pct": (ae_row or {}).get("control_sae_rate_pct"),
+                "ctgov_lft_events": ae_counts.get("hepatic_lft_elevation"),
+                "ctgov_pigment_events": ae_counts.get("pigmentation_or_vitiligo"),
+                "ctgov_non_ocular_rash_events": ae_counts.get("cutaneous_rash_dermatitis"),
+                "ctgov_oncology_trials": (ae_row or {}).get("n_oncology_trials"),
+                "ctgov_safety_flags": (ae_row or {}).get("safety_flags") or [],
             }
         )
 
@@ -203,6 +218,7 @@ def build_kinome_space_summary() -> dict[str, Any]:
             "protocol_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-preclinical-assay-cascade.md",
             "hardening_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-hardening-audit.md",
             "seal26_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-singlecell-spatial-result.md",
+            "clinical_safety_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-clinical-safety-audit.md",
         },
         "headline": {
             "seal24_verdict": f"{g1['verdict']} / {g2['verdict']}",
@@ -270,6 +286,17 @@ def build_kinome_space_summary() -> dict[str, Any]:
             "seal26_sc4_regen_epi_over_vasc": d26["arm4_gate_sc4_spatial_localization"][
                 "pooled_regenerative_epi_vs_vasc"
             ]["ratio_a_over_b"],
+            "clinical_ae_leads_with_results": ae_sum["n_leads_with_posted_ctgov_ae"],
+            "clinical_ae_leads_total": ae_sum["n_leads_audited"],
+            "clinical_ae_unique_trials": ae_sum["unique_posted_trials_audited"],
+            "clinical_ae_active_n": ae_sum["total_active_participants_at_risk"],
+            "clinical_ae_control_n": ae_sum["total_control_participants_at_risk"],
+            "clinical_ae_active_pigment_events": ae_sum[
+                "total_active_pigmentation_or_vitiligo_events"
+            ],
+            "clinical_ae_control_pigment_events": ae_sum[
+                "total_control_pigmentation_or_vitiligo_events"
+            ],
         },
         "zero_onc_leads": leads,
         "assay_cascade_stages": [

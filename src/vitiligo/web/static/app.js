@@ -965,14 +965,15 @@ async function loadValidations() {
 
       ${kinHead && kinLeads.length ? `
       <div class="card">
-        <h3>AlphaFold Kinome &times; ChEMBL 37 Pre-Registered Signaling Audit (Seals #24&ndash;#25 &middot; CC BY-NC 4.0 / CC BY-SA 3.0)</h3>
+        <h3>AlphaFold Kinome &times; ChEMBL 37 Pre-Registered Signaling Audit (Seals #24&ndash;#26 &middot; CC BY-NC 4.0 / CC BY-SA 3.0)</h3>
         <p class="muted" style="margin:6px 0 12px;">
           <strong>Non-commercial research only &middot; strictly &lt; perturbation_in_vitro &middot; excluded from Apache-2.0 / CC BY 4.0 KG.</strong>
           Gate 1: <code>${kinHead.gate1_top15}/${kinHead.gate1_total}</code> top-15 (median rank <code>${kinHead.gate1_median_rank}</code>, <code>${kinHead.gate1_tyr_top5}</code> Tyr) &middot;
           Residue homology &amp; UniProtKB topology: <code>${kinHead.primary_exact_0aa}/${kinHead.primary_conserved_pairs}</code> primary exact &amp; accessible, <code>${kinHead.sensitivity_accessible}/${kinHead.sensitivity_conserved_pairs}</code> sensitivity accessible (sole kill: <code>${escapeHtml(kinHead.sensitivity_flagged_edge)}</code>) &middot;
           ChEMBL 37: <code>${kinHead.kinases_with_phase2}/${kinHead.kinases_total}</code> kinases (<code>${kinHead.kg_expansion_fold}x</code> KG) &middot;
           Whole-proteome: <code>${kinHead.whole_proteome_on_target}/${kinHead.whole_proteome_audited}</code> on-target (<code>${kinHead.whole_proteome_demoted}</code> demoted) &middot;
-          Self-bias: <code>${kinHead.self_assignment_in_catalog}/${kinHead.self_assignment_locked_substrates}</code>.
+          Seal #26 scRNA &times; 8 &mu;m spatial: <code>${kinHead.seal26_sc2_leads_validated}/${kinHead.seal26_sc2_leads_total}</code> VAL leads, <code>${kinHead.seal26_sc1_endo_pct}%</code> endo S1PR1, <code>${kinHead.seal26_sc4_regen_epi_over_vasc}x</code> epi &middot;
+          CT.gov AE safety: <code>${kinHead.clinical_ae_leads_with_results}/${kinHead.clinical_ae_leads_total}</code> leads across <code>${kinHead.clinical_ae_unique_trials}</code> trials (<code>${Number(kinHead.clinical_ae_active_n || 0).toLocaleString()}</code> active N, <code>${kinHead.clinical_ae_active_pigment_events}</code> vs <code>${kinHead.clinical_ae_control_pigment_events}</code> pigment).
         </p>
         <div style="background:#ffffff;border:1px solid #d8dde6;border-radius:8px;padding:10px;margin:0 0 14px;overflow-x:auto;">
           <img src="/api/kinome/figure.svg" alt="AlphaFold Kinome x ChEMBL 37 3-panel summary" style="display:block;width:100%;height:auto;min-width:680px;" loading="lazy">
@@ -991,7 +992,7 @@ async function loadValidations() {
                   <td><code>${escapeHtml(r.seal25_peak_kinase)} (${r.seal25_peak_pchembl != null ? Number(r.seal25_peak_pchembl).toFixed(2) : 'MoA'})</code></td>
                   <td><span class="tag">${escapeHtml(r.full_proteome_selectivity_class)}</span></td>
                   <td>${escapeHtml(r.top_external_coengaged_summary)}${r.external_curated_moas && r.external_curated_moas.length ? ` &middot; MoA: ${escapeHtml(r.external_curated_moas.join(', '))}` : ''}</td>
-                  <td><strong>${escapeHtml(r.assay_tier)}</strong>: ${escapeHtml(r.watchpoint)}</td>
+                  <td><strong>${escapeHtml(r.assay_tier)}</strong>: ${escapeHtml(r.watchpoint)}${r.ctgov_posted_trials > 0 ? `<br><small class="muted"><code>CT.gov (${r.ctgov_posted_trials} tr, N=${Number(r.ctgov_active_n || 0).toLocaleString()}): ${r.ctgov_active_sae_pct != null ? Number(r.ctgov_active_sae_pct).toFixed(1) + '% SAE' : '-'} · LFT ${r.ctgov_lft_events || 0} · rash ${r.ctgov_non_ocular_rash_events || 0} · pigm ${r.ctgov_pigment_events || 0}${r.ctgov_oncology_trials ? ' · ONC COMBO' : ''}</code></small>` : ''}</td>
                 </tr>
               `).join('')}
             </tbody>
