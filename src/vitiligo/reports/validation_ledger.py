@@ -4,7 +4,7 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 24 pre-registration seals
+- Live SHA-256 verification of all 25 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
@@ -150,6 +150,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/kinome/alphafold-kinome-vitiligo-preregistration.md",
         "forecasts/alphafold-kinome-vitiligo-preregistration.sha256",
         "AlphaFold Kinome Ser/Thr vitiligo signaling & conservation audit (CC BY-NC 4.0)",
+    ),
+    (
+        "docs/kinome/kinome-chembl-repurposing-preregistration.md",
+        "forecasts/kinome-chembl-repurposing-preregistration.sha256",
+        "AlphaFold Kinome x ChEMBL 37 clinical repurposing & 50-kinase selectivity audit (CC BY-NC 4.0 / CC BY-SA 3.0)",
     ),
 )
 
@@ -615,6 +620,37 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"Exploratory (>=0.25): {sg2.get('n_conserved_substrate_kinase_pairs')} pairs, "
                     f"{len(sg2.get('zero_kg_whitespace_coverage', {}).get('with_conserved_kinases', []))}/7 "
                     f"white-space targets bridged, {sg4.get('n_with_structured_kg_inhibitors')} structured KG hits"
+                ),
+            }
+        )
+
+    repurp = _read_json_optional(
+        root / "docs/kinome/data/kinome-chembl-repurposing-validation.json"
+    )
+    if repurp:
+        r1 = repurp.get("arm1_gate_r1_clinical_inventory", {})
+        r2 = repurp.get("arm2_gate_r2_safety_topical_novelty", {})
+        r3 = repurp.get("arm3_gate_r3_polypharmacology_selectivity", {})
+        r4 = repurp.get("arm4_gate_r4_assay_cascade_and_safety", {})
+        audits.append(
+            {
+                "id": repurp.get("preregistration", {}).get("prereg_id"),
+                "domain": "In Silico Repurposing · ChEMBL 37 x Open Targets Kinome Selectivity (CC BY-NC 4.0)",
+                "license": repurp.get("license", {}).get("summary", "CC BY-NC 4.0 / CC BY-SA 3.0"),
+                "causal_ladder_rung": "in_silico_repurposing_hypothesis",
+                "verdict": f"{r1.get('verdict')} / {r2.get('verdict')} / {r3.get('verdict')}",
+                "passed": bool(r1.get("r1_pass") and r2.get("r2_pass") and r3.get("r3_pass")),
+                "summary": (
+                    f"R1: {r1.get('n_kinases_with_phase2_inhibitor')}/{r1.get('n_locked_kinases')} "
+                    f"kinases ({r1.get('expansion_vs_local_kg_fold')}x local KG) with {r1.get('n_distinct_phase2_inhibitors')} "
+                    f"Ph>=2 inhibitors; R2: {r2.get('n_oncology_only_excluded')} oncology-only excluded, "
+                    f"{r2.get('n_viable_topical_novel_candidates')} novel topical candidates; "
+                    f"R3: {r3.get('n_clean_immune_topical_novel')} clean immune "
+                    f"({r3.get('n_clean_immune_strict_zero_oncology')} strict 0%-oncology: BMS-582949, losmapimod, ARRY-797), "
+                    f"{r3.get('n_clean_regen_topical_novel')} clean regen "
+                    f"({r3.get('n_clean_regen_strict_zero_oncology')} strict 0%-oncology: netarsudil, ripasudil, tideglusib, indirubin), "
+                    f"{r3.get('peak_immune_conflict_reclassification_pct')}% peak-immune polypharmacology conflict; "
+                    f"R4: {r4.get('n_kinases_with_high_quality_probes')}/50 paired with Open Targets probes"
                 ),
             }
         )
