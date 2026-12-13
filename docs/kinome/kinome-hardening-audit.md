@@ -42,6 +42,7 @@
 ### Key Clinical & Class Caveats Highlighted for Reviewers
 
 - **Oral `MAPK14` (p38alpha) class history:** Systemic oral p38alpha inhibitors (`losmapimod`, `BMS-582949`, `VX-702`, `PH-797804`, `ARRY-797`, `acumapimod`, `dilmapimod`) showed tachyphylaxis / modest efficacy or liver-enzyme elevations in systemic RA/COPD monotherapy trials. Their vitiligo rationale is strictly localized topical delivery and/or sub-maximal JAK1 combination targeting JAK1-independent `STAT1 S727`.
+- **Kinobeads co-complex pulldown & ChEMBL MoA caveats:** In ChEMBL 37, `VX-702`'s apparent `MAPKAPK2` `pChEMBL 9.52` (`Kd_app = 0.3 nM`, and `losmapimod`'s `MAPKAPK2` `7.6`) comes from cell-lysate **Kinobeads pulldown assays**, where `MAPK14` (p38alpha) physically heterodimerizes with `MAPKAPK2` (MK2) — classic co-complex displacement rather than direct ATP-pocket inhibition of `MAPKAPK2` (while `VX-702`'s Kinobeads `ALK` `2 nM` and `MYLK` `3 nM` still warrant counter-screening vs. direct `MAPK14` `Kd = 3.7 nM`). Similarly, ChEMBL `mechanism.json` lists `BARDOXOLONE METHYL` as `NFE2L2 (INHIBITOR)`, whereas pharmacologically it covalently inhibits `KEAP1` to *activate* `NRF2`/`NFE2L2` alongside `IKBKB` inhibition.
 - **External-primary-target demotions:** Any drug flagged `EXTERNAL_PRIMARY_TARGET_REPURPOSING` (for example, `DECERNOTINIB` [primary `JAK3` inhibitor], `TANZISERTIB` [primary `JNK1/2/3` inhibitor], or `INDIRUBIN` [multi-`CDK` / dye liability]) must NOT be marketed as a clean Ser/Thr-selective probe without accounting for its primary non-panel target.
 
 ---

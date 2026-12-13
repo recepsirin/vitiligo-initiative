@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-13T00:23:57Z",
+  "generated_at_utc": "2026-12-13T00:36:17Z",
   "license": {
     "summary": "CC BY-NC 4.0 (upstream AlphaFold Kinome) / CC BY-SA 3.0 (ChEMBL 37)",
     "causal_ladder_rung": "in_silico_peer_review_hardening_audit",
