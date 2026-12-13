@@ -49,6 +49,7 @@ from vitiligo.web.proxy import ForwardedProtoMiddleware
 from vitiligo.web.ratelimit import RateLimitMiddleware
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 logger = logging.getLogger(__name__)
 
 
@@ -546,6 +547,25 @@ def create_app() -> FastAPI:
     def target_matrix_endpoint() -> dict[str, Any]:
         """Return the deterministic 6-layer translational target evidence convergence matrix."""
         return load_or_build_target_convergence_matrix()
+
+    @app.get("/api/kinome")
+    def kinome_audit_endpoint() -> dict[str, Any]:
+        """Return segregated CC BY-NC 4.0 / CC BY-SA 3.0 AlphaFold Kinome x ChEMBL 37 audit."""
+        summary_path = REPO_ROOT / "docs" / "kinome" / "data" / "kinome-space-summary.json"
+        if not summary_path.is_file():
+            raise HTTPException(status_code=404, detail="Kinome audit summary not present.")
+        payload: dict[str, Any] = json.loads(summary_path.read_text(encoding="utf-8"))
+        return payload
+
+    @app.get("/api/kinome/figure.svg")
+    def kinome_figure_endpoint() -> FileResponse:
+        """Serve the 3-panel CC BY-NC 4.0 AlphaFold Kinome x ChEMBL 37 summary SVG."""
+        fig_path = (
+            REPO_ROOT / "docs" / "kinome" / "figures" / "fig_kinome_signaling_and_repurposing.svg"
+        )
+        if not fig_path.is_file():
+            raise HTTPException(status_code=404, detail="Kinome summary SVG not present.")
+        return FileResponse(fig_path, media_type="image/svg+xml")
 
     app.mount(
         "/static",

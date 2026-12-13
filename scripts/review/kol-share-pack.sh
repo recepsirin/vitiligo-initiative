@@ -145,6 +145,19 @@ mkdir -p "$OUT/jak/lab/simulator"
 cp -R lab/simulator/README.md lab/simulator/PREREGISTRATION.md lab/simulator/results \
   "$OUT/jak/lab/simulator/"
 
+vitiligo_info "Segregated CC BY-NC 4.0 AlphaFold Kinome x ChEMBL 37 dossier (optional non-commercial review)"
+mkdir -p "$OUT/kinome_cc_by_nc/data" "$OUT/kinome_cc_by_nc/figures"
+cp docs/kinome/*.md "$OUT/kinome_cc_by_nc/"
+cp docs/kinome/data/*.json "$OUT/kinome_cc_by_nc/data/"
+cp docs/kinome/figures/*.svg "$OUT/kinome_cc_by_nc/figures/"
+cat >"$OUT/kinome_cc_by_nc/LICENSE-NON-COMMERCIAL.txt" <<'EOK'
+AlphaFold Kinome predictions (EMBL-EBI / Google DeepMind) are licensed under CC BY-NC 4.0
+(non-commercial research only) and ChEMBL 37 pharmacology under CC BY-SA 3.0.
+This folder is strictly segregated from the Apache-2.0 / CC BY 4.0 Vitiligo Knowledge Graph
+and Zenodo release materials in the parent review pack, and all structural/repurposing calls
+sit strictly below perturbation_in_vitro.
+EOK
+
 cat >"$OUT/README.txt" <<EOF
 Vitiligo Initiative — KOL review pack (${STAMP})
 
@@ -172,7 +185,8 @@ Contents:
   jak/docs/cross-seal-evidence-synthesis.{md,json} — deterministic 57/57 GEO reconciliation (40 viable + 17 excluded/wrappers) across all 12 omics/proteomics seals
   jak/docs/target-convergence-matrix.{md,json} — 6-layer translational target evidence convergence matrix (33 canonical targets)
   jak/docs/cellgemma-noise-ceiling-audit.{md,json} — 5-cohort model-free biological split-half noise-ceiling audit
-  jak/docs/*preregistration.md — every pre-registration, sealed before its first result (23 SHA-256 seals)
+  jak/docs/*preregistration.md — every pre-registration, sealed before its first result (25 SHA-256 seals total: 23 Apache-2.0/CC-BY + 2 segregated CC BY-NC 4.0 Kinome seals)
+  kinome_cc_by_nc/          — SEGREGATED CC BY-NC 4.0 / CC BY-SA 3.0 (non-commercial only): Seals #24-#25 AlphaFold Kinome x ChEMBL 37 audit, Hardening Checks 1-4, 3-panel SVG, & VAL-KINOME-2026-V1 assay cascade
   jak/docs/durability/      — sealed S_TRM feasibility, scRNA-seq, 8 um Visium HD spatial, causal perturbations, multi-context TCR/neutrophil/HCQ, blister proteomics, FACS/scTRM & canine conservation validations
   jak/docs/repigmentation/  — repigmentation map, sealed 12-gene S_McSC validation (6/6 cohorts), GSE45226/GSE31641 staging & phenol audit, & GSE102271/GSE180647/GSE247532/GSE302067 Mitf-ISG/niche/UVB/hairless audit
   jak/docs/spread/          — Outcome 1 activity-endpoint audit (83/857 trials), arrest definition & 4-cohort blood biomarker audit

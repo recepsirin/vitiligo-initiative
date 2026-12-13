@@ -305,3 +305,21 @@ def test_target_matrix_endpoint_serves_6_layer_convergence(api_client: TestClien
     assert "IL7R" in body["summary"]["zero_kg_drug_white_space_targets"]
     assert "IL15RA" in body["summary"]["zero_kg_drug_white_space_targets"]
     assert len(body["targets"]) == 33
+
+
+def test_kinome_endpoint_serves_segregated_cc_by_nc_summary(api_client: TestClient) -> None:
+    """GET /api/kinome and /api/kinome/figure.svg serve segregated CC BY-NC 4.0 kinome audit."""
+    resp = api_client.get("/api/kinome")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["license"]["non_commercial_only"] is True
+    assert body["license"]["excluded_from_apache_kg"] is True
+    assert body["headline"]["primary_accessible"] == 17
+    assert body["headline"]["sensitivity_accessible"] == 111
+    assert body["headline"]["self_assignment_verdict"] == "ZERO_SELF_ASSIGNMENT_LEAKAGE"
+    assert len(body["zero_onc_leads"]) == 22
+
+    fig = api_client.get("/api/kinome/figure.svg")
+    assert fig.status_code == 200
+    assert "image/svg+xml" in fig.headers["content-type"]
+    assert "<svg" in fig.text

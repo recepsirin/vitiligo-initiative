@@ -874,15 +874,17 @@ async function loadValidations() {
   if (!summaryEl || !contentEl) return;
   showLoading(contentEl, 'Verifying SHA-256 seals and loading cross-seal audit ledgers...');
   try {
-    const [res, synRes, tmRes] = await Promise.all([
+    const [res, synRes, tmRes, kinRes] = await Promise.all([
       fetch('/api/validations'),
       fetch('/api/synthesis'),
       fetch('/api/targets/matrix'),
+      fetch('/api/kinome'),
     ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const syn = synRes.ok ? await synRes.json() : null;
     const tmat = tmRes.ok ? await tmRes.json() : null;
+    const kin = kinRes.ok ? await kinRes.json() : null;
     validationsLoaded = true;
 
     const seals = data.seals || { verified: 0, total: 0, records: [] };
@@ -906,6 +908,8 @@ async function loadValidations() {
     const targetRows = (syn && syn.causal_target_specificity_matrix) || [];
     const tmatRows = (tmat && tmat.targets) || [];
     const tmatSum = (tmat && tmat.summary) || null;
+    const kinHead = (kin && kin.headline) || null;
+    const kinLeads = (kin && kin.zero_onc_leads) || [];
     const fmtVal = (v, isFold) => (v == null ? '—' : (isFold ? `${Number(v).toFixed(1)}x` : `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(2)}`));
 
     contentEl.innerHTML = `
@@ -954,6 +958,39 @@ async function loadValidations() {
                   </tr>
                 `;
               }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : ''}
+
+      ${kinHead && kinLeads.length ? `
+      <div class="card">
+        <h3>AlphaFold Kinome &times; ChEMBL 37 Pre-Registered Signaling Audit (Seals #24&ndash;#25 &middot; CC BY-NC 4.0 / CC BY-SA 3.0)</h3>
+        <p class="muted" style="margin:6px 0 12px;">
+          <strong>Non-commercial research only &middot; strictly &lt; perturbation_in_vitro &middot; excluded from Apache-2.0 / CC BY 4.0 KG.</strong>
+          Gate 1: <code>${kinHead.gate1_top15}/${kinHead.gate1_total}</code> top-15 (median rank <code>${kinHead.gate1_median_rank}</code>, <code>${kinHead.gate1_tyr_top5}</code> Tyr) &middot;
+          Residue homology &amp; UniProtKB topology: <code>${kinHead.primary_exact_0aa}/${kinHead.primary_conserved_pairs}</code> primary exact &amp; accessible, <code>${kinHead.sensitivity_accessible}/${kinHead.sensitivity_conserved_pairs}</code> sensitivity accessible (sole kill: <code>${escapeHtml(kinHead.sensitivity_flagged_edge)}</code>) &middot;
+          ChEMBL 37: <code>${kinHead.kinases_with_phase2}/${kinHead.kinases_total}</code> kinases (<code>${kinHead.kg_expansion_fold}x</code> KG) &middot;
+          Whole-proteome: <code>${kinHead.whole_proteome_on_target}/${kinHead.whole_proteome_audited}</code> on-target (<code>${kinHead.whole_proteome_demoted}</code> demoted) &middot;
+          Self-bias: <code>${kinHead.self_assignment_in_catalog}/${kinHead.self_assignment_locked_substrates}</code>.
+        </p>
+        <div style="background:#ffffff;border:1px solid #d8dde6;border-radius:8px;padding:10px;margin:0 0 14px;overflow-x:auto;">
+          <img src="/api/kinome/figure.svg" alt="AlphaFold Kinome x ChEMBL 37 3-panel summary" style="display:block;width:100%;height:auto;min-width:680px;" loading="lazy">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Drug</th><th>Seal #25 Axis</th><th>Panel-50 Peak</th><th>Whole-Proteome Verdict</th><th>External &le;10&times; / MoA</th><th>VAL-KINOME-2026-V1 Tier &amp; Watchpoint</th></tr></thead>
+            <tbody>
+              ${kinLeads.map(r => `
+                <tr>
+                  <td><strong>${escapeHtml(r.pref_name)}</strong><br><small><code>${escapeHtml(r.molecule_chembl_id)}</code> &middot; Ph ${escapeHtml(String(r.max_phase))}</small></td>
+                  <td><code>${escapeHtml(r.seal25_selectivity_class)}</code></td>
+                  <td><code>${escapeHtml(r.seal25_peak_kinase)} (${r.seal25_peak_pchembl != null ? Number(r.seal25_peak_pchembl).toFixed(2) : 'MoA'})</code></td>
+                  <td><span class="tag">${escapeHtml(r.full_proteome_selectivity_class)}</span></td>
+                  <td>${escapeHtml(r.top_external_coengaged_summary)}${r.external_curated_moas && r.external_curated_moas.length ? ` &middot; MoA: ${escapeHtml(r.external_curated_moas.join(', '))}` : ''}</td>
+                  <td><strong>${escapeHtml(r.assay_tier)}</strong>: ${escapeHtml(r.watchpoint)}</td>
+                </tr>
+              `).join('')}
             </tbody>
           </table>
         </div>
