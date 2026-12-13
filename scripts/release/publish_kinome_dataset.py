@@ -91,6 +91,10 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
         (r["substrate"], r["kinase_symbol"]): r
         for r in dh["check2_human_mouse_residue_homology"]["sensitivity_ge_025"]["pair_rows"]
     }
+    topo_lookup = {
+        (r["substrate"], r["kinase_symbol"]): r
+        for r in dh["check3_residue_topology_and_ectokinase"]["sensitivity_ge_025"]["pair_rows"]
+    }
     edge_rows: list[dict[str, Any]] = []
     for e in d24["exploratory_calibrated_sensitivity_025"]["proteome_conservation"][
         "conserved_edges"
@@ -98,6 +102,7 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
         key = (e["substrate"], e["kinase_symbol"])
         expressed, ep = expr_lookup.get(key, (False, {}))
         hr = hom_lookup.get(key, {})
+        tr = topo_lookup.get(key, {})
         edge_rows.append(
             {
                 "substrate": e["substrate"],
@@ -122,6 +127,9 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
                 "aligned_residue_delta": hr.get("aligned_residue_delta"),
                 "matched_human_site": hr.get("matched_human_site") or e["human_best_site"],
                 "matched_mouse_site": hr.get("matched_mouse_site") or e["mouse_best_site"],
+                "human_topology_domain": tr.get("human_topology_domain") or "",
+                "mouse_topology_domain": tr.get("mouse_topology_domain") or "",
+                "topology_verdict": tr.get("topology_verdict") or "",
             }
         )
 
@@ -191,7 +199,7 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
             }
         )
 
-    # 5. audit_summary_gates (8 rows)
+    # 5. audit_summary_gates (10 rows)
     g2 = d24["arm2_gate2_proteome_conservation"]
     g3 = d24["arm3_gate3_compartment_expression"]
     r1 = d25["arm1_gate_r1_clinical_inventory"]
@@ -200,6 +208,9 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
     sc = dh["check1_full_proteome_selectivity"]["classification_counts"]
     p50 = dh["check2_human_mouse_residue_homology"]["primary_ge_050"]
     s25 = dh["check2_human_mouse_residue_homology"]["sensitivity_ge_025"]
+    tp50 = dh["check3_residue_topology_and_ectokinase"]["primary_ge_050"]
+    ts25 = dh["check3_residue_topology_and_ectokinase"]["sensitivity_ge_025"]
+    sb = dh["check4_kinase_self_assignment"]
     summary_rows = [
         {
             "seal": "Seal #24",
@@ -248,6 +259,18 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
             "gate": "Check 2 — Exact Human-Mouse Residue Alignment",
             "verdict": "PRIMARY_100PCT_EXACT_WS_FAILED",
             "metric": f"Primary >=0.50: {p50['n_exact_homologous_residue']}/{p50['n_conserved_pairs']} (100%) exact 0 aa; Sens >=0.25: {s25['n_exact_homologous_residue']}/{s25['n_conserved_pairs']} ({s25['pct_exact_homologous']}%); 0/5 white-space bridges (ITGA6 592T extracellular)",
+        },
+        {
+            "seal": "Hardening",
+            "gate": "Check 3 — Automated UniProtKB Residue Topology & Ectokinase Gate",
+            "verdict": "PRIMARY_100PCT_ACCESSIBLE_ITGA6_KILLED",
+            "metric": f"Primary >=0.50: {tp50['n_accessible_or_ectokinase']}/{tp50['n_conserved_pairs']} ({tp50['pct_accessible_or_ectokinase']}%) accessible; Sens >=0.25: {ts25['n_accessible_or_ectokinase']}/{ts25['n_conserved_pairs']} ({ts25['pct_accessible_or_ectokinase']}%) accessible across 36 orthologs; solely flags ITGA6 592T (Extracellular 24-1050)",
+        },
+        {
+            "seal": "Hardening",
+            "gate": "Check 4 — Kinase Self-Assignment Bias Audit",
+            "verdict": sb["verdict"],
+            "metric": f"{sb['n_locked_substrates_in_af_kinome_catalog']}/{sb['n_locked_substrates_audited']} locked substrates in AF-Kinome Ser/Thr catalog; {sb['n_self_assignment_top1']} top-1 and {sb['n_self_assignment_any_rank']} any-rank self-hits across 5 Tyr-kinase substrates (JAK1/2/3/TYK2/KIT)",
         },
     ]
 
@@ -333,15 +356,15 @@ Two cryptographically pre-registered empirical stress tests (**Seal #24** `PRERE
 1. **Canonical Ser/Thr Calibration (`7/12` primary top-15, `0` Tyr):** AlphaFold Kinome placed `7/12` UniProtKB-verified vitiligo/melanocyte/inflammasome positive controls in the top-15 (`median rank 9.0 / 372`, Wilcoxon $p = 0.00195$, binomial $p = 1.10 \times 10^{-7}$; `4/4` exploratory literature controls in top-7 including `PDE4B` S659 `MAPK1` rank `#1`) with `0` tyrosine residues or tyrosine kinases (`JAK1/2/3/TYK2/KIT`) in top-5. Five controls missed (`MITF 180S`, `NLRP1 112T`, `FOXP3 19S` absent; `STAT1 749T` rank 62, `MITF 516S` rank 28).
 2. **Mouse API Naming Gotcha & Empirical Score Scale:** EMBL-EBI's `/api/kinase-annotations/{accession}` emits **KinBase/Manning shorthand** rather than gene symbols for **`135/338` mouse kinases** (e.g., `PKCa` for `P20444`, `GPRK6` for `O70293`, `IKKb` for `O88351`) and `8/372` legacy aliases in human (`ADRBK1` for `GRK2`). Naive cross-species string matching fails (`OR = 1.40, p = 0.39`); mapping via UniProt `gene_primary` recovers **`OR = 52.82`, $p = 1.79 \times 10^{-11}$** (`17` conserved pairs at `>= 0.50`). Across all `38` human substrates, `high`/`very high` top-5 multi-class probability scores have median **`0.35`**, 75th percentile **`0.43`**, and 90th percentile **`0.51`** (Gate 1 canonical hits scored `0.15-0.43`).
 3. **Why Compartment-Grounded Expression Pruning Is Essential:** AlphaFold Kinome's single highest-scoring conserved call on melanocyte `EDNRB` (`0.63`) was **retina-restricted rhodopsin kinase `GRK1`** (`0.00` TPM in primary human melanocytes), automatically pruned alongside testis-restricted `GRK4` (`0.55`/`0.57`) and CNS-restricted `PRKCG`, `CAMK2A/B`, `PAK5`, and melanocyte-absent `PRKCQ`.
-4. **Exact Human-Mouse Residue Homology & Membrane Topology Check:** Needleman-Wunsch alignment across `19` shared ortholog pairs proved **`17/17` (`100.0%`)** primary (`>= 0.50`) and **`94/112` (`83.9%`)** sensitivity (`>= 0.25`) pairs align to the **exact same homologous Ser/Thr residue (`delta = 0 aa`)** (`JAK1 228S`, `STAT1 727S/735S`, `EDNRB 435S`, `CTNNB1 45S`). Crucially, **`0/5`** low-stringency zero-KG white-space receptor bridges (`IL7R`, `IL2RG`, `ITGA6`) aligned to homologous sites—catching that human **`ITGA6 592T` lies in the extracellular domain** versus mouse cytoplasmic `1050S` (`delta = 497 aa`).
+4. **Exact Human-Mouse Residue Homology, Automated UniProtKB Topology, & Self-Bias Check:** Needleman-Wunsch alignment across all `18` shared ortholog pairs (`36` UniProt accessions) proved **`17/17` (`100.0%`)** primary (`>= 0.50`) and **`94/112` (`83.9%`)** sensitivity (`>= 0.25`) pairs align to the **exact same homologous Ser/Thr residue (`delta = 0 aa`)** (`JAK1 228S`, `STAT1 727S/735S`, `EDNRB 435S`, `CTNNB1 45S`). Automated UniProtKB `Topological domain`/`Transmembrane`/`Signal` + secretory ectokinase gating verified **`17/17` (`100.0%`)** primary and **`111/112` (`99.1%`)** sensitivity pairs sit in accessible intracellular/cytoplasmic domains—mechanically isolating **`ITGA6 592T` (`PRKCA`, `Extracellular 24-1050` vs. mouse `Cytoplasmic 1038-1091`)** as the sole topology-inaccessible edge among all `112` conserved pairs (`0/5` zero-KG white-space receptor bridges aligned). All `5` kinase substrates (`JAK1`, `JAK2`, `JAK3`, `TYK2`, `KIT`) are tyrosine kinases absent from AF-Kinome's Ser/Thr catalog (`0/38` substrates in catalog, **`0`** self-assignment leakage).
 5. **ChEMBL 37 Full-Proteome Selectivity & Dermatology Safety Triage:** `46/50` conserved skin-expressed kinases (`11.5x` vs. our local vitiligo KG's `4/50`) have Phase >= 2 inhibitors (`132` distinct drugs; `43` oncology-only and `3` withdrawn excluded). Full-proteome ChEMBL 37 auditing confirmed **`18/22`** `Zero-Onc`/systemic leads as `ON_TARGET_SELECTIVE_LEAD` (`BMS-582949`, `ARRY-797`, `PH-797804`, `losmapimod` on `MAPK14` [noting systemic oral p38alpha tachyphylaxis history]; FDA-approved topical `netarsudil`, `ripasudil`, `verosudil` on `ROCK1/2`; `tideglusib` on `GSK3B`; `ofirnoflast` on `NEK7`), flagged `indirubin` (`CDK2` `8.5` + staining) and `sotrastaurin`/`ruboxistaurin` (`CTNNB1` conflict + T-cell `PRKCQ`), and mechanically demoted `decernotinib` (`JAK3` primary), `tanzisertib` (`JNK1/2/3` primary), and `VX-702` (Kinobeads `ALK`/`MYLK` plus `p38alpha-MAPKAPK2` co-complex pulldown).
 
 ## Dataset Configs
 
 | Config | Rows | Description |
 |---|---:|---|
-| `default` (`conserved_kinome_edges`) | `112` | All human-mouse conserved (`>= 0.25`) vitiligo substrate-kinase edges with primary flag, skin expression, and exact Needleman-Wunsch residue homology (`delta_aa`). |
-| `audit_summary_gates` | `8` | Headline mechanical verdicts across Seal #24, Seal #25, and Hardening Checks 1-2. |
+| `default` (`conserved_kinome_edges`) | `112` | All human-mouse conserved (`>= 0.25`) vitiligo substrate-kinase edges with primary flag, skin expression, exact Needleman-Wunsch residue homology (`delta_aa`), and automated UniProtKB membrane/secretory topology verdicts. |
+| `audit_summary_gates` | `10` | Headline mechanical verdicts across Seal #24, Seal #25, and Hardening Checks 1-4. |
 | `gate1_calibration_controls` | `16` | `12` locked primary + `4` exploratory UniProtKB canonical Ser/Thr calibration sites. |
 | `zero_onc_drug_selectivity` | `22` | Full-proteome ChEMBL 37 selectivity, topicality (`MW`/`cLogP`/`PSA`), and clinical caveats for all `19` strict `Zero-Onc` topical + `3` systemic leads. |
 | `priority_kinase_dossier` | `50` | Complete 50-kinase dossier pairing clinical inhibitors with Open Targets `26.09` validated chemical probes (`24/50`) and target safety liabilities (`31/50`). |
@@ -365,7 +388,7 @@ def push_dataset(out_dir: Path, repo_id: str) -> str:
         folder_path=str(out_dir),
         repo_id=repo_id,
         repo_type="dataset",
-        commit_message="Publish CC BY-NC 4.0 AlphaFold Kinome & ChEMBL 37 vitiligo signaling audit (Seals #24-#25)",
+        commit_message="Add UniProtKB residue topology & kinase self-assignment audit (Hardening Checks 3-4)",
         delete_patterns=["*.jsonl", "raw/*.json", "assets/*.svg"],
     )
     return str(commit.oid)

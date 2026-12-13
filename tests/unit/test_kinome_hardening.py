@@ -1,11 +1,15 @@
-"""Unit tests for the peer-review hardening audit (full-proteome selectivity & residue homology)."""
+"""Unit tests for the peer-review hardening audit (selectivity, homology, topology, self-bias)."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-from vitiligo.kinome.hardening_audit import align_protein_pair, evaluate_full_proteome_selectivity
+from vitiligo.kinome.hardening_audit import (
+    align_protein_pair,
+    classify_residue_topology,
+    evaluate_full_proteome_selectivity,
+)
 
 
 def test_align_protein_pair_handles_indel_offset() -> None:
@@ -149,3 +153,86 @@ def test_committed_hardening_audit_contract() -> None:
     assert by_drug["BMS-582949"]["full_proteome_selectivity_class"] == "ON_TARGET_SELECTIVE_LEAD"
     assert by_drug["NETARSUDIL"]["full_proteome_selectivity_class"] == "ON_TARGET_SELECTIVE_LEAD"
     assert by_drug["TIDEGLUSIB"]["full_proteome_selectivity_class"] == "ON_TARGET_SELECTIVE_LEAD"
+
+    topo = data["check3_residue_topology_and_ectokinase"]
+    assert topo["n_ortholog_accessions_annotated"] == 36
+    assert topo["primary_ge_050"]["n_accessible_or_ectokinase"] == 17
+    assert topo["primary_ge_050"]["verdict_counts"]["TOPOLOGY_INACCESSIBLE"] == 0
+    assert topo["sensitivity_ge_025"]["n_conserved_pairs"] == 112
+    assert topo["sensitivity_ge_025"]["n_accessible_or_ectokinase"] == 111
+    flagged = topo["sensitivity_ge_025"]["inaccessible_or_flagged_edges"]
+    assert len(flagged) == 1
+    assert flagged[0]["substrate"] == "ITGA6"
+    assert flagged[0]["kinase_symbol"] == "PRKCA"
+    assert flagged[0]["matched_human_site"] == "592T"
+    assert flagged[0]["topology_verdict"] == "TOPOLOGY_INACCESSIBLE"
+    assert "Extracellular" in flagged[0]["human_topology_domain"]
+
+    self_bias = data["check4_kinase_self_assignment"]
+    assert self_bias["verdict"] == "ZERO_SELF_ASSIGNMENT_LEAKAGE"
+    assert self_bias["n_locked_substrates_audited"] == 38
+    assert self_bias["n_protein_kinase_substrates"] == 5
+    assert self_bias["n_locked_substrates_in_af_kinome_catalog"] == 0
+    assert self_bias["n_self_assignment_top1"] == 0
+    assert self_bias["n_self_assignment_any_rank"] == 0
+
+
+def test_classify_residue_topology_gates_extracellular_and_allows_ectokinases() -> None:
+    """Topology gate blocks cytosolic kinases on extracellular/TM/signal sites & allows ectokinases."""
+    itga6_record = {
+        "accession": "P23229",
+        "subcellular_locations": ["Cell membrane"],
+        "features": [
+            {"type": "Signal", "description": "", "start": 1, "end": 23},
+            {
+                "type": "Topological domain",
+                "description": "Extracellular",
+                "start": 24,
+                "end": 1050,
+            },
+            {"type": "Transmembrane", "description": "Helical", "start": 1051, "end": 1076},
+            {
+                "type": "Topological domain",
+                "description": "Cytoplasmic",
+                "start": 1077,
+                "end": 1130,
+            },
+        ],
+    }
+    dom, verdict = classify_residue_topology(592, "PRKCA", itga6_record)
+    assert dom == "Extracellular(24-1050)"
+    assert verdict == "TOPOLOGY_INACCESSIBLE"
+
+    _, verdict_ecto = classify_residue_topology(592, "FAM20C", itga6_record)
+    assert verdict_ecto == "ECTOKINASE_COMPATIBLE"
+
+    _, verdict_tm = classify_residue_topology(1060, "FAM20C", itga6_record)
+    assert verdict_tm == "TOPOLOGY_INACCESSIBLE"
+
+    _, verdict_sig = classify_residue_topology(10, "PRKCA", itga6_record)
+    assert verdict_sig == "TOPOLOGY_INACCESSIBLE"
+
+    dom_cyto, verdict_cyto = classify_residue_topology(1100, "PRKCA", itga6_record)
+    assert dom_cyto == "Cytoplasmic(1077-1130)"
+    assert verdict_cyto == "ACCESSIBLE_INTRACELLULAR"
+
+    # Cytosolic precursor without Signal/Transmembrane (e.g., pro-IL-1beta) stays accessible
+    il1b_record = {
+        "accession": "P01584",
+        "subcellular_locations": ["Cytoplasm, cytosol", "Secreted"],
+        "features": [],
+    }
+    dom_sol, verdict_sol = classify_residue_topology(133, "IKBKB", il1b_record)
+    assert dom_sol == "Intracellular_soluble"
+    assert verdict_sol == "ACCESSIBLE_INTRACELLULAR"
+
+    # Classically secreted protein with Signal peptide and no TM helix blocks cytosolic kinases
+    secreted_record = {
+        "accession": "P01579",
+        "subcellular_locations": ["Secreted"],
+        "features": [{"type": "Signal", "description": "", "start": 1, "end": 23}],
+    }
+    _, verdict_sec_cyto = classify_residue_topology(100, "PRKCA", secreted_record)
+    assert verdict_sec_cyto == "TOPOLOGY_INACCESSIBLE"
+    _, verdict_sec_ecto = classify_residue_topology(100, "FAM20C", secreted_record)
+    assert verdict_sec_ecto == "ECTOKINASE_COMPATIBLE"

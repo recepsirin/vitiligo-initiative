@@ -1,4 +1,4 @@
-# Peer-Review Hardening Audit: Full-Proteome Selectivity & Exact Ortholog Site Homology
+# Peer-Review Hardening Audit: Selectivity, Homology, Residue Topology & Self-Bias
 
 > **Scope:** Additive post-hoc robustness audit accompanying **Seal #24** (`PREREG-ALPHAFOLD-KINOME-VITILIGO-2026-V1`) and **Seal #25** (`PREREG-KINOME-CHEMBL-REPURPOSING-2026-V1`). No sealed pre-registrations or primary verdicts were modified.  
 > **License & Causal Rung:** CC BY-NC 4.0 (upstream AlphaFold Kinome) / CC BY-SA 3.0 (ChEMBL 37); strictly `< perturbation_in_vitro` and excluded from Apache-2.0 / CC BY 4.0 Knowledge Graph & Zenodo releases.
@@ -9,6 +9,8 @@
 |---|---|---|
 | **Check 1 — Full-Proteome ChEMBL 37 Selectivity** | Are our `19` strict `Zero-Onc` topical leads (+ `3` systemic comparators) truly selective across *all* human proteins in ChEMBL 37, not just our 50-kinase vitiligo panel? | **`18/22`** confirmed **`ON_TARGET_SELECTIVE_LEAD`**; `1` broad polypharmacology; **`3`** transparently demoted to **`EXTERNAL_PRIMARY_TARGET_REPURPOSING`** (primary target outside our 50-kinase panel) |
 | **Check 2 — Exact Human-Mouse Residue Homology** | Do Seal #24's conserved human-mouse kinase-substrate pairs map to the *exact aligned homologous Ser/Thr residue* (Needleman-Wunsch global alignment)? | Primary (`>=0.50`): **`17/17` (`100.0%`)** exact same residue (**`17/17`** [`100.0%`] within `+/-2` aa). Sensitivity (`>=0.25`): **`94/112` (`83.9%`)** exact residue (**`94/112`** [`83.9%`] within `+/-2` aa) |
+| **Check 3 — UniProtKB Residue Topology & Ectokinase Gate** | Are predicted phosphosites topologically accessible to cytosolic kinases (excluding `Extracellular`, `Lumenal`, `Transmembrane`, and `Signal` residues unless paired with a secretory ectokinase)? | Primary (`>=0.50`): **`17/17` (`100.0%`)** accessible (`0` flagged). Sensitivity (`>=0.25`): **`111/112` (`99.1%`)** accessible (`1` topology-inaccessible/flagged across `112` edges) |
+| **Check 4 — Kinase Self-Assignment Bias Audit** | Do any of our 38 locked vitiligo substrates trigger AlphaFold Kinome's Ser/Thr kinase self-assignment bias? | **`ZERO_SELF_ASSIGNMENT_LEAKAGE`**: `0/38` locked substrates present in AF-Kinome's Ser/Thr catalog; `0` top-1 and `0` any-rank self-hits across our `5` tyrosine-kinase substrates (`JAK1`, `JAK2`, `JAK3`, `TYK2`, `KIT`) |
 
 ---
 
@@ -80,3 +82,32 @@
 | **`IL2RG`** | 70.9% | **`PRKCB`** | `326S` | `352S` | 326 | 26 | `NON_HOMOLOGOUS_DIFFERENT_SITE` |
 | **`IL2RG`** | 70.9% | **`PRKCG`** | `326S` | `352S` | 326 | 26 | `NON_HOMOLOGOUS_DIFFERENT_SITE` |
 | **`ITGA6`** | 89.9% | **`PRKCA`** | `592T` | `1050S` | 553 | 497 | `NON_HOMOLOGOUS_DIFFERENT_SITE` |
+
+---
+
+## 3. Check 3: Automated UniProtKB Residue Topology & Ectokinase Gate
+
+- **UniProtKB accessions audited:** `36` (all human & mouse orthologs across the `112` conserved sensitivity edges).
+- **Ectokinase allowlist on extracellular/lumenal residues:** `FAM20B, FAM20C, FJX1, PKDCC, POMK`.
+- **Primary (`>= 0.50`):** `17/17` (`100.0%`) accessible (`0` human topology-inaccessible, `0` mouse-only inaccessible).
+- **Sensitivity (`>= 0.25`):** `111/112` (`99.1%`) accessible (`1` human topology-inaccessible, `0` mouse-only inaccessible, `0` unannotated).
+
+### Flagged / Topology-Inaccessible Conserved Edges (`score >= 0.25`)
+
+| Substrate | Kinase | Human Site | Human UniProtKB Topology | Mouse Site | Mouse UniProtKB Topology | Homology | Topology Verdict |
+|---|---|---|---|---|---|---|---|
+| **`ITGA6`** | **`PRKCA`** | `592T` | `Extracellular(24-1050)` | `1050S` | `Cytoplasmic(1038-1091)` | `NON_HOMOLOGOUS_DIFFERENT_SITE` | **`TOPOLOGY_INACCESSIBLE`** |
+
+---
+
+## 4. Check 4: Kinase Self-Assignment Bias Audit
+
+All 5 kinase substrates in our 38-target vitiligo panel (JAK1, JAK2, JAK3, TYK2, KIT) are tyrosine kinases outside AlphaFold Kinome's 372-human / 338-mouse Ser/Thr kinase catalog, yielding 0/5 self-assignment leakage (in contrast to the 64.1% Self-Top-1 bias observed on Ser/Thr kinase substrates in Sun16z/alphafold-kinome-audit). Any future expansion querying Ser/Thr kinases as substrates must explicitly mask self-pairs.
+
+| Kinase Substrate | Kinase Class | Human UniProt | In AF-Kinome Ser/Thr Catalog | Human Sites | Mouse Sites | Self Top-1 | Self Any-Rank |
+|---|---|---|---|---:|---:|---:|---:|
+| **`JAK1`** | Tyrosine kinase (TK) | `P23458` | `False` | 16 | 5 | 0 | 0 |
+| **`JAK2`** | Tyrosine kinase (TK) | `O60674` | `False` | 24 | 7 | 0 | 0 |
+| **`JAK3`** | Tyrosine kinase (TK) | `P52333` | `False` | 13 | 9 | 0 | 0 |
+| **`TYK2`** | Tyrosine kinase (TK) | `P29597` | `False` | 18 | 4 | 0 | 0 |
+| **`KIT`** | Tyrosine kinase (TK) | `P10721` | `False` | 19 | 10 | 0 | 0 |

@@ -14,6 +14,16 @@ What we decided about each lead from `vitiligo discover watch`, so that a lead t
 - **Tranquillo 2 Part Ia (NCT06072183), 50 vs 100 mg.** When public, and before Part Ib results: pre-register and seal durability forecast 2 (tapering).
 - **Evidence ranking items** (the watch marks them). When one's result is public: curate it into [`voi/ranking/resolved.json`](voi/ranking/README.md#prospective-test) and run `python scripts/model/voi_core.py rank-score`.
 
+## 2026-12-13 (weekly live watch sweep)
+
+- **Sealed forecast registry check (`vitiligo discover check-forecasts forecasts`):** **`0 of 59`** sealed response-rate forecasts have posted results on ClinicalTrials.gov; all seals pass integrity checks (`NCT05583526` Tranquillo remains `COMPLETED`, `hasResults=False`; `NCT06072183` Tranquillo 2, `NCT06163326` Tranquillo LTE, `NCT06113445` STOP-V1, `NCT06113471` STOP-V2, `NCT06118411` Viti-Up, and `NCT07108283` zasocitinib [still Low/Medium/High only] all remain `ACTIVE_NOT_RECRUITING`, `hasResults=False`).
+- **Evidence watch (`vitiligo discover watch --days 14`):** Two new leads since `2026-12-06` (zero new NCBI GEO series):
+
+| Source & Lead | Decision | Reason |
+|---|---|---|
+| [NCT06719024](https://clinicaltrials.gov/study/NCT06719024) (Ruxolitinib 1.5% cream vs aqueous cream, Chinese TCI-refractory face/neck vitiligo, n = 19, updated 2026-12-09) | Not sealed | Updated to `ACTIVE_NOT_RECRUITING`, `hasResults=False`; open-label (`mask=NONE`) randomized **crossover** design (`n = 19`) with primary endpoint `"Degree of repigmentation at week 24"` rather than a VASI responder endpoint (F-VASI75 / T-VASI50) |
+| [Delgocitinib in dermatology: clinical pharmacology, therapeutic evidence and future directions for topical pan-JAK inhibition](https://doi.org/10.1080/17512433.2026.2774211) (*Expert Rev Clin Pharmacol*, 2026-12-07) | Not model data | Pharmacology review article (`pubType = review`); no new randomized placebo-controlled vitiligo responder arms |
+
 ## 2026-12-06 (live verification sweep — `v1.2.0` release check)
 
 - **Sealed forecast registry check (`vitiligo discover check-forecasts forecasts`):** **`0 of 59`** sealed response-rate forecasts have posted results on ClinicalTrials.gov; all seals pass integrity checks.
