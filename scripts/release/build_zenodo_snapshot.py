@@ -35,6 +35,7 @@ NON_COMMERCIAL_EXCLUDED_FORECAST_SEALS: frozenset[str] = frozenset(
         "alphafold-kinome-vitiligo-preregistration.sha256",
         "kinome-chembl-repurposing-preregistration.sha256",
         "kinome-singlecell-spatial-preregistration.sha256",
+        "kinome-structure-genetics-escape-preregistration.sha256",
     }
 )
 
@@ -103,7 +104,7 @@ def _copy_if_exists(src: Path, dst: Path) -> bool:
 
 def build_snapshot(
     *,
-    version: str = "1.3.0",
+    version: str = "1.4.0",
     out_dir: Path | None = None,
     db_path: Path = DEFAULT_DB,
     include_db: bool = False,
@@ -253,7 +254,7 @@ def build_snapshot(
 - **Git commit:** `{provenance["git_commit"]}`
 - **Repository:** {provenance["repository"]}
 - **License:** Apache-2.0 (see `LICENSE` and `NOTICE`)
-- **Non-Commercial Segregation:** AlphaFold Kinome x ChEMBL 37 artifacts (`docs/kinome/` and Seals #24-#26, `CC BY-NC 4.0 / CC BY-SA 3.0`) are deliberately excluded from this Apache-2.0 archive and published separately at https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit .
+- **Non-Commercial Segregation:** AlphaFold Kinome x ChEMBL 37 artifacts (`docs/kinome/` and Seals #24-#27, `CC BY-NC 4.0 / CC BY-SA 3.0`) are deliberately excluded from this Apache-2.0 archive and published separately at https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit .
 
 ## Verification Commands
 
@@ -302,7 +303,7 @@ vitiligo mechanism verify
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--version", default="1.3.0", help="Release / snapshot semantic version.")
+    parser.add_argument("--version", default="1.4.0", help="Release / snapshot semantic version.")
     parser.add_argument("--out-dir", default=None, help="Override output directory.")
     parser.add_argument(
         "--include-db",

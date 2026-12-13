@@ -965,7 +965,7 @@ async function loadValidations() {
 
       ${kinHead && kinLeads.length ? `
       <div class="card">
-        <h3>AlphaFold Kinome &times; ChEMBL 37 Pre-Registered Signaling Audit (Seals #24&ndash;#26 &middot; CC BY-NC 4.0 / CC BY-SA 3.0)</h3>
+        <h3>AlphaFold Kinome &times; ChEMBL 37 Pre-Registered Signaling Audit (Seals #24&ndash;#27 &middot; CC BY-NC 4.0 / CC BY-SA 3.0)</h3>
         <p class="muted" style="margin:6px 0 12px;">
           <strong>Non-commercial research only &middot; strictly &lt; perturbation_in_vitro &middot; excluded from Apache-2.0 / CC BY 4.0 KG.</strong>
           Gate 1: <code>${kinHead.gate1_top15}/${kinHead.gate1_total}</code> top-15 (median rank <code>${kinHead.gate1_median_rank}</code>, <code>${kinHead.gate1_tyr_top5}</code> Tyr) &middot;
@@ -980,6 +980,9 @@ async function loadValidations() {
         </div>
         <div style="background:#ffffff;border:1px solid #d8dde6;border-radius:8px;padding:10px;margin:0 0 14px;overflow-x:auto;">
           <img src="/api/kinome/singlecell-spatial-figure.svg" alt="Seal #26 Single-Cell &amp; 8 um Visium HD Spatial Kinome Co-Residency" style="display:block;width:100%;height:auto;min-width:680px;" loading="lazy">
+        </div>
+        <div style="background:#ffffff;border:1px solid #d8dde6;border-radius:8px;padding:10px;margin:0 0 14px;overflow-x:auto;">
+          <img src="/api/kinome/structure-genetics-figure.svg" alt="Seal #27 3D AFDB v6 Accessibility, gnomAD/MGI Genetics, &amp; Causal JAK1-Escape Audit" style="display:block;width:100%;height:auto;min-width:680px;" loading="lazy">
         </div>
         <div class="table-wrap">
           <table>

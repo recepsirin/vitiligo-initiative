@@ -27,8 +27,12 @@ SEAL25_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-chembl-repurposing-val
 HARDENING_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-hardening-audit.json"
 SEAL26_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-singlecell-spatial-validation.json"
 CLINICAL_AE_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-clinical-safety-audit.json"
+SEAL27_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-structure-genetics-escape-validation.json"
 FIGURE_SVG = ROOT / "docs" / "kinome" / "figures" / "fig_kinome_signaling_and_repurposing.svg"
 FIGURE_SEAL26_SVG = ROOT / "docs" / "kinome" / "figures" / "fig_kinome_singlecell_spatial.svg"
+FIGURE_SEAL27_SVG = (
+    ROOT / "docs" / "kinome" / "figures" / "fig_kinome_structure_genetics_escape.svg"
+)
 
 
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> int:
@@ -40,12 +44,13 @@ def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> int:
 
 
 def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
-    """Assemble all 7 viewer-ready JSONL configs, raw JSONs, SVG figures, and README."""
+    """Assemble all 9 viewer-ready JSONL configs, raw JSONs, SVG figures, and README."""
     d24 = json.loads(SEAL24_JSON.read_text(encoding="utf-8"))
     d25 = json.loads(SEAL25_JSON.read_text(encoding="utf-8"))
     dh = json.loads(HARDENING_JSON.read_text(encoding="utf-8"))
     d26 = json.loads(SEAL26_JSON.read_text(encoding="utf-8"))
     dae = json.loads(CLINICAL_AE_JSON.read_text(encoding="utf-8"))
+    d27 = json.loads(SEAL27_JSON.read_text(encoding="utf-8"))
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -267,7 +272,54 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
             }
         )
 
-    # 7. audit_summary_gates (15 rows)
+    # 7. site_3d_accessibility (42 unique predicted conserved human sites from Seal #27)
+    s27_a1 = d27["arm1_gate_sg1_3d_structure_and_modres"]
+    s27_a2 = d27["arm2_gate_sg2_human_genetics_and_mgi"]
+    s27_a3 = d27["arm3_gate_sg3_jak1_escape_and_105_biopsies"]
+    site3d_rows: list[dict[str, Any]] = [
+        {
+            "substrate": r["substrate"],
+            "uniprot": r["uniprot"],
+            "site": r["site"],
+            "position": int(r["position"]),
+            "kinases": ", ".join(r["kinases"]),
+            "in_primary_ge_050": bool(r["in_primary_ge_050"]),
+            "rsa": float(r["rsa"]),
+            "asa": float(r["asa"]),
+            "plddt": float(r["plddt"]),
+            "accessibility_3d_class": r["accessibility_3d_class"],
+            "is_known_uniprot_phosphosite": bool(r["is_known_uniprot_phosphosite"]),
+            "uniprot_mod_res": r["uniprot_mod_res"],
+        }
+        for r in s27_a1["all_predicted_site_3d_rows"]
+    ]
+
+    # 8. structure_genetics_escape_14 (14 integrated VAL-KINOME-2026-V1 target kinases)
+    sge14_rows: list[dict[str, Any]] = [
+        {
+            "kinase_symbol": r["kinase_symbol"],
+            "val_tier": r["val_tier"],
+            "lead_3d_min_rsa": r["lead_3d_min_rsa"],
+            "lead_3d_n_buried": int(r["lead_3d_n_buried"]),
+            "lead_3d_any_uniprot_mod_res": bool(r["lead_3d_any_uniprot_mod_res"]),
+            "sc_melanocyte_pct": r["sc_melanocyte_pct"],
+            "sc_t_cell_pct": r["sc_t_cell_pct"],
+            "jak1_kd_pct_retained": float(r["jak1_kd_pct_retained"]),
+            "jak1_escape_class": r["jak1_escape_class"],
+            "gse311770_pl_median_cpm": float(r["gse311770_pl_median_cpm"]),
+            "gse311770_ls_median_cpm": float(r["gse311770_ls_median_cpm"]),
+            "lof_loeuf": r["lof_loeuf"],
+            "mgi_lethal": bool(r["mgi_lethal"]),
+            "mgi_immune_skin": bool(r["mgi_immune_skin"]),
+            "mgi_pigmentation": bool(r["mgi_pigmentation"]),
+            "on_target_leads": ", ".join(r["on_target_leads"]),
+            "total_ctgov_active_n": int(r["total_ctgov_active_n"]),
+            "caution_flags": ", ".join(r["caution_flags"]) if r["caution_flags"] else "CLEAR",
+        }
+        for r in d27["arm4_integrated_14_kinase_scorecard"]
+    ]
+
+    # 9. audit_summary_gates (20 rows)
     ae_sum = dae["summary"]
     a1_26 = d26["arm1_gate_sc1_vascular_control"]
     a2_26 = d26["arm2_gate_sc2_edge_coresidency"]
@@ -375,6 +427,36 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
             "verdict": "HUMAN_SAFETY_DENOMINATORS_AUDITED",
             "metric": f"{ae_sum['n_leads_with_posted_ctgov_ae']}/{ae_sum['n_leads_audited']} leads across {ae_sum['unique_posted_trials_audited']} unique trials ({ae_sum['total_active_participants_at_risk']:,} active vs {ae_sum['total_control_participants_at_risk']:,} ctrl; {ae_sum['total_active_pigmentation_or_vitiligo_events']} active vs {ae_sum['total_control_pigmentation_or_vitiligo_events']} ctrl pigment; topical ROCKi 0 LFT/0 pigment; sotrastaurin NCT01801358 uveal-melanoma MEK-combo caveat)",
         },
+        {
+            "seal": "Seal #27",
+            "gate": "Arm 1a — 3D AFDB v6 Shrake-Rupley RSA & pLDDT Exposure (SG1a)",
+            "verdict": s27_a1["sg1a_verdict"],
+            "metric": f"Med RSA {s27_a1['median_predicted_rsa']} vs {s27_a1['median_background_rsa']} bg (p={s27_a1['rsa_mw_p_greater']:.2e}); JAK1 228S exposed (0.361); buried kills: CTNNB1 179S (0.000) & IL1B 133S (0.018)",
+        },
+        {
+            "seal": "Seal #27",
+            "gate": "Arm 1b — UniProtKB MOD_RES Experimental Phosphosite Enrichment (SG1b)",
+            "verdict": s27_a1["sg1b_verdict"],
+            "metric": f"{s27_a1['uniprot_mod_res_enrichment']['predicted_known']}/{s27_a1['n_unique_predicted_sites']} known vs {s27_a1['uniprot_mod_res_enrichment']['background_known']}/{s27_a1['n_background_intracellular_ser_thr']} bg (OR={s27_a1['uniprot_mod_res_enrichment']['odds_ratio']}, p={s27_a1['uniprot_mod_res_enrichment']['fisher_p']:.2e})",
+        },
+        {
+            "seal": "Seal #27",
+            "gate": "Arm 2 — gnomAD LOEUF & MGI/IMPC Mammalian KO Stratification (SG2a/b)",
+            "verdict": f"{s27_a2['sg2a_verdict']} / {s27_a2['sg2b_verdict']}",
+            "metric": f"5/6 Tier 1B constrained (med LOEUF {s27_a2['tier1b_median_loeuf']}) -> topical mandatory; SG2b honest miss 8/14 MGI imm/skin (threshold 9); PRKCD ALPS 0.90 favors ruboxistaurin",
+        },
+        {
+            "seal": "Seal #27",
+            "gate": "Arm 3a — Causal JAK1-siRNA Escape Persistence in Human Skin (GSE234070, SG3a)",
+            "verdict": s27_a3["sg3a_verdict"],
+            "metric": f"JAK1 KD {s27_a3['jak1_positive_knockdown_control']['pct_retained']}% retained (-1.59 log2, p=0.0286); 4/4 Tier 1A escape JAK1 KD (94.5-114.6%); 0/51 kinases collapse",
+        },
+        {
+            "seal": "Seal #27",
+            "gate": "Arm 3b — 105-Biopsy Active Perilesional & Lesional Expression (GSE311770, SG3b)",
+            "verdict": s27_a3["sg3b_verdict"],
+            "metric": "12/14 VAL targets >=5 CPM in PL & LS (ROCK1 +0.34 p<1e-4 & ROCK2 +0.21 p=0.0066 up in PL vs HC; IKBKE & PRKCQ drop out in shallow 1mm bulk)",
+        },
     ]
 
     counts = {
@@ -390,6 +472,12 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
         "singlecell_spatial_coresidency": _write_jsonl(
             out_dir / "data" / "singlecell_spatial_coresidency.jsonl", sc_rows
         ),
+        "site_3d_accessibility": _write_jsonl(
+            out_dir / "data" / "site_3d_accessibility.jsonl", site3d_rows
+        ),
+        "structure_genetics_escape_14": _write_jsonl(
+            out_dir / "data" / "structure_genetics_escape_14.jsonl", sge14_rows
+        ),
         "zero_onc_drug_selectivity": _write_jsonl(
             out_dir / "data" / "zero_onc_drug_selectivity.jsonl", sel_rows
         ),
@@ -404,11 +492,18 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
     # Copy raw structured JSONs & 3-panel SVG assets
     raw_dir = out_dir / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    for src in (SEAL24_JSON, SEAL25_JSON, HARDENING_JSON, SEAL26_JSON, CLINICAL_AE_JSON):
+    for src in (
+        SEAL24_JSON,
+        SEAL25_JSON,
+        HARDENING_JSON,
+        SEAL26_JSON,
+        CLINICAL_AE_JSON,
+        SEAL27_JSON,
+    ):
         shutil.copy2(src, raw_dir / src.name)
     assets_dir = out_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
-    for fig in (FIGURE_SVG, FIGURE_SEAL26_SVG):
+    for fig in (FIGURE_SVG, FIGURE_SEAL26_SVG, FIGURE_SEAL27_SVG):
         shutil.copy2(fig, assets_dir / fig.name)
 
     readme = """---
@@ -457,6 +552,14 @@ configs:
     data_files:
       - split: train
         path: data/clinical_trial_ae_safety.jsonl
+  - config_name: site_3d_accessibility
+    data_files:
+      - split: train
+        path: data/site_3d_accessibility.jsonl
+  - config_name: structure_genetics_escape_14
+    data_files:
+      - split: train
+        path: data/structure_genetics_escape_14.jsonl
 ---
 
 # Vitiligo AlphaFold Kinome & ChEMBL 37 Pre-Registered Signaling Audit
@@ -466,6 +569,8 @@ configs:
 ![AlphaFold Kinome x ChEMBL 37 Signaling & Clinical Repurposing Summary](assets/fig_kinome_signaling_and_repurposing.svg)
 
 ![Seal #26 Single-Cell & 8 um Visium HD Spatial Kinome Co-Residency](assets/fig_kinome_singlecell_spatial.svg)
+
+![Seal #27 3D AlphaFold DB v6 Steric Accessibility, gnomAD/MGI Genetics, & Causal JAK1-Escape Audit](assets/fig_kinome_structure_genetics_escape.svg)
 
 ## Overview
 
@@ -484,8 +589,10 @@ Two cryptographically pre-registered empirical stress tests (**Seal #24** `PRERE
 | Config | Rows | Description |
 |---|---:|---|
 | `default` (`conserved_kinome_edges`) | `112` | All human-mouse conserved (`>= 0.25`) vitiligo substrate-kinase edges with primary flag, skin expression, exact Needleman-Wunsch residue homology (`delta_aa`), and automated UniProtKB membrane/secretory topology verdicts. |
-| `audit_summary_gates` | `15` | Headline mechanical verdicts across Seals #24-#26, Hardening Checks 1-4, and ClinicalTrials.gov v2 AE safety audit. |
+| `audit_summary_gates` | `20` | Headline mechanical verdicts across Seals #24-#27, Hardening Checks 1-4, and ClinicalTrials.gov v2 AE safety audit. |
 | `singlecell_spatial_coresidency` | `111` | **Seal #26:** Single-cell (`43,635` human skin cells: `GSE298871` + `GSE203262`) target vs. stromal co-residency across all `111` topology-accessible conserved edges (`16/16` `VAL` leads validated; `11` bulk-skin edges reclassified; `PRKCQ`/`PRKCB` immune-restricted vs `PRKCA`/`PRKCD`/`PRKD1` in melanocytes). |
+| `site_3d_accessibility` | `42` | **Seal #27 (Arm 1):** 3D AlphaFold DB v6 Shrake-Rupley RSA, pLDDT, and UniProtKB `MOD_RES` audit across all `42` unique conserved predicted human Ser/Thr sites (`RSA 0.711` vs `0.497` bg, $p = 5.39 \times 10^{-4}$; `MOD_RES` `OR = 10.46`; confirms `JAK1 228S` exposed & curated while killing buried `CTNNB1 179S` [`0.000`] and `IL1B 133S` [`0.018`]). |
+| `structure_genetics_escape_14` | `14` | **Seal #27 (Arms 2-4):** Integrated 8-gate wet-lab readiness scorecard across all `14` `VAL-KINOME-2026-V1` target kinases combining 3D RSA, `gnomAD LOEUF` (`5/6` Tier 1B constrained), MGI KO + autoimmune GWAS (`PRKCD` ALPS `0.90`), `GSE234070` `JAK1`-siRNA escape (`4/4` Tier 1A `94.5-114.6%` retained), `GSE311770` `105`-biopsy PL/LS CPM (`ROCK1`/`ROCK2` elevated in PL), and CT.gov AE counts. |
 | `clinical_trial_ae_safety` | `18` | **ClinicalTrials.gov v2 AE Safety Audit:** Deterministic posted human trial safety denominators across all `18` `ON_TARGET_SELECTIVE_LEAD` drugs (`13/18` leads, `69` unique trials, `11,466` active vs. `7,089` comparator exposures, pigmentation/rash/LFT/infection/cardiac counts, and `NCT01801358` oncology-combo flag). |
 | `gate1_calibration_controls` | `16` | `12` locked primary + `4` exploratory UniProtKB canonical Ser/Thr calibration sites. |
 | `zero_onc_drug_selectivity` | `22` | Full-proteome ChEMBL 37 selectivity, topicality (`MW`/`cLogP`/`PSA`), and clinical caveats for all `19` strict `Zero-Onc` topical + `3` systemic leads. |
@@ -510,7 +617,7 @@ def push_dataset(out_dir: Path, repo_id: str) -> str:
         folder_path=str(out_dir),
         repo_id=repo_id,
         repo_type="dataset",
-        commit_message="Add ClinicalTrials.gov v2 posted AE safety audit config (7th config, 69 trials, 11,466 active N)",
+        commit_message="Add Seal #27 3D AFDB v6 RSA/pLDDT, gnomAD/MGI genetics, & causal JAK1-escape configs (9 configs, 405 rows) + SVG",
         delete_patterns=["*.jsonl", "raw/*.json", "assets/*.svg"],
     )
     return str(commit.oid)

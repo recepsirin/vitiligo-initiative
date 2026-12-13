@@ -29,7 +29,7 @@ DEFAULT_OUT = ROOT / "exports" / "preprints"
 DEFAULT_PREPRINTS: tuple[tuple[str, Path], ...] = (
     ("vitiligo-methods-preprint-v1.7", ROOT / "docs" / "methods-preprint-draft.md"),
     ("vitiligo-forecasting-preprint-v0.3", ROOT / "docs" / "forecasting-preprint-draft.md"),
-    ("vitiligo-kinome-technical-note-v1.0", ROOT / "docs" / "kinome" / "kinome-preprint-draft.md"),
+    ("vitiligo-kinome-technical-note-v1.1", ROOT / "docs" / "kinome" / "kinome-preprint-draft.md"),
 )
 
 CHROME_CANDIDATES: tuple[str, ...] = (

@@ -575,6 +575,16 @@ def create_app() -> FastAPI:
             raise HTTPException(status_code=404, detail="Kinome Seal #26 SVG not present.")
         return FileResponse(fig_path, media_type="image/svg+xml")
 
+    @app.get("/api/kinome/structure-genetics-figure.svg")
+    def kinome_sge_figure_endpoint() -> FileResponse:
+        """Serve the Seal #27 3D AFDB, gnomAD/MGI genetics, & JAK1-escape SVG."""
+        fig_path = (
+            REPO_ROOT / "docs" / "kinome" / "figures" / "fig_kinome_structure_genetics_escape.svg"
+        )
+        if not fig_path.is_file():
+            raise HTTPException(status_code=404, detail="Kinome Seal #27 SVG not present.")
+        return FileResponse(fig_path, media_type="image/svg+xml")
+
     app.mount(
         "/static",
         StaticFiles(directory=str(STATIC_DIR)),

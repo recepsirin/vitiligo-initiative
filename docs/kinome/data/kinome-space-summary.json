@@ -12,10 +12,12 @@
   "assets": {
     "figure_svg": "fig_kinome_signaling_and_repurposing.svg",
     "figure_seal26_svg": "fig_kinome_singlecell_spatial.svg",
+    "figure_seal27_svg": "fig_kinome_structure_genetics_escape.svg",
     "hf_dataset_url": "https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit",
     "protocol_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-preclinical-assay-cascade.md",
     "hardening_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-hardening-audit.md",
     "seal26_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-singlecell-spatial-result.md",
+    "seal27_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-structure-genetics-escape-result.md",
     "clinical_safety_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-clinical-safety-audit.md"
   },
   "headline": {
@@ -72,7 +74,19 @@
     "clinical_ae_active_n": 11466,
     "clinical_ae_control_n": 7089,
     "clinical_ae_active_pigment_events": 3,
-    "clinical_ae_control_pigment_events": 0
+    "clinical_ae_control_pigment_events": 0,
+    "seal27_pred_median_rsa": 0.7113,
+    "seal27_bg_median_rsa": 0.4972,
+    "seal27_modres_or": 10.46,
+    "seal27_buried_kills": 2,
+    "seal27_total_sites": 42,
+    "seal27_t1b_constrained": 5,
+    "seal27_t1b_total": 6,
+    "seal27_t1b_median_loeuf": 0.398,
+    "seal27_t1a_escape_persist": 4,
+    "seal27_t1a_total": 4,
+    "seal27_border_expr": 12,
+    "seal27_val_total": 14
   },
   "zero_onc_leads": [
     {
@@ -103,7 +117,11 @@
       "ctgov_oncology_trials": 0,
       "ctgov_safety_flags": [
         "LOW_DERM_AND_LFT_SIGNAL_IN_POSTED_TRIALS"
-      ]
+      ],
+      "target_lof_loeuf": 0.4901,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 114.6,
+      "target_pl_median_cpm": 49.02
     },
     {
       "pref_name": "LOSMAPIMOD",
@@ -139,7 +157,11 @@
         "SKIN_RASH_DERM(49)",
         "CARDIAC_FLUID_SAE(123)",
         "SERIOUS_INFECTION_SAE(65)"
-      ]
+      ],
+      "target_lof_loeuf": 0.4901,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 114.6,
+      "target_pl_median_cpm": 49.02
     },
     {
       "pref_name": "PH-797804",
@@ -170,7 +192,11 @@
       "ctgov_safety_flags": [
         "PIGMENTATION_SIGNAL(1)",
         "SKIN_RASH_DERM(34)"
-      ]
+      ],
+      "target_lof_loeuf": 0.4901,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 114.6,
+      "target_pl_median_cpm": 49.02
     },
     {
       "pref_name": "VX-702",
@@ -198,7 +224,11 @@
       "ctgov_pigment_events": null,
       "ctgov_non_ocular_rash_events": null,
       "ctgov_oncology_trials": null,
-      "ctgov_safety_flags": []
+      "ctgov_safety_flags": [],
+      "target_lof_loeuf": 0.4901,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 114.6,
+      "target_pl_median_cpm": 49.02
     },
     {
       "pref_name": "BMS-582949",
@@ -228,7 +258,11 @@
       "ctgov_oncology_trials": 0,
       "ctgov_safety_flags": [
         "NO_CTGOV_POSTED_RESULTS"
-      ]
+      ],
+      "target_lof_loeuf": 0.4901,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 114.6,
+      "target_pl_median_cpm": 49.02
     },
     {
       "pref_name": "ACUMAPIMOD",
@@ -260,7 +294,11 @@
         "LFT_HEPATIC(16)",
         "SKIN_RASH_DERM(11)",
         "SERIOUS_INFECTION_SAE(12)"
-      ]
+      ],
+      "target_lof_loeuf": 0.4901,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 114.6,
+      "target_pl_median_cpm": 49.02
     },
     {
       "pref_name": "DILMAPIMOD",
@@ -290,7 +328,11 @@
       "ctgov_oncology_trials": 0,
       "ctgov_safety_flags": [
         "NO_CTGOV_POSTED_RESULTS"
-      ]
+      ],
+      "target_lof_loeuf": 0.4901,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 114.6,
+      "target_pl_median_cpm": 49.02
     },
     {
       "pref_name": "MW-150",
@@ -320,7 +362,11 @@
       "ctgov_oncology_trials": 0,
       "ctgov_safety_flags": [
         "NO_CTGOV_POSTED_RESULTS"
-      ]
+      ],
+      "target_lof_loeuf": 0.4901,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 114.6,
+      "target_pl_median_cpm": 49.02
     },
     {
       "pref_name": "NETARSUDIL",
@@ -351,7 +397,11 @@
       "ctgov_safety_flags": [
         "LOCAL_OCULAR_HYPERAEMIA(3220)",
         "CARDIAC_FLUID_SAE(16)"
-      ]
+      ],
+      "target_lof_loeuf": 0.387,
+      "target_mgi_lethal": false,
+      "target_jak1_kd_pct_retained": 96.9,
+      "target_pl_median_cpm": 290.72
     },
     {
       "pref_name": "RIPASUDIL",
@@ -381,7 +431,11 @@
       "ctgov_oncology_trials": 0,
       "ctgov_safety_flags": [
         "LOCAL_OCULAR_HYPERAEMIA(84)"
-      ]
+      ],
+      "target_lof_loeuf": 0.387,
+      "target_mgi_lethal": false,
+      "target_jak1_kd_pct_retained": 96.9,
+      "target_pl_median_cpm": 290.72
     },
     {
       "pref_name": "FASUDIL",
@@ -411,7 +465,11 @@
       "ctgov_oncology_trials": 0,
       "ctgov_safety_flags": [
         "LOW_DERM_AND_LFT_SIGNAL_IN_POSTED_TRIALS"
-      ]
+      ],
+      "target_lof_loeuf": 0.387,
+      "target_mgi_lethal": false,
+      "target_jak1_kd_pct_retained": 96.9,
+      "target_pl_median_cpm": 290.72
     },
     {
       "pref_name": "VEROSUDIL",
@@ -441,7 +499,11 @@
       "ctgov_oncology_trials": 0,
       "ctgov_safety_flags": [
         "NO_CTGOV_POSTED_RESULTS"
-      ]
+      ],
+      "target_lof_loeuf": 0.387,
+      "target_mgi_lethal": false,
+      "target_jak1_kd_pct_retained": 96.9,
+      "target_pl_median_cpm": 290.72
     },
     {
       "pref_name": "TIDEGLUSIB",
@@ -471,7 +533,11 @@
       "ctgov_oncology_trials": 0,
       "ctgov_safety_flags": [
         "LOW_DERM_AND_LFT_SIGNAL_IN_POSTED_TRIALS"
-      ]
+      ],
+      "target_lof_loeuf": 0.4094,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 83.3,
+      "target_pl_median_cpm": 98.84
     },
     {
       "pref_name": "INDIRUBIN",
@@ -501,7 +567,11 @@
       "ctgov_oncology_trials": 0,
       "ctgov_safety_flags": [
         "LOW_DERM_AND_LFT_SIGNAL_IN_POSTED_TRIALS"
-      ]
+      ],
+      "target_lof_loeuf": 0.4094,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 83.3,
+      "target_pl_median_cpm": 98.84
     },
     {
       "pref_name": "TANZISERTIB",
@@ -533,7 +603,11 @@
       "ctgov_pigment_events": null,
       "ctgov_non_ocular_rash_events": null,
       "ctgov_oncology_trials": null,
-      "ctgov_safety_flags": []
+      "ctgov_safety_flags": [],
+      "target_lof_loeuf": 0.6619,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 106.9,
+      "target_pl_median_cpm": 60.84
     },
     {
       "pref_name": "RUBOXISTAURIN",
@@ -564,7 +638,11 @@
       "ctgov_safety_flags": [
         "CARDIAC_FLUID_SAE(98)",
         "SERIOUS_INFECTION_SAE(98)"
-      ]
+      ],
+      "target_lof_loeuf": 0.2536,
+      "target_mgi_lethal": false,
+      "target_jak1_kd_pct_retained": 101.6,
+      "target_pl_median_cpm": 18.62
     },
     {
       "pref_name": "SOTRASTAURIN",
@@ -596,7 +674,11 @@
         "ONCOLOGY_TRIAL_CONFOUNDED(1)",
         "LFT_HEPATIC(20)",
         "SKIN_RASH_DERM(60)"
-      ]
+      ],
+      "target_lof_loeuf": 0.3535,
+      "target_mgi_lethal": false,
+      "target_jak1_kd_pct_retained": 90.9,
+      "target_pl_median_cpm": 51.92
     },
     {
       "pref_name": "SAR-407899 FREE BASE",
@@ -624,7 +706,11 @@
       "ctgov_pigment_events": null,
       "ctgov_non_ocular_rash_events": null,
       "ctgov_oncology_trials": null,
-      "ctgov_safety_flags": []
+      "ctgov_safety_flags": [],
+      "target_lof_loeuf": 0.527,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 107.4,
+      "target_pl_median_cpm": 10.31
     },
     {
       "pref_name": "DECERNOTINIB",
@@ -654,7 +740,11 @@
       "ctgov_pigment_events": null,
       "ctgov_non_ocular_rash_events": null,
       "ctgov_oncology_trials": null,
-      "ctgov_safety_flags": []
+      "ctgov_safety_flags": [],
+      "target_lof_loeuf": 0.3535,
+      "target_mgi_lethal": false,
+      "target_jak1_kd_pct_retained": 90.9,
+      "target_pl_median_cpm": 51.92
     },
     {
       "pref_name": "NEFLAMAPIMOD",
@@ -684,7 +774,11 @@
       "ctgov_oncology_trials": 0,
       "ctgov_safety_flags": [
         "LFT_HEPATIC(8)"
-      ]
+      ],
+      "target_lof_loeuf": 0.4901,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 114.6,
+      "target_pl_median_cpm": 49.02
     },
     {
       "pref_name": "OFIRNOFLAST",
@@ -714,7 +808,11 @@
       "ctgov_oncology_trials": 0,
       "ctgov_safety_flags": [
         "NO_CTGOV_POSTED_RESULTS"
-      ]
+      ],
+      "target_lof_loeuf": 0.5988,
+      "target_mgi_lethal": false,
+      "target_jak1_kd_pct_retained": 94.5,
+      "target_pl_median_cpm": 8.76
     },
     {
       "pref_name": "BARDOXOLONE METHYL",
@@ -750,7 +848,11 @@
         "SKIN_RASH_DERM(62)",
         "CARDIAC_FLUID_SAE(23)",
         "SERIOUS_INFECTION_SAE(75)"
-      ]
+      ],
+      "target_lof_loeuf": 0.4783,
+      "target_mgi_lethal": true,
+      "target_jak1_kd_pct_retained": 108.1,
+      "target_pl_median_cpm": 49.52
     }
   ],
   "assay_cascade_stages": [

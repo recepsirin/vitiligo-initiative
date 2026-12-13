@@ -58,6 +58,7 @@ SOURCES = {
     "kinome_audit_summary.json": "docs/kinome/data/kinome-space-summary.json",
     "fig_kinome_signaling_and_repurposing.svg": "docs/kinome/figures/fig_kinome_signaling_and_repurposing.svg",
     "fig_kinome_singlecell_spatial.svg": "docs/kinome/figures/fig_kinome_singlecell_spatial.svg",
+    "fig_kinome_structure_genetics_escape.svg": "docs/kinome/figures/fig_kinome_structure_genetics_escape.svg",
 }
 
 

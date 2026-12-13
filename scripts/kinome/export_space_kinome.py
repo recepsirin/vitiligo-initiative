@@ -22,6 +22,7 @@ SEAL25_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-chembl-repurposing-val
 HARDENING_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-hardening-audit.json"
 SEAL26_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-singlecell-spatial-validation.json"
 CLINICAL_AE_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-clinical-safety-audit.json"
+SEAL27_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-structure-genetics-escape-validation.json"
 DEFAULT_OUT = ROOT / "docs" / "kinome" / "data" / "kinome-space-summary.json"
 
 ASSAY_TIER_MAP: dict[str, tuple[str, str]] = {
@@ -123,8 +124,14 @@ def build_kinome_space_summary() -> dict[str, Any]:
     dh = json.loads(HARDENING_JSON.read_text(encoding="utf-8"))
     d26 = json.loads(SEAL26_JSON.read_text(encoding="utf-8"))
     dae = json.loads(CLINICAL_AE_JSON.read_text(encoding="utf-8"))
+    d27 = json.loads(SEAL27_JSON.read_text(encoding="utf-8"))
     ae_by_drug = {r["pref_name"]: r for r in dae["drug_safety_profiles"]}
     ae_sum = dae["summary"]
+    s27_a1 = d27["arm1_gate_sg1_3d_structure_and_modres"]
+    s27_a2 = d27["arm2_gate_sg2_human_genetics_and_mgi"]
+    s27_a3 = d27["arm3_gate_sg3_jak1_escape_and_105_biopsies"]
+    s27_gen = {r["kinase_symbol"]: r for r in s27_a2["all_50_kinase_genetics"]}
+    s27_esc = {r["kinase_symbol"]: r for r in s27_a3["all_50_kinase_escape_and_border"]}
 
     g1 = d24["arm1_gate1_calibration"]
     g2 = d24["arm2_gate2_proteome_conservation"]
@@ -156,6 +163,9 @@ def build_kinome_space_summary() -> dict[str, Any]:
         ]
         ae_row = ae_by_drug.get(row["pref_name"])
         ae_counts = (ae_row or {}).get("active_ae_event_counts") or {}
+        pk = row["seal25_peak_kinase"]
+        gk = s27_gen.get(pk) or {}
+        ek = s27_esc.get(pk) or {}
         leads.append(
             {
                 "pref_name": row["pref_name"],
@@ -168,7 +178,7 @@ def build_kinome_space_summary() -> dict[str, Any]:
                 "alogp": td.get("alogp"),
                 "psa": td.get("psa"),
                 "strict_zero_oncology_verified": bool(sd.get("strict_zero_oncology_verified")),
-                "seal25_peak_kinase": row["seal25_peak_kinase"],
+                "seal25_peak_kinase": pk,
                 "seal25_peak_pchembl": row["seal25_peak_pchembl"],
                 "n_external_coengaged_within_10x": row["n_external_coengaged_within_10x"],
                 "external_curated_moas": row["external_curated_moas"],
@@ -184,6 +194,10 @@ def build_kinome_space_summary() -> dict[str, Any]:
                 "ctgov_non_ocular_rash_events": ae_counts.get("cutaneous_rash_dermatitis"),
                 "ctgov_oncology_trials": (ae_row or {}).get("n_oncology_trials"),
                 "ctgov_safety_flags": (ae_row or {}).get("safety_flags") or [],
+                "target_lof_loeuf": gk.get("lof_loeuf"),
+                "target_mgi_lethal": gk.get("mgi_lethal"),
+                "target_jak1_kd_pct_retained": ek.get("gse234070_jak1_kd_pct_retained"),
+                "target_pl_median_cpm": ek.get("gse311770_pl_median_cpm"),
             }
         )
 
@@ -214,10 +228,12 @@ def build_kinome_space_summary() -> dict[str, Any]:
         "assets": {
             "figure_svg": "fig_kinome_signaling_and_repurposing.svg",
             "figure_seal26_svg": "fig_kinome_singlecell_spatial.svg",
+            "figure_seal27_svg": "fig_kinome_structure_genetics_escape.svg",
             "hf_dataset_url": "https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit",
             "protocol_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-preclinical-assay-cascade.md",
             "hardening_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-hardening-audit.md",
             "seal26_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-singlecell-spatial-result.md",
+            "seal27_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-structure-genetics-escape-result.md",
             "clinical_safety_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-clinical-safety-audit.md",
         },
         "headline": {
@@ -297,6 +313,18 @@ def build_kinome_space_summary() -> dict[str, Any]:
             "clinical_ae_control_pigment_events": ae_sum[
                 "total_control_pigmentation_or_vitiligo_events"
             ],
+            "seal27_pred_median_rsa": s27_a1["median_predicted_rsa"],
+            "seal27_bg_median_rsa": s27_a1["median_background_rsa"],
+            "seal27_modres_or": s27_a1["uniprot_mod_res_enrichment"]["odds_ratio"],
+            "seal27_buried_kills": s27_a1["n_buried_folded_core_all"],
+            "seal27_total_sites": s27_a1["n_unique_predicted_sites"],
+            "seal27_t1b_constrained": s27_a2["tier1b_constrained_count"],
+            "seal27_t1b_total": s27_a2["tier1b_total"],
+            "seal27_t1b_median_loeuf": s27_a2["tier1b_median_loeuf"],
+            "seal27_t1a_escape_persist": s27_a3["tier1a_persistent_count"],
+            "seal27_t1a_total": s27_a3["tier1a_total"],
+            "seal27_border_expr": s27_a3["val_kinome_border_ls_expressed_count"],
+            "seal27_val_total": s27_a3["val_kinome_total"],
         },
         "zero_onc_leads": leads,
         "assay_cascade_stages": [

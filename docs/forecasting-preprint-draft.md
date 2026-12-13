@@ -244,7 +244,7 @@ Table 4 consolidates all quantitative outcomes across the forecasting, structura
 
 Auditing early sealed records (`scripts/model/reproduce_sealed.py`, [`forecasts/reproducibility-2026-10-21.json`](../forecasts/reproducibility-2026-10-21.json)) uncovered that the 2026-10-14 `v0.2` and `v0.4` forecasts had been sealed on uncommitted code prior to the commit-lock guard. Refitting on committed code reproduced `v0.5` identically (0.0 pp drift) and matched `v0.2` and `v0.4` within 0.6 pp at the median (1.4 pp at the 10th/90th quantiles), leaving every forecast interpretation unchanged.
 
-Separately, enforcing the analysis-population and arm-retention filters on 2026-10-25 reduced the F-VASI model table from 55 to 46 observations (and altered leave-one-trial-out errors solely by removing mismatched denominators, not by improving the model). In keeping with prospective integrity, the October 2026 sealed draws were left completely untouched and their corpus shift was logged as a formal amendment to the `v0.3`–`v0.5` pre-registrations. All 23 Apache-2.0/CC-BY pre-registration hashes (plus 3 segregated `CC BY-NC 4.0` companion AlphaFold Kinome seals, `26/26` total) pass `scripts/model/verify_preregistrations.py`, and deterministic Apache-2.0 release snapshots bundle every forecast, Apache-2.0 seal, figure, and SHA-256 manifest via `scripts/release/build_zenodo_snapshot.py`.
+Separately, enforcing the analysis-population and arm-retention filters on 2026-10-25 reduced the F-VASI model table from 55 to 46 observations (and altered leave-one-trial-out errors solely by removing mismatched denominators, not by improving the model). In keeping with prospective integrity, the October 2026 sealed draws were left completely untouched and their corpus shift was logged as a formal amendment to the `v0.3`–`v0.5` pre-registrations. All 23 Apache-2.0/CC-BY pre-registration hashes (plus 4 segregated `CC BY-NC 4.0` companion AlphaFold Kinome seals, `27/27` total) pass `scripts/model/verify_preregistrations.py`, and deterministic Apache-2.0 release snapshots bundle every forecast, Apache-2.0 seal, figure, and SHA-256 manifest via `scripts/release/build_zenodo_snapshot.py`.
 
 ---
 
@@ -278,7 +278,7 @@ Several limitations bound interpretation of these results:
 All source code, harmonized tables, curation records, sealed forecasts, and verification scripts are open source under Apache 2.0 at https://github.com/recepsirin/vitiligo-initiative. Key verification commands:
 
 ```bash
-# Verify all SHA-256 pre-registration seals (23 Apache-2.0 + 3 segregated CC BY-NC companion = 26/26)
+# Verify all SHA-256 pre-registration seals (23 Apache-2.0 + 4 segregated CC BY-NC companion = 27/27)
 python scripts/model/verify_preregistrations.py
 
 # Verify all 59 sealed response-rate forecasts and score any newly posted CT.gov tables

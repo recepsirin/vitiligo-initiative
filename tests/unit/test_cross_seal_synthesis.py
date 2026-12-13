@@ -14,8 +14,8 @@ from vitiligo.reports.cross_seal_synthesis import (
 def test_cross_seal_synthesis_accounts_for_all_57_geos_and_25_seals() -> None:
     syn = build_cross_seal_synthesis()
     assert syn["schema_version"] == "1.2.0"
-    assert syn["preregistration_seals"]["total"] == 26
-    assert syn["preregistration_seals"]["verified"] == 26
+    assert syn["preregistration_seals"]["total"] == 27
+    assert syn["preregistration_seals"]["verified"] == 27
     assert syn["preregistration_seals"]["all_verified"] is True
 
     cc = syn["corpus_completion"]
@@ -54,7 +54,7 @@ def test_cross_seal_synthesis_ledgers_and_markdown_rendering() -> None:
 
     md = render_cross_seal_markdown(syn)
     assert "# Cross-Seal Translational Evidence Synthesis (`v1.2.0`)" in md
-    assert "26/26" in md
+    assert "27/27" in md
     assert "GSE154024" in md
     assert "GSE326094" in md
     assert "CANINE_AUTOIMMUNE_IFN_CONSERVATION_CONFIRMED" in md
@@ -79,8 +79,8 @@ def test_cli_report_validations_and_synthesis(tmp_path: Path) -> None:
     val_json = tmp_path / "val.json"
     res_val = runner.invoke(app, ["report", "validations", "--json", str(val_json)])
     assert res_val.exit_code == 0, res_val.output
-    assert "26/26" in res_val.output
-    assert json.loads(val_json.read_text(encoding="utf-8"))["seals"]["verified"] == 26
+    assert "27/27" in res_val.output
+    assert json.loads(val_json.read_text(encoding="utf-8"))["seals"]["verified"] == 27
 
     syn_json = tmp_path / "syn.json"
     syn_md = tmp_path / "syn.md"

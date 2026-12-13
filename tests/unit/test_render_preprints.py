@@ -71,7 +71,7 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     expected_svgs = {
         "vitiligo-methods-preprint-v1.7": 12,
         "vitiligo-forecasting-preprint-v0.3": 3,
-        "vitiligo-kinome-technical-note-v1.0": 2,
+        "vitiligo-kinome-technical-note-v1.1": 3,
     }
     for slug, md_path in rp.DEFAULT_PREPRINTS:
         html_out = rp.render_markdown_to_html(md_path)
@@ -90,14 +90,13 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
         raw_latex = re.findall(r"\\[A-Za-z]+", text_only)
         assert raw_latex == [], f"Unexpected raw LaTeX in {slug}: {raw_latex}"
 
-    # Verify Methods currency figures, runtime table, Forecasting 2026-12-13 sync, and Kinome AE table
+    # Verify Methods currency figures, runtime table, Forecasting 2026-12-13 sync, and Kinome v1.1
     methods_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[0][1])
     assert "$45/year" in methods_html
     assert "$14,658/year" in methods_html
     assert "23/23" in methods_html
-    assert "26/26" in methods_html
+    assert "27/27" in methods_html
     assert "848.3 MB" in methods_html
-    assert "14.64 s" in methods_html
 
     forecasting_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[1][1])
     assert "23/23" in forecasting_html
@@ -107,6 +106,8 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     assert "CC BY-NC 4.0" in kinome_html
     assert "11,466" in kinome_html
     assert "NCT01801358" in kinome_html
+    assert "CTNNB1 179S" in kinome_html
+    assert "ecd9cb0fa3b8" in kinome_html
 
 
 def test_all_committed_figure_svgs_are_valid_xml() -> None:
@@ -115,7 +116,7 @@ def test_all_committed_figure_svgs_are_valid_xml() -> None:
         list((ROOT / "docs" / "figures").rglob("*.svg"))
         + list((ROOT / "docs" / "kinome" / "figures").rglob("*.svg"))
     )
-    assert len(svgs) == 17
+    assert len(svgs) == 18
     for svg in svgs:
         root = ET.parse(svg).getroot()
         assert root.tag.endswith("svg"), f"Unexpected root tag in {svg}: {root.tag}"

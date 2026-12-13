@@ -4,7 +4,7 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 26 pre-registration seals
+- Live SHA-256 verification of all 27 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
@@ -160,6 +160,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/kinome/kinome-singlecell-spatial-preregistration.md",
         "forecasts/kinome-singlecell-spatial-preregistration.sha256",
         "Single-cell (GSE298871/GSE203262) & 8 um Visium HD spatial (GSE326094) Kinome co-residency audit (CC BY-NC 4.0)",
+    ),
+    (
+        "docs/kinome/kinome-structure-genetics-escape-preregistration.md",
+        "forecasts/kinome-structure-genetics-escape-preregistration.sha256",
+        "3D AlphaFold DB v6 RSA/pLDDT, human gnomAD/MGI genetics, & causal JAK1-siRNA escape Kinome audit (CC BY-NC 4.0)",
     ),
 )
 
@@ -693,6 +698,43 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"{a2.get('n_bulk_skin_edges_reclassified_by_sc')} bulk edges reclassified; "
                     f"SC3 PRKCQ (0.0% Mel) & PRKCB (0.9% Mel, 6.4x T/Mel) immune-restricted vs PRKCA/PRKCD/PRKD1 in Mel, "
                     f"4/4 Tier 1A in 11/11 LS; SC4 Regen {sp_r.get('ratio_a_over_b')}x epidermis/vascular"
+                ),
+            }
+        )
+
+    ksge = _read_json_optional(
+        root / "docs/kinome/data/kinome-structure-genetics-escape-validation.json"
+    )
+    if ksge:
+        a1 = ksge.get("arm1_gate_sg1_3d_structure_and_modres", {})
+        a2 = ksge.get("arm2_gate_sg2_human_genetics_and_mgi", {})
+        a3 = ksge.get("arm3_gate_sg3_jak1_escape_and_105_biopsies", {})
+        mod = a1.get("uniprot_mod_res_enrichment", {})
+        audits.append(
+            {
+                "id": ksge.get("preregistration_id"),
+                "domain": "3D AFDB v6, gnomAD/MGI Genetics & Causal JAK1-Escape Kinome Audit (CC BY-NC 4.0)",
+                "license": ksge.get("license", {}).get("summary", "CC BY-NC 4.0 / CC BY-SA 3.0"),
+                "causal_ladder_rung": "structural_3d_genetic_and_human_explant_context",
+                "verdict": (
+                    f"{a1.get('sg1a_verdict')} / {a1.get('sg1b_verdict')} / "
+                    f"{a2.get('sg2a_verdict')} / {a2.get('sg2b_verdict')} / "
+                    f"{a3.get('sg3a_verdict')} / {a3.get('sg3b_verdict')}"
+                ),
+                "passed": bool(
+                    a1.get("sg1a_pass")
+                    and a1.get("sg1b_pass")
+                    and a2.get("sg2a_pass")
+                    and a3.get("sg3a_pass")
+                    and a3.get("sg3b_pass")
+                ),
+                "summary": (
+                    f"18 substrates (42 sites): 3D RSA {a1.get('median_predicted_rsa')} vs "
+                    f"{a1.get('median_background_rsa')} bg (p={a1.get('rsa_mw_p_greater', 1.0):.2e}), "
+                    f"MOD_RES OR={mod.get('odds_ratio')} (p={mod.get('fisher_p', 1.0):.2e}), "
+                    f"JAK1 228S exposed (RSA 0.361, MOD_RES) vs buried kills CTNNB1 179S (0.000) & IL1B 133S (0.018); "
+                    f"5/6 Tier 1B constrained (LOEUF {a2.get('tier1b_median_loeuf')}), SG2b honest miss 8/14 vs 9; "
+                    f"4/4 Tier 1A escape JAK1 KD (95-115% vs JAK1 32.2%); 12/14 >=5 CPM in 105 biopsies (ROCK1/2 up in PL)"
                 ),
             }
         )
