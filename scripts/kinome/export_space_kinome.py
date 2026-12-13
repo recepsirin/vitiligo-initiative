@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 SEAL24_JSON = ROOT / "docs" / "kinome" / "data" / "alphafold-kinome-vitiligo-validation.json"
 SEAL25_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-chembl-repurposing-validation.json"
 HARDENING_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-hardening-audit.json"
+SEAL26_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-singlecell-spatial-validation.json"
 DEFAULT_OUT = ROOT / "docs" / "kinome" / "data" / "kinome-space-summary.json"
 
 ASSAY_TIER_MAP: dict[str, tuple[str, str]] = {
@@ -92,8 +93,8 @@ ASSAY_TIER_MAP: dict[str, tuple[str, str]] = {
         "Ph2 psoriasis/uveitis; co-engages T-cell PRKCQ (9.0) + JAK1 228S (0 aa) vs CTNNB1 conflict -> Stage 1 MEL_DIFF gate.",
     ),
     "RUBOXISTAURIN": (
-        "Tier 2-2 (Dual-Axis Conflict)",
-        "Ph3; PKCbeta/PRKCQ (8.6) comparator to sotrastaurin; requires CTNNB1 melanocyte counter-screen.",
+        "Tier 2-2 (PKCbeta/PRKCQ Immune-Biased)",
+        "Ph3; Seal #26 proves PRKCB (0.9% Mel, 6.4x T/Mel) & PRKCQ (0.0% Mel) spare melanocytes -> predicted wider Stage 1 safety window vs sotrastaurin.",
     ),
     "SAR-407899 FREE BASE": (
         "Broad Polypharmacology",
@@ -119,6 +120,7 @@ def build_kinome_space_summary() -> dict[str, Any]:
     d24 = json.loads(SEAL24_JSON.read_text(encoding="utf-8"))
     d25 = json.loads(SEAL25_JSON.read_text(encoding="utf-8"))
     dh = json.loads(HARDENING_JSON.read_text(encoding="utf-8"))
+    d26 = json.loads(SEAL26_JSON.read_text(encoding="utf-8"))
 
     g1 = d24["arm1_gate1_calibration"]
     g2 = d24["arm2_gate2_proteome_conservation"]
@@ -196,9 +198,11 @@ def build_kinome_space_summary() -> dict[str, Any]:
         },
         "assets": {
             "figure_svg": "fig_kinome_signaling_and_repurposing.svg",
+            "figure_seal26_svg": "fig_kinome_singlecell_spatial.svg",
             "hf_dataset_url": "https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit",
             "protocol_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-preclinical-assay-cascade.md",
             "hardening_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-hardening-audit.md",
+            "seal26_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-singlecell-spatial-result.md",
         },
         "headline": {
             "seal24_verdict": f"{g1['verdict']} / {g2['verdict']}",
@@ -237,6 +241,35 @@ def build_kinome_space_summary() -> dict[str, Any]:
             "self_assignment_in_catalog": sb["n_locked_substrates_in_af_kinome_catalog"],
             "self_assignment_locked_substrates": sb["n_locked_substrates_audited"],
             "self_assignment_tyr_kinases": sb["n_protein_kinase_substrates"],
+            "seal26_sc_cells_qc": d26["cohorts"]["pooled_singlecell"]["n_cells_qc"],
+            "seal26_visium_bins": d26["cohorts"]["GSE326094_visium_hd"]["n_bins_8um"],
+            "seal26_sc1_endo_pct": d26["arm1_gate_sc1_vascular_control"][
+                "gse298871_endothelial_share_pct"
+            ],
+            "seal26_sc1_visium_ratio": d26["arm1_gate_sc1_vascular_control"][
+                "gse326094_spatial_vascular_vs_epidermis"
+            ]["ratio_a_over_b"],
+            "seal26_sc2_leads_validated": d26["arm2_gate_sc2_edge_coresidency"][
+                "n_val_kinome_lead_pairs_validated"
+            ],
+            "seal26_sc2_leads_total": d26["arm2_gate_sc2_edge_coresidency"][
+                "n_val_kinome_lead_pairs_total"
+            ],
+            "seal26_sc2_bulk_reclassified": d26["arm2_gate_sc2_edge_coresidency"][
+                "n_bulk_skin_edges_reclassified_by_sc"
+            ],
+            "seal26_sc3_prkcq_tcell_restricted": d26["arm3_gate_sc3_drug_target_safety"][
+                "sc3a_prkcq_tcell_restricted"
+            ],
+            "seal26_sc3_prkcb_tcell_restricted": d26["arm3_gate_sc3_drug_target_safety"][
+                "sc3a_prkcb_tcell_restricted"
+            ],
+            "seal26_sc3_tier1a_ls_pass": d26["arm3_gate_sc3_drug_target_safety"][
+                "sc3b_n_tier1a_pass_80pct"
+            ],
+            "seal26_sc4_regen_epi_over_vasc": d26["arm4_gate_sc4_spatial_localization"][
+                "pooled_regenerative_epi_vs_vasc"
+            ]["ratio_a_over_b"],
         },
         "zero_onc_leads": leads,
         "assay_cascade_stages": [

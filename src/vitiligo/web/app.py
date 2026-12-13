@@ -567,6 +567,14 @@ def create_app() -> FastAPI:
             raise HTTPException(status_code=404, detail="Kinome summary SVG not present.")
         return FileResponse(fig_path, media_type="image/svg+xml")
 
+    @app.get("/api/kinome/singlecell-spatial-figure.svg")
+    def kinome_sc_spatial_figure_endpoint() -> FileResponse:
+        """Serve the Seal #26 single-cell & 8 um Visium HD spatial Kinome co-residency SVG."""
+        fig_path = REPO_ROOT / "docs" / "kinome" / "figures" / "fig_kinome_singlecell_spatial.svg"
+        if not fig_path.is_file():
+            raise HTTPException(status_code=404, detail="Kinome Seal #26 SVG not present.")
+        return FileResponse(fig_path, media_type="image/svg+xml")
+
     app.mount(
         "/static",
         StaticFiles(directory=str(STATIC_DIR)),

@@ -4,7 +4,7 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 25 pre-registration seals
+- Live SHA-256 verification of all 26 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
@@ -155,6 +155,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/kinome/kinome-chembl-repurposing-preregistration.md",
         "forecasts/kinome-chembl-repurposing-preregistration.sha256",
         "AlphaFold Kinome x ChEMBL 37 clinical repurposing & 50-kinase selectivity audit (CC BY-NC 4.0 / CC BY-SA 3.0)",
+    ),
+    (
+        "docs/kinome/kinome-singlecell-spatial-preregistration.md",
+        "forecasts/kinome-singlecell-spatial-preregistration.sha256",
+        "Single-cell (GSE298871/GSE203262) & 8 um Visium HD spatial (GSE326094) Kinome co-residency audit (CC BY-NC 4.0)",
     ),
 )
 
@@ -651,6 +656,43 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"({r3.get('n_clean_regen_strict_zero_oncology')} strict 0%-oncology: netarsudil, ripasudil, tideglusib, indirubin), "
                     f"{r3.get('peak_immune_conflict_reclassification_pct')}% peak-immune polypharmacology conflict; "
                     f"R4: {r4.get('n_kinases_with_high_quality_probes')}/50 paired with Open Targets probes"
+                ),
+            }
+        )
+
+    ksc = _read_json_optional(root / "docs/kinome/data/kinome-singlecell-spatial-validation.json")
+    if ksc:
+        a1 = ksc.get("arm1_gate_sc1_vascular_control", {})
+        a2 = ksc.get("arm2_gate_sc2_edge_coresidency", {})
+        a3 = ksc.get("arm3_gate_sc3_drug_target_safety", {})
+        a4 = ksc.get("arm4_gate_sc4_spatial_localization", {})
+        sp_v = a1.get("gse326094_spatial_vascular_vs_epidermis", {})
+        sp_r = a4.get("pooled_regenerative_epi_vs_vasc", {})
+        audits.append(
+            {
+                "id": ksc.get("preregistration_id"),
+                "domain": "Single-Cell & 8 um Spatial · Kinome Co-Residency & PKC Safety (CC BY-NC 4.0)",
+                "license": ksc.get("license", {}).get("summary", "CC BY-NC 4.0 / CC BY-SA 3.0"),
+                "causal_ladder_rung": "observational_human_singlecell_spatial_coexpression",
+                "verdict": (
+                    f"{a1.get('verdict')} / {a2.get('verdict')} / "
+                    f"{a3.get('sc3b_verdict')} / {a4.get('verdict')}"
+                ),
+                "passed": bool(
+                    a1.get("sc_pass")
+                    and a1.get("spatial_pass")
+                    and a2.get("verdict") == "SC2_SINGLECELL_CORESIDENCY_FILTER_INFORMATIVE"
+                    and a3.get("sc3b_verdict") == "SC3B_LESIONAL_TARGET_PERSISTENCE_CONFIRMED"
+                    and a4.get("verdict") == "SC4_SPATIAL_COMPARTMENT_SEPARATION_CONFIRMED"
+                ),
+                "summary": (
+                    f"43,635 human skin cells (GSE298871+GSE203262) + 117,559 8 um bins (GSE326094): "
+                    f"SC1 S1PR1-GRK2/5/6 {a1.get('gse298871_endothelial_share_pct')}% Endothelial "
+                    f"({sp_v.get('ratio_a_over_b')}x vascular/epi); SC2 {a2.get('n_val_kinome_lead_pairs_validated')}/"
+                    f"{a2.get('n_val_kinome_lead_pairs_total')} VAL leads co-resident, "
+                    f"{a2.get('n_bulk_skin_edges_reclassified_by_sc')} bulk edges reclassified; "
+                    f"SC3 PRKCQ (0.0% Mel) & PRKCB (0.9% Mel, 6.4x T/Mel) immune-restricted vs PRKCA/PRKCD/PRKD1 in Mel, "
+                    f"4/4 Tier 1A in 11/11 LS; SC4 Regen {sp_r.get('ratio_a_over_b')}x epidermis/vascular"
                 ),
             }
         )

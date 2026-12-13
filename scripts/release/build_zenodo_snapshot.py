@@ -34,6 +34,7 @@ NON_COMMERCIAL_EXCLUDED_FORECAST_SEALS: frozenset[str] = frozenset(
     {
         "alphafold-kinome-vitiligo-preregistration.sha256",
         "kinome-chembl-repurposing-preregistration.sha256",
+        "kinome-singlecell-spatial-preregistration.sha256",
     }
 )
 

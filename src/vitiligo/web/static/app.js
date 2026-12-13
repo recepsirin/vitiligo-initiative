@@ -977,6 +977,9 @@ async function loadValidations() {
         <div style="background:#ffffff;border:1px solid #d8dde6;border-radius:8px;padding:10px;margin:0 0 14px;overflow-x:auto;">
           <img src="/api/kinome/figure.svg" alt="AlphaFold Kinome x ChEMBL 37 3-panel summary" style="display:block;width:100%;height:auto;min-width:680px;" loading="lazy">
         </div>
+        <div style="background:#ffffff;border:1px solid #d8dde6;border-radius:8px;padding:10px;margin:0 0 14px;overflow-x:auto;">
+          <img src="/api/kinome/singlecell-spatial-figure.svg" alt="Seal #26 Single-Cell &amp; 8 um Visium HD Spatial Kinome Co-Residency" style="display:block;width:100%;height:auto;min-width:680px;" loading="lazy">
+        </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Drug</th><th>Seal #25 Axis</th><th>Panel-50 Peak</th><th>Whole-Proteome Verdict</th><th>External &le;10&times; / MoA</th><th>VAL-KINOME-2026-V1 Tier &amp; Watchpoint</th></tr></thead>

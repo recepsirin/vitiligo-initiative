@@ -57,6 +57,7 @@ SOURCES = {
     "cellgemma_noise_ceiling_audit.json": "docs/cellgemma-noise-ceiling-audit.json",
     "kinome_audit_summary.json": "docs/kinome/data/kinome-space-summary.json",
     "fig_kinome_signaling_and_repurposing.svg": "docs/kinome/figures/fig_kinome_signaling_and_repurposing.svg",
+    "fig_kinome_singlecell_spatial.svg": "docs/kinome/figures/fig_kinome_singlecell_spatial.svg",
 }
 
 

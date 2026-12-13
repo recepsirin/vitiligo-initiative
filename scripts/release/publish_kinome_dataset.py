@@ -25,7 +25,9 @@ DEFAULT_REPO_ID = "re-cep/vitiligo-alphafold-kinome-audit"
 SEAL24_JSON = ROOT / "docs" / "kinome" / "data" / "alphafold-kinome-vitiligo-validation.json"
 SEAL25_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-chembl-repurposing-validation.json"
 HARDENING_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-hardening-audit.json"
+SEAL26_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-singlecell-spatial-validation.json"
 FIGURE_SVG = ROOT / "docs" / "kinome" / "figures" / "fig_kinome_signaling_and_repurposing.svg"
+FIGURE_SEAL26_SVG = ROOT / "docs" / "kinome" / "figures" / "fig_kinome_singlecell_spatial.svg"
 
 
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> int:
@@ -37,10 +39,11 @@ def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> int:
 
 
 def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
-    """Assemble all 5 viewer-ready JSONL configs, raw JSONs, SVG figure, and README."""
+    """Assemble all 6 viewer-ready JSONL configs, raw JSONs, SVG figures, and README."""
     d24 = json.loads(SEAL24_JSON.read_text(encoding="utf-8"))
     d25 = json.loads(SEAL25_JSON.read_text(encoding="utf-8"))
     dh = json.loads(HARDENING_JSON.read_text(encoding="utf-8"))
+    d26 = json.loads(SEAL26_JSON.read_text(encoding="utf-8"))
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -199,7 +202,40 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
             }
         )
 
-    # 5. audit_summary_gates (10 rows)
+    # 5. singlecell_spatial_coresidency (111 accessible edges from Seal #26)
+    sc_rows: list[dict[str, Any]] = []
+    for r in d26["arm2_gate_sc2_edge_coresidency"]["all_111_accessible_edges"]:
+        sc_rows.append(
+            {
+                "substrate": r["substrate"],
+                "kinase_symbol": r["kinase_symbol"],
+                "compartment": r["compartment"],
+                "in_primary_ge_050": bool(r["in_primary_ge_050"]),
+                "passed_seal24_bulk_skin": bool(r["passed_seal24_bulk_skin"]),
+                "matched_human_site": r["matched_human_site"],
+                "homology_status": r["homology_status"],
+                "total_dual_cells_pooled": int(r["total_dual_cells_pooled"]),
+                "total_dual_gse298871": int(r["total_dual_gse298871"]),
+                "total_dual_gse203262": int(r["total_dual_gse203262"]),
+                "n_dual_target_compartment": int(r["n_dual_target_compartment"]),
+                "n_dual_stromal_endo_fibro": int(r["n_dual_stromal_endo_fibro"]),
+                "n_dual_melanocyte": int(r["n_dual_melanocyte"]),
+                "n_dual_t_cell": int(r["n_dual_t_cell"]),
+                "n_dual_myeloid": int(r["n_dual_myeloid"]),
+                "n_dual_keratinocyte": int(r["n_dual_keratinocyte"]),
+                "kinase_target_pct_cells": float(r["kinase_target_pct_cells"]),
+                "kinase_target_cp10k": float(r["kinase_target_cp10k"]),
+                "kinase_stromal_cp10k": float(r["kinase_stromal_cp10k"]),
+                "sc_coresidency_class": r["sc_coresidency_class"],
+                "sc_sub_reason": r["sc_sub_reason"],
+            }
+        )
+
+    # 6. audit_summary_gates (14 rows)
+    a1_26 = d26["arm1_gate_sc1_vascular_control"]
+    a2_26 = d26["arm2_gate_sc2_edge_coresidency"]
+    a3_26 = d26["arm3_gate_sc3_drug_target_safety"]
+    a4_26 = d26["arm4_gate_sc4_spatial_localization"]
     g2 = d24["arm2_gate2_proteome_conservation"]
     g3 = d24["arm3_gate3_compartment_expression"]
     r1 = d25["arm1_gate_r1_clinical_inventory"]
@@ -272,6 +308,30 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
             "verdict": sb["verdict"],
             "metric": f"{sb['n_locked_substrates_in_af_kinome_catalog']}/{sb['n_locked_substrates_audited']} locked substrates in AF-Kinome Ser/Thr catalog; {sb['n_self_assignment_top1']} top-1 and {sb['n_self_assignment_any_rank']} any-rank self-hits across 5 Tyr-kinase substrates (JAK1/2/3/TYK2/KIT)",
         },
+        {
+            "seal": "Seal #26",
+            "gate": "Arm 1 — Single-Cell & 8 um Spatial Vascular Control (SC1)",
+            "verdict": a1_26["verdict"],
+            "metric": f"GSE298871 S1PR1-GRK2/5/6: {a1_26['gse298871_endothelial_share_pct']}% Endothelial vs {a1_26['gse298871_tcell_plus_melanocyte_share_pct']}% T+Mel; GSE326094 {a1_26['gse326094_spatial_vascular_vs_epidermis']['ratio_a_over_b']}x vascular/epidermis",
+        },
+        {
+            "seal": "Seal #26",
+            "gate": "Arm 2 — Single-Cell Co-Residency Across 111 Accessible Edges (SC2)",
+            "verdict": a2_26["verdict"],
+            "metric": f"{a2_26['n_val_kinome_lead_pairs_validated']}/{a2_26['n_val_kinome_lead_pairs_total']} VAL-KINOME leads co-resident; {a2_26['n_bulk_skin_edges_reclassified_by_sc']} bulk-skin edges reclassified across 43,635 human skin cells",
+        },
+        {
+            "seal": "Seal #26",
+            "gate": "Arm 3 — PKC Isoform Melanocyte Safety Split & LS Persistence (SC3)",
+            "verdict": f"{a3_26['sc3a_verdict']} / {a3_26['sc3b_verdict']}",
+            "metric": f"PRKCQ (0.0% Mel) & PRKCB (0.9% Mel, 6.4x T/Mel) immune-restricted vs PRKCA/PRKCD/PRKD1 in Mel; {a3_26['sc3b_n_tier1a_pass_80pct']}/4 Tier 1A kinases detected in 11/11 LS biopsies",
+        },
+        {
+            "seal": "Seal #26",
+            "gate": "Arm 4 — Intact 8 um Visium HD Spatial Epidermal Enrichment (SC4)",
+            "verdict": a4_26["verdict"],
+            "metric": f"Regen CTNNB1/SOX9-(CSNK1/GSK3B/ROCK) {a4_26['pooled_regenerative_epi_vs_vasc']['ratio_a_over_b']}x epidermis/vascular (MW p={a4_26['pooled_regenerative_epi_vs_vasc']['mw_p_greater']:.2e}, 256 um block p={a4_26['pooled_regenerative_epi_vs_vasc']['block_wilcoxon_p_greater']:.4f})",
+        },
     ]
 
     counts = {
@@ -284,6 +344,9 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
         "conserved_kinome_edges": _write_jsonl(
             out_dir / "data" / "conserved_kinome_edges.jsonl", edge_rows
         ),
+        "singlecell_spatial_coresidency": _write_jsonl(
+            out_dir / "data" / "singlecell_spatial_coresidency.jsonl", sc_rows
+        ),
         "zero_onc_drug_selectivity": _write_jsonl(
             out_dir / "data" / "zero_onc_drug_selectivity.jsonl", sel_rows
         ),
@@ -292,14 +355,15 @@ def build_kinome_dataset(out_dir: Path = DEFAULT_OUT_DIR) -> dict[str, int]:
         ),
     }
 
-    # Copy raw structured JSONs & 3-panel SVG asset
+    # Copy raw structured JSONs & 3-panel SVG assets
     raw_dir = out_dir / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    for src in (SEAL24_JSON, SEAL25_JSON, HARDENING_JSON):
+    for src in (SEAL24_JSON, SEAL25_JSON, HARDENING_JSON, SEAL26_JSON):
         shutil.copy2(src, raw_dir / src.name)
     assets_dir = out_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(FIGURE_SVG, assets_dir / FIGURE_SVG.name)
+    for fig in (FIGURE_SVG, FIGURE_SEAL26_SVG):
+        shutil.copy2(fig, assets_dir / fig.name)
 
     readme = """---
 license: cc-by-nc-4.0
@@ -339,6 +403,10 @@ configs:
     data_files:
       - split: train
         path: data/priority_kinase_dossier.jsonl
+  - config_name: singlecell_spatial_coresidency
+    data_files:
+      - split: train
+        path: data/singlecell_spatial_coresidency.jsonl
 ---
 
 # Vitiligo AlphaFold Kinome & ChEMBL 37 Pre-Registered Signaling Audit
@@ -346,6 +414,8 @@ configs:
 > **License & Causal-Ladder Notice:** Upstream kinase-substrate predictions derive from EMBL-EBI / Google DeepMind **AlphaFold Kinome** (**CC BY-NC 4.0**, non-commercial research only) and clinical pharmacology derives from **ChEMBL 37** (**CC BY-SA 3.0**) and **Open Targets 26.09**. This dataset is strictly segregated from our Apache-2.0 (`re-cep/vitiligo-cellgemma-benchmark`) and CC BY 4.0 (`re-cep/vitiligo-knowledge-graph`) releases. All predictions sit **strictly below `perturbation_in_vitro`** (`in_silico_structural_prediction` / `in_silico_repurposing_hypothesis`) and require wet-lab validation before clinical claims.
 
 ![AlphaFold Kinome x ChEMBL 37 Signaling & Clinical Repurposing Summary](assets/fig_kinome_signaling_and_repurposing.svg)
+
+![Seal #26 Single-Cell & 8 um Visium HD Spatial Kinome Co-Residency](assets/fig_kinome_singlecell_spatial.svg)
 
 ## Overview
 
@@ -364,7 +434,8 @@ Two cryptographically pre-registered empirical stress tests (**Seal #24** `PRERE
 | Config | Rows | Description |
 |---|---:|---|
 | `default` (`conserved_kinome_edges`) | `112` | All human-mouse conserved (`>= 0.25`) vitiligo substrate-kinase edges with primary flag, skin expression, exact Needleman-Wunsch residue homology (`delta_aa`), and automated UniProtKB membrane/secretory topology verdicts. |
-| `audit_summary_gates` | `10` | Headline mechanical verdicts across Seal #24, Seal #25, and Hardening Checks 1-4. |
+| `audit_summary_gates` | `14` | Headline mechanical verdicts across Seals #24-#26 and Hardening Checks 1-4. |
+| `singlecell_spatial_coresidency` | `111` | **Seal #26:** Single-cell (`43,635` human skin cells: `GSE298871` + `GSE203262`) target vs. stromal co-residency across all `111` topology-accessible conserved edges (`16/16` `VAL` leads validated; `11` bulk-skin edges reclassified; `PRKCQ`/`PRKCB` immune-restricted vs `PRKCA`/`PRKCD`/`PRKD1` in melanocytes). |
 | `gate1_calibration_controls` | `16` | `12` locked primary + `4` exploratory UniProtKB canonical Ser/Thr calibration sites. |
 | `zero_onc_drug_selectivity` | `22` | Full-proteome ChEMBL 37 selectivity, topicality (`MW`/`cLogP`/`PSA`), and clinical caveats for all `19` strict `Zero-Onc` topical + `3` systemic leads. |
 | `priority_kinase_dossier` | `50` | Complete 50-kinase dossier pairing clinical inhibitors with Open Targets `26.09` validated chemical probes (`24/50`) and target safety liabilities (`31/50`). |
@@ -388,7 +459,7 @@ def push_dataset(out_dir: Path, repo_id: str) -> str:
         folder_path=str(out_dir),
         repo_id=repo_id,
         repo_type="dataset",
-        commit_message="Add UniProtKB residue topology & kinase self-assignment audit (Hardening Checks 3-4)",
+        commit_message="Add Seal #26 single-cell & 8 um Visium HD spatial co-residency config & 3-panel SVG",
         delete_patterns=["*.jsonl", "raw/*.json", "assets/*.svg"],
     )
     return str(commit.oid)

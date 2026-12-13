@@ -39,6 +39,7 @@ SEALS = {
     "docs/baseline-prospective-preregistration.md": "forecasts/baseline-prospective-preregistration.sha256",
     "docs/kinome/alphafold-kinome-vitiligo-preregistration.md": "forecasts/alphafold-kinome-vitiligo-preregistration.sha256",
     "docs/kinome/kinome-chembl-repurposing-preregistration.md": "forecasts/kinome-chembl-repurposing-preregistration.sha256",
+    "docs/kinome/kinome-singlecell-spatial-preregistration.md": "forecasts/kinome-singlecell-spatial-preregistration.sha256",
 }
 
 

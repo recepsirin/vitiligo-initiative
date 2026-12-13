@@ -11,9 +11,11 @@
   },
   "assets": {
     "figure_svg": "fig_kinome_signaling_and_repurposing.svg",
+    "figure_seal26_svg": "fig_kinome_singlecell_spatial.svg",
     "hf_dataset_url": "https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit",
     "protocol_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-preclinical-assay-cascade.md",
-    "hardening_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-hardening-audit.md"
+    "hardening_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-hardening-audit.md",
+    "seal26_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-singlecell-spatial-result.md"
   },
   "headline": {
     "seal24_verdict": "AF_KINOME_VITILIGO_CALIBRATED / HUMAN_MOUSE_KINOME_CONSERVED",
@@ -51,7 +53,18 @@
     "self_assignment_verdict": "ZERO_SELF_ASSIGNMENT_LEAKAGE",
     "self_assignment_in_catalog": 0,
     "self_assignment_locked_substrates": 38,
-    "self_assignment_tyr_kinases": 5
+    "self_assignment_tyr_kinases": 5,
+    "seal26_sc_cells_qc": 43635,
+    "seal26_visium_bins": 117559,
+    "seal26_sc1_endo_pct": 92.3,
+    "seal26_sc1_visium_ratio": 15.678,
+    "seal26_sc2_leads_validated": 16,
+    "seal26_sc2_leads_total": 16,
+    "seal26_sc2_bulk_reclassified": 11,
+    "seal26_sc3_prkcq_tcell_restricted": true,
+    "seal26_sc3_prkcb_tcell_restricted": true,
+    "seal26_sc3_tier1a_ls_pass": 4,
+    "seal26_sc4_regen_epi_over_vasc": 2.691
   },
   "zero_onc_leads": [
     {
@@ -361,8 +374,8 @@
       "n_external_coengaged_within_10x": 3,
       "external_curated_moas": [],
       "top_external_coengaged_summary": "PRKCQ (8.6), PRKCE (8.0), PIM3 (7.9)",
-      "assay_tier": "Tier 2-2 (Dual-Axis Conflict)",
-      "watchpoint": "Ph3; PKCbeta/PRKCQ (8.6) comparator to sotrastaurin; requires CTNNB1 melanocyte counter-screen."
+      "assay_tier": "Tier 2-2 (PKCbeta/PRKCQ Immune-Biased)",
+      "watchpoint": "Ph3; Seal #26 proves PRKCB (0.9% Mel, 6.4x T/Mel) & PRKCQ (0.0% Mel) spare melanocytes -> predicted wider Stage 1 safety window vs sotrastaurin."
     },
     {
       "pref_name": "SOTRASTAURIN",

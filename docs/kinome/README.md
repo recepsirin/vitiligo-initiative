@@ -14,7 +14,8 @@
 | [`kinome-chembl-repurposing-result.md`](kinome-chembl-repurposing-result.md) · [JSON](data/kinome-chembl-repurposing-validation.json) | **Seal #25 Results:** `46/50` kinases (`11.5x` vs. local KG) with `132` Ph$\ge 2$ inhibitors, `43` oncology-only excluded, **`8`** strict `Zero-Onc` clean immune `MAPK14` drugs (`BMS-582949`, `losmapimod`, `ARRY-797`), **`7`** strict `Zero-Onc` clean regenerative drugs (`netarsudil`, `ripasudil`, `tideglusib`, `indirubin`), white-space PKC bridges (`sotrastaurin`, `ruboxistaurin`), & `24/50` Open Targets chemical probes. | Reproducible offline (`--offline`) |
 | [`kinome-preclinical-assay-cascade.md`](kinome-preclinical-assay-cascade.md) | **Protocol `VAL-KINOME-2026-V1`:** Laboratory-ready 3-stage wet-lab falsification cascade (primary human melanocytes -> *ex vivo* human skin explants -> skin `CD8+` $T_{\text{RM}}$ co-culture) with explicit go/no-go criteria and dual-axis conflict counter-screens. | Ready for wet-lab review |
 | [`kinome-hardening-audit.md`](kinome-hardening-audit.md) · [JSON](data/kinome-hardening-audit.json) | **Peer-Review Hardening Audit (Checks 1–4):** Full-proteome ChEMBL 37 selectivity across all `22` `Zero-Onc`/systemic leads (`18/22` on-target; demotes `decernotinib` [`JAK3`], `tanzisertib` [`JNK`], `VX-702`), Needleman–Wunsch exact residue alignment (`17/17` [`100%`] primary `0 aa`; `94/112` [`83.9%`] sensitivity), automated UniProtKB residue topology + ectokinase gate (`17/17` primary & `111/112` [`99.1%`] sensitivity accessible across `36` orthologs; mechanically isolates `ITGA6 592T` in `Extracellular 24–1050`), and `0/38` kinase self-assignment audit (`5` Tyr-kinase substrates). | Reproducible offline (`--offline`) |
-| [`data/kinome-space-summary.json`](data/kinome-space-summary.json) · [`figures/fig_kinome_signaling_and_repurposing.svg`](figures/fig_kinome_signaling_and_repurposing.svg) | Pure-Python data-driven 3-panel vector figure (`scripts/kinome/make_kinome_figure.py`) & compact Space summary (`scripts/kinome/export_space_kinome.py`), published live as segregated `CC BY-NC 4.0` Hugging Face Dataset ([`re-cep/vitiligo-alphafold-kinome-audit`](https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit), `210` rows across `5` configs) and interactive visual card in [`re-cep/vitiligo-curative-discovery#methods-validations`](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-validations). | Visually verified & live |
+| [`kinome-singlecell-spatial-preregistration.md`](kinome-singlecell-spatial-preregistration.md) · [`kinome-singlecell-spatial-result.md`](kinome-singlecell-spatial-result.md) · [JSON](data/kinome-singlecell-spatial-validation.json) | **Seal #26 (`PREREG-KINOME-SINGLECELL-SPATIAL-CORESIDENCY-2026-V1`):** Single-cell (`43,635` QC human vitiligo skin cells: `GSE298871` + `GSE203262`) & 8 µm Visium HD spatial (`GSE326094`, `117,559` bins) co-residency audit — `4/4` arms PASS (`S1PR1–GRK2/5/6` `92.3%` endothelial & `15.7×` vascular/epi; `16/16` `VAL` leads co-resident; `11` bulk edges reclassified; `PRKCQ` `0.0%` & `PRKCB` `0.9%` immune-restricted vs `PRKCA`/`PRKCD`/`PRKD1` in melanocytes; `4/4` Tier 1A in `11/11` LS; regen `2.69×` epidermis/vascular). | SHA-256 verified (`0bf7fbafb76c`) |
+| [`data/kinome-space-summary.json`](data/kinome-space-summary.json) · [`figures/fig_kinome_signaling_and_repurposing.svg`](figures/fig_kinome_signaling_and_repurposing.svg) · [`figures/fig_kinome_singlecell_spatial.svg`](figures/fig_kinome_singlecell_spatial.svg) | Pure-Python data-driven 3-panel vector figures (`make_kinome_figure.py`, `make_kinome_sc_spatial_figure.py`) & compact Space summary (`export_space_kinome.py`), published live as segregated `CC BY-NC 4.0` Hugging Face Dataset ([`re-cep/vitiligo-alphafold-kinome-audit`](https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit), `6` configs) and interactive visual card in [`re-cep/vitiligo-curative-discovery#methods-validations`](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-validations). | Visually verified & live |
 
 ## Reproducibility Commands
 
@@ -31,9 +32,13 @@ python scripts/kinome/run_hardening_audit.py --offline
 # Export compact segregated Space summary JSON
 python scripts/kinome/export_space_kinome.py
 
-# Regenerate the 3-panel vector SVG figure
-python scripts/kinome/make_kinome_figure.py
+# Run Seal #26 single-cell (GSE298871/GSE203262) & 8 um Visium HD spatial (GSE326094) co-residency audit
+python scripts/kinome/validate_kinome_singlecell_spatial.py
 
-# Verify all 25 cryptographic pre-registration seals
+# Regenerate both 3-panel vector SVG figures
+python scripts/kinome/make_kinome_figure.py
+python scripts/kinome/make_kinome_sc_spatial_figure.py
+
+# Verify all 26 cryptographic pre-registration seals
 python scripts/model/verify_preregistrations.py
 ```
