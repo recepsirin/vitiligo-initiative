@@ -99,6 +99,7 @@ Specialized submodules containing domain-specific concept notes and health-econo
 * **[`safety-access/`](safety-access/README.md):** Long-term JAK safety synthesis, US/UK access, and maintenance pharmacoeconomics (continuous topical ruxolitinib cream \$14,658/yr vs. twice-weekly generic tacrolimus ointment \$45/yr).
 * **[`repigmentation/`](repigmentation/README.md):** Follicular melanocyte stem-cell (McSC) activation biology, trial endpoint gaps, and anatomical response kinetics.
 * **[`spread/`](spread/README.md):** Outcome 1 global disease-activity endpoint audit (`83/857` interventional trials), draft consensus arrest definition, and pre-registered 4-cohort peripheral blood biomarker audit.
+* **[`kinome/`](kinome/README.md):** Pre-registered AlphaFold Kinome (`CC BY-NC 4.0`) & ChEMBL 37 (`CC BY-SA 3.0`) Ser/Thr signaling audits (Seals #24–#25), visually verified 3-panel vector summary figure, and laboratory-ready preclinical assay cascade (`VAL-KINOME-2026-V1`, `< perturbation_in_vitro`).
 
 ---
 

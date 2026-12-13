@@ -322,3 +322,29 @@ def test_committed_kinome_repurposing_artifact_contract() -> None:
     assert {"NETARSUDIL", "RIPASUDIL", "TIDEGLUSIB", "INDIRUBIN"}.issubset(clean_reg_names)
     dual_names = {d["pref_name"] for d in r3["dual_conflict_viable_topical_candidates"]}
     assert {"SOTRASTAURIN", "RUBOXISTAURIN"}.issubset(dual_names)
+
+
+def test_kinome_figure_svg_well_formed_and_matches_committed() -> None:
+    """Pure-Python 3-panel kinome SVG parses as strict XML and matches the committed figure."""
+    import importlib.util
+    import xml.etree.ElementTree as ET
+
+    root = Path(__file__).resolve().parents[2]
+    script_path = root / "scripts" / "kinome" / "make_kinome_figure.py"
+    spec = importlib.util.spec_from_file_location("make_kinome_figure", script_path)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    generated = mod.build_kinome_svg()
+    committed_path = (
+        root / "docs" / "kinome" / "figures" / "fig_kinome_signaling_and_repurposing.svg"
+    )
+    committed = committed_path.read_text(encoding="utf-8")
+    assert generated == committed
+
+    elem = ET.fromstring(committed)
+    assert elem.tag.endswith("svg")
+    assert "BMS-582949" in committed
+    assert "Sotrastaurin" in committed
+    assert "CC BY-NC 4.0" in committed

@@ -1,0 +1,74 @@
+# Preclinical Kinome Assay-Cascade Protocol (`VAL-KINOME-2026-V1`)
+
+> **Status:** Laboratory-ready *in vitro* / *ex vivo* translational protocol derived strictly from pre-registered **Seal #24** ([`alphafold-kinome-vitiligo-result.md`](alphafold-kinome-vitiligo-result.md)) and **Seal #25** ([`kinome-chembl-repurposing-result.md`](kinome-chembl-repurposing-result.md)).  
+> **Causal-Ladder Rung:** Every kinase–substrate pair and drug candidate currently sits **strictly below `perturbation_in_vitro`** (`in_silico_structural_prediction` / `in_silico_repurposing_hypothesis`). This protocol defines the exact wet-lab falsification gates required to promote any candidate to `perturbation_in_vitro` and `perturbation_ex_vivo`.  
+> **License Boundary:** Upstream signaling edges derive from EMBL-EBI / Google DeepMind AlphaFold Kinome (`CC BY-NC 4.0`) and bioactivity/clinical pharmacology from ChEMBL 37 (`CC BY-SA 3.0`); kept strictly outside the Apache-2.0 / `CC BY 4.0` Knowledge Graph and Zenodo releases.
+
+![AlphaFold Kinome x ChEMBL 37 Signaling & Clinical Repurposing Summary](figures/fig_kinome_signaling_and_repurposing.svg)
+
+---
+
+## 1. Experimental Hypothesis Architecture
+
+Across Seals #17–#23, our primary human perturbation cohorts established two quantitative translational bottlenecks that JAK1 blockade alone does not resolve:
+
+1. **Incomplete IFN-$\gamma$ reversal under selective `JAK1` knockdown (`GSE234070`):** `67.8%` `JAK1` siRNA knockdown reversed only `15.3%` of the acute IFN-$\gamma$ surge, leaving `IL1B`, `PDE4B`, and `LAMC2` unreversed.
+2. **Direct melanocyte-autonomous IFN-$\gamma$ dedifferentiation (`GSE129921`):** IFN-$\gamma$ directly suppresses `MEL_DIFF` (`-1.35 log2`) and `MCSC_CORE` (`-0.64 log2`) while triggering `5.6x` `PDE4B` and `6.2x` `ITGA6` induction inside pure human melanocytes.
+
+Seals #24 and #25 mapped `50` evolutionarily conserved, human-skin-expressed Ser/Thr kinases upstream of these exact vitiligo substrates, pruned non-skin false positives (retinal `GRK1`, testis `GRK4`, neural `PRKCG`/`CAMK2A/B`/`PAK5`, melanocyte-absent `PRKCQ`), excluded `43` oncology-only and `3` withdrawn drugs, and partitioned strict zero-oncology (`Zero-Onc`) clinical repurposing candidates and Open Targets `26.09` validated chemical probes into three testable experimental tiers.
+
+---
+
+## 2. Prioritized Compound & Chemical-Probe Test Panel (`15` Compounds + `3` Controls)
+
+### Tier 1A — JAK1-Escape & Innate Immune/Barrier Arm (`CLEAN_AXIS_SELECTIVE_IMMUNE`)
+Tests whether blocking JAK1-independent Ser/Thr phosphorylation of `STAT1 S727`, `IL1B`/`STAT1`, `PDE4B`, or `NLRP3` closes the unreversed `84.7%` escape gap without touching melanocyte regenerative hubs (`CTNNB1`, `MITF`, `SOX9`, `SOX10`).
+
+| Priority | Compound | Type & Clinical Stage | Primary Kinase (pChEMBL) | Predicted Vitiligo Substrate(s) | Dose Range (*in vitro*) | Key Safety / Assay Watchpoint |
+|---|---|---|---|---|---|---|
+| **1A-1** | **`BMS-582949`** (`CHEMBL1230065`) | Clinical Ph2 (**psoriasis**, RA; `Zero-Onc`, topical-feasible) | `MAPK14` (`7.89`) | `STAT1` (`727S`) | `10 nM – 10 µM` (6-pt) | Test synergy with sub-maximal `ruxolitinib` (`100 nM`) on `CXCL10` & `STAT1 pS727` |
+| **1A-2** | **`Losmapimod`** (`CHEMBL1088752`) | Clinical Ph3 (`Zero-Onc`, topical-feasible, `MW 383.5`) | `MAPK14` (`8.07`) | `STAT1` (`727S`) | `10 nM – 10 µM` | Head-to-head vs. `BMS-582949`; confirm zero `CTNNB1`/`MEL_DIFF` suppression |
+| **1A-3** | **`ARRY-797`** (`CHEMBL1088750`) | Clinical Ph3 (`Zero-Onc`, topical-feasible, `MW 416.5`) | `MAPK14` (`8.35`) | `STAT1` (`727S`) | `10 nM – 10 µM` | High-potency comparator (`4.5 nM`) |
+| **1A-4** | **`BI 605906`** *(OT Probe)* | Validated chemical probe (no clean topical Ph2 `IKBKB` drug) | `IKBKB` | `IL1B`, `STAT1`, `STAT3` | `30 nM – 10 µM` | Monitor skin-rash / NF-$\kappa$B cytoprotection threshold |
+| **1A-5** | **`BAY-985`** *(OT Probe)* | Validated chemical probe | `IKBKE` (`TBK1` counter-screen) | `IL1B`, `STAT1` (`708S`) | `30 nM – 10 µM` | Verify `STAT1 pS708` reduction & `ISG_INNATE_12` suppression |
+| **1A-6** | **`Ofirnoflast`** + **`NK7-902`** | Clinical Ph2 (`Zero-Onc`, systemic) + OT probe | `NEK7` (`6.65`) | `PDE4B` (conserved) | `100 nM – 10 µM` | Direct test of whether `NEK7` regulates IFN-$\gamma$-induced melanocyte `PDE4B` / `IL1B` |
+
+### Tier 1B — Melanocyte Regenerative & Phosphosite-Sign Resolution Arm (`CLEAN_AXIS_SELECTIVE_REGENERATIVE`)
+Because AlphaFold Kinome predicts structural phosphorylation without sign, Tier 1B explicitly tests **whether inhibiting destruction-complex or cytoskeletal kinases activates follicular/Wnt repigmentation (`MCSC_CORE`, `MEL_DIFF`, nuclear $\beta$-catenin) or impairs melanocyte survival**.
+
+| Priority | Compound | Type & Clinical Stage | Primary Kinase (pChEMBL) | Predicted Regenerative Substrate(s) | Dose Range (*in vitro*) | Mechanistic Sign Hypothesis to Falsify |
+|---|---|---|---|---|---|---|
+| **1B-1** | **`Netarsudil`** (`CHEMBL4594250`) | **FDA-approved topical** (`Zero-Onc`) | `ROCK2` (`8.10`), `ROCK1` (`7.7`) | `CTNNB1` | `10 nM – 3 µM` | Test melanocyte dendrite/adhesion rescue & basal `ITGA6`/`CTNNB1` stabilization |
+| **1B-2** | **`Ripasudil`** (`CHEMBL3426621`) | Ph3 / Japan-approved topical (`Zero-Onc`, `MW 323`) | `ROCK2` (`7.72`), `ROCK1` (`7.3`) | `CTNNB1` | `30 nM – 10 µM` | Lower lipophilicity (`cLogP 1.75`) comparator to `netarsudil` |
+| **1B-3** | **`Indirubin`** (`CHEMBL1276127`) | Clinical Ph2 (**psoriasis**, `Zero-Onc`, `MW 262`) | `GSK3B` (`8.35`) | `CTNNB1` (`33S/37S/41T`), `SOX9` | `10 nM – 3 µM` | Inhibiting `GSK3B` blocks $\beta$-catenin destruction -> test `MCSC_CORE`/`MITF` activation |
+| **1B-4** | **`Tideglusib`** (`CHEMBL3545157`) | Clinical Ph2 (`Zero-Onc`, `MW 334`) | `GSK3B` (`7.22`) | `CTNNB1`, `SOX9` | `100 nM – 10 µM` | Irreversible non-ATP-competitive `GSK3B` comparator; track OT carcinogenicity/mitochondrial flags |
+| **1B-5** | **`JNJ-6204`** + **`PF-4800567`** *(OT Probes)* | Validated chemical probes (IFN-$\gamma$-inducible CK1 hub) | `CSNK1D` / `CSNK1E` | `CTNNB1`, `MITF`, `SOX9`, `SOX10` | `30 nM – 10 µM` | Critical 4-hub sign test: does CK1 inhibition derepress Wnt/`MITF` or impair `MITF`/`SOX10` stability? |
+
+### Tier 2 — Zero-KG White-Space Target Bridge & Dual-Axis Conflict Resolution Arm (`POLYPHARMACOLOGY_DUAL_AXIS_CONFLICT`)
+Tests whether PKC-family drugs bridging our zero-KG white-space targets (**`IL2RG`** + **`ITGA6`**) achieve net clinical benefit or fail due to predicted `CTNNB1` melanocyte cross-talk.
+
+| Priority | Compound | Type & Clinical Stage | Co-Engaged Kinases (pChEMBL) | Immune/WS vs. Regen Substrates | Dose Range (*in vitro*) | Mandatory Conflict Counter-Screen |
+|---|---|---|---|---|---|---|
+| **2-1** | **`Sotrastaurin`** (`AEB071`, `CHEMBL565612`) | Clinical Ph2 (**psoriasis**, uveitis, UC; `Zero-Onc`, `MW 438.5`) | `PRKCA` (`8.7`), `PRKCB` (`8.7`), `PRKCD` (`8.9`), `PRKCI`, `PRKD1` | `IL2RG`, `ITGA6`, `JAK1`, `TYK2`, `PDE4B`, `NLRP3` **vs.** `CTNNB1` | `10 nM – 3 µM` | **Go/No-Go:** Must suppress T-cell `IL2RG`/IFN-$\gamma$ & melanocyte `ITGA6`/`PDE4B` while keeping `MEL_DIFF` and `CTNNB1` intact (`>= 85%` viability) |
+| **2-2** | **`Ruboxistaurin`** (`CHEMBL91829`) | Clinical Ph3 (`Zero-Onc`, `MW 468.6`) | `PRKCB` (`8.23`), `PRKCA` (`7.6`), `PRKCD` | `IL2RG`, `ITGA6`, `JAK1`, `TYK2` **vs.** `CTNNB1` | `10 nM – 10 µM` | PKC$\beta$-biased comparator to `sotrastaurin` |
+
+### Mandatory Experimental Controls
+- **Positive JAK Control:** `Ruxolitinib` (`100 nM` sub-maximal for combination synergy; `1 µM` maximal benchmark).
+- **Vehicle Control:** `0.1% DMSO` (matched across all wells; verified neutral in `GSE129921`, `MEL_DIFF -0.08`).
+- **Vascular Pleiotropy Comparator (`S1PR1` Negative Control):** `CCG258747` (Open Targets validated `GRK2` probe) tested strictly in explant endothelial/dermal readout to confirm vascular `S1PR1` dissociation from epidermal melanocyte rescue.
+
+---
+
+## 3. Three-Stage Quantitative Falsification Cascade (`VAL-DOSSIER-2026-V1` Alignment)
+
+| Stage | Human Biological Model | Primary Transcriptomic / Protein Readout | Quantitative Go Threshold (Pre-Specified) | Hard No-Go / Kill Trigger |
+|---|---|---|---|---|
+| **Stage 1: Primary Human Melanocytes** (`GSE129921` analog, `n >= 3` independent donors) | Normal human epidermal melanocytes (NHEM) ± `10 ng/mL` rhIFN-$\gamma$ (24 h & 72 h) | CellTiter-Glo viability; qPCR/RNA-seq for **`MEL_DIFF`** (`TYR`, `DCT`, `MLANA`, `PMEL`, `MITF`), **`MCSC_CORE`**, **`PDE4B`**, **`ITGA6`**, **`CXCL10`**; Western blot for **`STAT1 pS727`** (Tier 1A) & **total/active $\beta$-catenin** (Tier 1B/2) | **Tier 1A:** `>= 50%` reduction in `STAT1 pS727` or `PDE4B`/`CXCL10` **and** `>= 30%` rescue of IFN-$\gamma$-suppressed `MEL_DIFF` at `<= 1 µM`. **Tier 1B:** `>= +0.50 log2` increase in `MCSC_CORE` or `MEL_DIFF` without inducing `ISG_INNATE_12`. | Viability `< 85%` at `1 µM`, OR `> 0.50 log2` drop in basal `MEL_DIFF`/`MITF` (confirms melanocyte conflict liability -> **KILL**). |
+| **Stage 2: *Ex Vivo* Full-Thickness Human Skin Explants** (`GSE234070` analog, `n >= 4` donors) | Fresh human surgical skin explants ± IFN-$\gamma$ cocktail ± topical/basolateral compound ± `100 nM` `ruxolitinib` (48 h) | Bulk RNA-seq + Luminex/Olink supernatant **`CXCL9`**, **`CXCL10`**, **`IL1B`**, **`IL-15RA`**; epidermal IHC for `SOX10+`/`MITF+` basal retention & `LAMC2`; **dermal `S1PR1` negative control** | **Combination Gate:** Tier 1A + sub-maximal `ruxolitinib` increases `IFN_JAK_MODULE` reversal from baseline `~15–40%` by **`>= +25 percentage points`** and reduces unreversed **`IL1B`/`PDE4B`/`LAMC2`** by `>= 40%` ($p < 0.05$ paired donor Wilcoxon). | Epidermal necrosis/acantholysis on H&E, loss of `SOX10+` basal melanocytes, OR `> 2x` induction of `IL1B`/`CXCL8` (phenolic UPR stress failure mode, Seal #19). |
+| **Stage 3: Human Skin CD8+ $T_{\text{RM}}$ / Blister Co-Culture** (`GSE176487` / `GSE182301` analog) | Autologous vitiligo or healthy skin-derived `CD8+ CD69+ CD103+` $T_{\text{RM}}$ stimulated with `IL-15` + `IL-7` (72 h) | Flow cytometry (`GZMB`, `IFNG`, `CD69`, `CD103`, `pSTAT5`, Annexin V) + secreted `CXCL10` / `IL-15RA` | **Tier 2 (`Sotrastaurin`/`Ruboxistaurin`):** `>= 50%` suppression of `IL-15`/`IL-7`-driven `CD8+` $T_{\text{RM}}$ `IFNG`/`GZMB` at doses proven safe in Stage 1 melanocytes (`therapeutic index >= 5x`). | Non-selective pan-cell toxicity or `therapeutic index < 3x` between $T_{\text{RM}}$ suppression and melanocyte `MEL_DIFF` impairment. |
+
+---
+
+## 4. Reporting & Evidence-Promotion Rule
+
+Any compound passing Stage 1–2 with reproducible multi-donor data ($n \ge 3$ donors) is eligible for promotion in [`curation/mechanisms.json`](../../curation/mechanisms.json) from `in_silico_repurposing_hypothesis` to `perturbation_in_vitro` / `perturbation_ex_vivo` with full raw count deposition and negative results published identically alongside positive hits.
