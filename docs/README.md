@@ -118,5 +118,6 @@ Code, models, and the static Space are released under **Apache 2.0**; the knowle
 * **Live Discovery Space:** [https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery)
 * **Knowledge Graph Dataset:** [https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph](https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph)
 * **CellGemma Perturbation Benchmark Dataset:** [https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark](https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark)
+* **AlphaFold Kinome & ChEMBL 37 Audit Dataset (`CC BY-NC 4.0`, non-commercial only):** [https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit](https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit)
 * **Relational GNN Model:** [https://huggingface.co/re-cep/vitiligo-relational-gnn](https://huggingface.co/re-cep/vitiligo-relational-gnn)
 * **Relation Extractor Model:** [https://huggingface.co/re-cep/vitiligo-relation-extractor](https://huggingface.co/re-cep/vitiligo-relation-extractor)
