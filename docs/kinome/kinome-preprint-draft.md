@@ -1,7 +1,7 @@
 # Pre-Registered Structural, Single-Cell, Spatial, and Clinical-Safety Triage of the Human Ser/Thr Kinome in Vitiligo Using AlphaFold Kinome
 
-**Status:** Technical Note Draft v1.1 (December 2026 — standalone non-commercial research companion to the Vitiligo Initiative Evidence Engine).  
-**Authors:** [TBD]  
+**Version:** Technical Note v1.1 (December 2026 — standalone non-commercial research companion to The Vitiligo Initiative).  
+**Author:** Recep Sirin (Independent Researcher, The Vitiligo Initiative)  
 **Pre-registrations:** Seal #24 (`PREREG-ALPHAFOLD-KINOME-VITILIGO-2026-V1`, SHA-256 `e50016faa7ce`), Seal #25 (`PREREG-KINOME-CHEMBL-REPURPOSING-2026-V1`, SHA-256 `f553fe5c9436`), Seal #26 (`PREREG-KINOME-SINGLECELL-SPATIAL-CORESIDENCY-2026-V1`, SHA-256 `0bf7fbafb76c`), and Seal #27 (`PREREG-KINOME-STRUCTURE-GENETICS-ESCAPE-2026-V1`, SHA-256 `ecd9cb0fa3b8`).  
 **License & Governance Boundary:** Upstream structural kinase–substrate predictions derive from EMBL-EBI / Google DeepMind **AlphaFold Kinome** (**CC BY-NC 4.0**, non-commercial research only), clinical pharmacology from **ChEMBL 37** (**CC BY-SA 3.0**) and **Open Targets 26.09**, and clinical safety tables from **ClinicalTrials.gov API v2** (US Public Domain). This manuscript and all `docs/kinome/` datasets are strictly segregated from our Apache-2.0 / `CC BY 4.0` Knowledge Graph and Zenodo archives. Every structural and repurposing call sits **strictly below `perturbation_in_vitro`** until falsified or validated in primary human skin models (`VAL-KINOME-2026-V1`).
 
@@ -184,3 +184,11 @@ python scripts/model/verify_preregistrations.py
 - **Source code, SHA-256 seals, and `VAL-KINOME-2026-V1` protocol:** https://github.com/recepsirin/vitiligo-initiative/tree/master/docs/kinome
 - **Segregated `CC BY-NC 4.0` Hugging Face Dataset (`9` viewer-ready configs, `405` rows):** https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit
 - **Interactive discovery card:** https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-validations
+
+---
+
+## 6. Declarations
+
+- **Author Contributions:** Recep Sirin conceived the pre-registered audit architecture, wrote and executed Seals #24–#27, Hardening Checks 1–4, and the ClinicalTrials.gov v2 safety audit, produced all vector figures and offline caches, and wrote the manuscript.
+- **Funding & Competing Interests:** This work received no external funding and was conducted independently on a strictly non-commercial research basis. The author declares no competing financial or non-financial interests.
+- **Ethics & License Governance:** All analyses used exclusively publicly available structural predictions (EMBL-EBI / Google DeepMind AlphaFold Kinome, `CC BY-NC 4.0`; AlphaFold DB v6), pharmacology/genetics databases (ChEMBL 37, `CC BY-SA 3.0`; Open Targets `26.09`), de-identified public GEO expression cohorts, and US Public Domain ClinicalTrials.gov adverse-event summaries. No new human subjects or patient-identifiable data were involved. Every structural and repurposing prioritization remains strictly *in silico* (`< perturbation_in_vitro`) pending primary human skin validation (`VAL-KINOME-2026-V1`) and is not clinical or prescribing advice.

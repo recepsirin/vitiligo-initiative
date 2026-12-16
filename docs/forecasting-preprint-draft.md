@@ -1,8 +1,8 @@
 # Sealed Forecasts and Pre-Registered Models: An Open, Self-Checking Evaluation of JAK-Inhibitor Evidence in Vitiligo
 
-**Status:** Draft v0.3 (December 2026). Full manuscript draft with model equations, priors, resolved prospective STOP-V T-VASI50 results, `v0.6`–`v0.8` structural isolation series, prospective simple baselines, and data-generated vector figures. Every number cites its source file in the repository. Companion to the evidence-engine manuscript ([`methods-preprint-draft.md`](methods-preprint-draft.md)).
-**Authors:** [TBD]
-**Repository:** https://github.com/recepsirin/vitiligo-initiative (Apache 2.0)
+**Version:** v0.3 (December 2026) — full manuscript with model equations, priors, resolved prospective STOP-V T-VASI50 results, `v0.6`–`v0.8` structural isolation series, prospective simple baselines, and data-generated vector figures. Every number cites its source file in the repository. Companion to the evidence-engine manuscript ([`methods-preprint-draft.md`](methods-preprint-draft.md)).  
+**Author:** Recep Sirin (Independent Researcher, The Vitiligo Initiative)  
+**Repository & Archive:** https://github.com/recepsirin/vitiligo-initiative (Apache 2.0) · Zenodo Archive: https://doi.org/10.5281/zenodo.25288393
 
 ---
 
@@ -293,13 +293,10 @@ python scripts/release/build_zenodo_snapshot.py --tarball
 
 ---
 
-## Writing Plan
+## 7. Declarations
 
-- [x] Expand Introduction, Methods 2.1–2.6, Results 3.1–3.8, Discussion, and Limitations into full manuscript prose with exact equations and priors
-- [x] Generate publication-quality vector Figures 1–3 directly from committed JSON files (`scripts/model/make_forecasting_figures.py`)
-- [x] Incorporate resolved STOP-V1/V2 prospective T-VASI50 win, `v0.6`–`v0.8` structural series, prospective simple baselines, and full 23-seal pre-registration index
-- [x] Prepare SHA-256-verified Zenodo archival snapshot builder (`scripts/release/build_zenodo_snapshot.py`)
-- [ ] Update Results tables as pending deciding targets resolve via the weekly automated watch
-- [ ] Clinical expert review of the open translational questions ([`docs/findings.md`](findings.md#what-we-need-from-experts))
-- [x] Publish SHA-256-verified `v1.4.0` archival snapshot on Zenodo (`10.5281/zenodo.25288393`)
-- [ ] Finalize authors, contributions, funding, and conflicts of interest, then submit to medRxiv
+- **Author Contributions:** Recep Sirin conceived the study, harmonized the trial tables, implemented the Bayesian ordered-probit MBMA, simple baselines, VoI engine, and cryptographic sealing pipeline, ran all evaluations, and wrote the manuscript.
+- **Funding:** This work received no external funding and was conducted independently on a non-commercial, open-science basis.
+- **Competing Interests:** The author declares no competing financial or non-financial interests.
+- **Ethics Approval & Data Governance:** This study analyzed exclusively publicly available, de-identified aggregate clinical trial summary tables from ClinicalTrials.gov, EU CTIS/EudraCT, WHO ICTRP, and peer-reviewed publications/public sponsor press releases. No individual patient-level data or protected health information were accessed, and IRB approval was not required.
+- **Research-Only Disclaimer:** Sealed forecasts and VoI rankings are methodological research outputs and do not represent clinical prescribing guidance or regulatory efficacy determinations.
