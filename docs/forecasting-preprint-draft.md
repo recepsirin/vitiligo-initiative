@@ -275,7 +275,7 @@ Several limitations bound interpretation of these results:
 
 ## 6. Reproducibility and Availability
 
-All source code, harmonized tables, curation records, sealed forecasts, and verification scripts are open source under Apache 2.0 at https://github.com/recepsirin/vitiligo-initiative. Key verification commands:
+All source code, harmonized tables, curation records, sealed forecasts, and verification scripts are open source under Apache 2.0 at https://github.com/recepsirin/vitiligo-initiative, and the `v1.4.0` SHA-256-verified reproducibility snapshot is archived on Zenodo at https://doi.org/10.5281/zenodo.25288393 (concept DOI for all versions: https://doi.org/10.5281/zenodo.25288392; `320` checksummed Apache-2.0 files, commit `4d91e38`). Key verification commands:
 
 ```bash
 # Verify all SHA-256 pre-registration seals (23 Apache-2.0 + 4 segregated CC BY-NC companion = 27/27)
@@ -301,4 +301,5 @@ python scripts/release/build_zenodo_snapshot.py --tarball
 - [x] Prepare SHA-256-verified Zenodo archival snapshot builder (`scripts/release/build_zenodo_snapshot.py`)
 - [ ] Update Results tables as pending deciding targets resolve via the weekly automated watch
 - [ ] Clinical expert review of the open translational questions ([`docs/findings.md`](findings.md#what-we-need-from-experts))
-- [ ] Finalize authors, contributions, funding, and conflicts of interest, then upload archival snapshot to Zenodo and submit to medRxiv
+- [x] Publish SHA-256-verified `v1.4.0` archival snapshot on Zenodo (`10.5281/zenodo.25288393`)
+- [ ] Finalize authors, contributions, funding, and conflicts of interest, then submit to medRxiv

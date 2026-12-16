@@ -6,6 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versioning foll
 
 ## [Unreleased]
 
+### Added
+
+- **Published Zenodo Archival Reproducibility Snapshot (`10.5281/zenodo.25288393`, Roadmap Deliverable `0.2`)** (`CITATION.cff`, `README.md`, `docs/roadmap.md`, `docs/methods-preprint-draft.md`, `docs/forecasting-preprint-draft.md`): published `zenodo-snapshot-v1.4.0.tar.gz` (`320` SHA-256-verified Apache-2.0 files on commit `4d91e38`, `md5:bc796e0d3880a24b9d57af0cd494e46d`, strictly excluding `CC BY-NC 4.0` `docs/kinome/`) to Zenodo under DOI [`10.5281/zenodo.25288393`](https://doi.org/10.5281/zenodo.25288393) (concept DOI [`10.5281/zenodo.25288392`](https://doi.org/10.5281/zenodo.25288392)), closing Roadmap Deliverable `0.2`, and wired the DOI badge and citation metadata across `CITATION.cff`, `README.md`, `docs/roadmap.md`, and both Apache-2.0 preprint manuscripts.
+
 ## [1.4.0] - 2026-12-13
 
 ### Added
