@@ -1,4 +1,4 @@
-"""Regression guard proving the Apache-2.0 Zenodo snapshot excludes CC BY-NC 4.0 Kinome files."""
+"""Regression guard proving the Apache-2.0 Zenodo snapshot excludes non-Apache Kinome & EmbeddingGemma files."""
 
 from __future__ import annotations
 
@@ -33,10 +33,10 @@ def test_zenodo_snapshot_excludes_cc_by_nc_kinome_and_checksums_cleanly(tmp_path
     assert (snap_dir / "docs" / "cellgemma-noise-ceiling-audit.json").is_file()
     assert (snap_dir / "curation" / "mechanisms.json").is_file()
 
-    # Zero CC BY-NC 4.0 AlphaFold Kinome files anywhere in the Apache-2.0 archive
+    # Zero CC BY-NC 4.0 AlphaFold Kinome or HAI-DEF EmbeddingGemma files in Apache-2.0 archive
     all_rels = [p.relative_to(snap_dir).as_posix() for p in snap_dir.rglob("*") if p.is_file()]
-    leaked = [r for r in all_rels if "kinome" in r.lower()]
-    assert leaked == [], f"CC BY-NC kinome files leaked into Apache-2.0 Zenodo snapshot: {leaked}"
+    leaked = [r for r in all_rels if "kinome" in r.lower() or "embeddinggemma" in r.lower()]
+    assert leaked == [], f"Non-Apache-2.0 files leaked into Apache-2.0 Zenodo snapshot: {leaked}"
 
     # Verify every checksum in MANIFEST.sha256 resolves and matches
     manifest_lines = (snap_dir / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines()

@@ -28,14 +28,16 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_DB = ROOT / "data" / "vitiligo.db"
 
-# Strictly excluded from Apache-2.0 / CC BY 4.0 Zenodo archives (published separately
-# under CC BY-NC 4.0 at https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit).
+# Strictly excluded from Apache-2.0 / CC BY 4.0 Zenodo archives:
+# - CC BY-NC 4.0 AlphaFold Kinome seals (published at re-cep/vitiligo-alphafold-kinome-audit)
+# - HAI-DEF EmbeddingGemma for Biomedicine seal (published at re-cep/vitiligo-embeddinggemma-biomed-audit)
 NON_COMMERCIAL_EXCLUDED_FORECAST_SEALS: frozenset[str] = frozenset(
     {
         "alphafold-kinome-vitiligo-preregistration.sha256",
         "kinome-chembl-repurposing-preregistration.sha256",
         "kinome-singlecell-spatial-preregistration.sha256",
         "kinome-structure-genetics-escape-preregistration.sha256",
+        "embeddinggemma-biomed-vitiligo-preregistration.sha256",
     }
 )
 
@@ -254,7 +256,7 @@ def build_snapshot(
 - **Git commit:** `{provenance["git_commit"]}`
 - **Repository:** {provenance["repository"]}
 - **License:** Apache-2.0 (see `LICENSE` and `NOTICE`)
-- **Non-Commercial Segregation:** AlphaFold Kinome x ChEMBL 37 artifacts (`docs/kinome/` and Seals #24-#27, `CC BY-NC 4.0 / CC BY-SA 3.0`) are deliberately excluded from this Apache-2.0 archive and published separately at https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit .
+- **License Segregation:** Non-Apache-2.0 companion audits are deliberately excluded from this Apache-2.0 archive and published separately: AlphaFold Kinome x ChEMBL 37 (`docs/kinome/`, Seals #24-#27, `CC BY-NC 4.0 / CC BY-SA 3.0`) at https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit , and EmbeddingGemma for Biomedicine (`docs/embeddinggemma/`, Seal #28, `HAI-DEF Terms of Use`) at https://huggingface.co/datasets/re-cep/vitiligo-embeddinggemma-biomed-audit .
 
 ## Verification Commands
 
@@ -279,10 +281,10 @@ vitiligo mechanism verify
     manifest_lines: list[str] = []
     for fpath in sorted(p for p in target.rglob("*") if p.is_file()):
         rel = fpath.relative_to(target).as_posix()
-        if "kinome" in rel.lower():
+        if "kinome" in rel.lower() or "embeddinggemma" in rel.lower():
             raise RuntimeError(
-                f"License hygiene violation: non-commercial Kinome artifact leaked into "
-                f"Apache-2.0 Zenodo snapshot: {rel}"
+                f"License hygiene violation: non-Apache-2.0 artifact (Kinome CC BY-NC or "
+                f"EmbeddingGemma HAI-DEF) leaked into Apache-2.0 Zenodo snapshot: {rel}"
             )
         manifest_lines.append(f"{_sha256_file(fpath)}  {rel}")
     (target / "MANIFEST.sha256").write_text("\n".join(manifest_lines) + "\n", encoding="utf-8")

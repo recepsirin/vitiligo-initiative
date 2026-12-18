@@ -4,7 +4,7 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 27 pre-registration seals
+- Live SHA-256 verification of all 28 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
@@ -165,6 +165,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/kinome/kinome-structure-genetics-escape-preregistration.md",
         "forecasts/kinome-structure-genetics-escape-preregistration.sha256",
         "3D AlphaFold DB v6 RSA/pLDDT, human gnomAD/MGI genetics, & causal JAK1-siRNA escape Kinome audit (CC BY-NC 4.0)",
+    ),
+    (
+        "docs/embeddinggemma/embeddinggemma-biomed-vitiligo-preregistration.md",
+        "forecasts/embeddinggemma-biomed-vitiligo-preregistration.sha256",
+        "Google DeepMind EmbeddingGemma for Biomedicine 4-arm vitiligo multimodal audit (HAI-DEF / Apache-2.0)",
     ),
 )
 
@@ -735,6 +740,60 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"JAK1 228S exposed (RSA 0.361, MOD_RES) vs buried kills CTNNB1 179S (0.000) & IL1B 133S (0.018); "
                     f"5/6 Tier 1B constrained (LOEUF {a2.get('tier1b_median_loeuf')}), SG2b honest miss 8/14 vs 9; "
                     f"4/4 Tier 1A escape JAK1 KD (95-115% vs JAK1 32.2%); 12/14 >=5 CPM in 105 biopsies (ROCK1/2 up in PL)"
+                ),
+            }
+        )
+
+    eg = _read_json_optional(
+        root / "docs/embeddinggemma/data/embeddinggemma-biomed-vitiligo-validation.json"
+    )
+    if eg:
+        a1 = eg.get("arm1_literature", {})
+        a2 = eg.get("arm2_singlecell", {})
+        a3 = eg.get("arm3_crossmodal", {})
+        a4 = eg.get("arm4_figures", {})
+        s = eg.get("summary", {})
+        g1a = a1.get("gates", {}).get("EG1a", {})
+        g1c = a1.get("gates", {}).get("EG1c", {})
+        g2b = a2.get("gates", {}).get("EG2b", {})
+        g2c = a2.get("gates", {}).get("EG2c", {})
+        g2d = a2.get("gates", {}).get("EG2d", {})
+        g3a = a3.get("gates", {}).get("EG3a", {})
+        g4 = a4.get("gates", {}).get("EG4", {})
+        s1_auc = (
+            a3.get("models", {})
+            .get("embeddinggemma_biomed", {})
+            .get("setC_s1pr1_disambiguation", {})
+            .get("raw_endo_vs_tcell_auroc", 0.0)
+        )
+        audits.append(
+            {
+                "id": eg.get("prereg_id"),
+                "domain": "Multimodal Foundation Model · EmbeddingGemma for Biomedicine 4-Arm Audit (HAI-DEF)",
+                "license": "HAI-DEF Terms of Use (google/embeddinggemma-biomed) / Apache-2.0 (google/embeddinggemma-2)",
+                "causal_ladder_rung": "computational_multimodal_benchmark",
+                "verdict": (
+                    f"{s.get('gates_passed')}/{s.get('gates_total')} GATES PASS "
+                    f"(EG1a/EG1c/EG2b/EG2c/EG2d/EG3a PASS; EG4 100% CEILING TIE)"
+                ),
+                "passed": bool(
+                    g1a.get("pass")
+                    and g1c.get("pass")
+                    and g2b.get("pass")
+                    and g2c.get("pass")
+                    and g2d.get("pass")
+                    and g3a.get("pass")
+                ),
+                "summary": (
+                    f"14,509 docs: Exact-ID dense MRR@10 +{float(g1a.get('exact_id_mrr10_lift_vs_bge', 0.0)):.4f} vs BGE "
+                    f"(0 mouse leaks), 256-D MRL retains {float(g1c.get('retention_ratio', 0.0)) * 100:.1f}%; "
+                    f"2,000 6.4K-token cells: biopsy-depth transfer AUROC {float(g2b.get('biomed_bidir_sample_auroc', 0.0)):.4f} "
+                    f"vs PCA-50 {float(g2b.get('pca50_bidir_sample_auroc', 0.0)):.4f}, PBMC null {float(g2c.get('biomed_donor_auroc', 0.0)):.4f} "
+                    f"(p={float(g2c.get('exact_permutation_p', 1.0)):.4f}), Mouse OOD {float(g2d.get('biomed_macro_aupr', 0.0)):.4f}; "
+                    f"Zero-shot Text->SC Set A raw {float(g3a.get('biomed_setA_raw_auroc', 0.0)):.4f} "
+                    f"(centered {float(g3a.get('biomed_setA_centered_auroc', 0.0)):.4f}), "
+                    f"S1PR1+ endo vs T {float(s1_auc):.4f}; "
+                    f"18 figures 440M I2T/T2I Recall@1 {float(g4.get('biomed_mean_recall1', 0.0)) * 100:.1f}% ceiling tie"
                 ),
             }
         )

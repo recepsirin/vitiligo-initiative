@@ -1,0 +1,1762 @@
+{
+  "prereg_id": "PREREG-EMBEDDINGGEMMA-BIOMED-VITILIGO-2026-V1",
+  "generated_at_utc": "2026-12-18T08:41:15Z",
+  "license_notice": "google/embeddinggemma-biomed is governed by Google Health AI Developer Foundations (HAI-DEF) Terms of Use; google/embeddinggemma-2 and BAAI/bge-small-en-v1.5 are Apache-2.0. Segregated from Apache-2.0 Zenodo archive.",
+  "seal": {
+    "prereg_id": "PREREG-EMBEDDINGGEMMA-BIOMED-VITILIGO-2026-V1",
+    "seal_number": 28,
+    "verified": true,
+    "sha256": "3659b86df307179c890f5215a19ad2d29626eca153721942c6dd2a970da9dea1",
+    "sha256_prefix": "3659b86df307",
+    "sealed_at_utc": "2026-12-17T20:33:55Z",
+    "doc_path": "docs/embeddinggemma/embeddinggemma-biomed-vitiligo-preregistration.md"
+  },
+  "summary": {
+    "gates_passed": 6,
+    "gates_total": 9,
+    "passing_gates": [
+      "EG1a",
+      "EG1c",
+      "EG2b",
+      "EG2c",
+      "EG2d",
+      "EG3a"
+    ],
+    "failing_gates": [
+      "EG1b",
+      "EG2a",
+      "EG4"
+    ]
+  },
+  "arm1_literature": {
+    "n_documents": 14509,
+    "n_exact_id_queries": 20,
+    "n_conceptual_queries": 20,
+    "n_mechanisms": 6,
+    "n_claim_evidence_pairs": 69,
+    "encode_seconds": {
+      "embeddinggemma_biomed": 1897.4,
+      "embeddinggemma_2": 1876.2
+    },
+    "models": {
+      "bge_small_384d": {
+        "model": "BAAI/bge-small-en-v1.5",
+        "dim": 384,
+        "exact_id_dense": {
+          "hit1": 0.1,
+          "hit5": 0.25,
+          "recall5": 0.0593,
+          "recall10": 0.0628,
+          "mrr10": 0.175
+        },
+        "exact_id_hybrid": {
+          "hit1": 0.6,
+          "hit5": 0.9,
+          "recall5": 0.5446,
+          "recall10": 0.7576,
+          "mrr10": 0.7383
+        },
+        "conceptual_dense": {
+          "human_clinical_share": 0.98,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "conceptual_hybrid": {
+          "human_clinical_share": 0.98,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "mechanism_factcheck_dense": {
+          "hit1": 0.0,
+          "hit5": 0.5,
+          "recall5": 0.0576,
+          "recall10": 0.1355,
+          "mrr10": 0.2088
+        },
+        "claim_factcheck_dense": {
+          "hit1": 0.2464,
+          "hit5": 0.5797,
+          "recall5": 0.5797,
+          "recall10": 0.6522,
+          "mrr10": 0.391
+        },
+        "claim_factcheck_hybrid": {
+          "hit1": 0.2609,
+          "hit5": 0.6667,
+          "recall5": 0.6667,
+          "recall10": 0.7391,
+          "mrr10": 0.4401
+        },
+        "combined_dense_mrr10": 0.3424
+      },
+      "embeddinggemma_2_768d": {
+        "model": "google/embeddinggemma-2",
+        "dim": 768,
+        "exact_id_dense": {
+          "hit1": 0.3,
+          "hit5": 0.3,
+          "recall5": 0.1655,
+          "recall10": 0.1728,
+          "mrr10": 0.3
+        },
+        "exact_id_hybrid": {
+          "hit1": 0.6,
+          "hit5": 0.95,
+          "recall5": 0.607,
+          "recall10": 0.7118,
+          "mrr10": 0.75
+        },
+        "conceptual_dense": {
+          "human_clinical_share": 0.95,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "conceptual_hybrid": {
+          "human_clinical_share": 0.97,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "mechanism_factcheck_dense": {
+          "hit1": 0.0,
+          "hit5": 0.3333,
+          "recall5": 0.0465,
+          "recall10": 0.1149,
+          "mrr10": 0.1556
+        },
+        "claim_factcheck_dense": {
+          "hit1": 0.2899,
+          "hit5": 0.4928,
+          "recall5": 0.4928,
+          "recall10": 0.5362,
+          "mrr10": 0.3789
+        },
+        "claim_factcheck_hybrid": {
+          "hit1": 0.3043,
+          "hit5": 0.6377,
+          "recall5": 0.6377,
+          "recall10": 0.7101,
+          "mrr10": 0.4561
+        },
+        "combined_dense_mrr10": 0.3612
+      },
+      "embeddinggemma_2_512d": {
+        "model": "google/embeddinggemma-2",
+        "dim": 512,
+        "exact_id_dense": {
+          "hit1": 0.3,
+          "hit5": 0.3,
+          "recall5": 0.1629,
+          "recall10": 0.174,
+          "mrr10": 0.3
+        },
+        "exact_id_hybrid": {
+          "hit1": 0.6,
+          "hit5": 0.95,
+          "recall5": 0.582,
+          "recall10": 0.7416,
+          "mrr10": 0.75
+        },
+        "conceptual_dense": {
+          "human_clinical_share": 0.95,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "conceptual_hybrid": {
+          "human_clinical_share": 0.98,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "mechanism_factcheck_dense": {
+          "hit1": 0.0,
+          "hit5": 0.3333,
+          "recall5": 0.0465,
+          "recall10": 0.102,
+          "mrr10": 0.1852
+        },
+        "claim_factcheck_dense": {
+          "hit1": 0.2754,
+          "hit5": 0.4928,
+          "recall5": 0.4928,
+          "recall10": 0.5507,
+          "mrr10": 0.3708
+        },
+        "claim_factcheck_hybrid": {
+          "hit1": 0.2899,
+          "hit5": 0.6377,
+          "recall5": 0.6377,
+          "recall10": 0.7246,
+          "mrr10": 0.449
+        },
+        "combined_dense_mrr10": 0.3549
+      },
+      "embeddinggemma_2_256d": {
+        "model": "google/embeddinggemma-2",
+        "dim": 256,
+        "exact_id_dense": {
+          "hit1": 0.25,
+          "hit5": 0.3,
+          "recall5": 0.1379,
+          "recall10": 0.1478,
+          "mrr10": 0.275
+        },
+        "exact_id_hybrid": {
+          "hit1": 0.6,
+          "hit5": 0.95,
+          "recall5": 0.5761,
+          "recall10": 0.7196,
+          "mrr10": 0.7325
+        },
+        "conceptual_dense": {
+          "human_clinical_share": 0.95,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "conceptual_hybrid": {
+          "human_clinical_share": 0.98,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "mechanism_factcheck_dense": {
+          "hit1": 0.0,
+          "hit5": 0.5,
+          "recall5": 0.102,
+          "recall10": 0.1149,
+          "mrr10": 0.2
+        },
+        "claim_factcheck_dense": {
+          "hit1": 0.2899,
+          "hit5": 0.4348,
+          "recall5": 0.4348,
+          "recall10": 0.4928,
+          "mrr10": 0.3654
+        },
+        "claim_factcheck_hybrid": {
+          "hit1": 0.2899,
+          "hit5": 0.6522,
+          "recall5": 0.6522,
+          "recall10": 0.6957,
+          "mrr10": 0.4418
+        },
+        "combined_dense_mrr10": 0.3451
+      },
+      "embeddinggemma_biomed_768d": {
+        "model": "google/embeddinggemma-biomed",
+        "dim": 768,
+        "exact_id_dense": {
+          "hit1": 0.35,
+          "hit5": 0.45,
+          "recall5": 0.2244,
+          "recall10": 0.2676,
+          "mrr10": 0.3792
+        },
+        "exact_id_hybrid": {
+          "hit1": 0.65,
+          "hit5": 0.9,
+          "recall5": 0.5786,
+          "recall10": 0.7361,
+          "mrr10": 0.7833
+        },
+        "conceptual_dense": {
+          "human_clinical_share": 0.98,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "conceptual_hybrid": {
+          "human_clinical_share": 0.98,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "mechanism_factcheck_dense": {
+          "hit1": 0.0,
+          "hit5": 0.5,
+          "recall5": 0.102,
+          "recall10": 0.1131,
+          "mrr10": 0.2183
+        },
+        "claim_factcheck_dense": {
+          "hit1": 0.3478,
+          "hit5": 0.5797,
+          "recall5": 0.5797,
+          "recall10": 0.6087,
+          "mrr10": 0.4392
+        },
+        "claim_factcheck_hybrid": {
+          "hit1": 0.3478,
+          "hit5": 0.6667,
+          "recall5": 0.6667,
+          "recall10": 0.7246,
+          "mrr10": 0.4831
+        },
+        "combined_dense_mrr10": 0.4257
+      },
+      "embeddinggemma_biomed_512d": {
+        "model": "google/embeddinggemma-biomed",
+        "dim": 512,
+        "exact_id_dense": {
+          "hit1": 0.35,
+          "hit5": 0.4,
+          "recall5": 0.2052,
+          "recall10": 0.2426,
+          "mrr10": 0.3696
+        },
+        "exact_id_hybrid": {
+          "hit1": 0.6,
+          "hit5": 0.9,
+          "recall5": 0.5849,
+          "recall10": 0.7461,
+          "mrr10": 0.7571
+        },
+        "conceptual_dense": {
+          "human_clinical_share": 0.98,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "conceptual_hybrid": {
+          "human_clinical_share": 0.98,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "mechanism_factcheck_dense": {
+          "hit1": 0.0,
+          "hit5": 0.6667,
+          "recall5": 0.1131,
+          "recall10": 0.1131,
+          "mrr10": 0.2639
+        },
+        "claim_factcheck_dense": {
+          "hit1": 0.3478,
+          "hit5": 0.5652,
+          "recall5": 0.5652,
+          "recall10": 0.6232,
+          "mrr10": 0.4387
+        },
+        "claim_factcheck_hybrid": {
+          "hit1": 0.3623,
+          "hit5": 0.6667,
+          "recall5": 0.6667,
+          "recall10": 0.7246,
+          "mrr10": 0.4887
+        },
+        "combined_dense_mrr10": 0.4232
+      },
+      "embeddinggemma_biomed_256d": {
+        "model": "google/embeddinggemma-biomed",
+        "dim": 256,
+        "exact_id_dense": {
+          "hit1": 0.3,
+          "hit5": 0.4,
+          "recall5": 0.2057,
+          "recall10": 0.2187,
+          "mrr10": 0.3321
+        },
+        "exact_id_hybrid": {
+          "hit1": 0.65,
+          "hit5": 0.9,
+          "recall5": 0.5901,
+          "recall10": 0.7659,
+          "mrr10": 0.7833
+        },
+        "conceptual_dense": {
+          "human_clinical_share": 0.99,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "conceptual_hybrid": {
+          "human_clinical_share": 0.99,
+          "mouse_decoy_top3_leaks": 0
+        },
+        "mechanism_factcheck_dense": {
+          "hit1": 0.1667,
+          "hit5": 0.6667,
+          "recall5": 0.1131,
+          "recall10": 0.1131,
+          "mrr10": 0.375
+        },
+        "claim_factcheck_dense": {
+          "hit1": 0.3333,
+          "hit5": 0.5797,
+          "recall5": 0.5797,
+          "recall10": 0.6087,
+          "mrr10": 0.4355
+        },
+        "claim_factcheck_hybrid": {
+          "hit1": 0.3623,
+          "hit5": 0.6522,
+          "recall5": 0.6522,
+          "recall10": 0.7246,
+          "mrr10": 0.4908
+        },
+        "combined_dense_mrr10": 0.4123
+      }
+    },
+    "paired_tests": {
+      "exact_id_biomed_vs_bge": {
+        "mean_diff": 0.20417,
+        "ci95_low": 0.06667,
+        "ci95_high": 0.35844,
+        "wilcoxon_p": 0.016947
+      },
+      "claim_factcheck_biomed_vs_bge": {
+        "mean_diff": 0.04819,
+        "ci95_low": -0.04784,
+        "ci95_high": 0.14025,
+        "wilcoxon_p": 0.264031
+      },
+      "claim_factcheck_biomed_vs_base": {
+        "mean_diff": 0.06027,
+        "ci95_low": -0.03072,
+        "ci95_high": 0.14807,
+        "wilcoxon_p": 0.219982
+      }
+    },
+    "mrl_256d_retention_ratio": 0.9685,
+    "gates": {
+      "EG1a": {
+        "pass": true,
+        "verdict": "PASS",
+        "exact_id_mrr10_lift_vs_bge": 0.2042,
+        "conceptual_human_share": 0.98,
+        "mouse_decoy_top3_leaks": 0
+      },
+      "EG1b": {
+        "pass": false,
+        "verdict": "FACTCHECK_PREFIX_NO_GAIN",
+        "claim_mrr10_lift_vs_bge": 0.0482,
+        "claim_mrr10_lift_vs_base": 0.0603,
+        "wilcoxon_p_vs_bge": 0.264031
+      },
+      "EG1c": {
+        "pass": true,
+        "verdict": "PASS",
+        "retention_ratio": 0.9685
+      }
+    }
+  },
+  "arm2_singlecell": {
+    "n_cells_total": 2000,
+    "cohort_counts": {
+      "GSE298871": 720,
+      "GSE203262": 600,
+      "GSE231794": 320,
+      "GSE171161": 360
+    },
+    "encode_seconds": {
+      "biomed": 6417.0,
+      "base": 9077.2
+    },
+    "gse298871_lineage_counts": {
+      "Endothelial": 120,
+      "T_Cell": 120,
+      "Melanocyte": 120,
+      "Myeloid": 120,
+      "Keratinocyte": 120,
+      "Fibroblast": 120
+    },
+    "eg2a_human_skin_6lineage": {
+      "embeddinggemma_biomed_768d": {
+        "macro_aupr": 0.8366,
+        "macro_f1": 0.8195,
+        "accuracy": 0.8236,
+        "per_class_aupr": {
+          "Endothelial": 0.974,
+          "T_Cell": 0.9405,
+          "Melanocyte": 0.9711,
+          "Myeloid": 0.6206,
+          "Keratinocyte": 0.6928,
+          "Fibroblast": 0.8206
+        }
+      },
+      "embeddinggemma_biomed_256d": {
+        "macro_aupr": 0.8364,
+        "macro_f1": 0.8167,
+        "accuracy": 0.8208,
+        "per_class_aupr": {
+          "Endothelial": 0.9771,
+          "T_Cell": 0.9383,
+          "Melanocyte": 0.9707,
+          "Myeloid": 0.6183,
+          "Keratinocyte": 0.6934,
+          "Fibroblast": 0.8206
+        }
+      },
+      "embeddinggemma_2_768d": {
+        "macro_aupr": 0.6037,
+        "macro_f1": 0.595,
+        "accuracy": 0.6167,
+        "per_class_aupr": {
+          "Endothelial": 0.7159,
+          "T_Cell": 0.7262,
+          "Melanocyte": 0.6959,
+          "Myeloid": 0.4131,
+          "Keratinocyte": 0.3963,
+          "Fibroblast": 0.6749
+        }
+      },
+      "pca50_log1p_canonical": {
+        "macro_aupr": 0.8537,
+        "macro_f1": 0.8102,
+        "accuracy": 0.8111,
+        "per_class_aupr": {
+          "Endothelial": 0.973,
+          "T_Cell": 0.9513,
+          "Melanocyte": 0.9669,
+          "Myeloid": 0.7149,
+          "Keratinocyte": 0.6587,
+          "Fibroblast": 0.8571
+        }
+      }
+    },
+    "eg2b_cross_cohort_disease_transfer": {
+      "embeddinggemma_biomed_768d": {
+        "within_gse298871_lopo": {
+          "cell_auroc": 0.6005,
+          "sample_or_donor_auroc": 0.9667,
+          "n_samples_or_donors": 11
+        },
+        "within_gse203262_lopo": {
+          "cell_auroc": 0.664,
+          "sample_or_donor_auroc": 0.7778,
+          "n_samples_or_donors": 12
+        },
+        "transfer_whole_skin_to_blister": {
+          "cell_auroc": 0.6305,
+          "sample_auroc": 0.8056,
+          "n_test_samples": 12
+        },
+        "transfer_blister_to_whole_skin": {
+          "cell_auroc": 0.5932,
+          "sample_auroc": 0.9333,
+          "n_test_samples": 11
+        },
+        "bidirectional_mean_sample_auroc": 0.8695
+      },
+      "embeddinggemma_biomed_256d": {
+        "within_gse298871_lopo": {
+          "cell_auroc": 0.6018,
+          "sample_or_donor_auroc": 0.9667,
+          "n_samples_or_donors": 11
+        },
+        "within_gse203262_lopo": {
+          "cell_auroc": 0.6478,
+          "sample_or_donor_auroc": 0.7222,
+          "n_samples_or_donors": 12
+        },
+        "transfer_whole_skin_to_blister": {
+          "cell_auroc": 0.6273,
+          "sample_auroc": 0.8333,
+          "n_test_samples": 12
+        },
+        "transfer_blister_to_whole_skin": {
+          "cell_auroc": 0.5892,
+          "sample_auroc": 0.9,
+          "n_test_samples": 11
+        },
+        "bidirectional_mean_sample_auroc": 0.8667
+      },
+      "embeddinggemma_2_768d": {
+        "within_gse298871_lopo": {
+          "cell_auroc": 0.5906,
+          "sample_or_donor_auroc": 1.0,
+          "n_samples_or_donors": 11
+        },
+        "within_gse203262_lopo": {
+          "cell_auroc": 0.5817,
+          "sample_or_donor_auroc": 0.6389,
+          "n_samples_or_donors": 12
+        },
+        "transfer_whole_skin_to_blister": {
+          "cell_auroc": 0.6337,
+          "sample_auroc": 0.6667,
+          "n_test_samples": 12
+        },
+        "transfer_blister_to_whole_skin": {
+          "cell_auroc": 0.5878,
+          "sample_auroc": 0.9,
+          "n_test_samples": 11
+        },
+        "bidirectional_mean_sample_auroc": 0.7833
+      },
+      "pca50_log1p_canonical": {
+        "within_gse298871_lopo": {
+          "cell_auroc": 0.6102,
+          "sample_or_donor_auroc": 1.0,
+          "n_samples_or_donors": 11
+        },
+        "within_gse203262_lopo": {
+          "cell_auroc": 0.5955,
+          "sample_or_donor_auroc": 0.7222,
+          "n_samples_or_donors": 12
+        },
+        "transfer_whole_skin_to_blister": {
+          "cell_auroc": 0.535,
+          "sample_auroc": 0.5833,
+          "n_test_samples": 12
+        },
+        "transfer_blister_to_whole_skin": {
+          "cell_auroc": 0.5458,
+          "sample_auroc": 0.6333,
+          "n_test_samples": 11
+        },
+        "bidirectional_mean_sample_auroc": 0.6083
+      }
+    },
+    "eg2c_pbmc_blood_negative_control": {
+      "embeddinggemma_biomed_768d": {
+        "cell_auroc": 0.4924,
+        "sample_or_donor_auroc": 0.6,
+        "n_samples_or_donors": 8,
+        "exact_permutation_p": 0.3929,
+        "n_exact_permutations": 56
+      },
+      "embeddinggemma_2_768d": {
+        "cell_auroc": 0.6078,
+        "sample_or_donor_auroc": 0.7333,
+        "n_samples_or_donors": 8,
+        "exact_permutation_p": 0.1964,
+        "n_exact_permutations": 56
+      },
+      "pca50_log1p_canonical": {
+        "cell_auroc": 0.3715,
+        "sample_or_donor_auroc": 0.3333,
+        "n_samples_or_donors": 8,
+        "exact_permutation_p": 0.8036,
+        "n_exact_permutations": 56
+      }
+    },
+    "eg2d_mouse_ood_pmel_4organ": {
+      "embeddinggemma_biomed_768d": {
+        "macro_aupr": 0.9063,
+        "macro_f1": 0.8306,
+        "accuracy": 0.8333,
+        "per_class_aupr": {
+          "Skin": 0.9717,
+          "LN": 0.9821,
+          "Lung": 0.8177,
+          "Liver": 0.8536
+        }
+      },
+      "embeddinggemma_biomed_256d": {
+        "macro_aupr": 0.9073,
+        "macro_f1": 0.8335,
+        "accuracy": 0.8361,
+        "per_class_aupr": {
+          "Skin": 0.965,
+          "LN": 0.9811,
+          "Lung": 0.8322,
+          "Liver": 0.8508
+        }
+      },
+      "embeddinggemma_2_768d": {
+        "macro_aupr": 0.5429,
+        "macro_f1": 0.5535,
+        "accuracy": 0.5583,
+        "per_class_aupr": {
+          "Skin": 0.649,
+          "LN": 0.6156,
+          "Lung": 0.4479,
+          "Liver": 0.4591
+        }
+      },
+      "pca50_log1p_canonical": {
+        "macro_aupr": 0.8833,
+        "macro_f1": 0.8646,
+        "accuracy": 0.8667,
+        "per_class_aupr": {
+          "Skin": 0.9952,
+          "LN": 0.9842,
+          "Lung": 0.7544,
+          "Liver": 0.7994
+        }
+      }
+    },
+    "gates": {
+      "EG2a": {
+        "pass": false,
+        "verdict": "SC_SKIN_LINEAGE_UNDERPERFORMED",
+        "biomed_macro_aupr": 0.8366,
+        "base_macro_aupr": 0.6037,
+        "pca50_macro_aupr": 0.8537,
+        "lift_vs_base": 0.2329
+      },
+      "EG2b": {
+        "pass": true,
+        "verdict": "PASS",
+        "biomed_bidir_sample_auroc": 0.8695,
+        "base_bidir_sample_auroc": 0.7833,
+        "pca50_bidir_sample_auroc": 0.6083
+      },
+      "EG2c": {
+        "pass": true,
+        "verdict": "PBMC_BIOLOGICAL_NULL_CONFIRMED",
+        "biomed_donor_auroc": 0.6,
+        "exact_permutation_p": 0.3929
+      },
+      "EG2d": {
+        "pass": true,
+        "verdict": "PASS",
+        "biomed_macro_aupr": 0.9063,
+        "base_macro_aupr": 0.5429,
+        "pca50_macro_aupr": 0.8833,
+        "lift_vs_base": 0.3634
+      }
+    }
+  },
+  "arm3_crossmodal": {
+    "n_gse298871_cells": 720,
+    "models": {
+      "embeddinggemma_biomed": {
+        "modality_gap": {
+          "centroid_l2_distance": 0.5579,
+          "mean_within_text_cosine": 0.7752,
+          "mean_within_cell_cosine": 0.7248,
+          "mean_cross_modal_cosine": 0.6142
+        },
+        "setA_gene_free_search_raw": {
+          "mean_auroc": 0.7607,
+          "mean_aupr": 0.4558,
+          "mean_top50_precision": 0.5333,
+          "zero_shot_6way_accuracy": 0.3986,
+          "per_lineage": {
+            "Endothelial": {
+              "auroc": 0.9314,
+              "aupr": 0.7682,
+              "top50_precision": 0.86
+            },
+            "T_Cell": {
+              "auroc": 0.7633,
+              "aupr": 0.3855,
+              "top50_precision": 0.54
+            },
+            "Melanocyte": {
+              "auroc": 0.6168,
+              "aupr": 0.2022,
+              "top50_precision": 0.2
+            },
+            "Myeloid": {
+              "auroc": 0.6329,
+              "aupr": 0.2975,
+              "top50_precision": 0.4
+            },
+            "Keratinocyte": {
+              "auroc": 0.6718,
+              "aupr": 0.3146,
+              "top50_precision": 0.4
+            },
+            "Fibroblast": {
+              "auroc": 0.9477,
+              "aupr": 0.7667,
+              "top50_precision": 0.8
+            }
+          }
+        },
+        "setA_gene_free_search_centered": {
+          "mean_auroc": 0.8236,
+          "mean_aupr": 0.5649,
+          "mean_top50_precision": 0.67,
+          "zero_shot_6way_accuracy": 0.5806,
+          "per_lineage": {
+            "Endothelial": {
+              "auroc": 0.9837,
+              "aupr": 0.9304,
+              "top50_precision": 0.98
+            },
+            "T_Cell": {
+              "auroc": 0.7566,
+              "aupr": 0.4688,
+              "top50_precision": 0.64
+            },
+            "Melanocyte": {
+              "auroc": 0.8798,
+              "aupr": 0.5178,
+              "top50_precision": 0.58
+            },
+            "Myeloid": {
+              "auroc": 0.707,
+              "aupr": 0.4073,
+              "top50_precision": 0.56
+            },
+            "Keratinocyte": {
+              "auroc": 0.6703,
+              "aupr": 0.3335,
+              "top50_precision": 0.46
+            },
+            "Fibroblast": {
+              "auroc": 0.9444,
+              "aupr": 0.7319,
+              "top50_precision": 0.8
+            }
+          }
+        },
+        "setA_gene_free_bare_raw": {
+          "mean_auroc": 0.7333,
+          "mean_aupr": 0.4176,
+          "mean_top50_precision": 0.4933,
+          "zero_shot_6way_accuracy": 0.4653,
+          "per_lineage": {
+            "Endothelial": {
+              "auroc": 0.8205,
+              "aupr": 0.5107,
+              "top50_precision": 0.7
+            },
+            "T_Cell": {
+              "auroc": 0.6333,
+              "aupr": 0.2377,
+              "top50_precision": 0.26
+            },
+            "Melanocyte": {
+              "auroc": 0.645,
+              "aupr": 0.221,
+              "top50_precision": 0.18
+            },
+            "Myeloid": {
+              "auroc": 0.6172,
+              "aupr": 0.3696,
+              "top50_precision": 0.52
+            },
+            "Keratinocyte": {
+              "auroc": 0.732,
+              "aupr": 0.4073,
+              "top50_precision": 0.5
+            },
+            "Fibroblast": {
+              "auroc": 0.9517,
+              "aupr": 0.7591,
+              "top50_precision": 0.8
+            }
+          }
+        },
+        "setB_marker_anchored_search_raw": {
+          "mean_auroc": 0.826,
+          "mean_aupr": 0.5841,
+          "mean_top50_precision": 0.69,
+          "zero_shot_6way_accuracy": 0.6153,
+          "per_lineage": {
+            "Endothelial": {
+              "auroc": 0.9001,
+              "aupr": 0.6785,
+              "top50_precision": 0.82
+            },
+            "T_Cell": {
+              "auroc": 0.625,
+              "aupr": 0.2778,
+              "top50_precision": 0.38
+            },
+            "Melanocyte": {
+              "auroc": 0.9605,
+              "aupr": 0.8841,
+              "top50_precision": 1.0
+            },
+            "Myeloid": {
+              "auroc": 0.6927,
+              "aupr": 0.3047,
+              "top50_precision": 0.34
+            },
+            "Keratinocyte": {
+              "auroc": 0.8269,
+              "aupr": 0.5769,
+              "top50_precision": 0.76
+            },
+            "Fibroblast": {
+              "auroc": 0.9507,
+              "aupr": 0.7827,
+              "top50_precision": 0.84
+            }
+          }
+        },
+        "setB_marker_anchored_search_centered": {
+          "mean_auroc": 0.8663,
+          "mean_aupr": 0.6936,
+          "mean_top50_precision": 0.79,
+          "zero_shot_6way_accuracy": 0.6944,
+          "per_lineage": {
+            "Endothelial": {
+              "auroc": 0.9823,
+              "aupr": 0.9603,
+              "top50_precision": 1.0
+            },
+            "T_Cell": {
+              "auroc": 0.7844,
+              "aupr": 0.5465,
+              "top50_precision": 0.72
+            },
+            "Melanocyte": {
+              "auroc": 0.9846,
+              "aupr": 0.9636,
+              "top50_precision": 1.0
+            },
+            "Myeloid": {
+              "auroc": 0.6833,
+              "aupr": 0.376,
+              "top50_precision": 0.46
+            },
+            "Keratinocyte": {
+              "auroc": 0.8161,
+              "aupr": 0.5555,
+              "top50_precision": 0.72
+            },
+            "Fibroblast": {
+              "auroc": 0.9471,
+              "aupr": 0.76,
+              "top50_precision": 0.84
+            }
+          }
+        },
+        "setB_marker_anchored_bare_raw": {
+          "mean_auroc": 0.795,
+          "mean_aupr": 0.4869,
+          "mean_top50_precision": 0.5867,
+          "zero_shot_6way_accuracy": 0.6028,
+          "per_lineage": {
+            "Endothelial": {
+              "auroc": 0.8248,
+              "aupr": 0.4495,
+              "top50_precision": 0.58
+            },
+            "T_Cell": {
+              "auroc": 0.5745,
+              "aupr": 0.2357,
+              "top50_precision": 0.26
+            },
+            "Melanocyte": {
+              "auroc": 0.9096,
+              "aupr": 0.6506,
+              "top50_precision": 0.72
+            },
+            "Myeloid": {
+              "auroc": 0.705,
+              "aupr": 0.3094,
+              "top50_precision": 0.42
+            },
+            "Keratinocyte": {
+              "auroc": 0.8171,
+              "aupr": 0.5343,
+              "top50_precision": 0.76
+            },
+            "Fibroblast": {
+              "auroc": 0.9392,
+              "aupr": 0.7417,
+              "top50_precision": 0.78
+            }
+          }
+        },
+        "setC_s1pr1_disambiguation": {
+          "n_s1pr1_pos_endo": 58,
+          "n_s1pr1_pos_tcell": 3,
+          "raw_endo_vs_tcell_auroc": 1.0,
+          "centered_endo_vs_tcell_auroc": 1.0
+        }
+      },
+      "embeddinggemma_2": {
+        "modality_gap": {
+          "centroid_l2_distance": 0.7112,
+          "mean_within_text_cosine": 0.7149,
+          "mean_within_cell_cosine": 0.9638,
+          "mean_cross_modal_cosine": 0.6104
+        },
+        "setA_gene_free_search_raw": {
+          "mean_auroc": 0.5487,
+          "mean_aupr": 0.206,
+          "mean_top50_precision": 0.2333,
+          "zero_shot_6way_accuracy": 0.1917,
+          "per_lineage": {
+            "Endothelial": {
+              "auroc": 0.6288,
+              "aupr": 0.2319,
+              "top50_precision": 0.28
+            },
+            "T_Cell": {
+              "auroc": 0.4503,
+              "aupr": 0.1603,
+              "top50_precision": 0.16
+            },
+            "Melanocyte": {
+              "auroc": 0.5458,
+              "aupr": 0.1851,
+              "top50_precision": 0.16
+            },
+            "Myeloid": {
+              "auroc": 0.5017,
+              "aupr": 0.1688,
+              "top50_precision": 0.2
+            },
+            "Keratinocyte": {
+              "auroc": 0.5086,
+              "aupr": 0.2309,
+              "top50_precision": 0.36
+            },
+            "Fibroblast": {
+              "auroc": 0.6569,
+              "aupr": 0.2593,
+              "top50_precision": 0.24
+            }
+          }
+        },
+        "setA_gene_free_search_centered": {
+          "mean_auroc": 0.6186,
+          "mean_aupr": 0.2527,
+          "mean_top50_precision": 0.2867,
+          "zero_shot_6way_accuracy": 0.2694,
+          "per_lineage": {
+            "Endothelial": {
+              "auroc": 0.5593,
+              "aupr": 0.1989,
+              "top50_precision": 0.18
+            },
+            "T_Cell": {
+              "auroc": 0.6991,
+              "aupr": 0.3275,
+              "top50_precision": 0.42
+            },
+            "Melanocyte": {
+              "auroc": 0.6399,
+              "aupr": 0.2129,
+              "top50_precision": 0.14
+            },
+            "Myeloid": {
+              "auroc": 0.5167,
+              "aupr": 0.1695,
+              "top50_precision": 0.2
+            },
+            "Keratinocyte": {
+              "auroc": 0.6407,
+              "aupr": 0.3047,
+              "top50_precision": 0.36
+            },
+            "Fibroblast": {
+              "auroc": 0.6557,
+              "aupr": 0.3027,
+              "top50_precision": 0.42
+            }
+          }
+        },
+        "setA_gene_free_bare_raw": {
+          "mean_auroc": 0.5577,
+          "mean_aupr": 0.2102,
+          "mean_top50_precision": 0.2233,
+          "zero_shot_6way_accuracy": 0.1847,
+          "per_lineage": {
+            "Endothelial": {
+              "auroc": 0.5887,
+              "aupr": 0.2075,
+              "top50_precision": 0.22
+            },
+            "T_Cell": {
+              "auroc": 0.5259,
+              "aupr": 0.1855,
+              "top50_precision": 0.16
+            },
+            "Melanocyte": {
+              "auroc": 0.5014,
+              "aupr": 0.165,
+              "top50_precision": 0.12
+            },
+            "Myeloid": {
+              "auroc": 0.4733,
+              "aupr": 0.161,
+              "top50_precision": 0.18
+            },
+            "Keratinocyte": {
+              "auroc": 0.5537,
+              "aupr": 0.2648,
+              "top50_precision": 0.36
+            },
+            "Fibroblast": {
+              "auroc": 0.7029,
+              "aupr": 0.2773,
+              "top50_precision": 0.3
+            }
+          }
+        },
+        "setB_marker_anchored_search_raw": {
+          "mean_auroc": 0.6014,
+          "mean_aupr": 0.268,
+          "mean_top50_precision": 0.33,
+          "zero_shot_6way_accuracy": 0.2861,
+          "per_lineage": {
+            "Endothelial": {
+              "auroc": 0.5945,
+              "aupr": 0.2114,
+              "top50_precision": 0.24
+            },
+            "T_Cell": {
+              "auroc": 0.5098,
+              "aupr": 0.2003,
+              "top50_precision": 0.22
+            },
+            "Melanocyte": {
+              "auroc": 0.5787,
+              "aupr": 0.2119,
+              "top50_precision": 0.24
+            },
+            "Myeloid": {
+              "auroc": 0.5481,
+              "aupr": 0.1923,
+              "top50_precision": 0.2
+            },
+            "Keratinocyte": {
+              "auroc": 0.6255,
+              "aupr": 0.4352,
+              "top50_precision": 0.68
+            },
+            "Fibroblast": {
+              "auroc": 0.7517,
+              "aupr": 0.3566,
+              "top50_precision": 0.4
+            }
+          }
+        },
+        "setB_marker_anchored_search_centered": {
+          "mean_auroc": 0.6994,
+          "mean_aupr": 0.3621,
+          "mean_top50_precision": 0.4267,
+          "zero_shot_6way_accuracy": 0.3694,
+          "per_lineage": {
+            "Endothelial": {
+              "auroc": 0.5473,
+              "aupr": 0.2043,
+              "top50_precision": 0.22
+            },
+            "T_Cell": {
+              "auroc": 0.8195,
+              "aupr": 0.478,
+              "top50_precision": 0.56
+            },
+            "Melanocyte": {
+              "auroc": 0.6796,
+              "aupr": 0.2546,
+              "top50_precision": 0.24
+            },
+            "Myeloid": {
+              "auroc": 0.569,
+              "aupr": 0.2014,
+              "top50_precision": 0.18
+            },
+            "Keratinocyte": {
+              "auroc": 0.7498,
+              "aupr": 0.5063,
+              "top50_precision": 0.68
+            },
+            "Fibroblast": {
+              "auroc": 0.8312,
+              "aupr": 0.5278,
+              "top50_precision": 0.68
+            }
+          }
+        },
+        "setB_marker_anchored_bare_raw": {
+          "mean_auroc": 0.5853,
+          "mean_aupr": 0.2551,
+          "mean_top50_precision": 0.3067,
+          "zero_shot_6way_accuracy": 0.2208,
+          "per_lineage": {
+            "Endothelial": {
+              "auroc": 0.5379,
+              "aupr": 0.1791,
+              "top50_precision": 0.18
+            },
+            "T_Cell": {
+              "auroc": 0.5576,
+              "aupr": 0.2041,
+              "top50_precision": 0.2
+            },
+            "Melanocyte": {
+              "auroc": 0.4735,
+              "aupr": 0.1571,
+              "top50_precision": 0.14
+            },
+            "Myeloid": {
+              "auroc": 0.508,
+              "aupr": 0.1741,
+              "top50_precision": 0.18
+            },
+            "Keratinocyte": {
+              "auroc": 0.6562,
+              "aupr": 0.4085,
+              "top50_precision": 0.68
+            },
+            "Fibroblast": {
+              "auroc": 0.7786,
+              "aupr": 0.4075,
+              "top50_precision": 0.46
+            }
+          }
+        },
+        "setC_s1pr1_disambiguation": {
+          "n_s1pr1_pos_endo": 58,
+          "n_s1pr1_pos_tcell": 3,
+          "raw_endo_vs_tcell_auroc": 0.7356,
+          "centered_endo_vs_tcell_auroc": 0.7356
+        }
+      }
+    },
+    "gates": {
+      "EG3a": {
+        "pass": true,
+        "verdict": "PASS",
+        "biomed_setA_raw_auroc": 0.7607,
+        "base_setA_raw_auroc": 0.5487,
+        "biomed_setA_centered_auroc": 0.8236,
+        "biomed_setB_raw_auroc": 0.826,
+        "biomed_setB_centered_auroc": 0.8663,
+        "centroid_l2_gap": 0.5579
+      }
+    }
+  },
+  "arm4_figures": {
+    "n_figures": 18,
+    "random_recall1": 0.0556,
+    "models": {
+      "embeddinggemma_biomed_440m": {
+        "i2t": {
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "mrr": 1.0,
+          "mean_diag_cos": 0.871,
+          "mean_margin_vs_hardest_neg": 0.0578,
+          "per_figure": [
+            {
+              "figure_id": "fig1_hybrid_retrieval_benchmark",
+              "rank": 1,
+              "diag_cos": 0.8555,
+              "best_wrong_cos": 0.7663,
+              "top1_match_id": "fig1_hybrid_retrieval_benchmark"
+            },
+            {
+              "figure_id": "fig2_1mm_biopsy_biomarker_contrast",
+              "rank": 1,
+              "diag_cos": 0.8839,
+              "best_wrong_cos": 0.8193,
+              "top1_match_id": "fig2_1mm_biopsy_biomarker_contrast"
+            },
+            {
+              "figure_id": "fig3_global_activity_endpoint_audit",
+              "rank": 1,
+              "diag_cos": 0.8718,
+              "best_wrong_cos": 0.7989,
+              "top1_match_id": "fig3_global_activity_endpoint_audit"
+            },
+            {
+              "figure_id": "fig4_visium_hd_spatial_niche",
+              "rank": 1,
+              "diag_cos": 0.866,
+              "best_wrong_cos": 0.8287,
+              "top1_match_id": "fig4_visium_hd_spatial_niche"
+            },
+            {
+              "figure_id": "fig5_causal_human_perturbations",
+              "rank": 1,
+              "diag_cos": 0.8697,
+              "best_wrong_cos": 0.8343,
+              "top1_match_id": "fig5_causal_human_perturbations"
+            },
+            {
+              "figure_id": "fig6_tcr_compartment_and_lineage_specificity",
+              "rank": 1,
+              "diag_cos": 0.8791,
+              "best_wrong_cos": 0.8178,
+              "top1_match_id": "fig6_tcr_compartment_and_lineage_specificity"
+            },
+            {
+              "figure_id": "fig7_melanocyte_staging_and_phenol_orthogonality",
+              "rank": 1,
+              "diag_cos": 0.8957,
+              "best_wrong_cos": 0.8044,
+              "top1_match_id": "fig7_melanocyte_staging_and_phenol_orthogonality"
+            },
+            {
+              "figure_id": "fig8_lineage_blister_and_facs_strm_dissociation",
+              "rank": 1,
+              "diag_cos": 0.8664,
+              "best_wrong_cos": 0.818,
+              "top1_match_id": "fig8_lineage_blister_and_facs_strm_dissociation"
+            },
+            {
+              "figure_id": "fig9_mitf_niche_uvb_and_hairless_vitiligo",
+              "rank": 1,
+              "diag_cos": 0.881,
+              "best_wrong_cos": 0.8326,
+              "top1_match_id": "fig9_mitf_niche_uvb_and_hairless_vitiligo"
+            },
+            {
+              "figure_id": "fig10_human_cd8_sctcr_fluoxetine_and_microbiome",
+              "rank": 1,
+              "diag_cos": 0.8573,
+              "best_wrong_cos": 0.8109,
+              "top1_match_id": "fig10_human_cd8_sctcr_fluoxetine_and_microbiome"
+            },
+            {
+              "figure_id": "fig11_pmel_sctrm_tolerance_uvb_canine",
+              "rank": 1,
+              "diag_cos": 0.868,
+              "best_wrong_cos": 0.8246,
+              "top1_match_id": "fig11_pmel_sctrm_tolerance_uvb_canine"
+            },
+            {
+              "figure_id": "fig12_translational_target_convergence",
+              "rank": 1,
+              "diag_cos": 0.8435,
+              "best_wrong_cos": 0.7881,
+              "top1_match_id": "fig12_translational_target_convergence"
+            },
+            {
+              "figure_id": "fig1_oral_phase3_forecast_vs_observed",
+              "rank": 1,
+              "diag_cos": 0.8686,
+              "best_wrong_cos": 0.8213,
+              "top1_match_id": "fig1_oral_phase3_forecast_vs_observed"
+            },
+            {
+              "figure_id": "fig2_preregistered_model_timeline",
+              "rank": 1,
+              "diag_cos": 0.8976,
+              "best_wrong_cos": 0.8086,
+              "top1_match_id": "fig2_preregistered_model_timeline"
+            },
+            {
+              "figure_id": "fig3_voi_ranking_mc",
+              "rank": 1,
+              "diag_cos": 0.8981,
+              "best_wrong_cos": 0.8395,
+              "top1_match_id": "fig3_voi_ranking_mc"
+            },
+            {
+              "figure_id": "fig_kinome_signaling_and_repurposing",
+              "rank": 1,
+              "diag_cos": 0.8467,
+              "best_wrong_cos": 0.8172,
+              "top1_match_id": "fig_kinome_signaling_and_repurposing"
+            },
+            {
+              "figure_id": "fig_kinome_singlecell_spatial",
+              "rank": 1,
+              "diag_cos": 0.8636,
+              "best_wrong_cos": 0.8192,
+              "top1_match_id": "fig_kinome_singlecell_spatial"
+            },
+            {
+              "figure_id": "fig_kinome_structure_genetics_escape",
+              "rank": 1,
+              "diag_cos": 0.8657,
+              "best_wrong_cos": 0.7875,
+              "top1_match_id": "fig_kinome_structure_genetics_escape"
+            }
+          ]
+        },
+        "t2i": {
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "mrr": 1.0,
+          "mean_diag_cos": 0.8628,
+          "mean_margin_vs_hardest_neg": 0.0632,
+          "per_figure": [
+            {
+              "figure_id": "fig1_hybrid_retrieval_benchmark",
+              "rank": 1,
+              "diag_cos": 0.8406,
+              "best_wrong_cos": 0.7288,
+              "top1_match_id": "fig1_hybrid_retrieval_benchmark"
+            },
+            {
+              "figure_id": "fig2_1mm_biopsy_biomarker_contrast",
+              "rank": 1,
+              "diag_cos": 0.8727,
+              "best_wrong_cos": 0.7964,
+              "top1_match_id": "fig2_1mm_biopsy_biomarker_contrast"
+            },
+            {
+              "figure_id": "fig3_global_activity_endpoint_audit",
+              "rank": 1,
+              "diag_cos": 0.866,
+              "best_wrong_cos": 0.7412,
+              "top1_match_id": "fig3_global_activity_endpoint_audit"
+            },
+            {
+              "figure_id": "fig4_visium_hd_spatial_niche",
+              "rank": 1,
+              "diag_cos": 0.8634,
+              "best_wrong_cos": 0.7872,
+              "top1_match_id": "fig4_visium_hd_spatial_niche"
+            },
+            {
+              "figure_id": "fig5_causal_human_perturbations",
+              "rank": 1,
+              "diag_cos": 0.8616,
+              "best_wrong_cos": 0.8078,
+              "top1_match_id": "fig5_causal_human_perturbations"
+            },
+            {
+              "figure_id": "fig6_tcr_compartment_and_lineage_specificity",
+              "rank": 1,
+              "diag_cos": 0.8764,
+              "best_wrong_cos": 0.8287,
+              "top1_match_id": "fig6_tcr_compartment_and_lineage_specificity"
+            },
+            {
+              "figure_id": "fig7_melanocyte_staging_and_phenol_orthogonality",
+              "rank": 1,
+              "diag_cos": 0.894,
+              "best_wrong_cos": 0.8018,
+              "top1_match_id": "fig7_melanocyte_staging_and_phenol_orthogonality"
+            },
+            {
+              "figure_id": "fig8_lineage_blister_and_facs_strm_dissociation",
+              "rank": 1,
+              "diag_cos": 0.8606,
+              "best_wrong_cos": 0.8168,
+              "top1_match_id": "fig8_lineage_blister_and_facs_strm_dissociation"
+            },
+            {
+              "figure_id": "fig9_mitf_niche_uvb_and_hairless_vitiligo",
+              "rank": 1,
+              "diag_cos": 0.8766,
+              "best_wrong_cos": 0.8154,
+              "top1_match_id": "fig9_mitf_niche_uvb_and_hairless_vitiligo"
+            },
+            {
+              "figure_id": "fig10_human_cd8_sctcr_fluoxetine_and_microbiome",
+              "rank": 1,
+              "diag_cos": 0.8556,
+              "best_wrong_cos": 0.8145,
+              "top1_match_id": "fig10_human_cd8_sctcr_fluoxetine_and_microbiome"
+            },
+            {
+              "figure_id": "fig11_pmel_sctrm_tolerance_uvb_canine",
+              "rank": 1,
+              "diag_cos": 0.8581,
+              "best_wrong_cos": 0.8187,
+              "top1_match_id": "fig11_pmel_sctrm_tolerance_uvb_canine"
+            },
+            {
+              "figure_id": "fig12_translational_target_convergence",
+              "rank": 1,
+              "diag_cos": 0.8337,
+              "best_wrong_cos": 0.7901,
+              "top1_match_id": "fig12_translational_target_convergence"
+            },
+            {
+              "figure_id": "fig1_oral_phase3_forecast_vs_observed",
+              "rank": 1,
+              "diag_cos": 0.8637,
+              "best_wrong_cos": 0.8172,
+              "top1_match_id": "fig1_oral_phase3_forecast_vs_observed"
+            },
+            {
+              "figure_id": "fig2_preregistered_model_timeline",
+              "rank": 1,
+              "diag_cos": 0.8914,
+              "best_wrong_cos": 0.781,
+              "top1_match_id": "fig2_preregistered_model_timeline"
+            },
+            {
+              "figure_id": "fig3_voi_ranking_mc",
+              "rank": 1,
+              "diag_cos": 0.8813,
+              "best_wrong_cos": 0.8096,
+              "top1_match_id": "fig3_voi_ranking_mc"
+            },
+            {
+              "figure_id": "fig_kinome_signaling_and_repurposing",
+              "rank": 1,
+              "diag_cos": 0.8248,
+              "best_wrong_cos": 0.7997,
+              "top1_match_id": "fig_kinome_signaling_and_repurposing"
+            },
+            {
+              "figure_id": "fig_kinome_singlecell_spatial",
+              "rank": 1,
+              "diag_cos": 0.8544,
+              "best_wrong_cos": 0.8164,
+              "top1_match_id": "fig_kinome_singlecell_spatial"
+            },
+            {
+              "figure_id": "fig_kinome_structure_genetics_escape",
+              "rank": 1,
+              "diag_cos": 0.8552,
+              "best_wrong_cos": 0.8203,
+              "top1_match_id": "fig_kinome_structure_genetics_escape"
+            }
+          ]
+        },
+        "mean_recall1": 1.0,
+        "mean_recall3": 1.0,
+        "mean_mrr": 1.0
+      },
+      "embeddinggemma_2_440m": {
+        "i2t": {
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "mrr": 1.0,
+          "mean_diag_cos": 0.8304,
+          "mean_margin_vs_hardest_neg": 0.0752,
+          "per_figure": [
+            {
+              "figure_id": "fig1_hybrid_retrieval_benchmark",
+              "rank": 1,
+              "diag_cos": 0.8121,
+              "best_wrong_cos": 0.6809,
+              "top1_match_id": "fig1_hybrid_retrieval_benchmark"
+            },
+            {
+              "figure_id": "fig2_1mm_biopsy_biomarker_contrast",
+              "rank": 1,
+              "diag_cos": 0.8293,
+              "best_wrong_cos": 0.7722,
+              "top1_match_id": "fig2_1mm_biopsy_biomarker_contrast"
+            },
+            {
+              "figure_id": "fig3_global_activity_endpoint_audit",
+              "rank": 1,
+              "diag_cos": 0.826,
+              "best_wrong_cos": 0.7355,
+              "top1_match_id": "fig3_global_activity_endpoint_audit"
+            },
+            {
+              "figure_id": "fig4_visium_hd_spatial_niche",
+              "rank": 1,
+              "diag_cos": 0.8342,
+              "best_wrong_cos": 0.7721,
+              "top1_match_id": "fig4_visium_hd_spatial_niche"
+            },
+            {
+              "figure_id": "fig5_causal_human_perturbations",
+              "rank": 1,
+              "diag_cos": 0.8245,
+              "best_wrong_cos": 0.7563,
+              "top1_match_id": "fig5_causal_human_perturbations"
+            },
+            {
+              "figure_id": "fig6_tcr_compartment_and_lineage_specificity",
+              "rank": 1,
+              "diag_cos": 0.829,
+              "best_wrong_cos": 0.7957,
+              "top1_match_id": "fig6_tcr_compartment_and_lineage_specificity"
+            },
+            {
+              "figure_id": "fig7_melanocyte_staging_and_phenol_orthogonality",
+              "rank": 1,
+              "diag_cos": 0.8554,
+              "best_wrong_cos": 0.7634,
+              "top1_match_id": "fig7_melanocyte_staging_and_phenol_orthogonality"
+            },
+            {
+              "figure_id": "fig8_lineage_blister_and_facs_strm_dissociation",
+              "rank": 1,
+              "diag_cos": 0.8404,
+              "best_wrong_cos": 0.7792,
+              "top1_match_id": "fig8_lineage_blister_and_facs_strm_dissociation"
+            },
+            {
+              "figure_id": "fig9_mitf_niche_uvb_and_hairless_vitiligo",
+              "rank": 1,
+              "diag_cos": 0.8467,
+              "best_wrong_cos": 0.805,
+              "top1_match_id": "fig9_mitf_niche_uvb_and_hairless_vitiligo"
+            },
+            {
+              "figure_id": "fig10_human_cd8_sctcr_fluoxetine_and_microbiome",
+              "rank": 1,
+              "diag_cos": 0.8313,
+              "best_wrong_cos": 0.7779,
+              "top1_match_id": "fig10_human_cd8_sctcr_fluoxetine_and_microbiome"
+            },
+            {
+              "figure_id": "fig11_pmel_sctrm_tolerance_uvb_canine",
+              "rank": 1,
+              "diag_cos": 0.8432,
+              "best_wrong_cos": 0.757,
+              "top1_match_id": "fig11_pmel_sctrm_tolerance_uvb_canine"
+            },
+            {
+              "figure_id": "fig12_translational_target_convergence",
+              "rank": 1,
+              "diag_cos": 0.823,
+              "best_wrong_cos": 0.7393,
+              "top1_match_id": "fig12_translational_target_convergence"
+            },
+            {
+              "figure_id": "fig1_oral_phase3_forecast_vs_observed",
+              "rank": 1,
+              "diag_cos": 0.8114,
+              "best_wrong_cos": 0.7356,
+              "top1_match_id": "fig1_oral_phase3_forecast_vs_observed"
+            },
+            {
+              "figure_id": "fig2_preregistered_model_timeline",
+              "rank": 1,
+              "diag_cos": 0.8644,
+              "best_wrong_cos": 0.7182,
+              "top1_match_id": "fig2_preregistered_model_timeline"
+            },
+            {
+              "figure_id": "fig3_voi_ranking_mc",
+              "rank": 1,
+              "diag_cos": 0.8494,
+              "best_wrong_cos": 0.7893,
+              "top1_match_id": "fig3_voi_ranking_mc"
+            },
+            {
+              "figure_id": "fig_kinome_signaling_and_repurposing",
+              "rank": 1,
+              "diag_cos": 0.781,
+              "best_wrong_cos": 0.739,
+              "top1_match_id": "fig_kinome_signaling_and_repurposing"
+            },
+            {
+              "figure_id": "fig_kinome_singlecell_spatial",
+              "rank": 1,
+              "diag_cos": 0.8065,
+              "best_wrong_cos": 0.7511,
+              "top1_match_id": "fig_kinome_singlecell_spatial"
+            },
+            {
+              "figure_id": "fig_kinome_structure_genetics_escape",
+              "rank": 1,
+              "diag_cos": 0.8395,
+              "best_wrong_cos": 0.7268,
+              "top1_match_id": "fig_kinome_structure_genetics_escape"
+            }
+          ]
+        },
+        "t2i": {
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "mrr": 1.0,
+          "mean_diag_cos": 0.8274,
+          "mean_margin_vs_hardest_neg": 0.0806,
+          "per_figure": [
+            {
+              "figure_id": "fig1_hybrid_retrieval_benchmark",
+              "rank": 1,
+              "diag_cos": 0.7935,
+              "best_wrong_cos": 0.6903,
+              "top1_match_id": "fig1_hybrid_retrieval_benchmark"
+            },
+            {
+              "figure_id": "fig2_1mm_biopsy_biomarker_contrast",
+              "rank": 1,
+              "diag_cos": 0.8311,
+              "best_wrong_cos": 0.728,
+              "top1_match_id": "fig2_1mm_biopsy_biomarker_contrast"
+            },
+            {
+              "figure_id": "fig3_global_activity_endpoint_audit",
+              "rank": 1,
+              "diag_cos": 0.8144,
+              "best_wrong_cos": 0.6943,
+              "top1_match_id": "fig3_global_activity_endpoint_audit"
+            },
+            {
+              "figure_id": "fig4_visium_hd_spatial_niche",
+              "rank": 1,
+              "diag_cos": 0.8317,
+              "best_wrong_cos": 0.727,
+              "top1_match_id": "fig4_visium_hd_spatial_niche"
+            },
+            {
+              "figure_id": "fig5_causal_human_perturbations",
+              "rank": 1,
+              "diag_cos": 0.8216,
+              "best_wrong_cos": 0.7701,
+              "top1_match_id": "fig5_causal_human_perturbations"
+            },
+            {
+              "figure_id": "fig6_tcr_compartment_and_lineage_specificity",
+              "rank": 1,
+              "diag_cos": 0.8309,
+              "best_wrong_cos": 0.7617,
+              "top1_match_id": "fig6_tcr_compartment_and_lineage_specificity"
+            },
+            {
+              "figure_id": "fig7_melanocyte_staging_and_phenol_orthogonality",
+              "rank": 1,
+              "diag_cos": 0.8469,
+              "best_wrong_cos": 0.7467,
+              "top1_match_id": "fig7_melanocyte_staging_and_phenol_orthogonality"
+            },
+            {
+              "figure_id": "fig8_lineage_blister_and_facs_strm_dissociation",
+              "rank": 1,
+              "diag_cos": 0.8364,
+              "best_wrong_cos": 0.7682,
+              "top1_match_id": "fig8_lineage_blister_and_facs_strm_dissociation"
+            },
+            {
+              "figure_id": "fig9_mitf_niche_uvb_and_hairless_vitiligo",
+              "rank": 1,
+              "diag_cos": 0.8563,
+              "best_wrong_cos": 0.7973,
+              "top1_match_id": "fig9_mitf_niche_uvb_and_hairless_vitiligo"
+            },
+            {
+              "figure_id": "fig10_human_cd8_sctcr_fluoxetine_and_microbiome",
+              "rank": 1,
+              "diag_cos": 0.8287,
+              "best_wrong_cos": 0.7809,
+              "top1_match_id": "fig10_human_cd8_sctcr_fluoxetine_and_microbiome"
+            },
+            {
+              "figure_id": "fig11_pmel_sctrm_tolerance_uvb_canine",
+              "rank": 1,
+              "diag_cos": 0.8397,
+              "best_wrong_cos": 0.8014,
+              "top1_match_id": "fig11_pmel_sctrm_tolerance_uvb_canine"
+            },
+            {
+              "figure_id": "fig12_translational_target_convergence",
+              "rank": 1,
+              "diag_cos": 0.8121,
+              "best_wrong_cos": 0.7344,
+              "top1_match_id": "fig12_translational_target_convergence"
+            },
+            {
+              "figure_id": "fig1_oral_phase3_forecast_vs_observed",
+              "rank": 1,
+              "diag_cos": 0.8257,
+              "best_wrong_cos": 0.7729,
+              "top1_match_id": "fig1_oral_phase3_forecast_vs_observed"
+            },
+            {
+              "figure_id": "fig2_preregistered_model_timeline",
+              "rank": 1,
+              "diag_cos": 0.8671,
+              "best_wrong_cos": 0.7196,
+              "top1_match_id": "fig2_preregistered_model_timeline"
+            },
+            {
+              "figure_id": "fig3_voi_ranking_mc",
+              "rank": 1,
+              "diag_cos": 0.8516,
+              "best_wrong_cos": 0.7393,
+              "top1_match_id": "fig3_voi_ranking_mc"
+            },
+            {
+              "figure_id": "fig_kinome_signaling_and_repurposing",
+              "rank": 1,
+              "diag_cos": 0.7686,
+              "best_wrong_cos": 0.7229,
+              "top1_match_id": "fig_kinome_signaling_and_repurposing"
+            },
+            {
+              "figure_id": "fig_kinome_singlecell_spatial",
+              "rank": 1,
+              "diag_cos": 0.7994,
+              "best_wrong_cos": 0.7596,
+              "top1_match_id": "fig_kinome_singlecell_spatial"
+            },
+            {
+              "figure_id": "fig_kinome_structure_genetics_escape",
+              "rank": 1,
+              "diag_cos": 0.8382,
+              "best_wrong_cos": 0.728,
+              "top1_match_id": "fig_kinome_structure_genetics_escape"
+            }
+          ]
+        },
+        "mean_recall1": 1.0,
+        "mean_recall3": 1.0,
+        "mean_mrr": 1.0
+      }
+    },
+    "gates": {
+      "EG4": {
+        "pass": false,
+        "verdict": "FIGURE_MULTIMODAL_WEAK",
+        "ceiling_tie_100pct": true,
+        "biomed_mean_recall1": 1.0,
+        "biomed_mean_recall3": 1.0,
+        "biomed_mean_mrr": 1.0,
+        "base_mean_recall1": 1.0,
+        "base_mean_mrr": 1.0,
+        "biomed_mean_margin": 0.0605,
+        "base_mean_margin": 0.0779
+      }
+    }
+  }
+}
