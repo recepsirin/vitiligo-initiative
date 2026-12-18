@@ -1,8 +1,8 @@
 # Community Discussion Draft for `google/embeddinggemma-biomed`
 
-- **Target URL:** `https://huggingface.co/google/embeddinggemma-biomed/discussions`
+- **Live Discussion URL:** `https://huggingface.co/google/embeddinggemma-biomed/discussions/2`
 - **Suggested Title:** `Pre-registered 4-arm audit on human vitiligo: zero-shot Text -> Single-Cell alignment, biopsy-depth transfer vs PCA-50, and Apple Silicon MPS profiling`
-- **Status:** Draft ready for author review (not yet posted).
+- **Status:** Posted `2026-12-18` (with 2x retina 4-panel figure inline).
 
 ---
 
