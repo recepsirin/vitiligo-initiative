@@ -2,7 +2,7 @@
 
 - **Live Discussion URL:** `https://huggingface.co/google/embeddinggemma-biomed/discussions/2`
 - **Suggested Title:** `Pre-registered 4-arm audit on human vitiligo: zero-shot Text -> Single-Cell alignment, biopsy-depth transfer vs PCA-50, and Apple Silicon MPS profiling`
-- **Status:** Posted `2026-12-18` (with 2x retina 4-panel figure inline).
+- **Status:** Posted `2026-12-18` (with 2x retina 4-panel figure inline); replied `2026-12-20` (`6b2729bf88b5ded00c546609`) to `emailfrom`'s comment confirming contrastive single-cell/text pairing and linking Apache-2.0 Seal #29 (`GSE311770` 1 mm biopsy compartment deconvolution).
 
 ---
 

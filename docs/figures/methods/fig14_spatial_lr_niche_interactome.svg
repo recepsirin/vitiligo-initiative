@@ -1,0 +1,494 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="1440" height="960">
+<defs>
+<linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e3a5f"/>
+</linearGradient>
+</defs>
+<rect width="1440" height="960" fill="#f8fafc"/>
+<rect x="0" y="0" width="1440" height="74" fill="url(#hdrGrad)"/>
+<text x="28.0" y="31.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">Seal #30 (Apache-2.0): Spatially-Constrained Cell-Cell Communication &amp; JAK1-Escape Niche Interactome</text>
+<text x="28.0" y="54.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#cbd5e1" text-anchor="start">PREREG-SPATIAL-LR-JAK1-ESCAPE-NICHE-2026-V1 (SHA-256 f3cc9c103221...)  |  32 L-R Circuits x 7 Human Cohorts  |  Primary Gates: 3/7 PASS (N5-N7) + 4 Honest Diagnostics  |  11 Zero-Trial White-Space Circuits</text>
+<rect x="20" y="90" width="690" height="412" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="730" y="90" width="690" height="412" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="20" y="520" width="690" height="420" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="730" y="520" width="690" height="420" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="38.0" y="116.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">A. Intact 8 µm Visium HD Spatial Adjacency vs. Epidermal Depth (GSE326094)</text>
+<text x="38.0" y="134.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.7" font-weight="400" fill="#475569" text-anchor="start">Zone-stratified ≤24 µm neighbor OR vs. depth; 3/3 adhesion PASS, KDR 72.2 µm &amp; DLL4 93.1 µm (p=2.7e-39)</text>
+<rect x="101.0" y="152" width="226.3" height="286" fill="#ecfdf5" opacity="0.65"/>
+<rect x="553.5" y="152" width="124.5" height="286" fill="#f1f5f9" opacity="0.85"/>
+<text x="214.1" y="166.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#047857" text-anchor="middle">Epidermal / DEJ (&lt;40 µm)</text>
+<text x="615.8" y="166.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#475569" text-anchor="middle">Deep Dermis</text>
+<line x1="101.0" y1="152" x2="101.0" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+<text x="101.0" y="454.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="middle">0</text>
+<line x1="214.1" y1="152" x2="214.1" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+<text x="214.1" y="454.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="middle">20</text>
+<line x1="327.3" y1="152" x2="327.3" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+<text x="327.3" y="454.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="middle">40</text>
+<line x1="440.4" y1="152" x2="440.4" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+<text x="440.4" y="454.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="middle">60</text>
+<line x1="553.5" y1="152" x2="553.5" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+<text x="553.5" y="454.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="middle">80</text>
+<line x1="666.7" y1="152" x2="666.7" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+<text x="666.7" y="454.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="middle">100</text>
+<line x1="84" y1="411.1" x2="678" y2="411.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="76.0" y="415.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">1×</text>
+<line x1="84" y1="377.4" x2="678" y2="377.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="76.0" y="381.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">2×</text>
+<line x1="84" y1="343.8" x2="678" y2="343.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="76.0" y="347.8" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">4×</text>
+<line x1="84" y1="310.1" x2="678" y2="310.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="76.0" y="314.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">8×</text>
+<line x1="84" y1="276.5" x2="678" y2="276.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="76.0" y="280.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">16×</text>
+<line x1="84" y1="242.8" x2="678" y2="242.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="76.0" y="246.8" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">32×</text>
+<line x1="84" y1="209.2" x2="678" y2="209.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="76.0" y="213.2" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">64×</text>
+<line x1="84" y1="175.6" x2="678" y2="175.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="76.0" y="179.6" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">128×</text>
+<line x1="84" y1="400.3" x2="678" y2="400.3" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="674.0" y="396.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#0d9488" text-anchor="end">OR = 1.25 gate</text>
+<line x1="553.5" y1="152" x2="553.5" y2="438" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+<rect x="84" y="152" width="594" height="286" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<text x="381.0" y="472.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Median Distance from Intact Epidermis (µm, Seal #16 32 µm Partition)</text>
+<text x="40" y="295.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 40 295.0)">Neighbor ≤24 µm Enrichment (OR, log2 scale)</text>
+<circle cx="303.4" cy="169.7" r="5.6" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="303.4" y1="169.7" x2="314.4" y2="170.7" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="317.4" y="173.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">CXCL9-&gt;CXCR3 (144.5×)</text>
+<circle cx="427.3" cy="247.6" r="5.6" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="427.3" y1="247.6" x2="420.3" y2="256.6" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="417.3" y="259.6" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="end">CCL5-&gt;CCR5 (29.0×)</text>
+<circle cx="460.1" cy="242.0" r="5.6" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="460.1" y1="242.0" x2="467.1" y2="229.0" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="470.1" y="232.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">CXCL12-&gt;CXCR4 (32.5×)</text>
+<circle cx="445.2" cy="354.8" r="5.6" fill="#ea580c" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="445.2" y1="354.8" x2="452.2" y2="365.8" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="455.2" y="368.8" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">IL7-&gt;IL7R</text>
+<circle cx="327.3" cy="332.4" r="5.6" fill="#ea580c" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="327.3" y1="332.4" x2="318.3" y2="319.4" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="315.3" y="322.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="end">MIF-&gt;CD74</text>
+<circle cx="240.4" cy="351.1" r="5.6" fill="#ea580c" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="240.4" y1="351.1" x2="247.4" y2="334.1" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="250.4" y="337.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">CSF1-&gt;CSF1R</text>
+<circle cx="101.0" cy="391.6" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<circle cx="101.0" cy="270.6" r="5.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="101.0" y1="270.6" x2="110.0" y2="271.6" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="113.0" y="274.6" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">LGALS9-&gt;HAVCR2 (18.1×)</text>
+<circle cx="372.5" cy="321.6" r="5.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="372.5" y1="321.6" x2="381.5" y2="308.6" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="384.5" y="311.6" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">NECTIN2-&gt;TIGIT</text>
+<circle cx="101.0" cy="389.5" r="4.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<circle cx="236.7" cy="382.5" r="5.6" fill="#059669" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="236.7" y1="382.5" x2="243.7" y2="393.5" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="246.7" y="396.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">KITLG-&gt;KIT</text>
+<circle cx="146.2" cy="391.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<circle cx="146.2" cy="323.7" r="5.6" fill="#059669" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="146.2" y1="323.7" x2="155.2" y2="316.7" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="158.2" y="319.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">EDN3-&gt;EDNRB</text>
+<circle cx="101.0" cy="406.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<circle cx="101.0" cy="421.5" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<circle cx="101.0" cy="389.3" r="4.0" fill="#0d9488" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<circle cx="101.0" cy="348.6" r="5.6" fill="#0d9488" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="101.0" y1="348.6" x2="110.0" y2="351.6" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="113.0" y="354.6" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">LAMA3-&gt;ITGB4</text>
+<circle cx="101.0" cy="347.3" r="5.6" fill="#0d9488" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="101.0" y1="347.3" x2="110.0" y2="334.3" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="113.0" y="337.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">CDH1-&gt;CDH1</text>
+<circle cx="101.0" cy="410.4" r="4.0" fill="#0d9488" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<circle cx="509.5" cy="363.7" r="5.6" fill="#475569" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="509.5" y1="363.7" x2="502.5" y2="346.7" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="499.5" y="349.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="end">VEGFA-&gt;KDR (72µm)</text>
+<circle cx="627.8" cy="363.0" r="5.6" fill="#475569" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
+<line x1="627.8" y1="363.0" x2="622.8" y2="376.0" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="619.8" y="379.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="end">DLL4-&gt;NOTCH1 (93µm)</text>
+<circle cx="42.0" cy="489" r="4.2" fill="#dc2626"/>
+<text x="50.0" y="492.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#334155" text-anchor="start">Chemokine</text>
+<circle cx="125.8" cy="489" r="4.2" fill="#ea580c"/>
+<text x="133.8" y="492.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#334155" text-anchor="start">Cytokine/Escape</text>
+<circle cx="246.8" cy="489" r="4.2" fill="#7c3aed"/>
+<text x="254.8" y="492.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#334155" text-anchor="start">Checkpoint</text>
+<circle cx="336.8" cy="489" r="4.2" fill="#059669"/>
+<text x="344.8" y="492.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#334155" text-anchor="start">Trophic</text>
+<circle cx="408.2" cy="489" r="4.2" fill="#0d9488"/>
+<text x="416.2" y="492.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#334155" text-anchor="start">Adhesion</text>
+<circle cx="485.8" cy="489" r="4.2" fill="#475569"/>
+<text x="493.8" y="492.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#334155" text-anchor="start">Vascular Ctrl</text>
+<text x="748.0" y="116.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">B. Causal IFN-γ Induction vs. JAK1 si3033 Suppression (GSE234070, n=28)</text>
+<text x="748.0" y="134.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#475569" text-anchor="start">Gate N5 PASS: IFN core induced &gt;=1.5 &amp; 3/4 &gt;10% reversed vs. innate/stromal persistence; single-timepoint caveat (Tang 2026)</text>
+<rect x="869.0" y="152" width="521.0" height="134.2" fill="#eff6ff" opacity="0.75"/>
+<rect x="869.0" y="286.2" width="521.0" height="151.8" fill="#fef2f2" opacity="0.75"/>
+<text x="1127.1" y="167.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#1d4ed8" text-anchor="middle">JAK1-Sensitive (&gt;10% Reversal)</text>
+<text x="1127.1" y="430.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#b91c1c" text-anchor="middle">Single-Timepoint JAK1-Escape (&lt;10% Suppression)</text>
+<line x1="844.7" y1="152" x2="844.7" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+<text x="844.7" y="454.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="middle">0</text>
+<line x1="942.1" y1="152" x2="942.1" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+<text x="942.1" y="454.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="middle">+2</text>
+<line x1="1039.4" y1="152" x2="1039.4" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1039.4" y="454.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="middle">+4</text>
+<line x1="1136.8" y1="152" x2="1136.8" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1136.8" y="454.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="middle">+6</text>
+<line x1="1234.2" y1="152" x2="1234.2" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1234.2" y="454.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="middle">+8</text>
+<line x1="1331.6" y1="152" x2="1331.6" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1331.6" y="454.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="middle">+10</text>
+<line x1="796" y1="432.2" x2="1390" y2="432.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="788.0" y="436.2" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">-40%</text>
+<line x1="796" y1="373.8" x2="1390" y2="373.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="788.0" y="377.8" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">-20%</text>
+<line x1="796" y1="315.4" x2="1390" y2="315.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="788.0" y="319.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">0%</text>
+<line x1="796" y1="286.2" x2="1390" y2="286.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="788.0" y="290.2" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">+10%</text>
+<line x1="796" y1="257.1" x2="1390" y2="257.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="788.0" y="261.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">+20%</text>
+<line x1="796" y1="198.7" x2="1390" y2="198.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="788.0" y="202.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">+40%</text>
+<line x1="796" y1="169.5" x2="1390" y2="169.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="788.0" y="173.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="end">+50%</text>
+<line x1="796" y1="286.2" x2="1390" y2="286.2" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5,3"/>
+<line x1="869.0" y1="152" x2="869.0" y2="438" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4,3"/>
+<rect x="796" y="152" width="594" height="286" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<text x="1093.0" y="472.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">IFN-γ Induction in Human Skin Explants (log2FC, siNTC Stim vs Unstim)</text>
+<text x="750" y="295.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 750 295.0)">JAK1 si3033 Reversal / Suppression (%)</text>
+<circle cx="883.5" cy="179.2" r="5.3" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="883.5" y1="179.2" x2="891.5" y2="180.2" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="893.5" y="183.2" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">CXCL16 (+47%)</text>
+<circle cx="1037.9" cy="266.2" r="5.3" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="1037.9" y1="266.2" x2="1045.9" y2="249.2" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="1047.9" y="252.2" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">CD274 (+17%)</text>
+<circle cx="1272.7" cy="264.8" r="5.3" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="1272.7" y1="264.8" x2="1264.7" y2="249.8" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="1262.7" y="252.8" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="end">CXCL11 (+17%)</text>
+<circle cx="1339.4" cy="283.4" r="5.3" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="1339.4" y1="283.4" x2="1335.4" y2="298.4" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="1333.4" y="301.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="end">CXCL10 (+11%)</text>
+<circle cx="1264.7" cy="291.4" r="5.3" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="1264.7" y1="291.4" x2="1256.7" y2="300.4" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="1254.7" y="303.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="end">CXCL9 (+8%)</text>
+<circle cx="978.0" cy="265.4" r="5.3" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="978.0" y1="265.4" x2="986.0" y2="280.4" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="988.0" y="283.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">LGALS9 (+17%)</text>
+<circle cx="955.0" cy="273.1" r="5.3" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="955.0" y1="273.1" x2="953.0" y2="246.1" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="951.0" y="249.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="middle">IL1B (+15%)</text>
+<circle cx="939.1" cy="280.9" r="5.3" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="939.1" y1="280.9" x2="927.1" y2="259.9" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="925.1" y="262.9" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="end">IL15 (+12%)</text>
+<circle cx="1070.6" cy="300.5" r="5.3" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="1070.6" y1="300.5" x2="1078.6" y2="301.5" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="1080.6" y="304.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">CCL5 (+5%)</text>
+<circle cx="891.4" cy="294.3" r="5.3" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="891.4" y1="294.3" x2="881.4" y2="281.3" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="879.4" y="284.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="end">IL7 (+7%)</text>
+<circle cx="904.3" cy="300.7" r="5.3" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="904.3" y1="300.7" x2="912.3" y2="307.7" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="914.3" y="310.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">LAMC2 (+5%)</text>
+<circle cx="924.1" cy="348.3" r="5.3" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="924.1" y1="348.3" x2="932.1" y2="349.3" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="934.1" y="352.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">CSF1 (-11%)</text>
+<circle cx="913.8" cy="385.5" r="5.3" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="913.8" y1="385.5" x2="921.8" y2="386.5" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="923.8" y="389.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">WNT5A (-24%)</text>
+<circle cx="840.6" cy="333.4" r="5.3" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="840.6" y1="333.4" x2="848.6" y2="322.4" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="850.6" y="325.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">MIF (-6%)</text>
+<circle cx="854.4" cy="415.1" r="5.3" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="854.4" y1="415.1" x2="862.4" y2="416.1" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="864.4" y="419.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">KITLG (-34%)</text>
+<circle cx="944.5" cy="323.5" r="5.3" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="944.5" y1="323.5" x2="952.5" y2="326.5" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="954.5" y="329.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">PDCD1LG2 (-3%)</text>
+<text x="748.0" y="491.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#64748b" text-anchor="start">Note: Dotted red line = +10% reversal gate; DKK1 (-269% linear) &amp; CXCL12 (-79% linear) fall below y-axis floor (unreversed).</text>
+<text x="38.0" y="546.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">C. Cell-Autonomous Melanocyte Receptor Blindness Under IFN-γ (GSE129921)</text>
+<text x="38.0" y="564.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#475569" text-anchor="start">Gate N6 PASS (n=4 paired human melanocyte donors, 0 T cells): IFN-γ strips 5 trophic/adhesion receptors while driving PD-L1 (+32×)</text>
+<line x1="141.3" y1="586" x2="141.3" y2="876" stroke="#e2e8f0" stroke-width="1"/>
+<text x="141.3" y="892.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="middle">-1.5</text>
+<line x1="174.7" y1="586" x2="174.7" y2="876" stroke="#e2e8f0" stroke-width="1"/>
+<text x="174.7" y="892.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="middle">-1.0</text>
+<line x1="208.0" y1="586" x2="208.0" y2="876" stroke="#e2e8f0" stroke-width="1"/>
+<text x="208.0" y="892.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="middle">-0.5</text>
+<line x1="241.3" y1="586" x2="241.3" y2="876" stroke="#475569" stroke-width="1.3"/>
+<text x="241.3" y="892.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="middle">0</text>
+<line x1="308.0" y1="586" x2="308.0" y2="876" stroke="#e2e8f0" stroke-width="1"/>
+<text x="308.0" y="892.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="middle">+1.0</text>
+<line x1="374.7" y1="586" x2="374.7" y2="876" stroke="#e2e8f0" stroke-width="1"/>
+<text x="374.7" y="892.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="middle">+2.0</text>
+<line x1="441.3" y1="586" x2="441.3" y2="876" stroke="#e2e8f0" stroke-width="1"/>
+<text x="441.3" y="892.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="middle">+3.0</text>
+<line x1="508.0" y1="586" x2="508.0" y2="876" stroke="#e2e8f0" stroke-width="1"/>
+<text x="508.0" y="892.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="middle">+4.0</text>
+<line x1="574.7" y1="586" x2="574.7" y2="876" stroke="#e2e8f0" stroke-width="1"/>
+<text x="574.7" y="892.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="middle">+5.0</text>
+<line x1="641.3" y1="586" x2="641.3" y2="876" stroke="#e2e8f0" stroke-width="1"/>
+<text x="641.3" y="892.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#475569" text-anchor="middle">+6.0</text>
+<rect x="241.3" y="592.4" width="332.8" height="16.2" rx="2.5" fill="#7c3aed" opacity="0.88"/>
+<polygon points="219.5,596.3 223.7,600.5 219.5,604.7 215.3,600.5" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="120.0" y="604.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e293b" text-anchor="end">CD274 (PD-L1)</text>
+<text x="582.1" y="604.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">+4.99*** (4/4)</text>
+<rect x="241.3" y="621.4" width="100.4" height="16.2" rx="2.5" fill="#0d9488" opacity="0.88"/>
+<polygon points="275.4,625.3 279.6,629.5 275.4,633.7 271.2,629.5" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="120.0" y="633.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e293b" text-anchor="end">ITGA6</text>
+<text x="349.7" y="633.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">+1.51* (4/4)</text>
+<rect x="241.3" y="650.4" width="30.5" height="16.2" rx="2.5" fill="#0d9488" opacity="0.88"/>
+<polygon points="235.8,654.3 240.0,658.5 235.8,662.7 231.6,658.5" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="120.0" y="662.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e293b" text-anchor="end">DDR1</text>
+<text x="279.8" y="662.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#1e293b" text-anchor="start">+0.46 (3/4)</text>
+<rect x="234.1" y="679.4" width="7.2" height="16.2" rx="2.5" fill="#94a3b8" opacity="0.88"/>
+<polygon points="248.8,683.3 253.0,687.5 248.8,691.7 244.6,687.5" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="120.0" y="691.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e293b" text-anchor="end">LRP6</text>
+<text x="257.8" y="691.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#991b1b" text-anchor="start">-0.11 (2/4)</text>
+<rect x="186.0" y="708.4" width="55.3" height="16.2" rx="2.5" fill="#dc2626" opacity="0.88"/>
+<polygon points="238.2,712.3 242.4,716.5 238.2,720.7 234.0,716.5" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="120.0" y="720.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e293b" text-anchor="end">FZD1 (Wnt)</text>
+<text x="250.3" y="720.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#991b1b" text-anchor="start">-0.83** (4/4)</text>
+<rect x="183.6" y="737.4" width="57.7" height="16.2" rx="2.5" fill="#dc2626" opacity="0.88"/>
+<polygon points="260.7,741.3 264.9,745.5 260.7,749.7 256.5,745.5" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="120.0" y="749.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e293b" text-anchor="end">EDNRB (Endoth.)</text>
+<text x="269.7" y="749.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#991b1b" text-anchor="start">-0.87* (4/4)</text>
+<rect x="172.1" y="766.4" width="69.3" height="16.2" rx="2.5" fill="#dc2626" opacity="0.88"/>
+<polygon points="255.4,770.3 259.6,774.5 255.4,778.7 251.2,774.5" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="120.0" y="778.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e293b" text-anchor="end">IL1R1</text>
+<text x="264.4" y="778.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#991b1b" text-anchor="start">-1.04* (4/4)</text>
+<rect x="167.0" y="795.4" width="74.3" height="16.2" rx="2.5" fill="#dc2626" opacity="0.88"/>
+<polygon points="268.3,799.3 272.5,803.5 268.3,807.7 264.1,803.5" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="120.0" y="807.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e293b" text-anchor="end">MET (HGF)</text>
+<text x="277.3" y="807.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#991b1b" text-anchor="start">-1.11** (4/4)</text>
+<rect x="165.1" y="824.4" width="76.2" height="16.2" rx="2.5" fill="#dc2626" opacity="0.88"/>
+<polygon points="254.8,828.3 259.0,832.5 254.8,836.7 250.6,832.5" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="120.0" y="836.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e293b" text-anchor="end">KIT (SCF)</text>
+<text x="263.8" y="836.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#991b1b" text-anchor="start">-1.14* (4/4)</text>
+<rect x="160.7" y="853.4" width="80.7" height="16.2" rx="2.5" fill="#dc2626" opacity="0.88"/>
+<polygon points="255.1,857.3 259.3,861.5 255.1,865.7 250.9,861.5" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="120.0" y="865.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e293b" text-anchor="end">CDH1 (E-cadh.)</text>
+<text x="264.1" y="865.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#991b1b" text-anchor="start">-1.21** (4/4)</text>
+<rect x="128" y="586" width="540" height="290" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<text x="398.0" y="910.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155" text-anchor="middle">Paired IFNg - PBS Expression Shift (log2FC)  |  ◇ = DMSO Solvent Control</text>
+<rect x="386" y="756" width="272" height="106" rx="7" fill="#fefce8" stroke="#eab308" stroke-width="1"/>
+<text x="398.0" y="775.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#854d0e" text-anchor="start">Cross-Modal Receptor Blindness Paradox</text>
+<text x="398.0" y="793.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#713f12" text-anchor="start">• Blister Olink SCF (KITLG): +1.37 (p=0.0012)</text>
+<text x="398.0" y="809.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#713f12" text-anchor="start">• Blister Olink HGF ligand: +0.94 (p=0.0002)</text>
+<text x="398.0" y="825.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#991b1b" text-anchor="start">• Yet IFN-γ strips KIT, MET, EDNRB, FZD1, CDH1</text>
+<text x="398.0" y="841.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#713f12" text-anchor="start">  in 4/4 melanocyte donors (0 T cells present),</text>
+<text x="398.0" y="855.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#713f12" text-anchor="start">  matching GSE311770 clinical lesion depletion.</text>
+<text x="748.0" y="546.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">D. Multi-Modal Evidence &amp; Clinical Trial White-Space Map (Gate N7 PASS)</text>
+<text x="748.0" y="564.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#475569" text-anchor="start">11 supported zero-trial circuits (6 JAK1-escape + 5 melanocyte trophic/adhesion deficit) vs. validated JAK1/IL-15 clinical core</text>
+<text x="954.0" y="588.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" text-anchor="middle">scRNA</text>
+<text x="954.0" y="600.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="500" fill="#64748b" text-anchor="middle">(GSE298871)</text>
+<text x="1024.0" y="588.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" text-anchor="middle">Spatial 8µm</text>
+<text x="1024.0" y="600.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="500" fill="#64748b" text-anchor="middle">(≤24µm OR)</text>
+<text x="1098.0" y="588.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" text-anchor="middle">Olink</text>
+<text x="1098.0" y="600.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="500" fill="#64748b" text-anchor="middle">(GSE182301)</text>
+<text x="1174.0" y="588.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" text-anchor="middle">Explant</text>
+<text x="1174.0" y="600.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="500" fill="#64748b" text-anchor="middle">(si3033)</text>
+<text x="1252.0" y="588.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" text-anchor="middle">Melanocyte</text>
+<text x="1252.0" y="600.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="500" fill="#64748b" text-anchor="middle">(IFNg Rec.)</text>
+<text x="1348.0" y="588.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" text-anchor="middle">Vitiligo</text>
+<text x="1348.0" y="600.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="500" fill="#64748b" text-anchor="middle">Trials</text>
+<line x1="744" y1="607" x2="1402" y2="607" stroke="#94a3b8" stroke-width="1"/>
+<text x="746.0" y="627.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">CXCL9-&gt;CXCR3</text>
+<text x="842.0" y="627.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#b91c1c" text-anchor="start">JAK1-Escape</text>
+<rect x="929" y="615.0" width="50" height="17" rx="3" fill="#f1f5f9"/>
+<text x="954.0" y="627.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">0.42</text>
+<rect x="996" y="615.0" width="56" height="17" rx="3" fill="#fee2e2"/>
+<text x="1024.0" y="627.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">144.5×</text>
+<rect x="1069" y="615.0" width="58" height="17" rx="3" fill="#dcfce7"/>
+<text x="1098.0" y="627.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">+1.77**</text>
+<rect x="1144" y="615.0" width="60" height="17" rx="3" fill="#fee2e2"/>
+<text x="1174.0" y="627.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+8%</text>
+<rect x="1222" y="615.0" width="60" height="17" rx="3" fill="#f8fafc"/>
+<text x="1252.0" y="627.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">0.00</text>
+<rect x="1316" y="615.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="627.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<rect x="744" y="634.0" width="658" height="22.0" fill="#f8fafc"/>
+<text x="746.0" y="649.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">CCL5-&gt;CCR5</text>
+<text x="842.0" y="649.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#b91c1c" text-anchor="start">JAK1-Escape</text>
+<rect x="929" y="637.0" width="50" height="17" rx="3" fill="#f1f5f9"/>
+<text x="954.0" y="649.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">0.40</text>
+<rect x="996" y="637.0" width="56" height="17" rx="3" fill="#fee2e2"/>
+<text x="1024.0" y="649.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">29.0×</text>
+<rect x="1069" y="637.0" width="58" height="17" rx="3" fill="#f8fafc"/>
+<text x="1098.0" y="649.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">—</text>
+<rect x="1144" y="637.0" width="60" height="17" rx="3" fill="#fee2e2"/>
+<text x="1174.0" y="649.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+5%</text>
+<rect x="1222" y="637.0" width="60" height="17" rx="3" fill="#f8fafc"/>
+<text x="1252.0" y="649.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">0.00</text>
+<rect x="1316" y="637.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="649.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<text x="746.0" y="671.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">CXCL12-&gt;CXCR4</text>
+<text x="842.0" y="671.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#b91c1c" text-anchor="start">JAK1-Escape</text>
+<rect x="929" y="659.0" width="50" height="17" rx="3" fill="#dcfce7"/>
+<text x="954.0" y="671.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">2.71</text>
+<rect x="996" y="659.0" width="56" height="17" rx="3" fill="#fee2e2"/>
+<text x="1024.0" y="671.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">32.5×</text>
+<rect x="1069" y="659.0" width="58" height="17" rx="3" fill="#f8fafc"/>
+<text x="1098.0" y="671.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">—</text>
+<rect x="1144" y="659.0" width="60" height="17" rx="3" fill="#fef2f2"/>
+<text x="1174.0" y="671.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">-79% lin</text>
+<rect x="1222" y="659.0" width="60" height="17" rx="3" fill="#f8fafc"/>
+<text x="1252.0" y="671.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">-0.38</text>
+<rect x="1316" y="659.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="671.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<rect x="744" y="678.0" width="658" height="22.0" fill="#f8fafc"/>
+<text x="746.0" y="693.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">MIF-&gt;CD74</text>
+<text x="842.0" y="693.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#b91c1c" text-anchor="start">JAK1-Escape</text>
+<rect x="929" y="681.0" width="50" height="17" rx="3" fill="#dcfce7"/>
+<text x="954.0" y="693.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">5.04</text>
+<rect x="996" y="681.0" width="56" height="17" rx="3" fill="#fee2e2"/>
+<text x="1024.0" y="693.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">5.05×</text>
+<rect x="1069" y="681.0" width="58" height="17" rx="3" fill="#f8fafc"/>
+<text x="1098.0" y="693.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">—</text>
+<rect x="1144" y="681.0" width="60" height="17" rx="3" fill="#fef2f2"/>
+<text x="1174.0" y="693.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">-6% lin</text>
+<rect x="1222" y="681.0" width="60" height="17" rx="3" fill="#ede9fe"/>
+<text x="1252.0" y="693.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+11.42***</text>
+<rect x="1316" y="681.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="693.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<text x="746.0" y="715.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">CSF1-&gt;CSF1R</text>
+<text x="842.0" y="715.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#b91c1c" text-anchor="start">JAK1-Escape</text>
+<rect x="929" y="703.0" width="50" height="17" rx="3" fill="#fef9c3"/>
+<text x="954.0" y="715.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">1.01</text>
+<rect x="996" y="703.0" width="56" height="17" rx="3" fill="#dcfce7"/>
+<text x="1024.0" y="715.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">3.44×</text>
+<rect x="1069" y="703.0" width="58" height="17" rx="3" fill="#dcfce7"/>
+<text x="1098.0" y="715.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">+0.22*</text>
+<rect x="1144" y="703.0" width="60" height="17" rx="3" fill="#fee2e2"/>
+<text x="1174.0" y="715.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">-11%</text>
+<rect x="1222" y="703.0" width="60" height="17" rx="3" fill="#f8fafc"/>
+<text x="1252.0" y="715.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">0.00</text>
+<rect x="1316" y="703.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="715.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<rect x="744" y="722.0" width="658" height="22.0" fill="#f8fafc"/>
+<text x="746.0" y="737.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">IFNG-&gt;IFNGR1</text>
+<text x="842.0" y="737.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#b91c1c" text-anchor="start">JAK1-Escape</text>
+<rect x="929" y="725.0" width="50" height="17" rx="3" fill="#fef9c3"/>
+<text x="954.0" y="737.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">0.85</text>
+<rect x="996" y="725.0" width="56" height="17" rx="3" fill="#f1f5f9"/>
+<text x="1024.0" y="737.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">sparse</text>
+<rect x="1069" y="725.0" width="58" height="17" rx="3" fill="#dcfce7"/>
+<text x="1098.0" y="737.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">+1.57**</text>
+<rect x="1144" y="725.0" width="60" height="17" rx="3" fill="#fef2f2"/>
+<text x="1174.0" y="737.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+0% lin</text>
+<rect x="1222" y="725.0" width="60" height="17" rx="3" fill="#f8fafc"/>
+<text x="1252.0" y="737.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+0.10</text>
+<rect x="1316" y="725.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="737.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<line x1="744" y1="743.0" x2="1402" y2="743.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="746.0" y="759.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">KITLG-&gt;KIT</text>
+<text x="842.0" y="759.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#047857" text-anchor="start">Trophic Loss</text>
+<rect x="929" y="747.0" width="50" height="17" rx="3" fill="#fef9c3"/>
+<text x="954.0" y="759.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">1.18</text>
+<rect x="996" y="747.0" width="56" height="17" rx="3" fill="#dcfce7"/>
+<text x="1024.0" y="759.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">1.80×</text>
+<rect x="1069" y="747.0" width="58" height="17" rx="3" fill="#dcfce7"/>
+<text x="1098.0" y="759.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">+1.37**</text>
+<rect x="1144" y="747.0" width="60" height="17" rx="3" fill="#fef2f2"/>
+<text x="1174.0" y="759.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">-34% lin</text>
+<rect x="1222" y="747.0" width="60" height="17" rx="3" fill="#fee2e2"/>
+<text x="1252.0" y="759.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">-1.14*</text>
+<rect x="1316" y="747.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="759.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<rect x="744" y="766.0" width="658" height="22.0" fill="#f8fafc"/>
+<text x="746.0" y="781.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">EDN1-&gt;EDNRB</text>
+<text x="842.0" y="781.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#047857" text-anchor="start">Trophic Loss</text>
+<rect x="929" y="769.0" width="50" height="17" rx="3" fill="#fef9c3"/>
+<text x="954.0" y="781.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">1.17</text>
+<rect x="996" y="769.0" width="56" height="17" rx="3" fill="#dcfce7"/>
+<text x="1024.0" y="781.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">1.49×</text>
+<rect x="1069" y="769.0" width="58" height="17" rx="3" fill="#f8fafc"/>
+<text x="1098.0" y="781.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">—</text>
+<rect x="1144" y="769.0" width="60" height="17" rx="3" fill="#dbeafe"/>
+<text x="1174.0" y="781.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+18% lin</text>
+<rect x="1222" y="769.0" width="60" height="17" rx="3" fill="#fee2e2"/>
+<text x="1252.0" y="781.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">-0.87*</text>
+<rect x="1316" y="769.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="781.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<text x="746.0" y="803.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">EDN3-&gt;EDNRB</text>
+<text x="842.0" y="803.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#047857" text-anchor="start">Trophic Loss</text>
+<rect x="929" y="791.0" width="50" height="17" rx="3" fill="#f1f5f9"/>
+<text x="954.0" y="803.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">0.22</text>
+<rect x="996" y="791.0" width="56" height="17" rx="3" fill="#fee2e2"/>
+<text x="1024.0" y="803.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">6.05×</text>
+<rect x="1069" y="791.0" width="58" height="17" rx="3" fill="#f8fafc"/>
+<text x="1098.0" y="803.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">—</text>
+<rect x="1144" y="791.0" width="60" height="17" rx="3" fill="#fef2f2"/>
+<text x="1174.0" y="803.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+0% lin</text>
+<rect x="1222" y="791.0" width="60" height="17" rx="3" fill="#fee2e2"/>
+<text x="1252.0" y="803.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">-0.87*</text>
+<rect x="1316" y="791.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="803.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<rect x="744" y="810.0" width="658" height="22.0" fill="#f8fafc"/>
+<text x="746.0" y="825.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">WNT5A-&gt;FZD1</text>
+<text x="842.0" y="825.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#047857" text-anchor="start">Trophic Loss</text>
+<rect x="929" y="813.0" width="50" height="17" rx="3" fill="#f1f5f9"/>
+<text x="954.0" y="825.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">0.15</text>
+<rect x="996" y="813.0" width="56" height="17" rx="3" fill="#f1f5f9"/>
+<text x="1024.0" y="825.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">1.09×</text>
+<rect x="1069" y="813.0" width="58" height="17" rx="3" fill="#f8fafc"/>
+<text x="1098.0" y="825.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">—</text>
+<rect x="1144" y="813.0" width="60" height="17" rx="3" fill="#fee2e2"/>
+<text x="1174.0" y="825.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">-24%</text>
+<rect x="1222" y="813.0" width="60" height="17" rx="3" fill="#fee2e2"/>
+<text x="1252.0" y="825.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">-0.83**</text>
+<rect x="1316" y="813.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="825.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<text x="746.0" y="847.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">CDH1-&gt;CDH1</text>
+<text x="842.0" y="847.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#047857" text-anchor="start">Trophic Loss</text>
+<rect x="929" y="835.0" width="50" height="17" rx="3" fill="#fef9c3"/>
+<text x="954.0" y="847.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">0.90</text>
+<rect x="996" y="835.0" width="56" height="17" rx="3" fill="#dcfce7"/>
+<text x="1024.0" y="847.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">3.72×</text>
+<rect x="1069" y="835.0" width="58" height="17" rx="3" fill="#f8fafc"/>
+<text x="1098.0" y="847.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">—</text>
+<rect x="1144" y="835.0" width="60" height="17" rx="3" fill="#dbeafe"/>
+<text x="1174.0" y="847.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+12%</text>
+<rect x="1222" y="835.0" width="60" height="17" rx="3" fill="#fee2e2"/>
+<text x="1252.0" y="847.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">-1.21**</text>
+<rect x="1316" y="835.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="847.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<line x1="744" y1="853.0" x2="1402" y2="853.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="744" y="854.0" width="658" height="22.0" fill="#f8fafc"/>
+<text x="746.0" y="869.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">IL15-&gt;IL2RB</text>
+<text x="842.0" y="869.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#1d4ed8" text-anchor="start">Clinical Core</text>
+<rect x="929" y="857.0" width="50" height="17" rx="3" fill="#f1f5f9"/>
+<text x="954.0" y="869.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">0.39</text>
+<rect x="996" y="857.0" width="56" height="17" rx="3" fill="#f1f5f9"/>
+<text x="1024.0" y="869.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">0.00×</text>
+<rect x="1069" y="857.0" width="58" height="17" rx="3" fill="#fef9c3"/>
+<text x="1098.0" y="869.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">+0.61</text>
+<rect x="1144" y="857.0" width="60" height="17" rx="3" fill="#dbeafe"/>
+<text x="1174.0" y="869.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+12%</text>
+<rect x="1222" y="857.0" width="60" height="17" rx="3" fill="#f8fafc"/>
+<text x="1252.0" y="869.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">0.00</text>
+<rect x="1316" y="857.0" width="64" height="17" rx="8" fill="#1d4ed8"/>
+<text x="1348.0" y="869.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">2 trials</text>
+<text x="746.0" y="891.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">IL7-&gt;IL7R</text>
+<text x="842.0" y="891.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#1d4ed8" text-anchor="start">JAK1-Sens.*</text>
+<rect x="929" y="879.0" width="50" height="17" rx="3" fill="#fef9c3"/>
+<text x="954.0" y="891.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">0.86</text>
+<rect x="996" y="879.0" width="56" height="17" rx="3" fill="#dcfce7"/>
+<text x="1024.0" y="891.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">3.19×</text>
+<rect x="1069" y="879.0" width="58" height="17" rx="3" fill="#fef9c3"/>
+<text x="1098.0" y="891.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">+0.23</text>
+<rect x="1144" y="879.0" width="60" height="17" rx="3" fill="#fee2e2"/>
+<text x="1174.0" y="891.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+7%</text>
+<rect x="1222" y="879.0" width="60" height="17" rx="3" fill="#ede9fe"/>
+<text x="1252.0" y="891.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+1.19**</text>
+<rect x="1316" y="879.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="891.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<rect x="744" y="898.0" width="658" height="22.0" fill="#f8fafc"/>
+<text x="746.0" y="913.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" text-anchor="start">LAMC2-&gt;ITGA6</text>
+<text x="842.0" y="913.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#1d4ed8" text-anchor="start">Remodeling</text>
+<rect x="929" y="901.0" width="50" height="17" rx="3" fill="#fef9c3"/>
+<text x="954.0" y="913.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" text-anchor="middle">1.13</text>
+<rect x="996" y="901.0" width="56" height="17" rx="3" fill="#dcfce7"/>
+<text x="1024.0" y="913.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" text-anchor="middle">1.57×</text>
+<rect x="1069" y="901.0" width="58" height="17" rx="3" fill="#f8fafc"/>
+<text x="1098.0" y="913.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">—</text>
+<rect x="1144" y="901.0" width="60" height="17" rx="3" fill="#fee2e2"/>
+<text x="1174.0" y="913.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+5%</text>
+<rect x="1222" y="901.0" width="60" height="17" rx="3" fill="#ede9fe"/>
+<text x="1252.0" y="913.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#1e293b" text-anchor="middle">+1.51*</text>
+<rect x="1316" y="901.0" width="64" height="17" rx="8" fill="#dc2626"/>
+<text x="1348.0" y="913.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">0 trials</text>
+<text x="748.0" y="932.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#64748b" text-anchor="start">*IL7 ligand (+7% rev) escapes single-timepoint JAK1 si3033 while IL7R receptor partially declines (-28%). All 11 white-space axes = 0 trials in vitiligo.db.</text>
+</svg>

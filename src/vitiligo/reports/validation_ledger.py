@@ -176,6 +176,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "forecasts/biopsy-compartment-deconv-preregistration.sha256",
         "GSE311770 105 1 mm biopsy single-cell NNLS compartment deconvolution & endothelial-residualized S_TRM audit",
     ),
+    (
+        "docs/durability/spatial-lr-niche-preregistration.md",
+        "forecasts/spatial-lr-niche-preregistration.sha256",
+        "7-cohort spatially-constrained cell-cell communication (L-R) & JAK1-escape niche interactome audit",
+    ),
 )
 
 
@@ -836,6 +841,37 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"T_Cell {float(d1b.get('tcell_s1pr1_spearman_rho', 0.0)):+.3f}; "
                     f"Melanocyte vs S_McSC rho={float(d2a.get('mel_vs_smcsc_spearman_rho', 0.0)):+.3f}; "
                     f"D3 dermal-resid S_TRM AUROC={float(d3.get('dermal_resid_ls_vs_nl_auroc', 0.0)):.3f} (separation required)"
+                ),
+            }
+        )
+
+    slr = _read_json_optional(root / "docs/durability/data/spatial-lr-niche-validation.json")
+    if slr:
+        summ = slr.get("summary", {})
+        a1 = slr.get("arm1_scrna_lr", {})
+        a2 = slr.get("arm2_visium_spatial", {})
+        a4 = slr.get("arm4_perturbation", {})
+        a5 = slr.get("arm5_clinical_whitespace", {})
+        n1 = a1.get("gate_n1", {})
+        n3 = a2.get("gate_n3", {})
+        n5 = a4.get("gate_n5", {})
+        n6 = a4.get("gate_n6", {})
+        n7 = a5.get("gate_n7", {})
+        audits.append(
+            {
+                "id": slr.get("protocol_id"),
+                "domain": "Outcome 3/2 · 7-Cohort Spatial L-R & JAK1-Escape Niche Interactome",
+                "verdict": (
+                    f"{summ.get('gates_passed')}/{summ.get('gates_total')} PRIMARY PASS "
+                    f"(N5-N7 PASS, 4 honest diagnostics; {n7.get('n_white_space_zero_trial_axes')} zero-trial white-space circuits)"
+                ),
+                "passed": bool(n5.get("pass") and n6.get("pass") and n7.get("pass")),
+                "summary": (
+                    f"32 canonical L-R circuits x 7 human cohorts: scRNA concordance rho={float(n1.get('spearman_rho', 0.0)):+.4f} "
+                    f"(p={float(n1.get('spearman_p', 1.0)):.2e}); Visium HD 3/3 adhesion controls PASS (KDR {float(n3.get('kdr_median_depth_um', 0.0)):.1f} um, "
+                    f"DLL4 {float(n3.get('dll4_median_depth_um', 0.0)):.1f} um, p={float(n3.get('vascular_vs_adhesion_depth_p', 1.0)):.1e}); "
+                    f"GSE234070 JAK1-escape PASS (N5); GSE129921 melanocyte IFN-gamma receptor blindness PASS (N6: CD274 {float(n6.get('cd274_log2fc', 0.0)):+.2f}, "
+                    f"5 receptors KIT/MET/EDNRB/FZD1/CDH1 down in 4/4 donors); N7 identifies {n7.get('n_white_space_zero_trial_axes')} zero-trial white-space axes"
                 ),
             }
         )

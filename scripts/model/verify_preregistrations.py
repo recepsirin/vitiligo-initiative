@@ -43,6 +43,7 @@ SEALS = {
     "docs/kinome/kinome-structure-genetics-escape-preregistration.md": "forecasts/kinome-structure-genetics-escape-preregistration.sha256",
     "docs/embeddinggemma/embeddinggemma-biomed-vitiligo-preregistration.md": "forecasts/embeddinggemma-biomed-vitiligo-preregistration.sha256",
     "docs/durability/biopsy-compartment-deconv-preregistration.md": "forecasts/biopsy-compartment-deconv-preregistration.sha256",
+    "docs/durability/spatial-lr-niche-preregistration.md": "forecasts/spatial-lr-niche-preregistration.sha256",
 }
 
 
