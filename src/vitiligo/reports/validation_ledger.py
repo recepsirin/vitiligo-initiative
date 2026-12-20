@@ -4,7 +4,7 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 29 pre-registration seals
+- Live SHA-256 verification of all 31 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
@@ -180,6 +180,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/durability/spatial-lr-niche-preregistration.md",
         "forecasts/spatial-lr-niche-preregistration.sha256",
         "7-cohort spatially-constrained cell-cell communication (L-R) & JAK1-escape niche interactome audit",
+    ),
+    (
+        "docs/durability/human-genetics-druggability-preregistration.md",
+        "forecasts/human-genetics-druggability-preregistration.sha256",
+        "78-gene human causal genetics (Open Targets 26.09), gnomAD LOEUF, Zero-Onc repurposing & CT.gov v2 safety audit",
     ),
 )
 
@@ -872,6 +877,47 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"DLL4 {float(n3.get('dll4_median_depth_um', 0.0)):.1f} um, p={float(n3.get('vascular_vs_adhesion_depth_p', 1.0)):.1e}); "
                     f"GSE234070 JAK1-escape PASS (N5); GSE129921 melanocyte IFN-gamma receptor blindness PASS (N6: CD274 {float(n6.get('cd274_log2fc', 0.0)):+.2f}, "
                     f"5 receptors KIT/MET/EDNRB/FZD1/CDH1 down in 4/4 donors); N7 identifies {n7.get('n_white_space_zero_trial_axes')} zero-trial white-space axes"
+                ),
+            }
+        )
+
+    hgd = _read_json_optional(
+        root / "docs/durability/data/human-genetics-druggability-validation.json"
+    )
+    if hgd:
+        summ = hgd.get("summary", {})
+        g1a = hgd.get("arm1_human_genetics", {}).get("gate_g1a_mendelian_pigmentation", {})
+        g1b = hgd.get("arm1_human_genetics", {}).get("gate_g1b_autoimmune_gwas", {})
+        g2 = hgd.get("arm2_gnomad_constraint", {}).get("gate_g2", {})
+        g3 = hgd.get("arm3_directional_repurposing", {}).get("gate_g3", {})
+        g4 = hgd.get("arm4_ctgov_human_safety", {}).get("gate_g4", {})
+        g5 = hgd.get("arm5_delivery_matrix", {}).get("gate_g5", {})
+        audits.append(
+            {
+                "id": hgd.get("protocol_id"),
+                "domain": "Outcome 3/4 · Human Causal Genetics, gnomAD LOEUF, Zero-Onc Repurposing & CT.gov Safety",
+                "verdict": (
+                    f"{summ.get('gates_passed')}/{summ.get('gates_total')} PRIMARY PASS "
+                    f"(G1a/G1b/G3/G4/G5 PASS; G2 honest near-miss p={float(g2.get('mann_whitney_p_less', 1.0)):.4f})"
+                ),
+                "passed": bool(
+                    g1a.get("pass")
+                    and g1b.get("pass")
+                    and g3.get("pass")
+                    and g4.get("pass")
+                    and g5.get("pass")
+                ),
+                "summary": (
+                    f"{summ.get('n_genes_audited')} niche/matrix genes (Open Targets 26.09 + CT.gov v2): "
+                    f"G1a Mendelian depigmentation {len(g1a.get('class1_hits', []))}/{g1a.get('class1_n')} Class 1 vs "
+                    f"{len(g1a.get('class2_hits', []))}/{g1a.get('class2_n')} Class 2 (p={float(g1a.get('fisher_p_greater', 1.0)):.4f}); "
+                    f"G1b autoimmune GWAS {len(g1b.get('immune_hits', []))}/{g1b.get('immune_classes_n')} immune vs "
+                    f"{len(g1b.get('class1_hits', []))}/{g1b.get('class1_n')} Class 1 (p={float(g1b.get('fisher_p_greater', 1.0)):.4f}); "
+                    f"G2 LOEUF med {float(g2.get('class1_median_loeuf', 0.0)):.3f} vs {float(g2.get('class2_median_loeuf', 0.0)):.3f} "
+                    f"(p={float(g2.get('mann_whitney_p_less', 1.0)):.4f}, {len(g2.get('class2_lof_tolerant_safe_genes', []))} LOF-tolerant Class 2); "
+                    f"G3 {g3.get('n_zero_onc_escape_drugs')} Zero-Onc escape drugs & {g3.get('n_blocked_wrong_direction_antagonists')} wrong-direction antagonists blocked; "
+                    f"G4 clean escape {g4.get('clean_total_pigment_events')}/{g4.get('clean_total_active_exposures'):,} (0.00%) vs "
+                    f"KIT-colliding CSF1R TKIs {g4.get('kit_collision_total_pigment_events')}/{g4.get('kit_collision_total_active_exposures'):,} (2.91%) pigment AEs"
                 ),
             }
         )

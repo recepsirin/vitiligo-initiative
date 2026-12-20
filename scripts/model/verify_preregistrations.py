@@ -44,6 +44,7 @@ SEALS = {
     "docs/embeddinggemma/embeddinggemma-biomed-vitiligo-preregistration.md": "forecasts/embeddinggemma-biomed-vitiligo-preregistration.sha256",
     "docs/durability/biopsy-compartment-deconv-preregistration.md": "forecasts/biopsy-compartment-deconv-preregistration.sha256",
     "docs/durability/spatial-lr-niche-preregistration.md": "forecasts/spatial-lr-niche-preregistration.sha256",
+    "docs/durability/human-genetics-druggability-preregistration.md": "forecasts/human-genetics-druggability-preregistration.sha256",
 }
 
 

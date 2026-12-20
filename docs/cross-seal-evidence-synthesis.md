@@ -4,7 +4,7 @@
 
 ## 1. Corpus Completion & Cryptographic Seal Integrity
 
-- **Pre-registration SHA-256 seals:** **`30/30` verified** (`all_verified = True`)
+- **Pre-registration SHA-256 seals:** **`31/31` verified** (`all_verified = True`)
 - **Omics / proteomics / repertoire / perturbation seals (`#12-#23`):** **`12` seals** covering **`37` unique GEO series** plus **`3` foundational derivation/CellGemma cohorts** (`GSE203262`, `GSE169238`, `GSE272551`) = **`40` audited viable cohorts (`100%` completion)**
 - **Explicitly categorized excluded / wrapper GEO series:** `17` (`40 + 17 = 57` total GEO series in SQLite corpus accounted for)
 - **Mammalian species audited:** *Canis lupus familiaris*, *Homo sapiens*, *Mus musculus*
