@@ -38,7 +38,7 @@ def _t(
 ) -> str:
     return (
         f'<text x="{x:.1f}" y="{y:.1f}" font-family="{font}" font-size="{size}" '
-        f'font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{escape(text)}</text>'
+        f'font-weight="{weight}" fill="{fill}" style="fill:{fill};" text-anchor="{anchor}">{escape(text)}</text>'
     )
 
 
@@ -62,25 +62,21 @@ def build_svg(data: dict[str, Any]) -> str:
 
     parts: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
-        "<defs>",
-        '<linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">',
-        '<stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e3a5f"/>',
-        "</linearGradient>",
-        "</defs>",
         f'<rect width="{W}" height="{H}" fill="#f8fafc"/>',
-        # Header banner
-        f'<rect x="0" y="0" width="{W}" height="74" fill="url(#hdrGrad)"/>',
+        # Crisp publication white header matching Figures 1-13
+        f'<rect x="0" y="0" width="{W}" height="74" fill="#ffffff"/>',
+        f'<line x1="0" y1="74" x2="{W}" y2="74" stroke="#cbd5e1" stroke-width="1.5"/>',
         _t(
             28,
-            31,
+            32,
             "Seal #30 (Apache-2.0): Spatially-Constrained Cell-Cell Communication & JAK1-Escape Niche Interactome",
             size=19,
             weight="700",
-            fill="#ffffff",
+            fill="#0f172a",
         ),
         _t(
             28,
-            54,
+            55,
             (
                 f"PREREG-SPATIAL-LR-JAK1-ESCAPE-NICHE-2026-V1 (SHA-256 {data['seal']['sha256_prefix']}...)  |  "
                 f"32 L-R Circuits x 7 Human Cohorts  |  Primary Gates: {summ['gates_passed']}/{summ['gates_total']} PASS (N5-N7) + 4 Honest Diagnostics  |  "
@@ -88,7 +84,7 @@ def build_svg(data: dict[str, Any]) -> str:
             ),
             size=11.5,
             weight="500",
-            fill="#cbd5e1",
+            fill="#475569",
         ),
     ]
 

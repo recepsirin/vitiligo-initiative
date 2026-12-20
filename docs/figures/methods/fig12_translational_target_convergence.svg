@@ -8,7 +8,7 @@
 </style>
 <rect width="1260" height="1072" fill="#ffffff" />
 <text x="24" y="28" font-size="15.5" font-weight="700">Figure 12. 6-Layer Translational Target Evidence Convergence Matrix (33 Canonical Vitiligo Targets)</text>
-<text x="24" y="46" font-size="10.4" class="muted">Unifying 157 GWAS loci, 200 Open Targets priors, 95,238 KG edges, 26/26 SHA-256 seals (40 viable GEO cohorts), and 3 mammalian species (H. sapiens, M. musculus, C. lupus familiaris).</text>
+<text x="24" y="46" font-size="10.4" class="muted">Unifying 157 GWAS loci, 200 Open Targets priors, 95,238 KG edges, 30/30 SHA-256 seals (40 viable GEO cohorts), and 3 mammalian species (H. sapiens, M. musculus, C. lupus familiaris).</text>
 <rect x="24.0" y="58" width="14" height="12" fill="#1d4ed8" stroke="#cbd5e1" stroke-width="0.9" rx="2"/>
 <text x="43.0" y="67.5" font-size="9.3" font-weight="600" style="fill: #334155">Tier 3: Strong / Validated</text>
 <rect x="203.6" y="58" width="14" height="12" fill="#60a5fa" stroke="#cbd5e1" stroke-width="0.9" rx="2"/>

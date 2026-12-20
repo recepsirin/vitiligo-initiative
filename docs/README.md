@@ -110,10 +110,10 @@ Specialized submodules containing domain-specific concept notes and health-econo
 
 ### 5. Working Manuscript Drafts
 
-Internal working drafts documenting the underlying methodology (rendered offline to HTML + print-ready PDF via `scripts/review/render_preprints.py`, `15` pure-Python vector SVG figures total):
+Internal working drafts documenting the underlying methodology (rendered offline to HTML + print-ready PDF via `scripts/review/render_preprints.py`, `17` Apache-2.0 pure-Python vector SVG figures + `3` segregated `CC BY-NC 4.0` Kinome SVGs = `20` preprint SVGs total):
 
-* **[`methods-preprint-draft.md`](methods-preprint-draft.md):** Technical manuscript draft (`v1.6`, `12` vector SVGs + runtime benchmark) describing the multi-registry evidence engine, hybrid retrieval, relation graph, all `12` pre-registered translational validation seals, and the 6-layer 33-target translational convergence matrix.
-* **[`forecasting-preprint-draft.md`](forecasting-preprint-draft.md):** Methodological draft (`v0.3`, `3` vector SVGs) detailing sealed Bayesian forecasting, prospective baselines, and registry evaluation (`23/23` verified seals).
+* **[`methods-preprint-draft.md`](methods-preprint-draft.md):** Technical manuscript draft (`v1.8`, `14` vector SVGs + runtime benchmark) describing the multi-registry evidence engine, hybrid retrieval, relation graph, all `14` Apache-2.0 pre-registered translational validation seals (including Seals #29–#30 1 mm biopsy compartment deconvolution and 7-cohort spatial L–R / `JAK1`-escape niche interactome), and the 6-layer 33-target translational convergence matrix.
+* **[`forecasting-preprint-draft.md`](forecasting-preprint-draft.md):** Methodological draft (`v0.3`, `3` vector SVGs) detailing sealed Bayesian forecasting, prospective baselines, and registry evaluation (`30/30` repo-wide verified seals, `2026-12-20` watch sync).
 
 ---
 

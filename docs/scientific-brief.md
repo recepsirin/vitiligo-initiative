@@ -1,6 +1,6 @@
 # Scientific Brief — Vitiligo State of the Art
 
-**Status:** Draft v0.3 (December 2026 — synchronized with `25/25` verified SHA-256 pre-registration seals [`23` Apache-2.0/CC-BY + `2` segregated `CC BY-NC 4.0` AlphaFold Kinome × ChEMBL 37 seals], `6/6` verified mechanisms, and `100%` completion of all `40` viable expression GEO cohorts)  
+**Status:** Draft v0.4 (December 2026 — synchronized with `30/30` verified SHA-256 pre-registration seals [`25` Apache-2.0/CC-BY + `4` segregated `CC BY-NC 4.0` AlphaFold Kinome × ChEMBL 37 seals + `1` segregated `HAI-DEF` EmbeddingGemma multimodal seal], `6/6` verified mechanisms, and `100%` completion of all `40` viable expression GEO cohorts)  
 **Audience:** Advisors, collaborators, funders  
 **Purpose:** Current disease biology, treatments, pre-registered translational findings, and open evidence gaps as the scientific basis for the initiative.
 
