@@ -14,6 +14,17 @@ What we decided about each lead from `vitiligo discover watch`, so that a lead t
 - **Tranquillo 2 Part Ia (NCT06072183), 50 vs 100 mg.** When public, and before Part Ib results: pre-register and seal durability forecast 2 (tapering).
 - **Evidence ranking items** (the watch marks them). When one's result is public: curate it into [`voi/ranking/resolved.json`](voi/ranking/README.md#prospective-test) and run `python scripts/model/voi_core.py rank-score`.
 
+## 2026-12-20 (weekly live watch sweep)
+
+- **Sealed forecast registry check (`vitiligo discover check-forecasts forecasts`):** **`0 of 59`** sealed response-rate forecasts have posted results on ClinicalTrials.gov; all seals pass integrity checks.
+- **Evidence watch (`vitiligo discover watch`):** Two new observational Europe PMC papers since `2026-12-12`, zero new ClinicalTrials.gov vitiligo trials, zero new NCBI GEO series. Also verified Tang et al. (*Nat. Commun.* 2026, `10.1038/s41467-026-68993-1`, porcine intradermal lipophilic `JAK1` siRNA) deposits Source Data only (no GEO RNA-seq accession).
+
+| Source & Lead | Decision | Reason |
+|---|---|---|
+| [Topical Ruxolitinib for Scalp Lichen Planopilaris in Patients Treated for Vitiligo: A Six-Patient 12-Week Observational Case Series](https://doi.org/10.1111/ijd.70820) (*Int J Dermatol*, 2026-12-14) | Not model data | 6-patient observational case series (`LPP` + vitiligo); no randomized placebo arm |
+| [Results of a real-world, multicenter, retrospective, observational study in patients affected by non-segmental vitiligo treated with ruxolitinib in the Lazio region (VIOLA-study)](https://doi.org/10.1080/09546634.2026.2770430) (*J Dermatolog Treat*, 2026-12-13) | Not model data | Retrospective real-world observational study; no randomized placebo arm |
+| [Intradermal delivery of lipophilic siRNAs enables prolonged skin retention and sustained gene silencing in a porcine model](https://doi.org/10.1038/s41467-026-68993-1) (*Nat. Commun.* 17:2292, 2026) | Cited in preprints; no GEO dataset | Porcine preclinical `JAK1` siRNA durability study (8-week skin retention, ≥1-month silencing); Source Data only, no GEO RNA-seq accession |
+
 ## 2026-12-13 (weekly live watch sweep)
 
 - **Sealed forecast registry check (`vitiligo discover check-forecasts forecasts`):** **`0 of 59`** sealed response-rate forecasts have posted results on ClinicalTrials.gov; all seals pass integrity checks (`NCT05583526` Tranquillo remains `COMPLETED`, `hasResults=False`; `NCT06072183` Tranquillo 2, `NCT06163326` Tranquillo LTE, `NCT06113445` STOP-V1, `NCT06113471` STOP-V2, `NCT06118411` Viti-Up, and `NCT07108283` zasocitinib [still Low/Medium/High only] all remain `ACTIVE_NOT_RECRUITING`, `hasResults=False`).

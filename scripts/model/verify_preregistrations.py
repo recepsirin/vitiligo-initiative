@@ -42,6 +42,7 @@ SEALS = {
     "docs/kinome/kinome-singlecell-spatial-preregistration.md": "forecasts/kinome-singlecell-spatial-preregistration.sha256",
     "docs/kinome/kinome-structure-genetics-escape-preregistration.md": "forecasts/kinome-structure-genetics-escape-preregistration.sha256",
     "docs/embeddinggemma/embeddinggemma-biomed-vitiligo-preregistration.md": "forecasts/embeddinggemma-biomed-vitiligo-preregistration.sha256",
+    "docs/durability/biopsy-compartment-deconv-preregistration.md": "forecasts/biopsy-compartment-deconv-preregistration.sha256",
 }
 
 

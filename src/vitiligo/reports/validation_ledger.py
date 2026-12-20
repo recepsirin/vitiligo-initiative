@@ -4,7 +4,7 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 28 pre-registration seals
+- Live SHA-256 verification of all 29 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
@@ -170,6 +170,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/embeddinggemma/embeddinggemma-biomed-vitiligo-preregistration.md",
         "forecasts/embeddinggemma-biomed-vitiligo-preregistration.sha256",
         "Google DeepMind EmbeddingGemma for Biomedicine 4-arm vitiligo multimodal audit (HAI-DEF / Apache-2.0)",
+    ),
+    (
+        "docs/durability/biopsy-compartment-deconv-preregistration.md",
+        "forecasts/biopsy-compartment-deconv-preregistration.sha256",
+        "GSE311770 105 1 mm biopsy single-cell NNLS compartment deconvolution & endothelial-residualized S_TRM audit",
     ),
 )
 
@@ -794,6 +799,43 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"(centered {float(g3a.get('biomed_setA_centered_auroc', 0.0)):.4f}), "
                     f"S1PR1+ endo vs T {float(s1_auc):.4f}; "
                     f"18 figures 440M I2T/T2I Recall@1 {float(g4.get('biomed_mean_recall1', 0.0)) * 100:.1f}% ceiling tie"
+                ),
+            }
+        )
+
+    bd = _read_json_optional(
+        root / "docs/durability/data/biopsy-compartment-deconv-validation.json"
+    )
+    if bd:
+        prim = bd.get("primary_sealed_priority_mask", {})
+        cal = bd.get("ambient_purified_dominant_lineage", {})
+        cg = cal.get("gates", {})
+        d0 = cg.get("D0", {})
+        d1a = cg.get("D1a", {})
+        d1b = cg.get("D1b", {})
+        d2a = cg.get("D2a", {})
+        d3 = cg.get("D3", {})
+        audits.append(
+            {
+                "id": bd.get("prereg_id"),
+                "domain": "Outcome 3/2 · 105 1 mm Biopsy NNLS Compartment Deconvolution (GSE311770)",
+                "verdict": (
+                    f"{d3.get('verdict')} "
+                    f"(Primary {prim.get('summary', {}).get('gates_passed')}/6 D0 ambient catch; "
+                    f"Amendment 1 {cal.get('summary', {}).get('gates_passed')}/6)"
+                ),
+                "passed": bool(
+                    d0.get("pass") and d1a.get("pass") and d2a.get("pass") and d3.get("pass")
+                ),
+                "summary": (
+                    f"240 non-circular markers (0% S_TRM/S_McSC overlap): LODO r={float(d0.get('mean_within_biopsy_r', 0.0)):.4f}; "
+                    f"1 mm dermal {float(d1a.get('median_1mm_dermal_fraction', 0.0)) * 100:.1f}% vs blister "
+                    f"{float(d1a.get('median_blister_dermal_fraction', 0.0)) * 100:.1f}% (AUROC={float(d1a.get('auroc', 0.0)):.4f}); "
+                    f"S1PR1 vs Keratinocyte rho={float(d1b.get('keratinocyte_s1pr1_spearman_rho', 0.0)):+.3f}, "
+                    f"Dermal {float(d1b.get('dermal_total_s1pr1_spearman_rho', 0.0)):+.3f}, "
+                    f"T_Cell {float(d1b.get('tcell_s1pr1_spearman_rho', 0.0)):+.3f}; "
+                    f"Melanocyte vs S_McSC rho={float(d2a.get('mel_vs_smcsc_spearman_rho', 0.0)):+.3f}; "
+                    f"D3 dermal-resid S_TRM AUROC={float(d3.get('dermal_resid_ls_vs_nl_auroc', 0.0)):.3f} (separation required)"
                 ),
             }
         )
