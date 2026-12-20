@@ -10,6 +10,7 @@ import pytest
 from vitiligo.reports.target_convergence import (
     DEFAULT_ROOT,
     TARGET_PANEL,
+    _sqlite_has_target_convergence_corpus,
     build_target_convergence_matrix,
     load_or_build_target_convergence_matrix,
     render_target_convergence_markdown,
@@ -72,14 +73,16 @@ def test_target_convergence_matches_committed_json() -> None:
     committed = json.loads(committed_path.read_text(encoding="utf-8"))
 
     db_path = DEFAULT_ROOT / "data" / "vitiligo.db"
-    if db_path.exists():
+    if _sqlite_has_target_convergence_corpus(db_path):
         live = build_target_convergence_matrix(DEFAULT_ROOT, db_path=db_path)
         assert live == committed
     else:
-        pytest.skip("data/vitiligo.db not present in lightweight test environment")
+        pytest.skip("populated data/vitiligo.db not present in lightweight test environment")
 
 
 def test_target_convergence_offline_fallback(tmp_path: Path) -> None:
+    import sqlite3
+
     committed_path = DEFAULT_ROOT / "docs" / "target-convergence-matrix.json"
     fake_docs = tmp_path / "docs"
     fake_docs.mkdir(parents=True)
@@ -94,6 +97,22 @@ def test_target_convergence_offline_fallback(tmp_path: Path) -> None:
     )
     assert loaded["source_mode"] == "precomputed_json_fallback"
     assert loaded["summary"]["n_targets"] == 33
+
+    # An empty SQLite file (e.g. created by an unrelated CLI/storage test in CI) must also fall back
+    empty_db = tmp_path / "empty.db"
+    conn = sqlite3.connect(empty_db)
+    conn.execute("CREATE TABLE priors (id INTEGER PRIMARY KEY)")
+    conn.execute("CREATE TABLE graph_edges (id INTEGER PRIMARY KEY)")
+    conn.execute("CREATE TABLE genetic_associations (id INTEGER PRIMARY KEY)")
+    conn.close()
+    loaded_empty = load_or_build_target_convergence_matrix(root=tmp_path, db_path=empty_db)
+    assert loaded_empty["source_mode"] == "precomputed_json_fallback"
+    assert set(loaded_empty["summary"]["clinically_validated_targets"]) == {
+        "JAK1",
+        "JAK2",
+        "JAK3",
+        "TYK2",
+    }
 
 
 def test_cli_report_target_matrix(tmp_path: Path) -> None:

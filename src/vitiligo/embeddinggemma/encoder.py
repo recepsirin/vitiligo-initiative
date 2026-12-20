@@ -14,13 +14,12 @@ from __future__ import annotations
 import math
 from collections.abc import Iterable, Mapping
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
-import torch
-from huggingface_hub import hf_hub_download
-from PIL import Image
-from transformers import AutoConfig, AutoImageProcessor, AutoModel, AutoTokenizer
+
+if TYPE_CHECKING:
+    import torch
 
 BIOMED_MODEL_ID = "google/embeddinggemma-biomed"
 BASE_MODEL_ID = "google/embeddinggemma-2"
@@ -74,6 +73,8 @@ def load_canonical_genes(tsv_path: Path | None = None) -> tuple[frozenset[str], 
     Returns ``(canonical_symbol_set, upper_to_canonical_symbol)``.
     """
     if tsv_path is None:
+        from huggingface_hub import hf_hub_download
+
         tsv_path = Path(hf_hub_download(BIOMED_MODEL_ID, "canonical_genes.tsv"))
     symbols: list[str] = []
     upper_map: dict[str, str] = {}
@@ -164,6 +165,8 @@ def _resolve_device_and_dtype(
     device: str | None,
     dtype: torch.dtype | None,
 ) -> tuple[str, torch.dtype]:
+    import torch
+
     # On CUDA, use bfloat16 on GPU. On macOS Apple Silicon, CPU AMX float32 + SDPA
     # outperforms PyTorch MPS across long abstracts, 6,400-token single cells, and
     # 2,520-patch multimodal images with zero MPS kernel stalls and exact fp32 precision.
@@ -190,6 +193,9 @@ class EmbeddingGemma2Encoder:
         dtype: torch.dtype | None = None,
         attn_implementation: str | None = None,
     ) -> None:
+        import torch
+        from transformers import AutoConfig, AutoImageProcessor, AutoModel, AutoTokenizer
+
         self.model_id = model_id
         self.include_vision = include_vision
         resolved_device = (
@@ -233,6 +239,8 @@ class EmbeddingGemma2Encoder:
 
     def close(self) -> None:
         """Release model weights and clear accelerator cache."""
+        import torch
+
         del self.model
         if self.device == "mps":
             torch.mps.empty_cache()
@@ -251,6 +259,8 @@ class EmbeddingGemma2Encoder:
         checkpoint_every: int = 1000,
     ) -> np.ndarray:
         """Encode texts with length-sorted dynamic micro-batching, float32 L2 norm, and resumable checkpoints."""
+        import torch
+
         n = len(texts)
         if n == 0:
             return np.zeros((0, 768), dtype=np.float32)
@@ -328,6 +338,9 @@ class EmbeddingGemma2Encoder:
 
     def encode_images(self, image_paths: list[Path]) -> np.ndarray:
         """Encode 2D RGB scientific/medical images into the shared 768-D vector space."""
+        import torch
+        from PIL import Image
+
         if not self.include_vision or self.image_processor is None:
             raise RuntimeError("Encoder was initialized with include_vision=False.")
         n = len(image_paths)

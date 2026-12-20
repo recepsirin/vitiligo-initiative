@@ -1102,14 +1102,34 @@ def build_target_convergence_matrix(
     }
 
 
+def _sqlite_has_target_convergence_corpus(db_path: Path) -> bool:
+    """Return True only when ``db_path`` exists and contains populated priors/KG tables."""
+    if not db_path.is_file():
+        return False
+    try:
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    except sqlite3.Error:
+        return False
+    try:
+        for table in ("priors", "graph_edges", "genetic_associations"):
+            row = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()
+            if not row or int(row[0]) <= 0:
+                return False
+        return True
+    except sqlite3.Error:
+        return False
+    finally:
+        conn.close()
+
+
 def load_or_build_target_convergence_matrix(
     root: Path = DEFAULT_ROOT,
     db_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Build live from SQLite + validation JSONs if DB exists; otherwise load committed JSON."""
+    """Build live from SQLite + validation JSONs if populated DB exists; otherwise load committed JSON."""
     root = Path(root)
     resolved_db = db_path if db_path is not None else (root / "data" / "vitiligo.db")
-    if resolved_db.exists():
+    if _sqlite_has_target_convergence_corpus(resolved_db):
         return build_target_convergence_matrix(root=root, db_path=resolved_db)
 
     fallback = root / "docs" / "target-convergence-matrix.json"

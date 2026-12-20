@@ -37,11 +37,6 @@ from typing import Any
 import numpy as np
 from scipy.sparse import csr_array, load_npz, save_npz
 from scipy.stats import wilcoxon
-from sklearn.decomposition import PCA
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
-from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
-from sklearn.preprocessing import StandardScaler
 
 from vitiligo.embed.bm25 import get_bm25_index
 from vitiligo.embed.cache import get_embedding_index
@@ -879,6 +874,9 @@ def _fit_transform_fold_pca50(
     x_te_raw: np.ndarray | csr_array,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Fit StandardScaler + PCA(n_components=50) strictly inside the training fold (zero leakage)."""
+    from sklearn.decomposition import PCA
+    from sklearn.preprocessing import StandardScaler
+
     x_tr_dense = (
         x_tr_raw.toarray().astype(np.float64, copy=False)
         if hasattr(x_tr_raw, "toarray")
@@ -910,6 +908,10 @@ def _multiclass_cv_probe(
     use_svd_pca: bool = False,
 ) -> dict[str, Any]:
     """Run strictly leak-free grouped or stratified CV linear probe."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import average_precision_score, f1_score
+    from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
+
     n_classes = len(classes)
     oof_probs = np.zeros((len(y), n_classes), dtype=np.float64)
     if groups is not None:
@@ -959,6 +961,9 @@ def _binary_lopo_probe(
     exact_donor_perm: bool = False,
 ) -> dict[str, Any]:
     """Run Leave-One-Patient-Out binary probe (or paired within-patient LOPO) with donor-level AUROC."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import roc_auc_score
+
     unique_pts = sorted(set(patient_ids.tolist()))
     oof_probs = np.zeros(len(y), dtype=np.float64)
     for pt in unique_pts:
@@ -1022,6 +1027,9 @@ def _cross_cohort_binary_transfer(
     *,
     use_svd_pca: bool = False,
 ) -> dict[str, Any]:
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import roc_auc_score
+
     if use_svd_pca:
         ftr, fte = _fit_transform_fold_pca50(x_tr, x_te)
     else:
@@ -1252,6 +1260,8 @@ def evaluate_arm3_crossmodal(
     emb_base: np.ndarray,
 ) -> dict[str, Any]:
     """Run Arm 3 world-first zero-shot Text -> Single-Cell retrieval & modality-gap audit."""
+    from sklearn.metrics import average_precision_score, roc_auc_score
+
     idx_298 = np.array([i for i, c in enumerate(cells) if c["cohort"] == "GSE298871"], dtype=int)
     lin_298 = np.array([cells[i]["lineage"] for i in idx_298])
     s1pr1_298 = np.array([float(cells[i]["s1pr1_umi"]) for i in idx_298])
