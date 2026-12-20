@@ -1,0 +1,2821 @@
+{
+  "protocol_id": "VAL-NICHE-2026-V1",
+  "license": "Apache-2.0",
+  "causal_ladder_ceiling": "< perturbation_in_vitro",
+  "generated_at_utc": "2026-12-20T13:22:39Z",
+  "source_seals": {
+    "seal_31_protocol": "PREREG-HUMAN-GENETICS-DRUGGABILITY-SAFETY-NICHE-2026-V1",
+    "seal_31_sha256_prefix": "be92477aa5e7",
+    "seal_32_protocol": "PREREG-TOPICAL-PERMEATION-POTENCY-KIT-SELECTIVITY-2026-V1",
+    "seal_32_sha256_prefix": "96aee903a2d0"
+  },
+  "summary": {
+    "protocol_id": "VAL-NICHE-2026-V1",
+    "causal_ladder_ceiling": "< perturbation_in_vitro",
+    "license": "Apache-2.0",
+    "n_calibration_cohorts": 3,
+    "n_endpoints_calibrated": 12,
+    "n_qualified_leads": 5,
+    "n_controls_and_watches": 5,
+    "explant_ifn_jak_sd_log2": 0.5081,
+    "explant_cxcl9_sd_log2": 1.4513,
+    "explant_composite_sd_reduction_ratio": 2.86,
+    "explant_n_50pct_ifn_jak_paired_alpha01": 7,
+    "explant_n_50pct_cxcl9_unpaired_alpha05": 35,
+    "melanocyte_trophic5_sd_log2": 0.23,
+    "melanocyte_n_30pct_tox_paired_alpha01": 6,
+    "melanocyte_mel_diff_sd_log2": 0.2982,
+    "explant_trophic5_sd_log2": 0.2038,
+    "skin3d_within_plate_sd_log2": 0.062,
+    "skin3d_unblocked_sd_log2": 0.1538,
+    "recommended_donors": {
+      "stage1_melanocyte_safety": 6,
+      "stage2_3d_skin_topical": 6,
+      "stage3_explant_escape_addon": 8
+    }
+  },
+  "stages": [
+    {
+      "stage_id": "STAGE_1_MELANOCYTE_SAFETY",
+      "title": "Stage 1 — Primary Human Melanocyte Paired-Donor KIT/Trophic Safety Counter-Screen",
+      "anchor_cohort": "GSE129921",
+      "recommended_donors": 6,
+      "design": "Paired human donor primary melanocytes (+/- IFN-gamma; 3-point ChEMBL IC50 ladder)",
+      "primary_endpoint": "TROPHIC_5g (KIT/MET/EDNRB/FZD1/CDH1) & MEL_DIFF_5g (TYR/DCT/PMEL/MLANA/MITF)",
+      "empirical_sd_log2": 0.23,
+      "power_at_recommended_n_30pct_tox_alpha01": 0.8481,
+      "mde_linear_pct_at_n6_alpha05": 20.4,
+      "controls": [
+        "Vehicle neutral: 0.1% DMSO / isotype IgG (empirical GSE129921 drift +0.21 +/- 0.10 log2)",
+        "Positive KIT toxicity control: Pazopanib (100 nM / 1 uM; 76/1,525 CT.gov pigment AEs)",
+        "Cytokine injury control: Recombinant human IFN-gamma (10 ng/mL; empirical TROPHIC_5g delta -1.03 log2)"
+      ],
+      "go_nogo_gate": "PASS if at 10x ChEMBL median IC50: (a) TROPHIC_5g & MEL_DIFF_5g decline < 30% (delta > -0.515 log2) vs DMSO, (b) cell viability >= 85% (CellTiter-Glo), and (c) positive control Pazopanib suppresses KIT/MEL_DIFF >= 30%."
+    },
+    {
+      "stage_id": "STAGE_2_3D_SKIN_TOPICAL_PERMEATION",
+      "title": "Stage 2 — 3D Pigmented Human Epidermis (MEL-300-B) Topical Permeation & Barrier Rescue",
+      "anchor_cohort": "GSE272551",
+      "recommended_donors": 6,
+      "design": "Plate-blocked topical application (3 inserts/plate x 2 donor lots = 6/arm) under basal + IFN-gamma",
+      "primary_endpoint": "MEL_DIFF_5g, TROPHIC_5g, epidermal Fontana-Masson melanin, & Franz/tissue drug concentration",
+      "empirical_sd_log2": 0.062,
+      "power_at_recommended_n_30pct_tox_alpha05": 1.0,
+      "mde_linear_pct_at_n6_alpha05": 7.4,
+      "controls": [
+        "Topical positive efficacy benchmark: Ruxolitinib 1.5% cream / 300 nM (Potts-Guy log10 Kp -2.13)",
+        "Vehicle control: matched topical cream/hydrogel vehicle (plate-blocked within each lot)",
+        "Topical safety negative comparator: Pazopanib topical control"
+      ],
+      "go_nogo_gate": "PASS for topical small molecules (MAVORIXAFOR passive vehicle; MARAVIROC enhanced vehicle) if epidermal tissue free concentration >= 10x ChEMBL IC50 at 24h without barrier/melanin loss (MEL_DIFF_5g within 20% of vehicle)."
+    },
+    {
+      "stage_id": "STAGE_3_EXPLANT_JAK1_ESCAPE_ADDON",
+      "title": "Stage 3 — Ex Vivo Human Skin Explants: JAK1-Escape Add-On & Receptor Preservation",
+      "anchor_cohort": "GSE234070",
+      "recommended_donors": 8,
+      "design": "Donor-matched split-skin explants (IFN-gamma + sub-maximal ruxolitinib +/- escape lead)",
+      "primary_endpoint": "IFN_JAK_16g composite PD suppression & TROPHIC_5g melanocyte receptor restoration",
+      "empirical_sd_log2": 0.5081,
+      "power_at_recommended_n_50pct_drop_paired_alpha01": 0.9441,
+      "power_at_recommended_n_50pct_drop_unpaired_alpha05": 0.9549,
+      "mde_linear_pct_at_n8_alpha05": 41.2,
+      "controls": [
+        "Unstimulated matched explant baseline (vehicle control)",
+        "IFN-gamma + sub-maximal ruxolitinib (30 nM) monotherapy comparator (models incomplete JAK1 blockade)",
+        "IFN-gamma + high-dose ruxolitinib (300 nM) or Emapalumab (10 ug/mL) maximal suppression control"
+      ],
+      "go_nogo_gate": "PASS (promotes lead from < perturbation_in_vitro to ex-vivo human validated) if add-on reduces residual IFN_JAK_16g >= 35% (delta <= -0.62 log2, p < 0.01) beyond sub-maximal ruxolitinib OR restores TROPHIC_5g >= +0.50 log2 while preserving epidermal CDH1/KIT."
+    }
+  ],
+  "endpoints": [
+    {
+      "cohort": "GSE234070",
+      "system_label": "Ex vivo human skin explants (IFN-gamma +/- JAK1 siRNA)",
+      "endpoint_id": "explant_ifn_jak_16g",
+      "endpoint_label": "Explant IFN/JAK 16-gene PD module",
+      "n_genes": 16,
+      "observed_design": "two_sample",
+      "n_observed": 4,
+      "empirical_delta_log2": -0.6842,
+      "sd_log2": 0.5081,
+      "vehicle_drift_log2": -0.0393,
+      "vehicle_sd_log2": 0.086,
+      "notes": "Primary pharmacodynamic endpoint (16-gene composite cuts SD ~2.8x vs single-gene CXCL9).",
+      "min_n_80pct_power": {
+        "drop_50pct_alpha_05": 6,
+        "drop_50pct_alpha_01": 8,
+        "drop_35pct_alpha_05": 12,
+        "tox_30pct_alpha_05": 17,
+        "tox_30pct_alpha_01": 25,
+        "drop_50pct_paired_alpha_05": 5,
+        "drop_50pct_paired_alpha_01": 7,
+        "tox_30pct_paired_alpha_01": 15
+      },
+      "mde_80pct_power": {
+        "n6_alpha_05_log2": 0.9123,
+        "n6_alpha_05_linear_pct": 46.9,
+        "n6_paired_alpha_05_log2": 0.7289,
+        "n6_paired_alpha_05_linear_pct": 39.7,
+        "n8_alpha_05_log2": 0.7655,
+        "n8_alpha_05_linear_pct": 41.2
+      },
+      "power_curves": {
+        "drop_50pct_log2_1_00": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.4514,
+            "power_alpha_01_bonf5": 0.1514,
+            "power_paired_alpha_05": 0.4609,
+            "power_paired_alpha_01_bonf5": 0.1181
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.6432,
+            "power_alpha_01_bonf5": 0.3019,
+            "power_paired_alpha_05": 0.7429,
+            "power_paired_alpha_01_bonf5": 0.2981
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.7778,
+            "power_alpha_01_bonf5": 0.4614,
+            "power_paired_alpha_05": 0.9006,
+            "power_paired_alpha_01_bonf5": 0.5322
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.8661,
+            "power_alpha_01_bonf5": 0.6054,
+            "power_paired_alpha_05": 0.9664,
+            "power_paired_alpha_01_bonf5": 0.7368
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.9549,
+            "power_alpha_01_bonf5": 0.8119,
+            "power_paired_alpha_05": 0.997,
+            "power_paired_alpha_01_bonf5": 0.9441
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.9859,
+            "power_alpha_01_bonf5": 0.9204,
+            "power_paired_alpha_05": 0.9998,
+            "power_paired_alpha_01_bonf5": 0.9918
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.9959,
+            "power_alpha_01_bonf5": 0.9692,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9991
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.9997,
+            "power_alpha_01_bonf5": 0.9962,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "drop_35pct_log2_0_62": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.2129,
+            "power_alpha_01_bonf5": 0.0565,
+            "power_paired_alpha_05": 0.2367,
+            "power_paired_alpha_01_bonf5": 0.0532
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.3085,
+            "power_alpha_01_bonf5": 0.1012,
+            "power_paired_alpha_05": 0.3946,
+            "power_paired_alpha_01_bonf5": 0.1128
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.3987,
+            "power_alpha_01_bonf5": 0.1545,
+            "power_paired_alpha_05": 0.5451,
+            "power_paired_alpha_01_bonf5": 0.2003
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.4819,
+            "power_alpha_01_bonf5": 0.2136,
+            "power_paired_alpha_05": 0.6711,
+            "power_paired_alpha_01_bonf5": 0.3066
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.6242,
+            "power_alpha_01_bonf5": 0.3393,
+            "power_paired_alpha_05": 0.8416,
+            "power_paired_alpha_01_bonf5": 0.5302
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.7347,
+            "power_alpha_01_bonf5": 0.4636,
+            "power_paired_alpha_05": 0.9294,
+            "power_paired_alpha_01_bonf5": 0.7158
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.8168,
+            "power_alpha_01_bonf5": 0.577,
+            "power_paired_alpha_05": 0.9703,
+            "power_paired_alpha_01_bonf5": 0.8425
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.9173,
+            "power_alpha_01_bonf5": 0.7552,
+            "power_paired_alpha_05": 0.9953,
+            "power_paired_alpha_01_bonf5": 0.9602
+          }
+        ],
+        "tox_30pct_log2_0_51": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.1616,
+            "power_alpha_01_bonf5": 0.0404,
+            "power_paired_alpha_05": 0.1823,
+            "power_paired_alpha_01_bonf5": 0.0398
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.2277,
+            "power_alpha_01_bonf5": 0.0678,
+            "power_paired_alpha_05": 0.2945,
+            "power_paired_alpha_01_bonf5": 0.0775
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.2923,
+            "power_alpha_01_bonf5": 0.1001,
+            "power_paired_alpha_05": 0.4095,
+            "power_paired_alpha_01_bonf5": 0.132
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.3547,
+            "power_alpha_01_bonf5": 0.1363,
+            "power_paired_alpha_05": 0.5166,
+            "power_paired_alpha_01_bonf5": 0.1999
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.4706,
+            "power_alpha_01_bonf5": 0.2167,
+            "power_paired_alpha_05": 0.6916,
+            "power_paired_alpha_01_bonf5": 0.3578
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.5726,
+            "power_alpha_01_bonf5": 0.3027,
+            "power_paired_alpha_05": 0.8128,
+            "power_paired_alpha_01_bonf5": 0.5169
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.6596,
+            "power_alpha_01_bonf5": 0.3895,
+            "power_paired_alpha_05": 0.8905,
+            "power_paired_alpha_01_bonf5": 0.6555
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.7915,
+            "power_alpha_01_bonf5": 0.5518,
+            "power_paired_alpha_05": 0.9656,
+            "power_paired_alpha_01_bonf5": 0.8455
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "GSE234070",
+      "system_label": "Ex vivo human skin explants (IFN-gamma +/- JAK1 siRNA)",
+      "endpoint_id": "explant_cxcl9_single",
+      "endpoint_label": "Explant single-gene CXCL9",
+      "n_genes": 1,
+      "observed_design": "two_sample",
+      "n_observed": 4,
+      "empirical_delta_log2": -0.7101,
+      "sd_log2": 1.4513,
+      "vehicle_drift_log2": -0.515,
+      "vehicle_sd_log2": 0.1902,
+      "notes": "High-variance single chemokine readout illustrating why composite PD panels reduce donor N.",
+      "min_n_80pct_power": {
+        "drop_50pct_alpha_05": 35,
+        "drop_50pct_alpha_01": 51,
+        "drop_35pct_alpha_05": null,
+        "tox_30pct_alpha_05": null,
+        "tox_30pct_alpha_01": null,
+        "drop_50pct_paired_alpha_05": 19,
+        "drop_50pct_paired_alpha_01": 28,
+        "tox_30pct_paired_alpha_01": null
+      },
+      "mde_80pct_power": {
+        "n6_alpha_05_log2": 2.6059,
+        "n6_alpha_05_linear_pct": 83.6,
+        "n6_paired_alpha_05_log2": 2.082,
+        "n6_paired_alpha_05_linear_pct": 76.4,
+        "n8_alpha_05_log2": 2.1866,
+        "n8_alpha_05_linear_pct": 78.0
+      },
+      "power_curves": {
+        "drop_50pct_log2_1_00": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.1013,
+            "power_alpha_01_bonf5": 0.0232,
+            "power_paired_alpha_05": 0.1137,
+            "power_paired_alpha_01_bonf5": 0.0239
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.1312,
+            "power_alpha_01_bonf5": 0.0338,
+            "power_paired_alpha_05": 0.166,
+            "power_paired_alpha_01_bonf5": 0.0391
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.1611,
+            "power_alpha_01_bonf5": 0.0457,
+            "power_paired_alpha_05": 0.2223,
+            "power_paired_alpha_01_bonf5": 0.0596
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.191,
+            "power_alpha_01_bonf5": 0.0588,
+            "power_paired_alpha_05": 0.2795,
+            "power_paired_alpha_01_bonf5": 0.0847
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.2503,
+            "power_alpha_01_bonf5": 0.088,
+            "power_paired_alpha_05": 0.3912,
+            "power_paired_alpha_01_bonf5": 0.146
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.3085,
+            "power_alpha_01_bonf5": 0.1205,
+            "power_paired_alpha_05": 0.4942,
+            "power_paired_alpha_01_bonf5": 0.2177
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.365,
+            "power_alpha_01_bonf5": 0.1557,
+            "power_paired_alpha_05": 0.5856,
+            "power_paired_alpha_01_bonf5": 0.295
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.4707,
+            "power_alpha_01_bonf5": 0.2317,
+            "power_paired_alpha_05": 0.7313,
+            "power_paired_alpha_01_bonf5": 0.4515
+          }
+        ],
+        "drop_35pct_log2_0_62": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.0697,
+            "power_alpha_01_bonf5": 0.0149,
+            "power_paired_alpha_05": 0.0751,
+            "power_paired_alpha_01_bonf5": 0.0154
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.0809,
+            "power_alpha_01_bonf5": 0.0185,
+            "power_paired_alpha_05": 0.0949,
+            "power_paired_alpha_01_bonf5": 0.0207
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.0921,
+            "power_alpha_01_bonf5": 0.0224,
+            "power_paired_alpha_05": 0.1162,
+            "power_paired_alpha_01_bonf5": 0.0273
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.1033,
+            "power_alpha_01_bonf5": 0.0265,
+            "power_paired_alpha_05": 0.1381,
+            "power_paired_alpha_01_bonf5": 0.0349
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.1257,
+            "power_alpha_01_bonf5": 0.0352,
+            "power_paired_alpha_05": 0.183,
+            "power_paired_alpha_01_bonf5": 0.0527
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.1483,
+            "power_alpha_01_bonf5": 0.0446,
+            "power_paired_alpha_05": 0.2282,
+            "power_paired_alpha_01_bonf5": 0.0733
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.171,
+            "power_alpha_01_bonf5": 0.0546,
+            "power_paired_alpha_05": 0.2732,
+            "power_paired_alpha_01_bonf5": 0.0962
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.2164,
+            "power_alpha_01_bonf5": 0.0764,
+            "power_paired_alpha_05": 0.361,
+            "power_paired_alpha_01_bonf5": 0.1478
+          }
+        ],
+        "tox_30pct_log2_0_51": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.0635,
+            "power_alpha_01_bonf5": 0.0133,
+            "power_paired_alpha_05": 0.0673,
+            "power_paired_alpha_01_bonf5": 0.0137
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.0711,
+            "power_alpha_01_bonf5": 0.0157,
+            "power_paired_alpha_05": 0.0808,
+            "power_paired_alpha_01_bonf5": 0.0172
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.0787,
+            "power_alpha_01_bonf5": 0.0183,
+            "power_paired_alpha_05": 0.0952,
+            "power_paired_alpha_01_bonf5": 0.0216
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.0863,
+            "power_alpha_01_bonf5": 0.0209,
+            "power_paired_alpha_05": 0.11,
+            "power_paired_alpha_01_bonf5": 0.0265
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.1015,
+            "power_alpha_01_bonf5": 0.0265,
+            "power_paired_alpha_05": 0.1404,
+            "power_paired_alpha_01_bonf5": 0.0376
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.1167,
+            "power_alpha_01_bonf5": 0.0324,
+            "power_paired_alpha_05": 0.1713,
+            "power_paired_alpha_01_bonf5": 0.0503
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.1321,
+            "power_alpha_01_bonf5": 0.0387,
+            "power_paired_alpha_05": 0.2023,
+            "power_paired_alpha_01_bonf5": 0.0643
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.163,
+            "power_alpha_01_bonf5": 0.0521,
+            "power_paired_alpha_05": 0.2643,
+            "power_paired_alpha_01_bonf5": 0.0955
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "GSE234070",
+      "system_label": "Ex vivo human skin explants (IFN-gamma +/- JAK1 siRNA)",
+      "endpoint_id": "explant_cxcl10_single",
+      "endpoint_label": "Explant single-gene CXCL10",
+      "n_genes": 1,
+      "observed_design": "two_sample",
+      "n_observed": 4,
+      "empirical_delta_log2": -1.1133,
+      "sd_log2": 1.1495,
+      "vehicle_drift_log2": -0.3953,
+      "vehicle_sd_log2": 0.4635,
+      "notes": "Secondary single chemokine qPCR readout under IFN-gamma stimulation.",
+      "min_n_80pct_power": {
+        "drop_50pct_alpha_05": 22,
+        "drop_50pct_alpha_01": 33,
+        "drop_35pct_alpha_05": 55,
+        "tox_30pct_alpha_05": 80,
+        "tox_30pct_alpha_01": null,
+        "drop_50pct_paired_alpha_05": 13,
+        "drop_50pct_paired_alpha_01": 19,
+        "tox_30pct_paired_alpha_01": 62
+      },
+      "mde_80pct_power": {
+        "n6_alpha_05_log2": 2.064,
+        "n6_alpha_05_linear_pct": 76.1,
+        "n6_paired_alpha_05_log2": 1.649,
+        "n6_paired_alpha_05_linear_pct": 68.1,
+        "n8_alpha_05_log2": 1.7319,
+        "n8_alpha_05_linear_pct": 69.9
+      },
+      "power_curves": {
+        "drop_50pct_log2_1_00": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.1321,
+            "power_alpha_01_bonf5": 0.0318,
+            "power_paired_alpha_05": 0.1495,
+            "power_paired_alpha_01_bonf5": 0.0321
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.1806,
+            "power_alpha_01_bonf5": 0.0504,
+            "power_paired_alpha_05": 0.2331,
+            "power_paired_alpha_01_bonf5": 0.0583
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.2287,
+            "power_alpha_01_bonf5": 0.0721,
+            "power_paired_alpha_05": 0.3213,
+            "power_paired_alpha_01_bonf5": 0.0952
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.2761,
+            "power_alpha_01_bonf5": 0.0962,
+            "power_paired_alpha_05": 0.4078,
+            "power_paired_alpha_01_bonf5": 0.1413
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.3675,
+            "power_alpha_01_bonf5": 0.1504,
+            "power_paired_alpha_05": 0.5631,
+            "power_paired_alpha_01_bonf5": 0.2525
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.4528,
+            "power_alpha_01_bonf5": 0.2102,
+            "power_paired_alpha_05": 0.6882,
+            "power_paired_alpha_01_bonf5": 0.3749
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.5309,
+            "power_alpha_01_bonf5": 0.2732,
+            "power_paired_alpha_05": 0.7832,
+            "power_paired_alpha_01_bonf5": 0.4949
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.6632,
+            "power_alpha_01_bonf5": 0.4011,
+            "power_paired_alpha_05": 0.9014,
+            "power_paired_alpha_01_bonf5": 0.697
+          }
+        ],
+        "drop_35pct_log2_0_62": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.0814,
+            "power_alpha_01_bonf5": 0.0179,
+            "power_paired_alpha_05": 0.0898,
+            "power_paired_alpha_01_bonf5": 0.0186
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.0996,
+            "power_alpha_01_bonf5": 0.024,
+            "power_paired_alpha_05": 0.1216,
+            "power_paired_alpha_01_bonf5": 0.0274
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.1177,
+            "power_alpha_01_bonf5": 0.0306,
+            "power_paired_alpha_05": 0.156,
+            "power_paired_alpha_01_bonf5": 0.0387
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.1358,
+            "power_alpha_01_bonf5": 0.0377,
+            "power_paired_alpha_05": 0.1914,
+            "power_paired_alpha_01_bonf5": 0.0522
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.1722,
+            "power_alpha_01_bonf5": 0.0533,
+            "power_paired_alpha_05": 0.263,
+            "power_paired_alpha_01_bonf5": 0.0846
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.2085,
+            "power_alpha_01_bonf5": 0.0703,
+            "power_paired_alpha_05": 0.3335,
+            "power_paired_alpha_01_bonf5": 0.1227
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.2448,
+            "power_alpha_01_bonf5": 0.0888,
+            "power_paired_alpha_05": 0.4013,
+            "power_paired_alpha_01_bonf5": 0.1653
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.3161,
+            "power_alpha_01_bonf5": 0.1293,
+            "power_paired_alpha_05": 0.5253,
+            "power_paired_alpha_01_bonf5": 0.2588
+          }
+        ],
+        "tox_30pct_log2_0_51": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.0715,
+            "power_alpha_01_bonf5": 0.0154,
+            "power_paired_alpha_05": 0.0774,
+            "power_paired_alpha_01_bonf5": 0.0159
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.0838,
+            "power_alpha_01_bonf5": 0.0193,
+            "power_paired_alpha_05": 0.0991,
+            "power_paired_alpha_01_bonf5": 0.0217
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.096,
+            "power_alpha_01_bonf5": 0.0236,
+            "power_paired_alpha_05": 0.1224,
+            "power_paired_alpha_01_bonf5": 0.029
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.1083,
+            "power_alpha_01_bonf5": 0.0282,
+            "power_paired_alpha_05": 0.1464,
+            "power_paired_alpha_01_bonf5": 0.0375
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.1329,
+            "power_alpha_01_bonf5": 0.0379,
+            "power_paired_alpha_05": 0.1955,
+            "power_paired_alpha_01_bonf5": 0.0574
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.1577,
+            "power_alpha_01_bonf5": 0.0484,
+            "power_paired_alpha_05": 0.2449,
+            "power_paired_alpha_01_bonf5": 0.0805
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.1825,
+            "power_alpha_01_bonf5": 0.0596,
+            "power_paired_alpha_05": 0.2939,
+            "power_paired_alpha_01_bonf5": 0.1063
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.2322,
+            "power_alpha_01_bonf5": 0.0841,
+            "power_paired_alpha_05": 0.3884,
+            "power_paired_alpha_01_bonf5": 0.1643
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "GSE234070",
+      "system_label": "Ex vivo human skin explants (IFN-gamma +/- JAK1 siRNA)",
+      "endpoint_id": "explant_trophic_5g",
+      "endpoint_label": "Explant melanocyte trophic 5-receptor panel (KIT/MET/EDNRB/FZD1/CDH1)",
+      "n_genes": 5,
+      "observed_design": "two_sample",
+      "n_observed": 4,
+      "empirical_delta_log2": 0.0667,
+      "sd_log2": 0.2038,
+      "vehicle_drift_log2": 0.2372,
+      "vehicle_sd_log2": 0.3252,
+      "notes": "Preservation endpoint guarding melanocyte trophic receptors during escape-axis inhibition.",
+      "min_n_80pct_power": {
+        "drop_50pct_alpha_05": 3,
+        "drop_50pct_alpha_01": 3,
+        "drop_35pct_alpha_05": 4,
+        "tox_30pct_alpha_05": 4,
+        "tox_30pct_alpha_01": 6,
+        "drop_50pct_paired_alpha_05": 3,
+        "drop_50pct_paired_alpha_01": 4,
+        "tox_30pct_paired_alpha_01": 6
+      },
+      "mde_80pct_power": {
+        "n6_alpha_05_log2": 0.3659,
+        "n6_alpha_05_linear_pct": 22.4,
+        "n6_paired_alpha_05_log2": 0.2924,
+        "n6_paired_alpha_05_linear_pct": 18.3,
+        "n8_alpha_05_log2": 0.3071,
+        "n8_alpha_05_linear_pct": 19.2
+      },
+      "power_curves": {
+        "drop_50pct_log2_1_00": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.9911,
+            "power_alpha_01_bonf5": 0.8178,
+            "power_paired_alpha_05": 0.9719,
+            "power_paired_alpha_01_bonf5": 0.5175
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.9999,
+            "power_alpha_01_bonf5": 0.988,
+            "power_paired_alpha_05": 0.9999,
+            "power_paired_alpha_01_bonf5": 0.953
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9996,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9994
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "drop_35pct_log2_0_62": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.7948,
+            "power_alpha_01_bonf5": 0.3905,
+            "power_paired_alpha_05": 0.7562,
+            "power_paired_alpha_01_bonf5": 0.25
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.9454,
+            "power_alpha_01_bonf5": 0.7041,
+            "power_paired_alpha_05": 0.9709,
+            "power_paired_alpha_01_bonf5": 0.6343
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.9871,
+            "power_alpha_01_bonf5": 0.8859,
+            "power_paired_alpha_05": 0.9982,
+            "power_paired_alpha_01_bonf5": 0.9042
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.9972,
+            "power_alpha_01_bonf5": 0.9624,
+            "power_paired_alpha_05": 0.9999,
+            "power_paired_alpha_01_bonf5": 0.9854
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.9999,
+            "power_alpha_01_bonf5": 0.997,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9999
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9998,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "tox_30pct_log2_0_51": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.6441,
+            "power_alpha_01_bonf5": 0.2624,
+            "power_paired_alpha_05": 0.6261,
+            "power_paired_alpha_01_bonf5": 0.1816
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.8429,
+            "power_alpha_01_bonf5": 0.512,
+            "power_paired_alpha_05": 0.9036,
+            "power_paired_alpha_01_bonf5": 0.4732
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.9359,
+            "power_alpha_01_bonf5": 0.7184,
+            "power_paired_alpha_05": 0.9833,
+            "power_paired_alpha_01_bonf5": 0.7656
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.9753,
+            "power_alpha_01_bonf5": 0.8531,
+            "power_paired_alpha_05": 0.9977,
+            "power_paired_alpha_01_bonf5": 0.9254
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.9967,
+            "power_alpha_01_bonf5": 0.9677,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9964
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.9996,
+            "power_alpha_01_bonf5": 0.9942,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9999
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9991,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "GSE234070",
+      "system_label": "Ex vivo human skin explants (IFN-gamma +/- JAK1 siRNA)",
+      "endpoint_id": "explant_mel_diff_5g",
+      "endpoint_label": "Explant melanocyte differentiation 5-gene panel (TYR/DCT/PMEL/MLANA/MITF)",
+      "n_genes": 4,
+      "observed_design": "two_sample",
+      "n_observed": 4,
+      "empirical_delta_log2": 0.0854,
+      "sd_log2": 0.1971,
+      "vehicle_drift_log2": 0.2355,
+      "vehicle_sd_log2": 0.3908,
+      "notes": "Pigment lineage stability readout in full-thickness ex vivo human skin.",
+      "min_n_80pct_power": {
+        "drop_50pct_alpha_05": 3,
+        "drop_50pct_alpha_01": 3,
+        "drop_35pct_alpha_05": 3,
+        "tox_30pct_alpha_05": 4,
+        "tox_30pct_alpha_01": 6,
+        "drop_50pct_paired_alpha_05": 3,
+        "drop_50pct_paired_alpha_01": 4,
+        "tox_30pct_paired_alpha_01": 6
+      },
+      "mde_80pct_power": {
+        "n6_alpha_05_log2": 0.3539,
+        "n6_alpha_05_linear_pct": 21.8,
+        "n6_paired_alpha_05_log2": 0.2827,
+        "n6_paired_alpha_05_linear_pct": 17.8,
+        "n8_alpha_05_log2": 0.297,
+        "n8_alpha_05_linear_pct": 18.6
+      },
+      "power_curves": {
+        "drop_50pct_log2_1_00": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.9939,
+            "power_alpha_01_bonf5": 0.8434,
+            "power_paired_alpha_05": 0.978,
+            "power_paired_alpha_01_bonf5": 0.5409
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.9999,
+            "power_alpha_01_bonf5": 0.992,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9631
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9998,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9997
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "drop_35pct_log2_0_62": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.8191,
+            "power_alpha_01_bonf5": 0.4173,
+            "power_paired_alpha_05": 0.7781,
+            "power_paired_alpha_01_bonf5": 0.2642
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.9572,
+            "power_alpha_01_bonf5": 0.7373,
+            "power_paired_alpha_05": 0.9777,
+            "power_paired_alpha_01_bonf5": 0.6635
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.9911,
+            "power_alpha_01_bonf5": 0.9079,
+            "power_paired_alpha_05": 0.9989,
+            "power_paired_alpha_01_bonf5": 0.922
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.9983,
+            "power_alpha_01_bonf5": 0.9727,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9899
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.9999,
+            "power_alpha_01_bonf5": 0.9983,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9999,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "tox_30pct_log2_0_51": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.6716,
+            "power_alpha_01_bonf5": 0.2821,
+            "power_paired_alpha_05": 0.6494,
+            "power_paired_alpha_01_bonf5": 0.1923
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.8653,
+            "power_alpha_01_bonf5": 0.5452,
+            "power_paired_alpha_05": 0.9193,
+            "power_paired_alpha_01_bonf5": 0.5006
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.9492,
+            "power_alpha_01_bonf5": 0.7522,
+            "power_paired_alpha_05": 0.988,
+            "power_paired_alpha_01_bonf5": 0.7942
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.982,
+            "power_alpha_01_bonf5": 0.8789,
+            "power_paired_alpha_05": 0.9986,
+            "power_paired_alpha_01_bonf5": 0.9412
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.998,
+            "power_alpha_01_bonf5": 0.977,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9978
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.9998,
+            "power_alpha_01_bonf5": 0.9965,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9995,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "GSE129921",
+      "system_label": "Primary human melanocytes (paired donors, IFN-gamma vs PBS + DMSO)",
+      "endpoint_id": "mel_trophic_5g",
+      "endpoint_label": "Primary melanocyte trophic 5-receptor panel (KIT/MET/EDNRB/FZD1/CDH1)",
+      "n_genes": 5,
+      "observed_design": "paired",
+      "n_observed": 4,
+      "empirical_delta_log2": -1.0326,
+      "sd_log2": 0.23,
+      "vehicle_drift_log2": 0.2112,
+      "vehicle_sd_log2": 0.1029,
+      "notes": "Primary Stage-1 paired-donor safety counter-screen; cuts SD 2.6x vs single-gene KIT.",
+      "min_n_80pct_power": {
+        "drop_50pct_alpha_05": 3,
+        "drop_50pct_alpha_01": 4,
+        "drop_35pct_alpha_05": 4,
+        "tox_30pct_alpha_05": 4,
+        "tox_30pct_alpha_01": 6,
+        "drop_50pct_paired_alpha_05": 3,
+        "drop_50pct_paired_alpha_01": 4,
+        "tox_30pct_paired_alpha_01": 6
+      },
+      "mde_80pct_power": {
+        "n6_alpha_05_log2": 0.3299,
+        "n6_alpha_05_linear_pct": 20.4,
+        "n6_paired_alpha_05_log2": 0.3299,
+        "n6_paired_alpha_05_linear_pct": 20.4,
+        "n8_alpha_05_log2": 0.2659,
+        "n8_alpha_05_linear_pct": 16.8
+      },
+      "power_curves": {
+        "drop_50pct_log2_1_00": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.9402,
+            "power_alpha_01_bonf5": 0.4369,
+            "power_paired_alpha_05": 0.9402,
+            "power_paired_alpha_01_bonf5": 0.4369
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.9995,
+            "power_alpha_01_bonf5": 0.9012,
+            "power_paired_alpha_05": 0.9995,
+            "power_paired_alpha_01_bonf5": 0.9012
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9963,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9963
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "drop_35pct_log2_0_62": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.6734,
+            "power_alpha_01_bonf5": 0.2039,
+            "power_paired_alpha_05": 0.6734,
+            "power_paired_alpha_01_bonf5": 0.2039
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.9337,
+            "power_alpha_01_bonf5": 0.5294,
+            "power_paired_alpha_05": 0.9337,
+            "power_paired_alpha_01_bonf5": 0.5294
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.9916,
+            "power_alpha_01_bonf5": 0.8221,
+            "power_paired_alpha_05": 0.9916,
+            "power_paired_alpha_01_bonf5": 0.8221
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.9992,
+            "power_alpha_01_bonf5": 0.9549,
+            "power_paired_alpha_05": 0.9992,
+            "power_paired_alpha_01_bonf5": 0.9549
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9988,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9988
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "tox_30pct_log2_0_51": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.5431,
+            "power_alpha_01_bonf5": 0.1474,
+            "power_paired_alpha_05": 0.5431,
+            "power_paired_alpha_01_bonf5": 0.1474
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.8339,
+            "power_alpha_01_bonf5": 0.3813,
+            "power_paired_alpha_05": 0.8339,
+            "power_paired_alpha_01_bonf5": 0.3813
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.955,
+            "power_alpha_01_bonf5": 0.6539,
+            "power_paired_alpha_05": 0.955,
+            "power_paired_alpha_01_bonf5": 0.6539
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.9898,
+            "power_alpha_01_bonf5": 0.8481,
+            "power_paired_alpha_05": 0.9898,
+            "power_paired_alpha_01_bonf5": 0.8481
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.9996,
+            "power_alpha_01_bonf5": 0.9831,
+            "power_paired_alpha_05": 0.9996,
+            "power_paired_alpha_01_bonf5": 0.9831
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9989,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9989
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9999,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9999
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "GSE129921",
+      "system_label": "Primary human melanocytes (paired donors, IFN-gamma vs PBS + DMSO)",
+      "endpoint_id": "mel_diff_5g",
+      "endpoint_label": "Primary melanocyte pigment 5-gene panel (TYR/DCT/PMEL/MLANA/MITF)",
+      "n_genes": 4,
+      "observed_design": "paired",
+      "n_observed": 4,
+      "empirical_delta_log2": -1.3514,
+      "sd_log2": 0.2982,
+      "vehicle_drift_log2": 0.3602,
+      "vehicle_sd_log2": 0.1295,
+      "notes": "Primary Stage-1 melanin/differentiation preservation counter-screen.",
+      "min_n_80pct_power": {
+        "drop_50pct_alpha_05": 3,
+        "drop_50pct_alpha_01": 5,
+        "drop_35pct_alpha_05": 5,
+        "tox_30pct_alpha_05": 5,
+        "tox_30pct_alpha_01": 8,
+        "drop_50pct_paired_alpha_05": 3,
+        "drop_50pct_paired_alpha_01": 5,
+        "tox_30pct_paired_alpha_01": 8
+      },
+      "mde_80pct_power": {
+        "n6_alpha_05_log2": 0.4278,
+        "n6_alpha_05_linear_pct": 25.7,
+        "n6_paired_alpha_05_log2": 0.4278,
+        "n6_paired_alpha_05_linear_pct": 25.7,
+        "n8_alpha_05_log2": 0.3447,
+        "n8_alpha_05_linear_pct": 21.3
+      },
+      "power_curves": {
+        "drop_50pct_log2_1_00": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.8166,
+            "power_alpha_01_bonf5": 0.2923,
+            "power_paired_alpha_05": 0.8166,
+            "power_paired_alpha_01_bonf5": 0.2923
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.9871,
+            "power_alpha_01_bonf5": 0.7164,
+            "power_paired_alpha_05": 0.9871,
+            "power_paired_alpha_01_bonf5": 0.7164
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.9996,
+            "power_alpha_01_bonf5": 0.9489,
+            "power_paired_alpha_05": 0.9996,
+            "power_paired_alpha_01_bonf5": 0.9489
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9953,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9953
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "drop_35pct_log2_0_62": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.4967,
+            "power_alpha_01_bonf5": 0.1304,
+            "power_paired_alpha_05": 0.4967,
+            "power_paired_alpha_01_bonf5": 0.1304
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.7852,
+            "power_alpha_01_bonf5": 0.3333,
+            "power_paired_alpha_05": 0.7852,
+            "power_paired_alpha_01_bonf5": 0.3333
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.9282,
+            "power_alpha_01_bonf5": 0.5861,
+            "power_paired_alpha_05": 0.9282,
+            "power_paired_alpha_01_bonf5": 0.5861
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.9794,
+            "power_alpha_01_bonf5": 0.7895,
+            "power_paired_alpha_05": 0.9794,
+            "power_paired_alpha_01_bonf5": 0.7895
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.9987,
+            "power_alpha_01_bonf5": 0.9657,
+            "power_paired_alpha_05": 0.9987,
+            "power_paired_alpha_01_bonf5": 0.9657
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.9999,
+            "power_alpha_01_bonf5": 0.9963,
+            "power_paired_alpha_05": 0.9999,
+            "power_paired_alpha_01_bonf5": 0.9963
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9997,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9997
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "tox_30pct_log2_0_51": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.3854,
+            "power_alpha_01_bonf5": 0.0942,
+            "power_paired_alpha_05": 0.3854,
+            "power_paired_alpha_01_bonf5": 0.0942
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.6406,
+            "power_alpha_01_bonf5": 0.2288,
+            "power_paired_alpha_05": 0.6406,
+            "power_paired_alpha_01_bonf5": 0.2288
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.8185,
+            "power_alpha_01_bonf5": 0.4166,
+            "power_paired_alpha_05": 0.8185,
+            "power_paired_alpha_01_bonf5": 0.4166
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.9168,
+            "power_alpha_01_bonf5": 0.6067,
+            "power_paired_alpha_05": 0.9168,
+            "power_paired_alpha_01_bonf5": 0.6067
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.9855,
+            "power_alpha_01_bonf5": 0.8653,
+            "power_paired_alpha_05": 0.9855,
+            "power_paired_alpha_01_bonf5": 0.8653
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.9978,
+            "power_alpha_01_bonf5": 0.965,
+            "power_paired_alpha_05": 0.9978,
+            "power_paired_alpha_01_bonf5": 0.965
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.9997,
+            "power_alpha_01_bonf5": 0.9925,
+            "power_paired_alpha_05": 0.9997,
+            "power_paired_alpha_01_bonf5": 0.9925
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9998,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9998
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "GSE129921",
+      "system_label": "Primary human melanocytes (paired donors, IFN-gamma vs PBS + DMSO)",
+      "endpoint_id": "mel_kit_single",
+      "endpoint_label": "Primary melanocyte single-gene KIT",
+      "n_genes": 1,
+      "observed_design": "paired",
+      "n_observed": 4,
+      "empirical_delta_log2": -1.1431,
+      "sd_log2": 0.6001,
+      "vehicle_drift_log2": 0.2026,
+      "vehicle_sd_log2": 0.0817,
+      "notes": "Mechanistic positive-control anchor for pazopanib/imatinib KIT depigmentation toxicity.",
+      "min_n_80pct_power": {
+        "drop_50pct_alpha_05": 6,
+        "drop_50pct_alpha_01": 8,
+        "drop_35pct_alpha_05": 10,
+        "tox_30pct_alpha_05": 13,
+        "tox_30pct_alpha_01": 20,
+        "drop_50pct_paired_alpha_05": 6,
+        "drop_50pct_paired_alpha_01": 8,
+        "tox_30pct_paired_alpha_01": 20
+      },
+      "mde_80pct_power": {
+        "n6_alpha_05_log2": 0.8609,
+        "n6_alpha_05_linear_pct": 44.9,
+        "n6_paired_alpha_05_log2": 0.8609,
+        "n6_paired_alpha_05_linear_pct": 44.9,
+        "n8_alpha_05_log2": 0.6937,
+        "n8_alpha_05_linear_pct": 38.2
+      },
+      "power_curves": {
+        "drop_50pct_log2_1_00": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.3671,
+            "power_alpha_01_bonf5": 0.0888,
+            "power_paired_alpha_05": 0.3671,
+            "power_paired_alpha_01_bonf5": 0.0888
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.6132,
+            "power_alpha_01_bonf5": 0.213,
+            "power_paired_alpha_05": 0.6132,
+            "power_paired_alpha_01_bonf5": 0.213
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.7931,
+            "power_alpha_01_bonf5": 0.3886,
+            "power_paired_alpha_05": 0.7931,
+            "power_paired_alpha_01_bonf5": 0.3886
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.8987,
+            "power_alpha_01_bonf5": 0.5719,
+            "power_paired_alpha_05": 0.8987,
+            "power_paired_alpha_01_bonf5": 0.5719
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.9795,
+            "power_alpha_01_bonf5": 0.8376,
+            "power_paired_alpha_05": 0.9795,
+            "power_paired_alpha_01_bonf5": 0.8376
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.9964,
+            "power_alpha_01_bonf5": 0.9522,
+            "power_paired_alpha_05": 0.9964,
+            "power_paired_alpha_01_bonf5": 0.9522
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.9994,
+            "power_alpha_01_bonf5": 0.9882,
+            "power_paired_alpha_05": 0.9994,
+            "power_paired_alpha_01_bonf5": 0.9882
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9995,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9995
+          }
+        ],
+        "drop_35pct_log2_0_62": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.1879,
+            "power_alpha_01_bonf5": 0.0412,
+            "power_paired_alpha_05": 0.1879,
+            "power_paired_alpha_01_bonf5": 0.0412
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.3049,
+            "power_alpha_01_bonf5": 0.081,
+            "power_paired_alpha_05": 0.3049,
+            "power_paired_alpha_01_bonf5": 0.081
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.4241,
+            "power_alpha_01_bonf5": 0.1386,
+            "power_paired_alpha_05": 0.4241,
+            "power_paired_alpha_01_bonf5": 0.1386
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.5341,
+            "power_alpha_01_bonf5": 0.2104,
+            "power_paired_alpha_05": 0.5341,
+            "power_paired_alpha_01_bonf5": 0.2104
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.7106,
+            "power_alpha_01_bonf5": 0.3759,
+            "power_paired_alpha_05": 0.7106,
+            "power_paired_alpha_01_bonf5": 0.3759
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.8294,
+            "power_alpha_01_bonf5": 0.5399,
+            "power_paired_alpha_05": 0.8294,
+            "power_paired_alpha_01_bonf5": 0.5399
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.9033,
+            "power_alpha_01_bonf5": 0.6795,
+            "power_paired_alpha_05": 0.9033,
+            "power_paired_alpha_01_bonf5": 0.6795
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.9716,
+            "power_alpha_01_bonf5": 0.8638,
+            "power_paired_alpha_05": 0.9716,
+            "power_paired_alpha_01_bonf5": 0.8638
+          }
+        ],
+        "tox_30pct_log2_0_51": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.1469,
+            "power_alpha_01_bonf5": 0.0315,
+            "power_paired_alpha_05": 0.1469,
+            "power_paired_alpha_01_bonf5": 0.0315
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.228,
+            "power_alpha_01_bonf5": 0.0568,
+            "power_paired_alpha_05": 0.228,
+            "power_paired_alpha_01_bonf5": 0.0568
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.314,
+            "power_alpha_01_bonf5": 0.0924,
+            "power_paired_alpha_05": 0.314,
+            "power_paired_alpha_01_bonf5": 0.0924
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.3984,
+            "power_alpha_01_bonf5": 0.1368,
+            "power_paired_alpha_05": 0.3984,
+            "power_paired_alpha_01_bonf5": 0.1368
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.5513,
+            "power_alpha_01_bonf5": 0.2441,
+            "power_paired_alpha_05": 0.5513,
+            "power_paired_alpha_01_bonf5": 0.2441
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.6758,
+            "power_alpha_01_bonf5": 0.363,
+            "power_paired_alpha_05": 0.6758,
+            "power_paired_alpha_01_bonf5": 0.363
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.7716,
+            "power_alpha_01_bonf5": 0.4805,
+            "power_paired_alpha_05": 0.7716,
+            "power_paired_alpha_01_bonf5": 0.4805
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.8932,
+            "power_alpha_01_bonf5": 0.6815,
+            "power_paired_alpha_05": 0.8932,
+            "power_paired_alpha_01_bonf5": 0.6815
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "GSE129921",
+      "system_label": "Primary human melanocytes (paired donors, IFN-gamma vs PBS + DMSO)",
+      "endpoint_id": "mel_ifn_jak_16g",
+      "endpoint_label": "Primary melanocyte IFN/JAK 16-gene response",
+      "n_genes": 16,
+      "observed_design": "paired",
+      "n_observed": 4,
+      "empirical_delta_log2": 6.0921,
+      "sd_log2": 0.529,
+      "vehicle_drift_log2": -0.0809,
+      "vehicle_sd_log2": 0.7355,
+      "notes": "Cell-autonomous melanocyte IFN-gamma pathway activation positive control.",
+      "min_n_80pct_power": {
+        "drop_50pct_alpha_05": 5,
+        "drop_50pct_alpha_01": 7,
+        "drop_35pct_alpha_05": 8,
+        "tox_30pct_alpha_05": 11,
+        "tox_30pct_alpha_01": 16,
+        "drop_50pct_paired_alpha_05": 5,
+        "drop_50pct_paired_alpha_01": 7,
+        "tox_30pct_paired_alpha_01": 16
+      },
+      "mde_80pct_power": {
+        "n6_alpha_05_log2": 0.7589,
+        "n6_alpha_05_linear_pct": 40.9,
+        "n6_paired_alpha_05_log2": 0.7589,
+        "n6_paired_alpha_05_linear_pct": 40.9,
+        "n8_alpha_05_log2": 0.6115,
+        "n8_alpha_05_linear_pct": 34.6
+      },
+      "power_curves": {
+        "drop_50pct_log2_1_00": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.4367,
+            "power_alpha_01_bonf5": 0.1102,
+            "power_paired_alpha_05": 0.4367,
+            "power_paired_alpha_01_bonf5": 0.1102
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.712,
+            "power_alpha_01_bonf5": 0.2752,
+            "power_paired_alpha_05": 0.712,
+            "power_paired_alpha_01_bonf5": 0.2752
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.878,
+            "power_alpha_01_bonf5": 0.4953,
+            "power_paired_alpha_05": 0.878,
+            "power_paired_alpha_01_bonf5": 0.4953
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.9542,
+            "power_alpha_01_bonf5": 0.6977,
+            "power_paired_alpha_05": 0.9542,
+            "power_paired_alpha_01_bonf5": 0.6977
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.9949,
+            "power_alpha_01_bonf5": 0.9244,
+            "power_paired_alpha_05": 0.9949,
+            "power_paired_alpha_01_bonf5": 0.9244
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.9995,
+            "power_alpha_01_bonf5": 0.9866,
+            "power_paired_alpha_05": 0.9995,
+            "power_paired_alpha_01_bonf5": 0.9866
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9981,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9981
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "drop_35pct_log2_0_62": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.2237,
+            "power_alpha_01_bonf5": 0.05,
+            "power_paired_alpha_05": 0.2237,
+            "power_paired_alpha_01_bonf5": 0.05
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.3709,
+            "power_alpha_01_bonf5": 0.104,
+            "power_paired_alpha_05": 0.3709,
+            "power_paired_alpha_01_bonf5": 0.104
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.514,
+            "power_alpha_01_bonf5": 0.1831,
+            "power_paired_alpha_05": 0.514,
+            "power_paired_alpha_01_bonf5": 0.1831
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.6373,
+            "power_alpha_01_bonf5": 0.2803,
+            "power_paired_alpha_05": 0.6373,
+            "power_paired_alpha_01_bonf5": 0.2803
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.8123,
+            "power_alpha_01_bonf5": 0.4901,
+            "power_paired_alpha_05": 0.8123,
+            "power_paired_alpha_01_bonf5": 0.4901
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.9095,
+            "power_alpha_01_bonf5": 0.6735,
+            "power_paired_alpha_05": 0.9095,
+            "power_paired_alpha_01_bonf5": 0.6735
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.9586,
+            "power_alpha_01_bonf5": 0.8069,
+            "power_paired_alpha_05": 0.9586,
+            "power_paired_alpha_01_bonf5": 0.8069
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.9923,
+            "power_alpha_01_bonf5": 0.9434,
+            "power_paired_alpha_05": 0.9923,
+            "power_paired_alpha_01_bonf5": 0.9434
+          }
+        ],
+        "tox_30pct_log2_0_51": [
+          {
+            "n": 3,
+            "power_alpha_05": 0.1728,
+            "power_alpha_01_bonf5": 0.0376,
+            "power_paired_alpha_05": 0.1728,
+            "power_paired_alpha_01_bonf5": 0.0376
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 0.2766,
+            "power_alpha_01_bonf5": 0.0718,
+            "power_paired_alpha_05": 0.2766,
+            "power_paired_alpha_01_bonf5": 0.0718
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 0.3842,
+            "power_alpha_01_bonf5": 0.1209,
+            "power_paired_alpha_05": 0.3842,
+            "power_paired_alpha_01_bonf5": 0.1209
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 0.4859,
+            "power_alpha_01_bonf5": 0.1823,
+            "power_paired_alpha_05": 0.4859,
+            "power_paired_alpha_01_bonf5": 0.1823
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 0.6572,
+            "power_alpha_01_bonf5": 0.3268,
+            "power_paired_alpha_05": 0.6572,
+            "power_paired_alpha_01_bonf5": 0.3268
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 0.7814,
+            "power_alpha_01_bonf5": 0.4767,
+            "power_paired_alpha_05": 0.7814,
+            "power_paired_alpha_01_bonf5": 0.4767
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 0.8653,
+            "power_alpha_01_bonf5": 0.6121,
+            "power_paired_alpha_05": 0.8653,
+            "power_paired_alpha_01_bonf5": 0.6121
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 0.9527,
+            "power_alpha_01_bonf5": 0.8097,
+            "power_paired_alpha_05": 0.9527,
+            "power_paired_alpha_01_bonf5": 0.8097
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "GSE272551",
+      "system_label": "3D pigmented human skin (MEL-300-B, plate-blocked topical)",
+      "endpoint_id": "skin3d_mel_diff_5g",
+      "endpoint_label": "3D pigmented skin (MEL-300-B) MEL_DIFF 5-gene panel",
+      "n_genes": 4,
+      "observed_design": "two_sample",
+      "n_observed": 6,
+      "empirical_delta_log2": 0.3813,
+      "sd_log2": 0.062,
+      "vehicle_drift_log2": 0.299,
+      "vehicle_sd_log2": 0.1538,
+      "notes": "Plate-blocked topical vehicle & pigment safety readout in 3D human pigmented epidermis. Within-plate SD=0.062 vs unblocked cross-plate SD=0.154 (plate shift=+0.299 log2).",
+      "min_n_80pct_power": {
+        "drop_50pct_alpha_05": 2,
+        "drop_50pct_alpha_01": 2,
+        "drop_35pct_alpha_05": 2,
+        "tox_30pct_alpha_05": 2,
+        "tox_30pct_alpha_01": 3,
+        "drop_50pct_paired_alpha_05": 2,
+        "drop_50pct_paired_alpha_01": 3,
+        "tox_30pct_paired_alpha_01": 3
+      },
+      "mde_80pct_power": {
+        "n6_alpha_05_log2": 0.1113,
+        "n6_alpha_05_linear_pct": 7.4,
+        "n6_paired_alpha_05_log2": 0.0889,
+        "n6_paired_alpha_05_linear_pct": 6.0,
+        "n8_alpha_05_log2": 0.0934,
+        "n8_alpha_05_linear_pct": 6.3
+      },
+      "power_curves": {
+        "drop_50pct_log2_1_00": [
+          {
+            "n": 3,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9996
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "drop_35pct_log2_0_62": [
+          {
+            "n": 3,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9999,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9507
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "tox_30pct_log2_0_51": [
+          {
+            "n": 3,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.998,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.8733
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9999
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "GSE272551",
+      "system_label": "3D pigmented human skin (MEL-300-B, plate-blocked topical)",
+      "endpoint_id": "skin3d_trophic_5g",
+      "endpoint_label": "3D pigmented skin (MEL-300-B) trophic 5-receptor panel",
+      "n_genes": 5,
+      "observed_design": "two_sample",
+      "n_observed": 6,
+      "empirical_delta_log2": 0.0667,
+      "sd_log2": 0.0479,
+      "vehicle_drift_log2": 0.1098,
+      "vehicle_sd_log2": 0.082,
+      "notes": "3D epidermal melanocyte trophic stability under topical small-molecule exposure. Within-plate SD=0.048 vs unblocked cross-plate SD=0.082 (plate shift=+0.110 log2).",
+      "min_n_80pct_power": {
+        "drop_50pct_alpha_05": 2,
+        "drop_50pct_alpha_01": 2,
+        "drop_35pct_alpha_05": 2,
+        "tox_30pct_alpha_05": 2,
+        "tox_30pct_alpha_01": 3,
+        "drop_50pct_paired_alpha_05": 2,
+        "drop_50pct_paired_alpha_01": 3,
+        "tox_30pct_paired_alpha_01": 3
+      },
+      "mde_80pct_power": {
+        "n6_alpha_05_log2": 0.086,
+        "n6_alpha_05_linear_pct": 5.8,
+        "n6_paired_alpha_05_log2": 0.0687,
+        "n6_paired_alpha_05_linear_pct": 4.7,
+        "n8_alpha_05_log2": 0.0722,
+        "n8_alpha_05_linear_pct": 4.9
+      },
+      "power_curves": {
+        "drop_50pct_log2_1_00": [
+          {
+            "n": 3,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "drop_35pct_log2_0_62": [
+          {
+            "n": 3,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9935
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "tox_30pct_log2_0_51": [
+          {
+            "n": 3,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9684
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "GSE272551",
+      "system_label": "3D pigmented human skin (MEL-300-B, plate-blocked topical)",
+      "endpoint_id": "skin3d_ifn_jak_16g",
+      "endpoint_label": "3D pigmented skin (MEL-300-B) IFN/JAK 16-gene baseline",
+      "n_genes": 16,
+      "observed_design": "two_sample",
+      "n_observed": 6,
+      "empirical_delta_log2": -0.1096,
+      "sd_log2": 0.0576,
+      "vehicle_drift_log2": 0.0344,
+      "vehicle_sd_log2": 0.0534,
+      "notes": "Unstimulated topical barrier/immune drift check across Low-GF & High-GF plates. Within-plate SD=0.058 vs unblocked cross-plate SD=0.053 (plate shift=+0.034 log2).",
+      "min_n_80pct_power": {
+        "drop_50pct_alpha_05": 2,
+        "drop_50pct_alpha_01": 2,
+        "drop_35pct_alpha_05": 2,
+        "tox_30pct_alpha_05": 2,
+        "tox_30pct_alpha_01": 3,
+        "drop_50pct_paired_alpha_05": 2,
+        "drop_50pct_paired_alpha_01": 3,
+        "tox_30pct_paired_alpha_01": 3
+      },
+      "mde_80pct_power": {
+        "n6_alpha_05_log2": 0.1034,
+        "n6_alpha_05_linear_pct": 6.9,
+        "n6_paired_alpha_05_log2": 0.0826,
+        "n6_paired_alpha_05_linear_pct": 5.6,
+        "n8_alpha_05_log2": 0.0868,
+        "n8_alpha_05_linear_pct": 5.8
+      },
+      "power_curves": {
+        "drop_50pct_log2_1_00": [
+          {
+            "n": 3,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9999
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "drop_35pct_log2_0_62": [
+          {
+            "n": 3,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9694
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ],
+        "tox_30pct_log2_0_51": [
+          {
+            "n": 3,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 0.9994,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 0.9086
+          },
+          {
+            "n": 4,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 5,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 6,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 8,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 10,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 12,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          },
+          {
+            "n": 16,
+            "power_alpha_05": 1.0,
+            "power_alpha_01_bonf5": 1.0,
+            "power_paired_alpha_05": 1.0,
+            "power_paired_alpha_01_bonf5": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "reagent_ladder": [
+    {
+      "drug": "MAVORIXAFOR",
+      "target": "CXCR4",
+      "role": "TEST_LEAD_TIER_A_PASSIVE_TOPICAL",
+      "stages": "Stage 1 -> 2 -> 3",
+      "clinical_stage": "APPROVAL",
+      "modality": "small_molecule",
+      "mw_da": 349.48,
+      "potts_guy_log10_kp": -2.313,
+      "permeation_class": "PASSIVE_TOPICAL_WINDOW",
+      "chembl_median_pchembl": 7.64,
+      "chembl_median_ic50_nm": 22.91,
+      "recommended_10x_ic50_nm": 229.1,
+      "dose_ladder": "22.91 nM (1x), 229.1 nM (10x), 2291.0 nM (100x)",
+      "kit_max_pchembl": null,
+      "hidden_kit_caught": false,
+      "ctgov_active_n": 0,
+      "ctgov_pigment_aes": 0,
+      "melanocyte_pct_expr": 0.0,
+      "jak1_kd_retained_pct": 157.9,
+      "assay_tier": "TIER_A_PASSIVE_TOPICAL_NANOMOLAR_CLEAN",
+      "rationale": "Sole Tier-A passive-topical nanomolar clean FDA-approved escape lead (`CXCR4`)."
+    },
+    {
+      "drug": "MARAVIROC",
+      "target": "CCR5",
+      "role": "TEST_LEAD_TIER_B_ENHANCED_TOPICAL",
+      "stages": "Stage 1 -> 2 -> 3",
+      "clinical_stage": "APPROVAL",
+      "modality": "small_molecule",
+      "mw_da": 513.68,
+      "potts_guy_log10_kp": -1.628,
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_median_pchembl": 8.89,
+      "chembl_median_ic50_nm": 1.29,
+      "recommended_10x_ic50_nm": 12.9,
+      "dose_ladder": "1.29 nM (1x), 12.9 nM (10x), 129.0 nM (100x)",
+      "kit_max_pchembl": null,
+      "hidden_kit_caught": false,
+      "ctgov_active_n": 2732,
+      "ctgov_pigment_aes": 0,
+      "melanocyte_pct_expr": 0.0,
+      "jak1_kd_retained_pct": 44.6,
+      "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+      "rationale": "FDA-approved `CCR5` antagonist (`1.29 nM`); requires enhanced topical vehicle (`514 Da`)."
+    },
+    {
+      "drug": "AXATILIMAB",
+      "target": "CSF1R",
+      "role": "TEST_LEAD_TIER_C_SELECTIVE_BIOLOGIC",
+      "stages": "Stage 1 -> 3",
+      "clinical_stage": "APPROVAL",
+      "modality": "antibody",
+      "mw_da": null,
+      "potts_guy_log10_kp": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_median_pchembl": null,
+      "chembl_median_ic50_nm": null,
+      "recommended_10x_ic50_nm": null,
+      "dose_ladder": "1 ug/mL, 10 ug/mL, 50 ug/mL (isotype IgG matched)",
+      "kit_max_pchembl": null,
+      "hidden_kit_caught": false,
+      "ctgov_active_n": 279,
+      "ctgov_pigment_aes": 0,
+      "melanocyte_pct_expr": 0.0,
+      "jak1_kd_retained_pct": 148.0,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "rationale": "FDA-approved selective anti-`CSF1R` mAb sparing `KIT` (`0/279` CT.gov pigment AEs)."
+    },
+    {
+      "drug": "BASILIXIMAB",
+      "target": "IL2RG",
+      "role": "TEST_LEAD_TIER_C_SELECTIVE_BIOLOGIC",
+      "stages": "Stage 1 -> 3",
+      "clinical_stage": "APPROVAL",
+      "modality": "antibody",
+      "mw_da": null,
+      "potts_guy_log10_kp": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_median_pchembl": null,
+      "chembl_median_ic50_nm": null,
+      "recommended_10x_ic50_nm": null,
+      "dose_ladder": "1 ug/mL, 10 ug/mL, 50 ug/mL (isotype IgG matched)",
+      "kit_max_pchembl": null,
+      "hidden_kit_caught": false,
+      "ctgov_active_n": 2346,
+      "ctgov_pigment_aes": 0,
+      "melanocyte_pct_expr": 0.0,
+      "jak1_kd_retained_pct": 105.9,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "rationale": "FDA-approved anti-`IL2RA/IL2RG` mAb (`0/2,346` CT.gov pigment AEs)."
+    },
+    {
+      "drug": "EMAPALUMAB",
+      "target": "IFNG",
+      "role": "TEST_LEAD_TIER_C_SELECTIVE_BIOLOGIC",
+      "stages": "Stage 1 -> 3",
+      "clinical_stage": "APPROVAL",
+      "modality": "antibody",
+      "mw_da": null,
+      "potts_guy_log10_kp": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_median_pchembl": null,
+      "chembl_median_ic50_nm": null,
+      "recommended_10x_ic50_nm": null,
+      "dose_ladder": "1 ug/mL, 10 ug/mL, 50 ug/mL (isotype IgG matched)",
+      "kit_max_pchembl": null,
+      "hidden_kit_caught": false,
+      "ctgov_active_n": 202,
+      "ctgov_pigment_aes": 0,
+      "melanocyte_pct_expr": 0.0,
+      "jak1_kd_retained_pct": 100.0,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "rationale": "FDA-approved anti-`IFNG` neutralizing mAb (`0/202` CT.gov pigment AEs); upstream benchmark."
+    },
+    {
+      "drug": "RUXOLITINIB",
+      "target": "JAK1/JAK2",
+      "role": "BENCHMARK_APPROVED_TOPICAL_VITILIGO",
+      "stages": "Stage 2 & 3 positive efficacy benchmark + add-on backbone",
+      "clinical_stage": "APPROVAL (FDA vitiligo 1.5% cream)",
+      "modality": "small_molecule",
+      "mw_da": 306.4,
+      "potts_guy_log10_kp": -2.13,
+      "permeation_class": "PASSIVE_TOPICAL_WINDOW",
+      "chembl_median_pchembl": null,
+      "chembl_median_ic50_nm": 3.3,
+      "recommended_10x_ic50_nm": 33.0,
+      "dose_ladder": "30 nM (sub-maximal add-on), 300 nM (full JAK1 blockade), 1.5% cream ref",
+      "kit_max_pchembl": null,
+      "hidden_kit_caught": false,
+      "ctgov_active_n": null,
+      "ctgov_pigment_aes": 0,
+      "melanocyte_pct_expr": null,
+      "jak1_kd_retained_pct": null,
+      "assay_tier": "BENCHMARK_VITILIGO_TOPICAL",
+      "rationale": "FDA-approved topical vitiligo anchor (`log10 Kp = -2.13`); enables sub-maximal JAK1-escape synergy testing in Stage 3."
+    },
+    {
+      "drug": "IGURATIMOD",
+      "target": "MIF",
+      "role": "DOWNGRADED_WATCH_SECONDARY",
+      "stages": "Stage 1 toxicity check only",
+      "clinical_stage": "APPROVAL",
+      "modality": "small_molecule",
+      "mw_da": 374.37,
+      "potts_guy_log10_kp": -3.211,
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_median_pchembl": 5.17,
+      "chembl_median_ic50_nm": 6760.83,
+      "recommended_10x_ic50_nm": 67608.3,
+      "dose_ladder": "6760.83 nM (1x), 67608.3 nM (10x), 676083.0 nM (100x)",
+      "kit_max_pchembl": null,
+      "hidden_kit_caught": false,
+      "ctgov_active_n": 0,
+      "ctgov_pigment_aes": 0,
+      "melanocyte_pct_expr": 72.4,
+      "jak1_kd_retained_pct": 106.3,
+      "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+      "rationale": "Downgraded in Seal #32: weak `MIF` potency (`6.76 uM`) + `72.4%` melanocyte `MIF` watch."
+    },
+    {
+      "drug": "PAZOPANIB",
+      "target": "CSF1R",
+      "role": "POSITIVE_CONTROL_KIT_DEPIGMENTATION",
+      "stages": "Stage 1 & 2 positive toxicity control",
+      "clinical_stage": "APPROVAL",
+      "modality": "small_molecule",
+      "mw_da": 437.53,
+      "potts_guy_log10_kp": -3.16,
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_median_pchembl": 7.47,
+      "chembl_median_ic50_nm": 33.88,
+      "recommended_10x_ic50_nm": 338.8,
+      "dose_ladder": "33.88 nM (1x), 338.8 nM (10x), 3388.0 nM (100x)",
+      "kit_max_pchembl": 8.74,
+      "hidden_kit_caught": false,
+      "ctgov_active_n": 1525,
+      "ctgov_pigment_aes": 76,
+      "melanocyte_pct_expr": 0.0,
+      "jak1_kd_retained_pct": 148.0,
+      "assay_tier": "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL",
+      "rationale": "Clinical `KIT`-collision positive control (`76/1,525` CT.gov pigment AEs; `KIT pChEMBL 8.74`)."
+    },
+    {
+      "drug": "EDICOTINIB",
+      "target": "CSF1R",
+      "role": "BLOCKED_HIDDEN_KIT_COLLISION",
+      "stages": "Blocked (do not advance)",
+      "clinical_stage": "PHASE_2",
+      "modality": "small_molecule",
+      "mw_da": 461.61,
+      "potts_guy_log10_kp": -1.295,
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_median_pchembl": 8.0,
+      "chembl_median_ic50_nm": 10.0,
+      "recommended_10x_ic50_nm": 100.0,
+      "dose_ladder": "10.0 nM (1x), 100.0 nM (10x), 1000.0 nM (100x)",
+      "kit_max_pchembl": 7.7,
+      "hidden_kit_caught": true,
+      "ctgov_active_n": 0,
+      "ctgov_pigment_aes": 0,
+      "melanocyte_pct_expr": 0.0,
+      "jak1_kd_retained_pct": 148.0,
+      "assay_tier": "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL",
+      "rationale": "Hidden `KIT` collision (`pChEMBL 7.70`) missed by Open Targets MoA, caught by ChEMBL 37."
+    },
+    {
+      "drug": "LINIFANIB",
+      "target": "CSF1R",
+      "role": "BLOCKED_HIDDEN_KIT_COLLISION",
+      "stages": "Optional Stage 1 validation of Seal #32 catch",
+      "clinical_stage": "PHASE_3",
+      "modality": "small_molecule",
+      "mw_da": 375.41,
+      "potts_guy_log10_kp": -1.528,
+      "permeation_class": "PASSIVE_TOPICAL_WINDOW",
+      "chembl_median_pchembl": 8.495,
+      "chembl_median_ic50_nm": 3.2,
+      "recommended_10x_ic50_nm": 32.0,
+      "dose_ladder": "3.2 nM (1x), 32.0 nM (10x), 320.0 nM (100x)",
+      "kit_max_pchembl": 8.77,
+      "hidden_kit_caught": true,
+      "ctgov_active_n": 30,
+      "ctgov_pigment_aes": 0,
+      "melanocyte_pct_expr": 0.0,
+      "jak1_kd_retained_pct": 148.0,
+      "assay_tier": "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL",
+      "rationale": "Hidden `KIT` collision (`pChEMBL 8.77`) missed by Open Targets MoA, caught by ChEMBL 37."
+    }
+  ]
+}

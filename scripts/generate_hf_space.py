@@ -59,6 +59,12 @@ SOURCES = {
     "fig_kinome_signaling_and_repurposing.svg": "docs/kinome/figures/fig_kinome_signaling_and_repurposing.svg",
     "fig_kinome_singlecell_spatial.svg": "docs/kinome/figures/fig_kinome_singlecell_spatial.svg",
     "fig_kinome_structure_genetics_escape.svg": "docs/kinome/figures/fig_kinome_structure_genetics_escape.svg",
+    "human_genetics_druggability.json": "docs/durability/data/human-genetics-druggability-validation.json",
+    "topical_potency_selectivity.json": "docs/durability/data/topical-potency-selectivity-validation.json",
+    "val_niche_wetlab_power.json": "docs/durability/data/val-niche-wetlab-power.json",
+    "fig15_human_genetics_druggability_safety.svg": "docs/figures/methods/fig15_human_genetics_druggability_safety.svg",
+    "fig16_topical_potency_kit_selectivity.svg": "docs/figures/methods/fig16_topical_potency_kit_selectivity.svg",
+    "fig17_val_niche_wetlab_power.svg": "docs/figures/methods/fig17_val_niche_wetlab_power.svg",
 }
 
 

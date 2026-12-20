@@ -121,7 +121,7 @@ def test_all_committed_figure_svgs_are_valid_xml() -> None:
         list((ROOT / "docs" / "figures").rglob("*.svg"))
         + list((ROOT / "docs" / "kinome" / "figures").rglob("*.svg"))
     )
-    assert len(svgs) == 22
+    assert len(svgs) == 23
     for svg in svgs:
         root = ET.parse(svg).getroot()
         assert root.tag.endswith("svg"), f"Unexpected root tag in {svg}: {root.tag}"

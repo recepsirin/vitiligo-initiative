@@ -153,6 +153,7 @@ def build_snapshot(
         "target-convergence-matrix.md",
         "cellgemma-noise-ceiling-audit.json",
         "cellgemma-noise-ceiling-audit.md",
+        "community-field-report-v1.6.0.md",
     ):
         for p in sorted((ROOT / "docs").glob(pattern)):
             _copy_if_exists(p, docs_out / p.name)
@@ -186,6 +187,7 @@ def build_snapshot(
         "durability/human-genetics-druggability-result.md",
         "durability/topical-potency-selectivity-preregistration.md",
         "durability/topical-potency-selectivity-result.md",
+        "durability/val-niche-wetlab-protocol.md",
         "durability/data/trm-signature-reference.json",
         "durability/data/trm-cross-cohort-validation.json",
         "durability/data/trm-singlecell-deconvolution.json",
@@ -199,6 +201,7 @@ def build_snapshot(
         "durability/data/spatial-lr-niche-validation.json",
         "durability/data/human-genetics-druggability-validation.json",
         "durability/data/topical-potency-selectivity-validation.json",
+        "durability/data/val-niche-wetlab-power.json",
         "repigmentation/README.md",
         "repigmentation/follicular-reservoir-preregistration.md",
         "repigmentation/follicular-reservoir-result.md",

@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820">
+<rect x="0.0" y="0.0" width="1280.0" height="820.0" fill="#FAF9F6" stroke="none" stroke-width="1.0" rx="0.0"/>
+<text x="34.0" y="38.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#1B2430" text-anchor="start">Figure 17. Empirically Powered Ex-Vivo Wet-Lab Validation Design (VAL-NICHE-2026-V1)</text>
+<text x="34.0" y="59.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="400" fill="#5A6577" text-anchor="start">Exact non-central t power calibrated on primary human skin explants (GSE234070), paired human melanocytes (GSE129921), and 3D pigmented skin (GSE272551) · Apache-2.0 · &lt; perturbation_in_vitro</text>
+<rect x="30.0" y="78.0" width="600.0" height="344.0" fill="#FFFFFF" stroke="#D9D6CE" stroke-width="1.1" rx="8.0"/>
+<rect x="650.0" y="78.0" width="600.0" height="344.0" fill="#FFFFFF" stroke="#D9D6CE" stroke-width="1.1" rx="8.0"/>
+<rect x="30.0" y="442.0" width="600.0" height="348.0" fill="#FFFFFF" stroke="#D9D6CE" stroke-width="1.1" rx="8.0"/>
+<rect x="650.0" y="442.0" width="600.0" height="348.0" fill="#FFFFFF" stroke="#D9D6CE" stroke-width="1.1" rx="8.0"/>
+<text x="48.0" y="104.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#1B2430" text-anchor="start">A. Ex Vivo Human Skin Explants (GSE234070): 50% PD Drop Power</text>
+<text x="48.0" y="121.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#5A6577" text-anchor="start">Donor-matched split-skin design · multi-arm Bonferroni α = 0.01 (5 qualified leads)</text>
+<line x1="92.0" y1="370.0" x2="478.0" y2="370.0" stroke="#E7E4DC" stroke-width="1.0"/>
+<text x="84.0" y="373.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="end">0%</text>
+<line x1="92.0" y1="324.0" x2="478.0" y2="324.0" stroke="#E7E4DC" stroke-width="1.0"/>
+<text x="84.0" y="327.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="end">20%</text>
+<line x1="92.0" y1="278.0" x2="478.0" y2="278.0" stroke="#E7E4DC" stroke-width="1.0"/>
+<text x="84.0" y="281.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="end">40%</text>
+<line x1="92.0" y1="232.0" x2="478.0" y2="232.0" stroke="#E7E4DC" stroke-width="1.0"/>
+<text x="84.0" y="235.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="end">60%</text>
+<line x1="92.0" y1="186.0" x2="478.0" y2="186.0" stroke="#D97706" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="84.0" y="189.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#D97706" text-anchor="end">80%</text>
+<line x1="92.0" y1="140.0" x2="478.0" y2="140.0" stroke="#E7E4DC" stroke-width="1.0"/>
+<text x="84.0" y="143.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="end">100%</text>
+<line x1="92.0" y1="140.0" x2="92.0" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="92.0" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">3</text>
+<line x1="121.7" y1="140.0" x2="121.7" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="121.7" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">4</text>
+<line x1="181.1" y1="140.0" x2="181.1" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="181.1" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">6</text>
+<line x1="240.5" y1="140.0" x2="240.5" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="240.5" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">8</text>
+<line x1="299.8" y1="140.0" x2="299.8" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="299.8" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">10</text>
+<line x1="359.2" y1="140.0" x2="359.2" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="359.2" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">12</text>
+<line x1="478.0" y1="140.0" x2="478.0" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="478.0" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">16</text>
+<line x1="92.0" y1="370.0" x2="478.0" y2="370.0" stroke="#1B2430" stroke-width="1.2"/>
+<line x1="92.0" y1="140.0" x2="92.0" y2="370.0" stroke="#1B2430" stroke-width="1.2"/>
+<text x="285.0" y="405.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600" fill="#1B2430" text-anchor="middle">Human skin donors (N matched explants / arm)</text>
+<line x1="240.5" y1="140.0" x2="240.5" y2="370.0" stroke="#0E7C7B" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="240.5" y="134.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#0E7C7B" text-anchor="middle">Rec. N=8</text>
+<polyline fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="92.0,251.0 121.7,150.8 151.4,140.1 181.1,140.0 240.5,140.0 299.8,140.0 359.2,140.0 478.0,140.0"/>
+<circle cx="92.0" cy="251.0" r="3.2" fill="#15803D"/>
+<circle cx="121.7" cy="150.8" r="3.2" fill="#15803D"/>
+<circle cx="151.4" cy="140.1" r="3.2" fill="#15803D"/>
+<circle cx="181.1" cy="140.0" r="3.2" fill="#15803D"/>
+<circle cx="240.5" cy="140.0" r="3.2" fill="#15803D"/>
+<circle cx="299.8" cy="140.0" r="3.2" fill="#15803D"/>
+<circle cx="359.2" cy="140.0" r="3.2" fill="#15803D"/>
+<circle cx="478.0" cy="140.0" r="3.2" fill="#15803D"/>
+<line x1="492.0" y1="160.0" x2="512.0" y2="160.0" stroke="#15803D" stroke-width="2.6"/>
+<text x="518.0" y="163.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#15803D" text-anchor="start">TROPHIC_5g</text>
+<text x="518.0" y="177.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="400" fill="#5A6577" text-anchor="start">SD=0.20 · 80%: N=4</text>
+<text x="518.0" y="190.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="600" fill="#1B2430" text-anchor="start">Power @ N=8: 100.0%</text>
+<polyline fill="none" stroke="#0E7C7B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="92.0,342.8 121.7,301.4 151.4,247.6 181.1,200.5 240.5,152.9 299.8,141.9 359.2,140.2 478.0,140.0"/>
+<circle cx="92.0" cy="342.8" r="3.2" fill="#0E7C7B"/>
+<circle cx="121.7" cy="301.4" r="3.2" fill="#0E7C7B"/>
+<circle cx="151.4" cy="247.6" r="3.2" fill="#0E7C7B"/>
+<circle cx="181.1" cy="200.5" r="3.2" fill="#0E7C7B"/>
+<circle cx="240.5" cy="152.9" r="3.2" fill="#0E7C7B"/>
+<circle cx="299.8" cy="141.9" r="3.2" fill="#0E7C7B"/>
+<circle cx="359.2" cy="140.2" r="3.2" fill="#0E7C7B"/>
+<circle cx="478.0" cy="140.0" r="3.2" fill="#0E7C7B"/>
+<line x1="492.0" y1="214.0" x2="512.0" y2="214.0" stroke="#0E7C7B" stroke-width="2.6"/>
+<text x="518.0" y="217.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#0E7C7B" text-anchor="start">IFN_JAK_16g</text>
+<text x="518.0" y="231.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="400" fill="#5A6577" text-anchor="start">SD=0.51 · 80%: N=7</text>
+<text x="518.0" y="244.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="600" fill="#1B2430" text-anchor="start">Power @ N=8: 94.4%</text>
+<polyline fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3" points="92.0,362.6 121.7,356.6 151.4,348.1 181.1,337.5 240.5,311.9 299.8,283.8 359.2,256.2 478.0,209.7"/>
+<circle cx="92.0" cy="362.6" r="3.2" fill="#D97706"/>
+<circle cx="121.7" cy="356.6" r="3.2" fill="#D97706"/>
+<circle cx="151.4" cy="348.1" r="3.2" fill="#D97706"/>
+<circle cx="181.1" cy="337.5" r="3.2" fill="#D97706"/>
+<circle cx="240.5" cy="311.9" r="3.2" fill="#D97706"/>
+<circle cx="299.8" cy="283.8" r="3.2" fill="#D97706"/>
+<circle cx="359.2" cy="256.2" r="3.2" fill="#D97706"/>
+<circle cx="478.0" cy="209.7" r="3.2" fill="#D97706"/>
+<line x1="492.0" y1="268.0" x2="512.0" y2="268.0" stroke="#D97706" stroke-width="2.6" stroke-dasharray="5,3"/>
+<text x="518.0" y="271.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#D97706" text-anchor="start">CXCL10 only</text>
+<text x="518.0" y="285.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="400" fill="#5A6577" text-anchor="start">SD=1.15 · 80%: N=19</text>
+<text x="518.0" y="298.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="600" fill="#1B2430" text-anchor="start">Power @ N=8: 25.2%</text>
+<polyline fill="none" stroke="#C83E3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2,3" points="92.0,364.5 121.7,361.0 151.4,356.3 181.1,350.5 240.5,336.4 299.8,319.9 359.2,302.1 478.0,266.2"/>
+<circle cx="92.0" cy="364.5" r="3.2" fill="#C83E3B"/>
+<circle cx="121.7" cy="361.0" r="3.2" fill="#C83E3B"/>
+<circle cx="151.4" cy="356.3" r="3.2" fill="#C83E3B"/>
+<circle cx="181.1" cy="350.5" r="3.2" fill="#C83E3B"/>
+<circle cx="240.5" cy="336.4" r="3.2" fill="#C83E3B"/>
+<circle cx="299.8" cy="319.9" r="3.2" fill="#C83E3B"/>
+<circle cx="359.2" cy="302.1" r="3.2" fill="#C83E3B"/>
+<circle cx="478.0" cy="266.2" r="3.2" fill="#C83E3B"/>
+<line x1="492.0" y1="322.0" x2="512.0" y2="322.0" stroke="#C83E3B" stroke-width="2.6" stroke-dasharray="2,3"/>
+<text x="518.0" y="325.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#C83E3B" text-anchor="start">CXCL9 only</text>
+<text x="518.0" y="339.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="400" fill="#5A6577" text-anchor="start">SD=1.45 · 80%: N=28</text>
+<text x="518.0" y="352.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="600" fill="#1B2430" text-anchor="start">Power @ N=8: 14.6%</text>
+<text x="668.0" y="104.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#1B2430" text-anchor="start">B. Primary Human Melanocytes (GSE129921): 30% Toxicity Power</text>
+<text x="668.0" y="121.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#5A6577" text-anchor="start">Paired-donor counter-screen guarding KIT/melanin · Bonferroni α = 0.01 (5 leads)</text>
+<line x1="712.0" y1="370.0" x2="1098.0" y2="370.0" stroke="#E7E4DC" stroke-width="1.0"/>
+<text x="704.0" y="373.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="end">0%</text>
+<line x1="712.0" y1="324.0" x2="1098.0" y2="324.0" stroke="#E7E4DC" stroke-width="1.0"/>
+<text x="704.0" y="327.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="end">20%</text>
+<line x1="712.0" y1="278.0" x2="1098.0" y2="278.0" stroke="#E7E4DC" stroke-width="1.0"/>
+<text x="704.0" y="281.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="end">40%</text>
+<line x1="712.0" y1="232.0" x2="1098.0" y2="232.0" stroke="#E7E4DC" stroke-width="1.0"/>
+<text x="704.0" y="235.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="end">60%</text>
+<line x1="712.0" y1="186.0" x2="1098.0" y2="186.0" stroke="#D97706" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="704.0" y="189.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#D97706" text-anchor="end">80%</text>
+<line x1="712.0" y1="140.0" x2="1098.0" y2="140.0" stroke="#E7E4DC" stroke-width="1.0"/>
+<text x="704.0" y="143.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="end">100%</text>
+<line x1="712.0" y1="140.0" x2="712.0" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="712.0" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">3</text>
+<line x1="741.7" y1="140.0" x2="741.7" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="741.7" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">4</text>
+<line x1="801.1" y1="140.0" x2="801.1" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="801.1" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">6</text>
+<line x1="860.5" y1="140.0" x2="860.5" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="860.5" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">8</text>
+<line x1="919.8" y1="140.0" x2="919.8" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="919.8" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">10</text>
+<line x1="979.2" y1="140.0" x2="979.2" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="979.2" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">12</text>
+<line x1="1098.0" y1="140.0" x2="1098.0" y2="370.0" stroke="#E7E4DC" stroke-width="0.9"/>
+<text x="1098.0" y="386.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="400" fill="#5A6577" text-anchor="middle">16</text>
+<line x1="712.0" y1="370.0" x2="1098.0" y2="370.0" stroke="#1B2430" stroke-width="1.2"/>
+<line x1="712.0" y1="140.0" x2="712.0" y2="370.0" stroke="#1B2430" stroke-width="1.2"/>
+<text x="905.0" y="405.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600" fill="#1B2430" text-anchor="middle">Paired human melanocyte donors (N)</text>
+<line x1="801.1" y1="140.0" x2="801.1" y2="370.0" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="801.1" y="134.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#2563EB" text-anchor="middle">Rec. N=6</text>
+<polyline fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="712.0,336.1 741.7,282.3 771.4,219.6 801.1,174.9 860.5,143.9 919.8,140.3 979.2,140.0 1098.0,140.0"/>
+<circle cx="712.0" cy="336.1" r="3.2" fill="#2563EB"/>
+<circle cx="741.7" cy="282.3" r="3.2" fill="#2563EB"/>
+<circle cx="771.4" cy="219.6" r="3.2" fill="#2563EB"/>
+<circle cx="801.1" cy="174.9" r="3.2" fill="#2563EB"/>
+<circle cx="860.5" cy="143.9" r="3.2" fill="#2563EB"/>
+<circle cx="919.8" cy="140.3" r="3.2" fill="#2563EB"/>
+<circle cx="979.2" cy="140.0" r="3.2" fill="#2563EB"/>
+<circle cx="1098.0" cy="140.0" r="3.2" fill="#2563EB"/>
+<line x1="1112.0" y1="160.0" x2="1132.0" y2="160.0" stroke="#2563EB" stroke-width="2.6"/>
+<text x="1138.0" y="163.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="start">TROPHIC_5g</text>
+<text x="1138.0" y="177.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="400" fill="#5A6577" text-anchor="start">SD=0.23 · 80%: N=6</text>
+<text x="1138.0" y="190.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="600" fill="#1B2430" text-anchor="start">Power @ N=6: 84.8%</text>
+<polyline fill="none" stroke="#6D28D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="712.0,348.3 741.7,317.4 771.4,274.2 801.1,230.5 860.5,171.0 919.8,148.1 979.2,141.7 1098.0,140.0"/>
+<circle cx="712.0" cy="348.3" r="3.2" fill="#6D28D9"/>
+<circle cx="741.7" cy="317.4" r="3.2" fill="#6D28D9"/>
+<circle cx="771.4" cy="274.2" r="3.2" fill="#6D28D9"/>
+<circle cx="801.1" cy="230.5" r="3.2" fill="#6D28D9"/>
+<circle cx="860.5" cy="171.0" r="3.2" fill="#6D28D9"/>
+<circle cx="919.8" cy="148.1" r="3.2" fill="#6D28D9"/>
+<circle cx="979.2" cy="141.7" r="3.2" fill="#6D28D9"/>
+<circle cx="1098.0" cy="140.0" r="3.2" fill="#6D28D9"/>
+<line x1="1112.0" y1="214.0" x2="1132.0" y2="214.0" stroke="#6D28D9" stroke-width="2.6"/>
+<text x="1138.0" y="217.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#6D28D9" text-anchor="start">MEL_DIFF_5g</text>
+<text x="1138.0" y="231.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="400" fill="#5A6577" text-anchor="start">SD=0.30 · 80%: N=8</text>
+<text x="1138.0" y="244.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="600" fill="#1B2430" text-anchor="start">Power @ N=6: 60.7%</text>
+<polyline fill="none" stroke="#0E7C7B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3" points="712.0,361.4 741.7,353.5 771.4,342.2 801.1,328.1 860.5,294.8 919.8,260.4 979.2,229.2 1098.0,183.8"/>
+<circle cx="712.0" cy="361.4" r="3.2" fill="#0E7C7B"/>
+<circle cx="741.7" cy="353.5" r="3.2" fill="#0E7C7B"/>
+<circle cx="771.4" cy="342.2" r="3.2" fill="#0E7C7B"/>
+<circle cx="801.1" cy="328.1" r="3.2" fill="#0E7C7B"/>
+<circle cx="860.5" cy="294.8" r="3.2" fill="#0E7C7B"/>
+<circle cx="919.8" cy="260.4" r="3.2" fill="#0E7C7B"/>
+<circle cx="979.2" cy="229.2" r="3.2" fill="#0E7C7B"/>
+<circle cx="1098.0" cy="183.8" r="3.2" fill="#0E7C7B"/>
+<line x1="1112.0" y1="268.0" x2="1132.0" y2="268.0" stroke="#0E7C7B" stroke-width="2.6" stroke-dasharray="5,3"/>
+<text x="1138.0" y="271.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#0E7C7B" text-anchor="start">IFN_JAK_16g</text>
+<text x="1138.0" y="285.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="400" fill="#5A6577" text-anchor="start">SD=0.53 · 80%: N=16</text>
+<text x="1138.0" y="298.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="600" fill="#1B2430" text-anchor="start">Power @ N=6: 18.2%</text>
+<polyline fill="none" stroke="#C83E3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2,3" points="712.0,362.8 741.7,356.9 771.4,348.7 801.1,338.5 860.5,313.9 919.8,286.5 979.2,259.5 1098.0,213.3"/>
+<circle cx="712.0" cy="362.8" r="3.2" fill="#C83E3B"/>
+<circle cx="741.7" cy="356.9" r="3.2" fill="#C83E3B"/>
+<circle cx="771.4" cy="348.7" r="3.2" fill="#C83E3B"/>
+<circle cx="801.1" cy="338.5" r="3.2" fill="#C83E3B"/>
+<circle cx="860.5" cy="313.9" r="3.2" fill="#C83E3B"/>
+<circle cx="919.8" cy="286.5" r="3.2" fill="#C83E3B"/>
+<circle cx="979.2" cy="259.5" r="3.2" fill="#C83E3B"/>
+<circle cx="1098.0" cy="213.3" r="3.2" fill="#C83E3B"/>
+<line x1="1112.0" y1="322.0" x2="1132.0" y2="322.0" stroke="#C83E3B" stroke-width="2.6" stroke-dasharray="2,3"/>
+<text x="1138.0" y="325.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#C83E3B" text-anchor="start">KIT only</text>
+<text x="1138.0" y="339.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="400" fill="#5A6577" text-anchor="start">SD=0.60 · 80%: N=20</text>
+<text x="1138.0" y="352.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.3" font-weight="600" fill="#1B2430" text-anchor="start">Power @ N=6: 13.7%</text>
+<text x="48.0" y="468.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#1B2430" text-anchor="start">C. Empirical Assay Noise Compression: Composite Panels &amp; Plate Blocking</text>
+<text x="48.0" y="485.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#5A6577" text-anchor="start">Observed log2 replicate/paired SD directly measured across GSE234070, GSE129921, &amp; GSE272551</text>
+<text x="252.0" y="529.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.3" font-weight="400" fill="#1B2430" text-anchor="end">GSE234070 Explant: CXCL9 (1 gene)</text>
+<rect x="262.0" y="516.0" width="201.3" height="19.0" fill="#C83E3B" stroke="none" stroke-width="1.0" rx="3.0"/>
+<text x="470.3" y="529.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.8" font-weight="600" fill="#C83E3B" text-anchor="start">1.451  (Single-gene qPCR)</text>
+<text x="252.0" y="572.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.3" font-weight="600" fill="#1B2430" text-anchor="end">GSE234070 Explant: IFN_JAK_16g (16g)</text>
+<rect x="262.0" y="559.0" width="70.5" height="19.0" fill="#0E7C7B" stroke="none" stroke-width="1.0" rx="3.0"/>
+<text x="339.5" y="572.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.8" font-weight="600" fill="#0E7C7B" text-anchor="start">0.508  (2.86× lower SD)</text>
+<line x1="48.0" y1="591.0" x2="612.0" y2="591.0" stroke="#E7E4DC" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="252.0" y="615.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.3" font-weight="400" fill="#1B2430" text-anchor="end">GSE129921 Melanocyte: KIT (1 gene)</text>
+<rect x="262.0" y="602.0" width="83.2" height="19.0" fill="#C83E3B" stroke="none" stroke-width="1.0" rx="3.0"/>
+<text x="352.2" y="615.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.8" font-weight="600" fill="#C83E3B" text-anchor="start">0.600  (Single-gene safety)</text>
+<text x="252.0" y="658.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.3" font-weight="600" fill="#1B2430" text-anchor="end">GSE129921 Melanocyte: TROPHIC_5g (5g)</text>
+<rect x="262.0" y="645.0" width="31.9" height="19.0" fill="#2563EB" stroke="none" stroke-width="1.0" rx="3.0"/>
+<text x="300.9" y="658.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.8" font-weight="600" fill="#2563EB" text-anchor="start">0.230  (2.61× lower SD)</text>
+<line x1="48.0" y1="677.0" x2="612.0" y2="677.0" stroke="#E7E4DC" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="252.0" y="701.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.3" font-weight="400" fill="#1B2430" text-anchor="end">GSE272551 3D Skin: MEL_DIFF unblocked</text>
+<rect x="262.0" y="688.0" width="21.3" height="19.0" fill="#D97706" stroke="none" stroke-width="1.0" rx="3.0"/>
+<text x="290.3" y="701.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.8" font-weight="600" fill="#B45309" text-anchor="start">0.154  (Cross-plate drift)</text>
+<text x="252.0" y="744.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.3" font-weight="600" fill="#1B2430" text-anchor="end">GSE272551 3D Skin: MEL_DIFF blocked</text>
+<rect x="262.0" y="731.0" width="8.6" height="19.0" fill="#15803D" stroke="none" stroke-width="1.0" rx="3.0"/>
+<text x="277.6" y="744.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.8" font-weight="600" fill="#15803D" text-anchor="start">0.062  (2.48× lower SD)</text>
+<line x1="262.0" y1="770.0" x2="477.0" y2="770.0" stroke="#1B2430" stroke-width="1.1"/>
+<line x1="262.0" y1="770.0" x2="262.0" y2="774.0" stroke="#1B2430" stroke-width="1.0"/>
+<text x="262.0" y="785.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="400" fill="#5A6577" text-anchor="middle">0.0</text>
+<line x1="331.4" y1="770.0" x2="331.4" y2="774.0" stroke="#1B2430" stroke-width="1.0"/>
+<text x="331.4" y="785.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="400" fill="#5A6577" text-anchor="middle">0.5</text>
+<line x1="400.7" y1="770.0" x2="400.7" y2="774.0" stroke="#1B2430" stroke-width="1.0"/>
+<text x="400.7" y="785.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="400" fill="#5A6577" text-anchor="middle">1.0</text>
+<line x1="470.1" y1="770.0" x2="470.1" y2="774.0" stroke="#1B2430" stroke-width="1.0"/>
+<text x="470.1" y="785.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="400" fill="#5A6577" text-anchor="middle">1.5</text>
+<text x="532.0" y="785.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="400" fill="#5A6577" text-anchor="middle">SD (log2 units)</text>
+<text x="668.0" y="468.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#1B2430" text-anchor="start">D. VAL-NICHE-2026-V1 Three-Stage Go/No-Go Assay &amp; Control Map</text>
+<text x="668.0" y="485.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="400" fill="#5A6577" text-anchor="start">All leads strictly &lt; perturbation_in_vitro · ChEMBL 37 10× IC50 screens vs KIT safety controls</text>
+<rect x="668.0" y="500.0" width="564.0" height="56.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="6.0"/>
+<rect x="668.0" y="500.0" width="6.0" height="56.0" fill="#2563EB" stroke="none" stroke-width="1.0" rx="2.0"/>
+<text x="684.0" y="518.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#2563EB" text-anchor="start">Stage 1 · Primary Melanocytes (N=6 paired)</text>
+<text x="684.0" y="533.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#1B2430" text-anchor="start">TROPHIC_5g &amp; MEL_DIFF_5g safety counter-screen</text>
+<text x="684.0" y="548.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.4" font-weight="400" fill="#5A6577" text-anchor="start">Pass: &lt;30% drop @ 10× IC50 · viability &gt;=85% · Pazopanib ctrl fails</text>
+<rect x="668.0" y="566.0" width="564.0" height="56.0" fill="#F0FDFA" stroke="#0E7C7B" stroke-width="1.2" rx="6.0"/>
+<rect x="668.0" y="566.0" width="6.0" height="56.0" fill="#0E7C7B" stroke="none" stroke-width="1.0" rx="2.0"/>
+<text x="684.0" y="584.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#0E7C7B" text-anchor="start">Stage 2 · 3D Pigmented Epidermis (N=6 blocked)</text>
+<text x="684.0" y="599.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#1B2430" text-anchor="start">Topical permeation &amp; IFN-γ barrier/melanin rescue</text>
+<text x="684.0" y="614.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.4" font-weight="400" fill="#5A6577" text-anchor="start">MAVORIXAFOR (passive, 229 nM) &amp; MARAVIROC (enhanced, 12.9 nM) vs Ruxolitinib</text>
+<rect x="668.0" y="632.0" width="564.0" height="56.0" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.2" rx="6.0"/>
+<rect x="668.0" y="632.0" width="6.0" height="56.0" fill="#6D28D9" stroke="none" stroke-width="1.0" rx="2.0"/>
+<text x="684.0" y="650.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#6D28D9" text-anchor="start">Stage 3 · Ex Vivo Skin Explants (N=8 matched)</text>
+<text x="684.0" y="665.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#1B2430" text-anchor="start">Sub-maximal ruxolitinib (30 nM) + JAK1-escape add-on</text>
+<text x="684.0" y="680.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.4" font-weight="400" fill="#5A6577" text-anchor="start">Pass: &gt;=35% extra IFN_JAK_16g drop (p&lt;0.01) or TROPHIC_5g &gt;= +0.50 log2</text>
+<rect x="668.0" y="702.0" width="564.0" height="74.0" fill="#F8FAFC" stroke="#D9D6CE" stroke-width="1.0" rx="6.0"/>
+<text x="680.0" y="720.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#0E7C7B" text-anchor="start">Qualified Clean Escape Leads (5)</text>
+<text x="680.0" y="736.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="400" fill="#1B2430" text-anchor="start">• Tier A Passive Topical: MAVORIXAFOR (CXCR4, 22.9 nM, log10 Kp -2.31)</text>
+<text x="680.0" y="750.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="400" fill="#1B2430" text-anchor="start">• Tier B Enhanced Topical: MARAVIROC (CCR5, 1.29 nM, 0/2,732 CT.gov pigment AEs)</text>
+<text x="680.0" y="764.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="400" fill="#1B2430" text-anchor="start">• Tier C Selective Biologics: AXATILIMAB (CSF1R), EMAPALUMAB (IFNG), BASILIXIMAB (IL2RG)</text>
+<text x="34.0" y="810.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="400" fill="#64748B" text-anchor="start">Controls: RUXOLITINIB (1.5% / 30–300 nM benchmark) · PAZOPANIB (KIT 8.74, 76/1,525 CT.gov pigment AEs, positive tox ctrl) · Blocked hidden KIT: LINIFANIB (8.77), EDICOTINIB (7.70) · Watch: IGURATIMOD (6.76 uM).</text>
+</svg>
