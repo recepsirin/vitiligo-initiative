@@ -1,0 +1,3511 @@
+{
+  "protocol_id": "PREREG-TOPICAL-PERMEATION-POTENCY-KIT-SELECTIVITY-2026-V1",
+  "seal_number": 32,
+  "license": "Apache-2.0 (ChEMBL 37 biochemical data attributed under CC BY-SA 3.0; Open Targets 26.09 CC0)",
+  "generated_at_utc": "2026-12-20T08:25:30Z",
+  "seal": {
+    "prereg_id": "PREREG-TOPICAL-PERMEATION-POTENCY-KIT-SELECTIVITY-2026-V1",
+    "seal_number": 32,
+    "verified": true,
+    "sha256": "96aee903a2d00bf081fa2777c06c19956d7b90c8a1e3f95d493a13b95792b288",
+    "sha256_prefix": "96aee903a2d0",
+    "sealed_at_utc": "2026-12-20T08:21:56Z",
+    "doc_path": "docs/durability/topical-potency-selectivity-preregistration.md"
+  },
+  "summary": {
+    "gates_passed": 6,
+    "gates_total": 6,
+    "passed_gates": [
+      "P1",
+      "P2",
+      "P3a",
+      "P3b",
+      "P4",
+      "P5"
+    ],
+    "failed_gates": [],
+    "gate_results": {
+      "P1": true,
+      "P2": true,
+      "P3a": true,
+      "P3b": true,
+      "P4": true,
+      "P5": true
+    },
+    "n_seal31_leads_audited": 29,
+    "n_small_molecules": 19,
+    "n_biologics_peptides_aptamers": 10,
+    "n_derm_reference_controls": 10,
+    "n_passive_topical_clean_leads": 2,
+    "n_verified_nanomolar_clean_leads": 10,
+    "n_newly_caught_hidden_kit_collisions": 2,
+    "newly_caught_hidden_kit_drugs": [
+      "LINIFANIB",
+      "EDICOTINIB"
+    ],
+    "n_herg_flagged_small_molecules": 1,
+    "n_qualified_escape_circuits": 5,
+    "tier_counts": {
+      "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN": 10,
+      "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN": 10,
+      "TIER_A_PASSIVE_TOPICAL_NANOMOLAR_CLEAN": 1,
+      "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL": 8
+    }
+  },
+  "arm1_topical_permeation": {
+    "dermatology_references": [
+      {
+        "drug_name": "RUXOLITINIB",
+        "chembl_id": "CHEMBL1789941",
+        "parent_chembl_id": "CHEMBL1789941",
+        "ref_group": "CLASSIC_TOPICAL_LE500",
+        "clinical_note": "FDA-approved vitiligo 1.5% cream",
+        "descriptors": {
+          "desalted_smiles": "N#CC[C@H](C1CCCC1)n1cc(-c2ncnc3[nH]ccc23)cn1",
+          "mw": 306.37,
+          "clogp": 3.466,
+          "tpsa": 83.18,
+          "hbd": 1,
+          "hba": 4,
+          "rotatable_bonds": 4,
+          "qed": 0.8,
+          "potts_guy_log10_kp_cm_h": -2.128,
+          "bos_meinardi_mw_le_500": true,
+          "pains_alerts": [],
+          "brenk_alerts": []
+        },
+        "permeation_class": "PASSIVE_TOPICAL_WINDOW"
+      },
+      {
+        "drug_name": "DELGOCITINIB",
+        "chembl_id": "CHEMBL4297507",
+        "parent_chembl_id": "CHEMBL4297507",
+        "ref_group": "CLASSIC_TOPICAL_LE500",
+        "clinical_note": "Topical pan-JAK cream/ointment",
+        "descriptors": {
+          "desalted_smiles": "C[C@H]1CN(C(=O)CC#N)[C@]12CCN(c1ncnc3[nH]ccc13)C2",
+          "mw": 310.36,
+          "clogp": 1.299,
+          "tpsa": 88.91,
+          "hbd": 1,
+          "hba": 5,
+          "rotatable_bonds": 2,
+          "qed": 0.903,
+          "potts_guy_log10_kp_cm_h": -3.691,
+          "bos_meinardi_mw_le_500": true,
+          "pains_alerts": [],
+          "brenk_alerts": []
+        },
+        "permeation_class": "BORDERLINE_ENHANCED_TOPICAL"
+      },
+      {
+        "drug_name": "CRISABOROLE",
+        "chembl_id": "CHEMBL484785",
+        "parent_chembl_id": "CHEMBL484785",
+        "ref_group": "CLASSIC_TOPICAL_LE500",
+        "clinical_note": "FDA-approved topical PDE4 ointment",
+        "descriptors": {
+          "desalted_smiles": "N#Cc1ccc(Oc2ccc3c(c2)COB3O)cc1",
+          "mw": 251.05,
+          "clogp": 1.568,
+          "tpsa": 62.48,
+          "hbd": 1,
+          "hba": 4,
+          "rotatable_bonds": 2,
+          "qed": 0.823,
+          "potts_guy_log10_kp_cm_h": -3.138,
+          "bos_meinardi_mw_le_500": true,
+          "pains_alerts": [],
+          "brenk_alerts": [
+            "heavy_metal"
+          ]
+        },
+        "permeation_class": "PASSIVE_TOPICAL_WINDOW"
+      },
+      {
+        "drug_name": "ROFLUMILAST",
+        "chembl_id": "CHEMBL193240",
+        "parent_chembl_id": "CHEMBL193240",
+        "ref_group": "CLASSIC_TOPICAL_LE500",
+        "clinical_note": "FDA-approved topical PDE4 cream",
+        "descriptors": {
+          "desalted_smiles": "O=C(Nc1c(Cl)cncc1Cl)c1ccc(OC(F)F)c(OCC2CC2)c1",
+          "mw": 403.21,
+          "clogp": 5.031,
+          "tpsa": 60.45,
+          "hbd": 1,
+          "hba": 4,
+          "rotatable_bonds": 7,
+          "qed": 0.705,
+          "potts_guy_log10_kp_cm_h": -1.608,
+          "bos_meinardi_mw_le_500": true,
+          "pains_alerts": [],
+          "brenk_alerts": []
+        },
+        "permeation_class": "BORDERLINE_ENHANCED_TOPICAL"
+      },
+      {
+        "drug_name": "TAPINAROF",
+        "chembl_id": "CHEMBL259571",
+        "parent_chembl_id": "CHEMBL259571",
+        "ref_group": "CLASSIC_TOPICAL_LE500",
+        "clinical_note": "FDA-approved topical AhR cream",
+        "descriptors": {
+          "desalted_smiles": "CC(C)c1c(O)cc(/C=C/c2ccccc2)cc1O",
+          "mw": 254.33,
+          "clogp": 4.392,
+          "tpsa": 40.46,
+          "hbd": 2,
+          "hba": 2,
+          "rotatable_bonds": 3,
+          "qed": 0.797,
+          "potts_guy_log10_kp_cm_h": -1.153,
+          "bos_meinardi_mw_le_500": true,
+          "pains_alerts": [],
+          "brenk_alerts": [
+            "stilbene"
+          ]
+        },
+        "permeation_class": "PASSIVE_TOPICAL_WINDOW"
+      },
+      {
+        "drug_name": "CLOBETASOL PROPIONATE",
+        "chembl_id": "CHEMBL1159650",
+        "parent_chembl_id": "CHEMBL1159650",
+        "ref_group": "CLASSIC_TOPICAL_LE500",
+        "clinical_note": "High-potency topical steroid",
+        "descriptors": {
+          "desalted_smiles": "CCC(=O)O[C@]1(C(=O)CCl)[C@@H](C)C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@@]3(F)[C@@H](O)C[C@@]21C",
+          "mw": 466.98,
+          "clogp": 4.103,
+          "tpsa": 80.67,
+          "hbd": 1,
+          "hba": 5,
+          "rotatable_bonds": 4,
+          "qed": 0.498,
+          "potts_guy_log10_kp_cm_h": -2.655,
+          "bos_meinardi_mw_le_500": true,
+          "pains_alerts": [],
+          "brenk_alerts": [
+            "alkyl_halide"
+          ]
+        },
+        "permeation_class": "PASSIVE_TOPICAL_WINDOW"
+      },
+      {
+        "drug_name": "TRETINOIN",
+        "chembl_id": "CHEMBL38",
+        "parent_chembl_id": "CHEMBL38",
+        "ref_group": "CLASSIC_TOPICAL_LE500",
+        "clinical_note": "Topical retinoid cream/gel",
+        "descriptors": {
+          "desalted_smiles": "CC1=C(/C=C/C(C)=C/C=C/C(C)=C/C(=O)O)C(C)(C)CCC1",
+          "mw": 300.44,
+          "clogp": 5.603,
+          "tpsa": 37.3,
+          "hbd": 1,
+          "hba": 1,
+          "rotatable_bonds": 5,
+          "qed": 0.53,
+          "potts_guy_log10_kp_cm_h": -0.575,
+          "bos_meinardi_mw_le_500": true,
+          "pains_alerts": [],
+          "brenk_alerts": [
+            "Michael_acceptor_1",
+            "polyene"
+          ]
+        },
+        "permeation_class": "BORDERLINE_ENHANCED_TOPICAL"
+      },
+      {
+        "drug_name": "MINOXIDIL",
+        "chembl_id": "CHEMBL802",
+        "parent_chembl_id": "CHEMBL802",
+        "ref_group": "CLASSIC_TOPICAL_LE500",
+        "clinical_note": "Follicular topical vasodilator",
+        "descriptors": {
+          "desalted_smiles": "Nc1cc(N2CCCCC2)nc(N)[n+]1[O-]",
+          "mw": 209.25,
+          "clogp": -0.13,
+          "tpsa": 95.11,
+          "hbd": 2,
+          "hba": 5,
+          "rotatable_bonds": 1,
+          "qed": 0.496,
+          "potts_guy_log10_kp_cm_h": -4.089,
+          "bos_meinardi_mw_le_500": true,
+          "pains_alerts": [],
+          "brenk_alerts": [
+            "N_oxide",
+            "quaternary_nitrogen_1"
+          ]
+        },
+        "permeation_class": "BORDERLINE_ENHANCED_TOPICAL"
+      },
+      {
+        "drug_name": "TACROLIMUS",
+        "chembl_id": "CHEMBL3989887",
+        "parent_chembl_id": "CHEMBL269732",
+        "ref_group": "MACROLIDE_GT800_EXCEPTION",
+        "clinical_note": "Vitiligo 0.1% ointment (>800 Da)",
+        "descriptors": {
+          "desalted_smiles": "C=CC[C@@H]1/C=C(\\C)C[C@H](C)C[C@H](OC)[C@H]2O[C@@](O)(C(=O)C(=O)N3CCCC[C@H]3C(=O)O[C@H](/C(C)=C/[C@@H]3CC[C@@H](O)[C@H](OC)C3)[C@H](C)[C@@H](O)CC1=O)[C@H](C)C[C@@H]2OC",
+          "mw": 804.03,
+          "clogp": 4.639,
+          "tpsa": 178.36,
+          "hbd": 3,
+          "hba": 12,
+          "rotatable_bonds": 7,
+          "qed": 0.185,
+          "potts_guy_log10_kp_cm_h": -4.331,
+          "bos_meinardi_mw_le_500": false,
+          "pains_alerts": [],
+          "brenk_alerts": [
+            "diketo_group",
+            "isolated_alkene"
+          ]
+        },
+        "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE"
+      },
+      {
+        "drug_name": "PIMECROLIMUS",
+        "chembl_id": "CHEMBL1200686",
+        "parent_chembl_id": "CHEMBL1200686",
+        "ref_group": "MACROLIDE_GT800_EXCEPTION",
+        "clinical_note": "Topical calcineurin (>800 Da)",
+        "descriptors": {
+          "desalted_smiles": "CC[C@@H]1/C=C(\\C)C[C@H](C)C[C@H](OC)[C@H]2O[C@@](O)(C(=O)C(=O)N3CCCC[C@H]3C(=O)O[C@H](/C(C)=C/[C@@H]3CC[C@H](Cl)[C@H](OC)C3)[C@H](C)[C@@H](O)CC1=O)[C@H](C)C[C@@H]2OC",
+          "mw": 810.47,
+          "clogp": 5.719,
+          "tpsa": 158.13,
+          "hbd": 2,
+          "hba": 11,
+          "rotatable_bonds": 6,
+          "qed": 0.146,
+          "potts_guy_log10_kp_cm_h": -3.603,
+          "bos_meinardi_mw_le_500": false,
+          "pains_alerts": [],
+          "brenk_alerts": [
+            "alkyl_halide",
+            "diketo_group",
+            "isolated_alkene"
+          ]
+        },
+        "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE"
+      }
+    ],
+    "gate_p1": {
+      "classic_derm_le500_count": 8,
+      "classic_derm_total": 8,
+      "classic_derm_median_log10_kp": -2.391,
+      "macrolide_median_log10_kp": -3.967,
+      "passive_topical_moa_clean_leads": [
+        "MAVORIXAFOR",
+        "LINIFANIB"
+      ],
+      "non_small_mol_classified_correct": 10,
+      "non_small_mol_total": 10,
+      "pass": true,
+      "verdict": "PASS"
+    }
+  },
+  "arm2_chembl37_potency": {
+    "gate_p2": {
+      "moa_clean_small_molecules_total": 14,
+      "verified_nanomolar_leads": [
+        "MAVORIXAFOR",
+        "MARAVIROC",
+        "LINIFANIB",
+        "VICRIVIROC",
+        "CENICRIVIROC",
+        "APLAVIROC HYDROCHLORIDE",
+        "EDICOTINIB",
+        "AZD5672",
+        "INCB-9471",
+        "BMS-813160"
+      ],
+      "n_verified_nanomolar": 10,
+      "weak_or_unconfirmed_leads": [
+        "IGURATIMOD",
+        "BURIXAFOR",
+        "PF-232798",
+        "PF-04634817"
+      ],
+      "pass": true,
+      "verdict": "PASS"
+    }
+  },
+  "arm3_biochemical_kit_selectivity": {
+    "gate_p3a": {
+      "moa_kit_controls_total": 5,
+      "moa_kit_controls_confirmed_ge_6_5": [
+        "PAZOPANIB",
+        "SUNITINIB",
+        "PEXIDARTINIB",
+        "VATALANIB"
+      ],
+      "moa_kit_controls_median_kit_pchembl": 7.545,
+      "newly_caught_hidden_kit_drugs": [
+        "LINIFANIB",
+        "EDICOTINIB"
+      ],
+      "pass": true,
+      "verdict": "PASS"
+    },
+    "gate_p3b": {
+      "csf1r_tkis_total": 7,
+      "csf1r_tkis_kit_hit_ge_6_0": 6,
+      "non_kinase_sm_total": 12,
+      "non_kinase_sm_kit_hit_ge_6_0": 0,
+      "non_kinase_forbidden_hits": [],
+      "fisher_p_greater": 0.0002579979360165119,
+      "herg_flagged_small_molecules": [
+        "SUNITINIB"
+      ],
+      "pass": true,
+      "verdict": "PASS"
+    }
+  },
+  "arm4_human_skin_target_engagement": {
+    "gse298871_lineage_cell_counts": {
+      "Keratinocyte": 8565,
+      "Melanocyte": 308,
+      "Fibroblast": 4340,
+      "Endothelial": 5123,
+      "T_Cell": 944,
+      "Myeloid": 554
+    },
+    "per_gene": {
+      "MIF": {
+        "symbol": "MIF",
+        "is_actionable_drug_target": true,
+        "gse311770_pl_median_cpm": 101.67,
+        "gse311770_ls_median_cpm": 74.87,
+        "gse311770_pl_ls_pct_ge_1cpm": 100.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 8.531,
+            "pct_positive": 66.11
+          },
+          "Melanocyte": {
+            "mean_cp10k": 11.918,
+            "pct_positive": 72.4
+          },
+          "Fibroblast": {
+            "mean_cp10k": 4.884,
+            "pct_positive": 61.45
+          },
+          "Endothelial": {
+            "mean_cp10k": 5.222,
+            "pct_positive": 71.58
+          },
+          "T_Cell": {
+            "mean_cp10k": 7.119,
+            "pct_positive": 68.01
+          },
+          "Myeloid": {
+            "mean_cp10k": 4.482,
+            "pct_positive": 57.04
+          }
+        },
+        "gse298871_immune_gt_melanocyte": false,
+        "melanocyte_direct_exposure_watch": true,
+        "gse234070_unstim_mean_tpm": 3075.18,
+        "gse234070_ifng_stim_mean_tpm": 2896.37,
+        "gse234070_si3033_stim_mean_tpm": 3078.47,
+        "gse234070_jak1_kd_retained_pct": 106.3
+      },
+      "CD74": {
+        "symbol": "CD74",
+        "is_actionable_drug_target": false,
+        "gse311770_pl_median_cpm": 135.85,
+        "gse311770_ls_median_cpm": 124.59,
+        "gse311770_pl_ls_pct_ge_1cpm": 100.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 6.173,
+            "pct_positive": 27.5
+          },
+          "Melanocyte": {
+            "mean_cp10k": 5.932,
+            "pct_positive": 22.4
+          },
+          "Fibroblast": {
+            "mean_cp10k": 5.197,
+            "pct_positive": 25.48
+          },
+          "Endothelial": {
+            "mean_cp10k": 115.043,
+            "pct_positive": 91.39
+          },
+          "T_Cell": {
+            "mean_cp10k": 11.317,
+            "pct_positive": 62.29
+          },
+          "Myeloid": {
+            "mean_cp10k": 224.381,
+            "pct_positive": 89.17
+          }
+        },
+        "gse298871_immune_gt_melanocyte": true,
+        "melanocyte_direct_exposure_watch": true,
+        "gse234070_unstim_mean_tpm": 151.41,
+        "gse234070_ifng_stim_mean_tpm": 1442.9,
+        "gse234070_si3033_stim_mean_tpm": 1210.03,
+        "gse234070_jak1_kd_retained_pct": 83.9
+      },
+      "CCL5": {
+        "symbol": "CCL5",
+        "is_actionable_drug_target": false,
+        "gse311770_pl_median_cpm": 2.16,
+        "gse311770_ls_median_cpm": 1.08,
+        "gse311770_pl_ls_pct_ge_1cpm": 62.7,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.123,
+            "pct_positive": 0.72
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.03,
+            "pct_positive": 0.78
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.021,
+            "pct_positive": 0.45
+          },
+          "T_Cell": {
+            "mean_cp10k": 8.182,
+            "pct_positive": 30.83
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.952,
+            "pct_positive": 6.14
+          }
+        },
+        "gse298871_immune_gt_melanocyte": true,
+        "melanocyte_direct_exposure_watch": false,
+        "gse234070_unstim_mean_tpm": 4.29,
+        "gse234070_ifng_stim_mean_tpm": 126.72,
+        "gse234070_si3033_stim_mean_tpm": 110.9,
+        "gse234070_jak1_kd_retained_pct": 87.5
+      },
+      "CCR5": {
+        "symbol": "CCR5",
+        "is_actionable_drug_target": true,
+        "gse311770_pl_median_cpm": 0.58,
+        "gse311770_ls_median_cpm": 0.2,
+        "gse311770_pl_ls_pct_ge_1cpm": 15.7,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.005,
+            "pct_positive": 0.04
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.02
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.148,
+            "pct_positive": 2.75
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.077,
+            "pct_positive": 3.61
+          }
+        },
+        "gse298871_immune_gt_melanocyte": true,
+        "melanocyte_direct_exposure_watch": false,
+        "gse234070_unstim_mean_tpm": 0.15,
+        "gse234070_ifng_stim_mean_tpm": 0.25,
+        "gse234070_si3033_stim_mean_tpm": 0.11,
+        "gse234070_jak1_kd_retained_pct": 44.6
+      },
+      "CXCL12": {
+        "symbol": "CXCL12",
+        "is_actionable_drug_target": false,
+        "gse311770_pl_median_cpm": 60.66,
+        "gse311770_ls_median_cpm": 48.46,
+        "gse311770_pl_ls_pct_ge_1cpm": 100.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.241,
+            "pct_positive": 2.5
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.036,
+            "pct_positive": 0.32
+          },
+          "Fibroblast": {
+            "mean_cp10k": 11.344,
+            "pct_positive": 57.33
+          },
+          "Endothelial": {
+            "mean_cp10k": 3.046,
+            "pct_positive": 30.84
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.056,
+            "pct_positive": 0.85
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.301,
+            "pct_positive": 4.51
+          }
+        },
+        "gse298871_immune_gt_melanocyte": true,
+        "melanocyte_direct_exposure_watch": false,
+        "gse234070_unstim_mean_tpm": 18.68,
+        "gse234070_ifng_stim_mean_tpm": 12.39,
+        "gse234070_si3033_stim_mean_tpm": 22.3,
+        "gse234070_jak1_kd_retained_pct": 179.9
+      },
+      "CXCR4": {
+        "symbol": "CXCR4",
+        "is_actionable_drug_target": true,
+        "gse311770_pl_median_cpm": 10.99,
+        "gse311770_ls_median_cpm": 9.63,
+        "gse311770_pl_ls_pct_ge_1cpm": 98.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.111,
+            "pct_positive": 1.38
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.06,
+            "pct_positive": 0.88
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.09,
+            "pct_positive": 2.36
+          },
+          "T_Cell": {
+            "mean_cp10k": 6.786,
+            "pct_positive": 40.68
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.551,
+            "pct_positive": 10.11
+          }
+        },
+        "gse298871_immune_gt_melanocyte": true,
+        "melanocyte_direct_exposure_watch": false,
+        "gse234070_unstim_mean_tpm": 58.05,
+        "gse234070_ifng_stim_mean_tpm": 48.86,
+        "gse234070_si3033_stim_mean_tpm": 77.15,
+        "gse234070_jak1_kd_retained_pct": 157.9
+      },
+      "CSF1": {
+        "symbol": "CSF1",
+        "is_actionable_drug_target": false,
+        "gse311770_pl_median_cpm": 4.79,
+        "gse311770_ls_median_cpm": 4.36,
+        "gse311770_pl_ls_pct_ge_1cpm": 98.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.072,
+            "pct_positive": 2.42
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.059,
+            "pct_positive": 1.62
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.65,
+            "pct_positive": 15.14
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.414,
+            "pct_positive": 16.85
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.146,
+            "pct_positive": 2.86
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.055,
+            "pct_positive": 1.08
+          }
+        },
+        "gse298871_immune_gt_melanocyte": true,
+        "melanocyte_direct_exposure_watch": false,
+        "gse234070_unstim_mean_tpm": 17.32,
+        "gse234070_ifng_stim_mean_tpm": 55.16,
+        "gse234070_si3033_stim_mean_tpm": 63.61,
+        "gse234070_jak1_kd_retained_pct": 115.3
+      },
+      "CSF1R": {
+        "symbol": "CSF1R",
+        "is_actionable_drug_target": true,
+        "gse311770_pl_median_cpm": 9.56,
+        "gse311770_ls_median_cpm": 10.25,
+        "gse311770_pl_ls_pct_ge_1cpm": 100.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.028,
+            "pct_positive": 0.41
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.036,
+            "pct_positive": 0.69
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.006,
+            "pct_positive": 0.21
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.006,
+            "pct_positive": 0.21
+          },
+          "Myeloid": {
+            "mean_cp10k": 2.686,
+            "pct_positive": 41.7
+          }
+        },
+        "gse298871_immune_gt_melanocyte": true,
+        "melanocyte_direct_exposure_watch": false,
+        "gse234070_unstim_mean_tpm": 1.07,
+        "gse234070_ifng_stim_mean_tpm": 1.26,
+        "gse234070_si3033_stim_mean_tpm": 1.86,
+        "gse234070_jak1_kd_retained_pct": 148.0
+      },
+      "IFNG": {
+        "symbol": "IFNG",
+        "is_actionable_drug_target": true,
+        "gse311770_pl_median_cpm": 0.0,
+        "gse311770_ls_median_cpm": 0.0,
+        "gse311770_pl_ls_pct_ge_1cpm": 0.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.014,
+            "pct_positive": 0.13
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.004,
+            "pct_positive": 0.02
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.001,
+            "pct_positive": 0.02
+          },
+          "T_Cell": {
+            "mean_cp10k": 1.038,
+            "pct_positive": 6.89
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.177,
+            "pct_positive": 2.53
+          }
+        },
+        "gse298871_immune_gt_melanocyte": true,
+        "melanocyte_direct_exposure_watch": false,
+        "gse234070_unstim_mean_tpm": 0.07,
+        "gse234070_ifng_stim_mean_tpm": 0.0,
+        "gse234070_si3033_stim_mean_tpm": 0.0,
+        "gse234070_jak1_kd_retained_pct": 100.0
+      },
+      "IFNGR1": {
+        "symbol": "IFNGR1",
+        "is_actionable_drug_target": false,
+        "gse311770_pl_median_cpm": 57.27,
+        "gse311770_ls_median_cpm": 60.8,
+        "gse311770_pl_ls_pct_ge_1cpm": 100.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.67,
+            "pct_positive": 21.52
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.472,
+            "pct_positive": 12.99
+          },
+          "Fibroblast": {
+            "mean_cp10k": 1.044,
+            "pct_positive": 25.18
+          },
+          "Endothelial": {
+            "mean_cp10k": 1.256,
+            "pct_positive": 36.62
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.553,
+            "pct_positive": 9.64
+          },
+          "Myeloid": {
+            "mean_cp10k": 3.324,
+            "pct_positive": 48.74
+          }
+        },
+        "gse298871_immune_gt_melanocyte": true,
+        "melanocyte_direct_exposure_watch": false,
+        "gse234070_unstim_mean_tpm": 76.47,
+        "gse234070_ifng_stim_mean_tpm": 93.73,
+        "gse234070_si3033_stim_mean_tpm": 87.1,
+        "gse234070_jak1_kd_retained_pct": 92.9
+      },
+      "IL2RG": {
+        "symbol": "IL2RG",
+        "is_actionable_drug_target": true,
+        "gse311770_pl_median_cpm": 1.68,
+        "gse311770_ls_median_cpm": 0.89,
+        "gse311770_pl_ls_pct_ge_1cpm": 58.8,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.068,
+            "pct_positive": 0.96
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.009,
+            "pct_positive": 0.18
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.198,
+            "pct_positive": 8.32
+          },
+          "T_Cell": {
+            "mean_cp10k": 4.109,
+            "pct_positive": 52.01
+          },
+          "Myeloid": {
+            "mean_cp10k": 1.156,
+            "pct_positive": 24.19
+          }
+        },
+        "gse298871_immune_gt_melanocyte": true,
+        "melanocyte_direct_exposure_watch": false,
+        "gse234070_unstim_mean_tpm": 20.32,
+        "gse234070_ifng_stim_mean_tpm": 34.97,
+        "gse234070_si3033_stim_mean_tpm": 37.03,
+        "gse234070_jak1_kd_retained_pct": 105.9
+      },
+      "IL2RA": {
+        "symbol": "IL2RA",
+        "is_actionable_drug_target": false,
+        "gse311770_pl_median_cpm": 0.71,
+        "gse311770_ls_median_cpm": 0.68,
+        "gse311770_pl_ls_pct_ge_1cpm": 33.3,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.017,
+            "pct_positive": 0.21
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.003,
+            "pct_positive": 0.14
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.001,
+            "pct_positive": 0.04
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.471,
+            "pct_positive": 8.58
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.029,
+            "pct_positive": 1.08
+          }
+        },
+        "gse298871_immune_gt_melanocyte": true,
+        "melanocyte_direct_exposure_watch": false,
+        "gse234070_unstim_mean_tpm": 0.39,
+        "gse234070_ifng_stim_mean_tpm": 0.58,
+        "gse234070_si3033_stim_mean_tpm": 0.67,
+        "gse234070_jak1_kd_retained_pct": 115.5
+      }
+    },
+    "gate_p4": {
+      "actionable_targets_total": 6,
+      "passing_targets": [
+        "MIF",
+        "CXCR4",
+        "CSF1R",
+        "IFNG",
+        "IL2RG"
+      ],
+      "n_passing": 5,
+      "melanocyte_direct_exposure_watch_targets": [
+        "MIF"
+      ],
+      "pass": true,
+      "verdict": "PASS"
+    }
+  },
+  "arm5_val_niche_portfolio": {
+    "gate_p5": {
+      "qualified_circuits": [
+        "CCL5->CCR5",
+        "CSF1->CSF1R",
+        "CXCL12->CXCR4",
+        "IFNG->IFNGR1",
+        "IL2RG (Matrix)"
+      ],
+      "n_qualified_circuits": 5,
+      "tier_counts": {
+        "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN": 10,
+        "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN": 10,
+        "TIER_A_PASSIVE_TOPICAL_NANOMOLAR_CLEAN": 1,
+        "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL": 8
+      },
+      "pass": true,
+      "verdict": "PASS"
+    },
+    "per_circuit_leads": {
+      "CCL5->CCR5": [
+        {
+          "drug_name": "MARAVIROC",
+          "drug_type": "Small molecule",
+          "max_clinical_stage": "APPROVAL",
+          "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+          "delivery_route": "ENHANCED_TOPICAL",
+          "recommended_preclinical_conc": "12.9 nM (10x ChEMBL median 1.29 nM)"
+        },
+        {
+          "drug_name": "LERONLIMAB",
+          "drug_type": "Antibody",
+          "max_clinical_stage": "PHASE_3",
+          "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+          "delivery_route": "INTRALESIONAL_BIOLOGIC",
+          "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+        },
+        {
+          "drug_name": "VICRIVIROC",
+          "drug_type": "Small molecule",
+          "max_clinical_stage": "PHASE_3",
+          "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+          "delivery_route": "ENHANCED_TOPICAL",
+          "recommended_preclinical_conc": "20.9 nM (10x ChEMBL median 2.09 nM)"
+        },
+        {
+          "drug_name": "CENICRIVIROC",
+          "drug_type": "Small molecule",
+          "max_clinical_stage": "PHASE_3",
+          "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+          "delivery_route": "ENHANCED_TOPICAL",
+          "recommended_preclinical_conc": "30.2 nM (10x ChEMBL median 3.02 nM)"
+        },
+        {
+          "drug_name": "AZD5672",
+          "drug_type": "Small molecule",
+          "max_clinical_stage": "PHASE_2",
+          "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+          "delivery_route": "ENHANCED_TOPICAL",
+          "recommended_preclinical_conc": "2.6 nM (10x ChEMBL median 0.26 nM)"
+        },
+        {
+          "drug_name": "INCB-9471",
+          "drug_type": "Small molecule",
+          "max_clinical_stage": "PHASE_2",
+          "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+          "delivery_route": "ENHANCED_TOPICAL",
+          "recommended_preclinical_conc": "30.9 nM (10x ChEMBL median 3.09 nM)"
+        },
+        {
+          "drug_name": "BMS-813160",
+          "drug_type": "Small molecule",
+          "max_clinical_stage": "PHASE_2",
+          "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+          "delivery_route": "ENHANCED_TOPICAL",
+          "recommended_preclinical_conc": "36.3 nM (10x ChEMBL median 3.63 nM)"
+        }
+      ],
+      "CSF1->CSF1R": [
+        {
+          "drug_name": "AXATILIMAB",
+          "drug_type": "Antibody",
+          "max_clinical_stage": "APPROVAL",
+          "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+          "delivery_route": "INTRALESIONAL_BIOLOGIC",
+          "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+        }
+      ],
+      "CXCL12->CXCR4": [
+        {
+          "drug_name": "MAVORIXAFOR",
+          "drug_type": "Small molecule",
+          "max_clinical_stage": "APPROVAL",
+          "assay_tier": "TIER_A_PASSIVE_TOPICAL_NANOMOLAR_CLEAN",
+          "delivery_route": "PASSIVE_TOPICAL",
+          "recommended_preclinical_conc": "229.1 nM (10x ChEMBL median 22.91 nM)"
+        },
+        {
+          "drug_name": "MOTIXAFORTIDE",
+          "drug_type": "Protein",
+          "max_clinical_stage": "APPROVAL",
+          "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+          "delivery_route": "INTRALESIONAL_BIOLOGIC",
+          "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+        },
+        {
+          "drug_name": "BALIXAFORTIDE",
+          "drug_type": "Protein",
+          "max_clinical_stage": "PHASE_3",
+          "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+          "delivery_route": "INTRALESIONAL_BIOLOGIC",
+          "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+        }
+      ],
+      "IFNG->IFNGR1": [
+        {
+          "drug_name": "EMAPALUMAB",
+          "drug_type": "Antibody",
+          "max_clinical_stage": "APPROVAL",
+          "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+          "delivery_route": "INTRALESIONAL_BIOLOGIC",
+          "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+        }
+      ],
+      "IL2RG (Matrix)": [
+        {
+          "drug_name": "BASILIXIMAB",
+          "drug_type": "Antibody",
+          "max_clinical_stage": "APPROVAL",
+          "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+          "delivery_route": "INTRALESIONAL_BIOLOGIC",
+          "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+        }
+      ]
+    }
+  },
+  "per_lead": [
+    {
+      "drug_name": "IGURATIMOD",
+      "chembl_id": "CHEMBL2107455",
+      "parent_chembl_id": "CHEMBL2107455",
+      "drug_type": "Small molecule",
+      "target": "MIF",
+      "max_clinical_stage": "APPROVAL",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "CS(=O)(=O)Nc1cc2occ(NC=O)c(=O)c2cc1Oc1ccccc1",
+        "mw": 374.37,
+        "clogp": 2.525,
+        "tpsa": 114.71,
+        "hbd": 2,
+        "hba": 6,
+        "rotatable_bonds": 6,
+        "qed": 0.641,
+        "potts_guy_log10_kp_cm_h": -3.211,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "aldehyde"
+        ]
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "MIF",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 1,
+        "on_target_median_pchembl": 5.17,
+        "on_target_max_pchembl": 5.17,
+        "on_target_median_ic50_nm": 6760.83,
+        "potency_tier": "WEAK_OR_UNCONFIRMED_DIRECT_POTENCY",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 0,
+        "n_proteome_offtargets_ge_7": 0,
+        "sample_offtargets_ge_7": []
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": true,
+      "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+      "assigned_delivery_route": "ENHANCED_TOPICAL",
+      "recommended_preclinical_conc": "67608.3 nM (10x ChEMBL median 6760.83 nM)"
+    },
+    {
+      "drug_name": "EMAPALUMAB",
+      "chembl_id": "CHEMBL3989977",
+      "parent_chembl_id": "CHEMBL3989977",
+      "drug_type": "Antibody",
+      "target": "IFNG",
+      "max_clinical_stage": "APPROVAL",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_potency_selectivity": null,
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "assigned_delivery_route": "INTRALESIONAL_BIOLOGIC",
+      "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+    },
+    {
+      "drug_name": "MAVORIXAFOR",
+      "chembl_id": "CHEMBL518924",
+      "parent_chembl_id": "CHEMBL518924",
+      "drug_type": "Small molecule",
+      "target": "CXCR4",
+      "max_clinical_stage": "APPROVAL",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "NCCCCN(Cc1nc2ccccc2[nH]1)[C@H]1CCCc2cccnc21",
+        "mw": 349.48,
+        "clogp": 3.576,
+        "tpsa": 70.83,
+        "hbd": 2,
+        "hba": 4,
+        "rotatable_bonds": 7,
+        "qed": 0.64,
+        "potts_guy_log10_kp_cm_h": -2.313,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "Aliphatic_long_chain"
+        ]
+      },
+      "permeation_class": "PASSIVE_TOPICAL_WINDOW",
+      "chembl_potency_selectivity": {
+        "intended_target": "CXCR4",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 3,
+        "on_target_median_pchembl": 7.64,
+        "on_target_max_pchembl": 7.89,
+        "on_target_median_ic50_nm": 22.91,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 0,
+        "n_proteome_offtargets_ge_7": 0,
+        "sample_offtargets_ge_7": []
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_A_PASSIVE_TOPICAL_NANOMOLAR_CLEAN",
+      "assigned_delivery_route": "PASSIVE_TOPICAL",
+      "recommended_preclinical_conc": "229.1 nM (10x ChEMBL median 22.91 nM)"
+    },
+    {
+      "drug_name": "MOTIXAFORTIDE",
+      "chembl_id": "CHEMBL5095030",
+      "parent_chembl_id": "CHEMBL5095030",
+      "drug_type": "Protein",
+      "target": "CXCR4",
+      "max_clinical_stage": "APPROVAL",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_potency_selectivity": null,
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "assigned_delivery_route": "INTRALESIONAL_BIOLOGIC",
+      "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+    },
+    {
+      "drug_name": "AXATILIMAB",
+      "chembl_id": "CHEMBL4594608",
+      "parent_chembl_id": "CHEMBL4594608",
+      "drug_type": "Antibody",
+      "target": "CSF1R",
+      "max_clinical_stage": "APPROVAL",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_potency_selectivity": null,
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "assigned_delivery_route": "INTRALESIONAL_BIOLOGIC",
+      "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+    },
+    {
+      "drug_name": "MARAVIROC",
+      "chembl_id": "CHEMBL256907",
+      "parent_chembl_id": "CHEMBL256907",
+      "drug_type": "Small molecule",
+      "target": "CCR5",
+      "max_clinical_stage": "APPROVAL",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "Cc1nnc(C(C)C)n1[C@H]1C[C@H]2CC[C@@H](C1)N2CC[C@H](NC(=O)C1CCC(F)(F)CC1)c1ccccc1",
+        "mw": 513.68,
+        "clogp": 5.951,
+        "tpsa": 63.05,
+        "hbd": 1,
+        "hba": 4,
+        "rotatable_bonds": 8,
+        "qed": 0.474,
+        "potts_guy_log10_kp_cm_h": -1.628,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CCR5",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 13,
+        "on_target_median_pchembl": 8.89,
+        "on_target_max_pchembl": 9.7,
+        "on_target_median_ic50_nm": 1.29,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 4,
+            "median_pchembl": 4.61,
+            "max_pchembl": 5.11,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 1,
+        "n_proteome_offtargets_ge_7": 0,
+        "sample_offtargets_ge_7": []
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+      "assigned_delivery_route": "ENHANCED_TOPICAL",
+      "recommended_preclinical_conc": "12.9 nM (10x ChEMBL median 1.29 nM)"
+    },
+    {
+      "drug_name": "BASILIXIMAB",
+      "chembl_id": "CHEMBL1201439",
+      "parent_chembl_id": "CHEMBL1201439",
+      "drug_type": "Antibody",
+      "target": "IL2RG",
+      "max_clinical_stage": "APPROVAL",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_potency_selectivity": null,
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "assigned_delivery_route": "INTRALESIONAL_BIOLOGIC",
+      "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+    },
+    {
+      "drug_name": "BALIXAFORTIDE",
+      "chembl_id": "CHEMBL4802129",
+      "parent_chembl_id": "CHEMBL4802129",
+      "drug_type": "Protein",
+      "target": "CXCR4",
+      "max_clinical_stage": "PHASE_3",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_potency_selectivity": null,
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "assigned_delivery_route": "INTRALESIONAL_BIOLOGIC",
+      "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+    },
+    {
+      "drug_name": "LINIFANIB",
+      "chembl_id": "CHEMBL223360",
+      "parent_chembl_id": "CHEMBL223360",
+      "drug_type": "Small molecule",
+      "target": "CSF1R",
+      "max_clinical_stage": "PHASE_3",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": true,
+      "is_kit_blocked": true,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "Cc1ccc(F)c(NC(=O)Nc2ccc(-c3cccc4[nH]nc(N)c34)cc2)c1",
+        "mw": 375.41,
+        "clogp": 4.904,
+        "tpsa": 95.83,
+        "hbd": 4,
+        "hba": 3,
+        "rotatable_bonds": 3,
+        "qed": 0.41,
+        "potts_guy_log10_kp_cm_h": -1.528,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "PASSIVE_TOPICAL_WINDOW",
+      "chembl_potency_selectivity": {
+        "intended_target": "CSF1R",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 4,
+        "on_target_median_pchembl": 8.495,
+        "on_target_max_pchembl": 8.52,
+        "on_target_median_ic50_nm": 3.2,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 18,
+            "median_pchembl": 7.825,
+            "max_pchembl": 8.77,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 6,
+            "median_pchembl": 5.895,
+            "max_pchembl": 6.16,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 17,
+            "median_pchembl": 8.15,
+            "max_pchembl": 8.64,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [
+          "KIT"
+        ],
+        "trophic_hits_ge_6_0": [
+          "KIT",
+          "MET"
+        ],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": true,
+        "kit_fold_selectivity": 4.68,
+        "biochemical_trophic_blocked": true,
+        "n_proteome_offtargets_ge_6": 57,
+        "n_proteome_offtargets_ge_7": 23,
+        "sample_offtargets_ge_7": [
+          "AURKB",
+          "AURKC",
+          "CDK13",
+          "CDK19",
+          "CDK8",
+          "CLK4",
+          "CMPK1",
+          "DDR1",
+          "EPHB6",
+          "FLT1"
+        ]
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL",
+      "assigned_delivery_route": "BLOCKED_DO_NOT_ADVANCE",
+      "recommended_preclinical_conc": "BLOCKED (positive depigmentation / safety control only)"
+    },
+    {
+      "drug_name": "LERONLIMAB",
+      "chembl_id": "CHEMBL2109343",
+      "parent_chembl_id": "CHEMBL2109343",
+      "drug_type": "Antibody",
+      "target": "CCR5",
+      "max_clinical_stage": "PHASE_3",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_potency_selectivity": null,
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "assigned_delivery_route": "INTRALESIONAL_BIOLOGIC",
+      "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+    },
+    {
+      "drug_name": "VICRIVIROC",
+      "chembl_id": "CHEMBL82301",
+      "parent_chembl_id": "CHEMBL82301",
+      "drug_type": "Small molecule",
+      "target": "CCR5",
+      "max_clinical_stage": "PHASE_3",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "COC[C@@H](c1ccc(C(F)(F)F)cc1)N1CCN(C2(C)CCN(C(=O)c3c(C)ncnc3C)CC2)C[C@@H]1C",
+        "mw": 533.64,
+        "clogp": 4.501,
+        "tpsa": 61.8,
+        "hbd": 0,
+        "hba": 6,
+        "rotatable_bonds": 6,
+        "qed": 0.545,
+        "potts_guy_log10_kp_cm_h": -2.78,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CCR5",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 3,
+        "on_target_median_pchembl": 8.68,
+        "on_target_max_pchembl": 9.35,
+        "on_target_median_ic50_nm": 2.09,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 0,
+        "n_proteome_offtargets_ge_7": 0,
+        "sample_offtargets_ge_7": []
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+      "assigned_delivery_route": "ENHANCED_TOPICAL",
+      "recommended_preclinical_conc": "20.9 nM (10x ChEMBL median 2.09 nM)"
+    },
+    {
+      "drug_name": "CENICRIVIROC",
+      "chembl_id": "CHEMBL2110727",
+      "parent_chembl_id": "CHEMBL2110727",
+      "drug_type": "Small molecule",
+      "target": "CCR5",
+      "max_clinical_stage": "PHASE_3",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "CCCCOCCOc1ccc(-c2ccc3c(c2)/C=C(/C(=O)Nc2ccc([S@@+]([O-])Cc4cncn4CCC)cc2)CCCN3CC(C)C)cc1",
+        "mw": 696.96,
+        "clogp": 8.742,
+        "tpsa": 91.68,
+        "hbd": 1,
+        "hba": 6,
+        "rotatable_bonds": 17,
+        "qed": 0.088,
+        "potts_guy_log10_kp_cm_h": -0.765,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "Aliphatic_long_chain",
+          "charged_oxygen_or_sulfur_atoms"
+        ]
+      },
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_potency_selectivity": {
+        "intended_target": "CCR5",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 1,
+        "on_target_median_pchembl": 8.52,
+        "on_target_max_pchembl": 8.52,
+        "on_target_median_ic50_nm": 3.02,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 2,
+        "n_proteome_offtargets_ge_7": 2,
+        "sample_offtargets_ge_7": [
+          "CCR2",
+          "CCR7"
+        ]
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+      "assigned_delivery_route": "ENHANCED_TOPICAL",
+      "recommended_preclinical_conc": "30.2 nM (10x ChEMBL median 3.02 nM)"
+    },
+    {
+      "drug_name": "APLAVIROC HYDROCHLORIDE",
+      "chembl_id": "CHEMBL1668019",
+      "parent_chembl_id": "CHEMBL1255794",
+      "drug_type": "Small molecule",
+      "target": "CCR5",
+      "max_clinical_stage": "PHASE_3",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": "PHASE3_HEPATOTOXICITY_HALT (GSK 2005 idiosyncratic severe hepatotoxicity)",
+      "descriptors": {
+        "desalted_smiles": "CCCCN1C(=O)[C@@H]([C@H](O)C2CCCCC2)NC(=O)C12CCN(Cc1ccc(Oc3ccc(C(=O)O)cc3)cc1)CC2",
+        "mw": 577.72,
+        "clogp": 4.58,
+        "tpsa": 119.41,
+        "hbd": 3,
+        "hba": 6,
+        "rotatable_bonds": 10,
+        "qed": 0.378,
+        "potts_guy_log10_kp_cm_h": -2.992,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CCR5",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 2,
+        "on_target_median_pchembl": 8.38,
+        "on_target_max_pchembl": 8.52,
+        "on_target_median_ic50_nm": 4.17,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 0,
+        "n_proteome_offtargets_ge_7": 0,
+        "sample_offtargets_ge_7": []
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL",
+      "assigned_delivery_route": "BLOCKED_DO_NOT_ADVANCE",
+      "recommended_preclinical_conc": "BLOCKED (positive depigmentation / safety control only)"
+    },
+    {
+      "drug_name": "FONTOLIZUMAB",
+      "chembl_id": "CHEMBL2108459",
+      "parent_chembl_id": "CHEMBL2108459",
+      "drug_type": "Antibody",
+      "target": "IFNG",
+      "max_clinical_stage": "PHASE_2",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_potency_selectivity": null,
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "assigned_delivery_route": "INTRALESIONAL_BIOLOGIC",
+      "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+    },
+    {
+      "drug_name": "OLAPTESED PEGOL",
+      "chembl_id": "CHEMBL4594485",
+      "parent_chembl_id": "CHEMBL4594485",
+      "drug_type": "Unknown",
+      "target": "CXCL12",
+      "max_clinical_stage": "PHASE_2",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_potency_selectivity": null,
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "assigned_delivery_route": "INTRALESIONAL_BIOLOGIC",
+      "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+    },
+    {
+      "drug_name": "BURIXAFOR",
+      "chembl_id": "CHEMBL3545224",
+      "parent_chembl_id": "CHEMBL3545224",
+      "drug_type": "Small molecule",
+      "target": "CXCR4",
+      "max_clinical_stage": "PHASE_2",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "Nc1cc(N2CCN(CCP(=O)(O)O)CC2)nc(NCC2CCC(CNCCCNC3CCCCC3)CC2)n1",
+        "mw": 566.73,
+        "clogp": 2.479,
+        "tpsa": 151.9,
+        "hbd": 6,
+        "hba": 9,
+        "rotatable_bonds": 14,
+        "qed": 0.146,
+        "potts_guy_log10_kp_cm_h": -4.417,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "Aliphatic_long_chain",
+          "phosphor"
+        ]
+      },
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_potency_selectivity": {
+        "intended_target": "CXCR4",
+        "on_target_source": "NONE_IN_CHEMBL37",
+        "on_target_n_assays": 0,
+        "on_target_median_pchembl": null,
+        "on_target_max_pchembl": null,
+        "on_target_median_ic50_nm": null,
+        "potency_tier": "WEAK_OR_UNCONFIRMED_DIRECT_POTENCY",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 0,
+        "n_proteome_offtargets_ge_7": 0,
+        "sample_offtargets_ge_7": []
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+      "assigned_delivery_route": "ENHANCED_TOPICAL",
+      "recommended_preclinical_conc": "1-10 uM exploratory (unconfirmed direct ChEMBL potency)"
+    },
+    {
+      "drug_name": "EDICOTINIB",
+      "chembl_id": "CHEMBL3674570",
+      "parent_chembl_id": "CHEMBL3674570",
+      "drug_type": "Small molecule",
+      "target": "CSF1R",
+      "max_clinical_stage": "PHASE_2",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": true,
+      "is_kit_blocked": true,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "CC1(C)CC=C(c2nc(C3CC(C)(C)OC(C)(C)C3)ccc2NC(=O)c2nc(C#N)c[nH]2)CC1",
+        "mw": 461.61,
+        "clogp": 5.973,
+        "tpsa": 103.69,
+        "hbd": 2,
+        "hba": 5,
+        "rotatable_bonds": 4,
+        "qed": 0.583,
+        "potts_guy_log10_kp_cm_h": -1.295,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CSF1R",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 11,
+        "on_target_median_pchembl": 8.0,
+        "on_target_max_pchembl": 8.49,
+        "on_target_median_ic50_nm": 10.0,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 2,
+            "median_pchembl": 7.7,
+            "max_pchembl": 7.7,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [
+          "KIT"
+        ],
+        "trophic_hits_ge_6_0": [
+          "KIT"
+        ],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": 2.0,
+        "biochemical_trophic_blocked": true,
+        "n_proteome_offtargets_ge_6": 2,
+        "n_proteome_offtargets_ge_7": 1,
+        "sample_offtargets_ge_7": [
+          "KIT"
+        ]
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL",
+      "assigned_delivery_route": "BLOCKED_DO_NOT_ADVANCE",
+      "recommended_preclinical_conc": "BLOCKED (positive depigmentation / safety control only)"
+    },
+    {
+      "drug_name": "CABIRALIZUMAB",
+      "chembl_id": "CHEMBL4297713",
+      "parent_chembl_id": "CHEMBL4297713",
+      "drug_type": "Antibody",
+      "target": "CSF1R",
+      "max_clinical_stage": "PHASE_2",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_potency_selectivity": null,
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "assigned_delivery_route": "INTRALESIONAL_BIOLOGIC",
+      "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+    },
+    {
+      "drug_name": "PD-360324",
+      "chembl_id": "CHEMBL2109513",
+      "parent_chembl_id": "CHEMBL2109513",
+      "drug_type": "Unknown",
+      "target": "CSF1",
+      "max_clinical_stage": "PHASE_2",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": null,
+      "permeation_class": "NON_PASSIVE_OR_MACROMOLECULE",
+      "chembl_potency_selectivity": null,
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_C_INTRALESIONAL_BIOLOGIC_CLEAN",
+      "assigned_delivery_route": "INTRALESIONAL_BIOLOGIC",
+      "recommended_preclinical_conc": "10 ug/mL (or 100 nM peptide) ex-vivo / intralesional"
+    },
+    {
+      "drug_name": "AZD5672",
+      "chembl_id": "CHEMBL1951914",
+      "parent_chembl_id": "CHEMBL1951914",
+      "drug_type": "Small molecule",
+      "target": "CCR5",
+      "max_clinical_stage": "PHASE_2",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "CCN(C(=O)Cc1ccc(S(C)(=O)=O)cc1)C1CCN(CC[C@@H](c2cc(F)cc(F)c2)C2CCN(S(C)(=O)=O)CC2)CC1",
+        "mw": 639.83,
+        "clogp": 4.069,
+        "tpsa": 95.07,
+        "hbd": 0,
+        "hba": 6,
+        "rotatable_bonds": 11,
+        "qed": 0.368,
+        "potts_guy_log10_kp_cm_h": -3.734,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CCR5",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 1,
+        "on_target_median_pchembl": 9.59,
+        "on_target_max_pchembl": 9.59,
+        "on_target_median_ic50_nm": 0.26,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 2,
+            "median_pchembl": 4.79,
+            "max_pchembl": 4.96,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 0,
+        "n_proteome_offtargets_ge_7": 0,
+        "sample_offtargets_ge_7": []
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+      "assigned_delivery_route": "ENHANCED_TOPICAL",
+      "recommended_preclinical_conc": "2.6 nM (10x ChEMBL median 0.26 nM)"
+    },
+    {
+      "drug_name": "INCB-9471",
+      "chembl_id": "CHEMBL1688243",
+      "parent_chembl_id": "CHEMBL1688243",
+      "drug_type": "Small molecule",
+      "target": "CCR5",
+      "max_clinical_stage": "PHASE_2",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "CCO[C@@H]1Cc2cc(C(F)(F)F)ccc2[C@H]1N1CCN(C2(C)CCN(C(=O)c3c(C)ncnc3C)CC2)C[C@@H]1C",
+        "mw": 559.68,
+        "clogp": 4.816,
+        "tpsa": 61.8,
+        "hbd": 0,
+        "hba": 6,
+        "rotatable_bonds": 5,
+        "qed": 0.524,
+        "potts_guy_log10_kp_cm_h": -2.715,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CCR5",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 3,
+        "on_target_median_pchembl": 8.51,
+        "on_target_max_pchembl": 8.51,
+        "on_target_median_ic50_nm": 3.09,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 1,
+            "median_pchembl": 5.35,
+            "max_pchembl": 5.35,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 0,
+        "n_proteome_offtargets_ge_7": 0,
+        "sample_offtargets_ge_7": []
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+      "assigned_delivery_route": "ENHANCED_TOPICAL",
+      "recommended_preclinical_conc": "30.9 nM (10x ChEMBL median 3.09 nM)"
+    },
+    {
+      "drug_name": "PF-232798",
+      "chembl_id": "CHEMBL1649931",
+      "parent_chembl_id": "CHEMBL1649931",
+      "drug_type": "Small molecule",
+      "target": "CCR5",
+      "max_clinical_stage": "PHASE_2",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "CC(=O)N[C@@H](CCN1[C@@H]2CC[C@H]1C[C@@H](n1c(C)nc3c1CCN(C(=O)C(C)C)C3)C2)c1cccc(F)c1",
+        "mw": 509.67,
+        "clogp": 4.307,
+        "tpsa": 70.47,
+        "hbd": 1,
+        "hba": 4,
+        "rotatable_bonds": 7,
+        "qed": 0.604,
+        "potts_guy_log10_kp_cm_h": -2.771,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CCR5",
+        "on_target_source": "NONE_IN_CHEMBL37",
+        "on_target_n_assays": 0,
+        "on_target_median_pchembl": null,
+        "on_target_max_pchembl": null,
+        "on_target_median_ic50_nm": null,
+        "potency_tier": "WEAK_OR_UNCONFIRMED_DIRECT_POTENCY",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 1,
+            "median_pchembl": 4.92,
+            "max_pchembl": 4.92,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 0,
+        "n_proteome_offtargets_ge_7": 0,
+        "sample_offtargets_ge_7": []
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+      "assigned_delivery_route": "ENHANCED_TOPICAL",
+      "recommended_preclinical_conc": "1-10 uM exploratory (unconfirmed direct ChEMBL potency)"
+    },
+    {
+      "drug_name": "BMS-813160",
+      "chembl_id": "CHEMBL4594419",
+      "parent_chembl_id": "CHEMBL4594419",
+      "drug_type": "Small molecule",
+      "target": "CCR5",
+      "max_clinical_stage": "PHASE_2",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "CC(=O)N[C@@H]1C[C@H](NC(C)(C)C)CC[C@@H]1N1CC[C@H](Nc2ncnc3cc(C(C)(C)C)nn23)C1=O",
+        "mw": 484.65,
+        "clogp": 2.248,
+        "tpsa": 116.55,
+        "hbd": 3,
+        "hba": 7,
+        "rotatable_bonds": 5,
+        "qed": 0.596,
+        "potts_guy_log10_kp_cm_h": -4.08,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CCR5",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 1,
+        "on_target_median_pchembl": 8.44,
+        "on_target_max_pchembl": 8.44,
+        "on_target_median_ic50_nm": 3.63,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 1,
+        "n_proteome_offtargets_ge_7": 1,
+        "sample_offtargets_ge_7": [
+          "CCR2"
+        ]
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+      "assigned_delivery_route": "ENHANCED_TOPICAL",
+      "recommended_preclinical_conc": "36.3 nM (10x ChEMBL median 3.63 nM)"
+    },
+    {
+      "drug_name": "PF-04634817",
+      "chembl_id": "CHEMBL5095029",
+      "parent_chembl_id": "CHEMBL5095029",
+      "drug_type": "Small molecule",
+      "target": "CCR5",
+      "max_clinical_stage": "PHASE_2",
+      "moa_kit_collision_seal31": [],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": false,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "CO[C@@H]1COCC[C@@H]1N[C@@H]1CC[C@@](C(=O)N2C[C@@H]3C[C@H]2CN3c2cc(C(F)(F)F)ncn2)(C(C)C)C1",
+        "mw": 511.59,
+        "clogp": 2.873,
+        "tpsa": 79.82,
+        "hbd": 1,
+        "hba": 7,
+        "rotatable_bonds": 6,
+        "qed": 0.629,
+        "potts_guy_log10_kp_cm_h": -3.801,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CCR5",
+        "on_target_source": "NONE_IN_CHEMBL37",
+        "on_target_n_assays": 0,
+        "on_target_median_pchembl": null,
+        "on_target_max_pchembl": null,
+        "on_target_median_ic50_nm": null,
+        "potency_tier": "WEAK_OR_UNCONFIRMED_DIRECT_POTENCY",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 0,
+        "n_proteome_offtargets_ge_7": 0,
+        "sample_offtargets_ge_7": []
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_B_ENHANCED_TOPICAL_OR_ORAL_CLEAN",
+      "assigned_delivery_route": "ENHANCED_TOPICAL",
+      "recommended_preclinical_conc": "1-10 uM exploratory (unconfirmed direct ChEMBL potency)"
+    },
+    {
+      "drug_name": "PAZOPANIB",
+      "chembl_id": "CHEMBL477772",
+      "parent_chembl_id": "CHEMBL477772",
+      "drug_type": "Small molecule",
+      "target": "CSF1R",
+      "max_clinical_stage": "APPROVAL",
+      "moa_kit_collision_seal31": [
+        "KIT"
+      ],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": true,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "Cc1ccc(Nc2nccc(N(C)c3ccc4c(C)n(C)nc4c3)n2)cc1S(N)(=O)=O",
+        "mw": 437.53,
+        "clogp": 3.139,
+        "tpsa": 119.03,
+        "hbd": 2,
+        "hba": 7,
+        "rotatable_bonds": 5,
+        "qed": 0.492,
+        "potts_guy_log10_kp_cm_h": -3.16,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CSF1R",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 4,
+        "on_target_median_pchembl": 7.47,
+        "on_target_max_pchembl": 8.1,
+        "on_target_median_ic50_nm": 33.88,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 18,
+            "median_pchembl": 7.52,
+            "max_pchembl": 8.74,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 4,
+            "median_pchembl": 5.69,
+            "max_pchembl": 5.8,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 15,
+            "median_pchembl": 7.52,
+            "max_pchembl": 8.5,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 1,
+            "median_pchembl": 5.77,
+            "max_pchembl": 5.77,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 2,
+            "median_pchembl": 5.16,
+            "max_pchembl": 5.16,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 1,
+            "median_pchembl": 5.47,
+            "max_pchembl": 5.47,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [
+          "KIT"
+        ],
+        "trophic_hits_ge_6_0": [
+          "KIT"
+        ],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": true,
+        "kit_fold_selectivity": 0.89,
+        "biochemical_trophic_blocked": true,
+        "n_proteome_offtargets_ge_6": 59,
+        "n_proteome_offtargets_ge_7": 16,
+        "sample_offtargets_ge_7": [
+          "CA1",
+          "CA12",
+          "CA2",
+          "CA9",
+          "DDR1",
+          "DDR2",
+          "EPHB6",
+          "FLT1",
+          "FLT4",
+          "KDR"
+        ]
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL",
+      "assigned_delivery_route": "BLOCKED_DO_NOT_ADVANCE",
+      "recommended_preclinical_conc": "BLOCKED (positive depigmentation / safety control only)"
+    },
+    {
+      "drug_name": "SUNITINIB",
+      "chembl_id": "CHEMBL535",
+      "parent_chembl_id": "CHEMBL535",
+      "drug_type": "Small molecule",
+      "target": "CSF1R",
+      "max_clinical_stage": "APPROVAL",
+      "moa_kit_collision_seal31": [
+        "KIT"
+      ],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": true,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "CCN(CC)CCNC(=O)c1c(C)[nH]c(/C=C2\\C(=O)Nc3ccc(F)cc32)c1C",
+        "mw": 398.48,
+        "clogp": 3.335,
+        "tpsa": 77.23,
+        "hbd": 3,
+        "hba": 3,
+        "rotatable_bonds": 7,
+        "qed": 0.626,
+        "potts_guy_log10_kp_cm_h": -2.783,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "Michael_acceptor_1"
+        ]
+      },
+      "permeation_class": "PASSIVE_TOPICAL_WINDOW",
+      "chembl_potency_selectivity": {
+        "intended_target": "CSF1R",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 14,
+        "on_target_median_pchembl": 6.945,
+        "on_target_max_pchembl": 8.7,
+        "on_target_median_ic50_nm": 113.5,
+        "potency_tier": "MODERATE_SUBMICROMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 54,
+            "median_pchembl": 7.85,
+            "max_pchembl": 9.68,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 7,
+            "median_pchembl": 5.33,
+            "max_pchembl": 5.92,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 73,
+            "median_pchembl": 7.43,
+            "max_pchembl": 9.7,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "KCNH2": {
+            "n_assays": 6,
+            "median_pchembl": 6.27,
+            "max_pchembl": 6.6,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "JAK1": {
+            "n_assays": 8,
+            "median_pchembl": 7.31,
+            "max_pchembl": 8.05,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "JAK2": {
+            "n_assays": 4,
+            "median_pchembl": 6.39,
+            "max_pchembl": 6.39,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 3,
+            "median_pchembl": 5.92,
+            "max_pchembl": 5.92,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 5,
+            "median_pchembl": 5.8,
+            "max_pchembl": 6.44,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [
+          "KIT"
+        ],
+        "trophic_hits_ge_6_0": [
+          "KIT"
+        ],
+        "jak_hits_ge_6_0": [
+          "JAK1",
+          "JAK2",
+          "TYK2"
+        ],
+        "herg_hit_ge_6_0": true,
+        "kdr_hit_ge_6_5": true,
+        "kit_fold_selectivity": 0.12,
+        "biochemical_trophic_blocked": true,
+        "n_proteome_offtargets_ge_6": 199,
+        "n_proteome_offtargets_ge_7": 85,
+        "sample_offtargets_ge_7": [
+          "AAK1",
+          "ABL1",
+          "ALK",
+          "AXL",
+          "BLK",
+          "BMP2K",
+          "CAMK2A",
+          "CHEK1",
+          "CHEK2",
+          "CLK1"
+        ]
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL",
+      "assigned_delivery_route": "BLOCKED_DO_NOT_ADVANCE",
+      "recommended_preclinical_conc": "BLOCKED (positive depigmentation / safety control only)"
+    },
+    {
+      "drug_name": "PEXIDARTINIB",
+      "chembl_id": "CHEMBL3813873",
+      "parent_chembl_id": "CHEMBL3813873",
+      "drug_type": "Small molecule",
+      "target": "CSF1R",
+      "max_clinical_stage": "APPROVAL",
+      "moa_kit_collision_seal31": [
+        "KIT"
+      ],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": true,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "FC(F)(F)c1ccc(CNc2ccc(Cc3c[nH]c4ncc(Cl)cc34)cn2)cn1",
+        "mw": 417.82,
+        "clogp": 5.228,
+        "tpsa": 66.49,
+        "hbd": 2,
+        "hba": 4,
+        "rotatable_bonds": 5,
+        "qed": 0.466,
+        "potts_guy_log10_kp_cm_h": -1.557,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CSF1R",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 40,
+        "on_target_median_pchembl": 7.89,
+        "on_target_max_pchembl": 8.77,
+        "on_target_median_ic50_nm": 12.88,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 13,
+            "median_pchembl": 7.57,
+            "max_pchembl": 8.16,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 4,
+            "median_pchembl": 6.14,
+            "max_pchembl": 6.88,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "KCNH2": {
+            "n_assays": 1,
+            "median_pchembl": 5.07,
+            "max_pchembl": 5.07,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [
+          "KIT"
+        ],
+        "trophic_hits_ge_6_0": [
+          "KIT"
+        ],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": true,
+        "kit_fold_selectivity": 2.09,
+        "biochemical_trophic_blocked": true,
+        "n_proteome_offtargets_ge_6": 13,
+        "n_proteome_offtargets_ge_7": 6,
+        "sample_offtargets_ge_7": [
+          "FLT3",
+          "KIT",
+          "NTRK3",
+          "PDGFRA",
+          "PDGFRB",
+          "PRKCQ"
+        ]
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL",
+      "assigned_delivery_route": "BLOCKED_DO_NOT_ADVANCE",
+      "recommended_preclinical_conc": "BLOCKED (positive depigmentation / safety control only)"
+    },
+    {
+      "drug_name": "VATALANIB",
+      "chembl_id": "CHEMBL101253",
+      "parent_chembl_id": "CHEMBL101253",
+      "drug_type": "Small molecule",
+      "target": "CSF1R",
+      "max_clinical_stage": "PHASE_3",
+      "moa_kit_collision_seal31": [
+        "KIT"
+      ],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": true,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "Clc1ccc(Nc2nnc(Cc3ccncc3)c3ccccc23)cc1",
+        "mw": 346.82,
+        "clogp": 5.013,
+        "tpsa": 50.7,
+        "hbd": 1,
+        "hba": 4,
+        "rotatable_bonds": 4,
+        "qed": 0.564,
+        "potts_guy_log10_kp_cm_h": -1.277,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CSF1R",
+        "on_target_source": "BINDING_B",
+        "on_target_n_assays": 2,
+        "on_target_median_pchembl": 7.55,
+        "on_target_max_pchembl": 7.75,
+        "on_target_median_ic50_nm": 28.18,
+        "potency_tier": "VERIFIED_NANOMOLAR",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 17,
+            "median_pchembl": 6.68,
+            "max_pchembl": 8.29,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 36,
+            "median_pchembl": 7.37,
+            "max_pchembl": 8.0,
+            "hit_ge_6_0": true,
+            "hit_ge_6_5": true
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [
+          "KIT"
+        ],
+        "trophic_hits_ge_6_0": [
+          "KIT"
+        ],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": true,
+        "kit_fold_selectivity": 7.41,
+        "biochemical_trophic_blocked": true,
+        "n_proteome_offtargets_ge_6": 9,
+        "n_proteome_offtargets_ge_7": 5,
+        "sample_offtargets_ge_7": [
+          "FLT1",
+          "KDR",
+          "KIT",
+          "PDGFRA",
+          "PDGFRB"
+        ]
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL",
+      "assigned_delivery_route": "BLOCKED_DO_NOT_ADVANCE",
+      "recommended_preclinical_conc": "BLOCKED (positive depigmentation / safety control only)"
+    },
+    {
+      "drug_name": "SERALUTINIB",
+      "chembl_id": "CHEMBL4650333",
+      "parent_chembl_id": "CHEMBL4650333",
+      "drug_type": "Small molecule",
+      "target": "CSF1R",
+      "max_clinical_stage": "PHASE_3",
+      "moa_kit_collision_seal31": [
+        "KIT"
+      ],
+      "newly_caught_hidden_biochem_kit": false,
+      "is_kit_blocked": true,
+      "clinical_safety_halt": null,
+      "descriptors": {
+        "desalted_smiles": "COc1ccc(-c2cncc(N[C@@H](C)c3cccc(NC(=O)c4cncc(C)c4)c3)n2)cc1OC",
+        "mw": 469.55,
+        "clogp": 5.29,
+        "tpsa": 98.26,
+        "hbd": 2,
+        "hba": 7,
+        "rotatable_bonds": 8,
+        "qed": 0.362,
+        "potts_guy_log10_kp_cm_h": -1.829,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": []
+      },
+      "permeation_class": "BORDERLINE_ENHANCED_TOPICAL",
+      "chembl_potency_selectivity": {
+        "intended_target": "CSF1R",
+        "on_target_source": "NONE_IN_CHEMBL37",
+        "on_target_n_assays": 0,
+        "on_target_median_pchembl": null,
+        "on_target_max_pchembl": null,
+        "on_target_median_ic50_nm": null,
+        "potency_tier": "WEAK_OR_UNCONFIRMED_DIRECT_POTENCY",
+        "counter_screen": {
+          "KIT": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "EDNRB": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "MET": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KDR": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "KCNH2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK1": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "JAK3": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          },
+          "TYK2": {
+            "n_assays": 0,
+            "median_pchembl": null,
+            "max_pchembl": null,
+            "hit_ge_6_0": false,
+            "hit_ge_6_5": false
+          }
+        },
+        "trophic_hits_ge_6_5": [],
+        "trophic_hits_ge_6_0": [],
+        "jak_hits_ge_6_0": [],
+        "herg_hit_ge_6_0": false,
+        "kdr_hit_ge_6_5": false,
+        "kit_fold_selectivity": null,
+        "biochemical_trophic_blocked": false,
+        "n_proteome_offtargets_ge_6": 0,
+        "n_proteome_offtargets_ge_7": 0,
+        "sample_offtargets_ge_7": []
+      },
+      "seal31_ctgov_safety": null,
+      "target_melanocyte_direct_exposure_watch": false,
+      "assay_tier": "TIER_D_BLOCKED_KIT_COLLISION_OR_SAFETY_KILL",
+      "assigned_delivery_route": "BLOCKED_DO_NOT_ADVANCE",
+      "recommended_preclinical_conc": "BLOCKED (positive depigmentation / safety control only)"
+    }
+  ]
+}

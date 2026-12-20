@@ -1,0 +1,305 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="1440" height="960">
+<rect width="1440" height="960" fill="#f8fafc"/>
+<rect x="0" y="0" width="1440" height="74" fill="#ffffff"/>
+<line x1="0" y1="74" x2="1440" y2="74" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="28.0" y="32.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="18.2" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">Seal #32 (Apache-2.0 / ChEMBL 37): Topical Permeation, Potency, Hidden KIT Collisions &amp; Skin Target Safety</text>
+<text x="28.0" y="55.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="10.9" font-weight="500" fill="#475569" style="fill:#475569;" text-anchor="start">PREREG-TOPICAL-PERMEATION-POTENCY-KIT-SELECTIVITY-2026-V1 (SHA-256 96aee903a2d0...)  |  29 Seal #31 Leads + 10 Derm Refs  |  Gates: 6/6 PASS (P1-P5)  |  Hidden KIT Caught: LINIFANIB &amp; EDICOTINIB</text>
+<rect x="20" y="90" width="690" height="412" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="730" y="90" width="690" height="412" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="20" y="520" width="690" height="420" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="730" y="520" width="690" height="420" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="38.0" y="116.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">A. Transdermal Permeation Calibration: MW vs. Potts-Guy log10 Kp (P1 PASS)</text>
+<text x="38.0" y="134.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.7" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">8/8 classic derm creams &lt;=500 Da (med -2.39 vs macrolides -3.97); MAVORIXAFOR matches RUXOLITINIB cream</text>
+<rect x="82" y="156" width="290.9" height="201.2" fill="#ecfdf5" opacity="0.82"/>
+<rect x="372.9" y="156" width="136.4" height="257.8" fill="#eff6ff" opacity="0.58"/>
+<text x="90.0" y="170.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#065f46" style="fill:#065f46;" text-anchor="start">Passive Topical Window (MW &lt;= 500, log10 Kp &gt;= -3.5)</text>
+<text x="441.1" y="170.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#1d4ed8" style="fill:#1d4ed8;" text-anchor="middle">Enhanced Topical</text>
+<text x="598.4" y="170.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="600" fill="#64748b" style="fill:#64748b;" text-anchor="middle">&gt;650 Da / Macrolides</text>
+<line x1="100.2" y1="156" x2="100.2" y2="428" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.2" y="443.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">200</text>
+<line x1="191.1" y1="156" x2="191.1" y2="428" stroke="#e2e8f0" stroke-width="1"/>
+<text x="191.1" y="443.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">300</text>
+<line x1="282.0" y1="156" x2="282.0" y2="428" stroke="#e2e8f0" stroke-width="1"/>
+<text x="282.0" y="443.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">400</text>
+<line x1="372.9" y1="156" x2="372.9" y2="428" stroke="#059669" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="372.9" y="443.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">500</text>
+<line x1="463.8" y1="156" x2="463.8" y2="428" stroke="#e2e8f0" stroke-width="1"/>
+<text x="463.8" y="443.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">600</text>
+<line x1="554.7" y1="156" x2="554.7" y2="428" stroke="#e2e8f0" stroke-width="1"/>
+<text x="554.7" y="443.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">700</text>
+<line x1="645.6" y1="156" x2="645.6" y2="428" stroke="#e2e8f0" stroke-width="1"/>
+<text x="645.6" y="443.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">800</text>
+<line x1="82" y1="413.8" x2="682" y2="413.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75.0" y="417.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="end">-4.5</text>
+<line x1="82" y1="357.2" x2="682" y2="357.2" stroke="#059669" stroke-width="1.1" stroke-dasharray="4,3"/>
+<text x="75.0" y="360.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="end">-3.5</text>
+<line x1="82" y1="300.5" x2="682" y2="300.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75.0" y="304.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="end">-2.5</text>
+<line x1="82" y1="243.8" x2="682" y2="243.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75.0" y="247.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="end">-1.5</text>
+<line x1="82" y1="187.2" x2="682" y2="187.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="75.0" y="190.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="end">-0.5</text>
+<rect x="82" y="156" width="600" height="272" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<text x="382.0" y="461.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.9" font-weight="600" fill="#334155" style="fill:#334155;" text-anchor="middle">Desalted Parent Molecular Weight (Da)  [Bos-Meinardi 500 Da Cutoff]</text>
+<text x="38" y="292.0" transform="rotate(-90 38 292.0)" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.9" font-weight="600" fill="#334155" style="fill:#334155;" text-anchor="middle">Potts-Guy log10 Kp (cm/h)</text>
+<polygon points="196.9,274.0 202.3,279.4 196.9,284.8 191.5,279.4" fill="#0f172a" stroke="#ffffff" stroke-width="0.9" opacity="0.9"/>
+<text x="188.9" y="270.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="end">RUXOLITINIB (cream)</text>
+<polygon points="200.5,363.8 204.7,368.0 200.5,372.2 196.3,368.0" fill="#64748b" stroke="#ffffff" stroke-width="0.9" opacity="0.9"/>
+<polygon points="146.6,332.5 150.8,336.7 146.6,340.9 142.4,336.7" fill="#64748b" stroke="#ffffff" stroke-width="0.9" opacity="0.9"/>
+<text x="138.6" y="340.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="7.9" font-weight="500" fill="#475569" style="fill:#475569;" text-anchor="end">Crisaborole</text>
+<polygon points="284.9,245.8 289.1,250.0 284.9,254.2 280.7,250.0" fill="#64748b" stroke="#ffffff" stroke-width="0.9" opacity="0.9"/>
+<polygon points="149.6,220.0 153.8,224.2 149.6,228.4 145.4,224.2" fill="#64748b" stroke="#ffffff" stroke-width="0.9" opacity="0.9"/>
+<text x="157.6" y="227.2" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="7.9" font-weight="500" fill="#475569" style="fill:#475569;" text-anchor="start">Tapinarof</text>
+<polygon points="342.9,305.1 347.1,309.3 342.9,313.5 338.7,309.3" fill="#64748b" stroke="#ffffff" stroke-width="0.9" opacity="0.9"/>
+<polygon points="191.5,187.2 195.7,191.4 191.5,195.6 187.3,191.4" fill="#64748b" stroke="#ffffff" stroke-width="0.9" opacity="0.9"/>
+<polygon points="108.6,386.3 112.8,390.5 108.6,394.7 104.4,390.5" fill="#64748b" stroke="#ffffff" stroke-width="0.9" opacity="0.9"/>
+<text x="116.6" y="394.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="7.9" font-weight="500" fill="#475569" style="fill:#475569;" text-anchor="start">Minoxidil</text>
+<polygon points="649.3,400.1 653.5,404.3 649.3,408.5 645.1,404.3" fill="#64748b" stroke="#ffffff" stroke-width="0.9" opacity="0.9"/>
+<text x="641.3" y="407.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="7.9" font-weight="500" fill="#475569" style="fill:#475569;" text-anchor="end">Tacrolimus</text>
+<polygon points="655.2,358.8 659.4,363.0 655.2,367.2 651.0,363.0" fill="#64748b" stroke="#ffffff" stroke-width="0.9" opacity="0.9"/>
+<text x="647.2" y="374.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="7.9" font-weight="500" fill="#475569" style="fill:#475569;" text-anchor="end">Pimecrolimus</text>
+<circle cx="258.7" cy="340.8" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.0" opacity="0.9"/>
+<text x="266.7" y="352.8" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#1e40af" style="fill:#1e40af;" text-anchor="start">IGURATIMOD (uM)</text>
+<circle cx="236.1" cy="289.9" r="6.8" fill="#059669" stroke="#ffffff" stroke-width="1.4"/>
+<text x="246.1" y="293.9" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#065f46" style="fill:#065f46;" text-anchor="start">MAVORIXAFOR (Tier A)</text>
+<circle cx="385.3" cy="251.1" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.0" opacity="0.9"/>
+<text x="394.3" y="245.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#1e40af" style="fill:#1e40af;" text-anchor="start">MARAVIROC (514 Da)</text>
+<line x1="255.4" y1="241.2" x2="263.8" y2="249.6" stroke="#dc2626" stroke-width="2.0"/>
+<line x1="255.4" y1="249.6" x2="263.8" y2="241.2" stroke="#dc2626" stroke-width="2.0"/>
+<text x="250.6" y="257.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#b91c1c" style="fill:#b91c1c;" text-anchor="end">LINIFANIB (KIT!)</text>
+<circle cx="403.5" cy="316.4" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.0" opacity="0.9"/>
+<text x="403.5" y="304.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#1e40af" style="fill:#1e40af;" text-anchor="middle">VICRIVIROC</text>
+<circle cx="552.0" cy="202.2" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.0" opacity="0.9"/>
+<text x="543.0" y="206.2" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#1e40af" style="fill:#1e40af;" text-anchor="end">CENICRIVIROC</text>
+<line x1="439.4" y1="324.2" x2="447.8" y2="332.6" stroke="#dc2626" stroke-width="2.0"/>
+<line x1="439.4" y1="332.6" x2="447.8" y2="324.2" stroke="#dc2626" stroke-width="2.0"/>
+<circle cx="433.6" cy="409.1" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.0" opacity="0.9"/>
+<text x="441.6" y="405.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#1e40af" style="fill:#1e40af;" text-anchor="start">BURIXAFOR</text>
+<line x1="333.8" y1="228.0" x2="342.2" y2="236.4" stroke="#dc2626" stroke-width="2.0"/>
+<line x1="333.8" y1="236.4" x2="342.2" y2="228.0" stroke="#dc2626" stroke-width="2.0"/>
+<text x="330.0" y="223.2" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#b91c1c" style="fill:#b91c1c;" text-anchor="end">EDICOTINIB (KIT!)</text>
+<circle cx="500.0" cy="370.4" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.0" opacity="0.9"/>
+<circle cx="427.2" cy="312.7" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.0" opacity="0.9"/>
+<circle cx="381.7" cy="315.9" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.0" opacity="0.9"/>
+<circle cx="359.0" cy="390.0" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.0" opacity="0.9"/>
+<text x="351.0" y="399.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#1e40af" style="fill:#1e40af;" text-anchor="end">BMS-813160</text>
+<circle cx="383.4" cy="374.2" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.0" opacity="0.9"/>
+<line x1="311.9" y1="333.7" x2="320.3" y2="342.1" stroke="#dc2626" stroke-width="2.0"/>
+<line x1="311.9" y1="342.1" x2="320.3" y2="333.7" stroke="#dc2626" stroke-width="2.0"/>
+<line x1="276.4" y1="312.3" x2="284.8" y2="320.7" stroke="#dc2626" stroke-width="2.0"/>
+<line x1="276.4" y1="320.7" x2="284.8" y2="312.3" stroke="#dc2626" stroke-width="2.0"/>
+<text x="288.6" y="320.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#b91c1c" style="fill:#b91c1c;" text-anchor="start">SUNITINIB</text>
+<line x1="294.0" y1="242.9" x2="302.4" y2="251.3" stroke="#dc2626" stroke-width="2.0"/>
+<line x1="294.0" y1="251.3" x2="302.4" y2="242.9" stroke="#dc2626" stroke-width="2.0"/>
+<line x1="229.5" y1="227.0" x2="237.9" y2="235.4" stroke="#dc2626" stroke-width="2.0"/>
+<line x1="229.5" y1="235.4" x2="237.9" y2="227.0" stroke="#dc2626" stroke-width="2.0"/>
+<line x1="341.0" y1="258.3" x2="349.4" y2="266.7" stroke="#dc2626" stroke-width="2.0"/>
+<line x1="341.0" y1="266.7" x2="349.4" y2="258.3" stroke="#dc2626" stroke-width="2.0"/>
+<text x="38.0" y="489.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">Legend:  ◆ FDA derm ref (n=10)   ● Tier A passive clean   ● Tier B enhanced/uM clean   ✕ Tier D KIT/safety killed   (10 biologics: &gt;1.8-150 kDa)</text>
+<text x="748.0" y="116.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">B. ChEMBL 37 Potency vs. Biochemical KIT Collisions (P2/P3a/P3b PASS)</text>
+<text x="748.0" y="134.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.7" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">6/6 assayed CSF1R TKIs hit human KIT (pChEMBL 7.7-9.7) vs 0/12 non-kinase leads (Fisher p=2.6e-04)</text>
+<line x1="918.0" y1="156" x2="918.0" y2="432" stroke="#e2e8f0" stroke-width="1"/>
+<text x="918.0" y="446.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">4</text>
+<line x1="981.5" y1="156" x2="981.5" y2="432" stroke="#e2e8f0" stroke-width="1"/>
+<text x="981.5" y="446.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">5</text>
+<line x1="1044.9" y1="156" x2="1044.9" y2="432" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1044.9" y="446.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">6</text>
+<line x1="1076.7" y1="156" x2="1076.7" y2="432" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3,3"/>
+<line x1="1108.4" y1="156" x2="1108.4" y2="432" stroke="#059669" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="1108.4" y="446.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#047857" style="fill:#047857;" text-anchor="middle">7.0</text>
+<line x1="1171.9" y1="156" x2="1171.9" y2="432" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1171.9" y="446.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">8</text>
+<line x1="1235.3" y1="156" x2="1235.3" y2="432" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1235.3" y="446.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">9</text>
+<line x1="1298.8" y1="156" x2="1298.8" y2="432" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1298.8" y="446.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="middle">10</text>
+<rect x="918" y="156" width="476" height="276" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<text x="1156.0" y="464.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#334155" style="fill:#334155;" text-anchor="middle">ChEMBL 37 Human SINGLE PROTEIN pChEMBL (-log10 M)  [7.0 = 100 nM | 6.5 = KIT Kill]</text>
+<text x="910.0" y="169.8" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="end">SUNITINIB (CSF1R, +hERG)</text>
+<rect x="918" y="158.8" width="186.9" height="7.2" rx="1.8" fill="#2563eb" opacity="0.85"/>
+<rect x="918" y="167.2" width="360.5" height="7.2" rx="1.8" fill="#dc2626" opacity="0.92"/>
+<text x="1283.5" y="169.8" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#b91c1c" style="fill:#b91c1c;" text-anchor="start">6.95 / KIT 9.68</text>
+<text x="910.0" y="191.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#991b1b" style="fill:#991b1b;" text-anchor="end">LINIFANIB (CSF1R, HIDDEN!)</text>
+<rect x="918" y="180.0" width="285.3" height="7.2" rx="1.8" fill="#2563eb" opacity="0.85"/>
+<rect x="918" y="188.4" width="302.7" height="7.2" rx="1.8" fill="#dc2626" opacity="0.92"/>
+<text x="1225.7" y="191.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#b91c1c" style="fill:#b91c1c;" text-anchor="start">8.49 / KIT 8.77</text>
+<text x="910.0" y="212.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="end">PAZOPANIB (CSF1R)</text>
+<rect x="918" y="201.3" width="220.2" height="7.2" rx="1.8" fill="#2563eb" opacity="0.85"/>
+<rect x="918" y="209.7" width="300.8" height="7.2" rx="1.8" fill="#dc2626" opacity="0.92"/>
+<text x="1223.8" y="212.3" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#b91c1c" style="fill:#b91c1c;" text-anchor="start">7.47 / KIT 8.74</text>
+<text x="910.0" y="233.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="end">VATALANIB (CSF1R)</text>
+<rect x="918" y="222.5" width="225.3" height="7.2" rx="1.8" fill="#2563eb" opacity="0.85"/>
+<rect x="918" y="230.9" width="272.3" height="7.2" rx="1.8" fill="#dc2626" opacity="0.92"/>
+<text x="1195.3" y="233.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#b91c1c" style="fill:#b91c1c;" text-anchor="start">7.55 / KIT 8.29</text>
+<text x="910.0" y="254.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="end">PEXIDARTINIB (CSF1R)</text>
+<rect x="918" y="243.7" width="246.9" height="7.2" rx="1.8" fill="#2563eb" opacity="0.85"/>
+<rect x="918" y="252.1" width="264.0" height="7.2" rx="1.8" fill="#dc2626" opacity="0.92"/>
+<text x="1187.0" y="254.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#b91c1c" style="fill:#b91c1c;" text-anchor="start">7.89 / KIT 8.16</text>
+<text x="910.0" y="276.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#991b1b" style="fill:#991b1b;" text-anchor="end">EDICOTINIB (CSF1R, HIDDEN!)</text>
+<rect x="918" y="265.0" width="253.9" height="7.2" rx="1.8" fill="#2563eb" opacity="0.85"/>
+<rect x="918" y="273.4" width="234.8" height="7.2" rx="1.8" fill="#dc2626" opacity="0.92"/>
+<text x="1176.9" y="276.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#b91c1c" style="fill:#b91c1c;" text-anchor="start">8.00 / KIT 7.70</text>
+<line x1="744" y1="283.4" x2="1394" y2="283.4" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="910.0" y="297.2" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="end">AZD5672 (CCR5)</text>
+<rect x="918" y="288.1" width="354.8" height="11.9" rx="2.2" fill="#2563eb" opacity="0.9"/>
+<text x="1278.8" y="297.2" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">9.59 (0.3 nM) · 0 KIT</text>
+<text x="910.0" y="318.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="end">MARAVIROC (CCR5, Appr.)</text>
+<rect x="918" y="309.3" width="310.4" height="11.9" rx="2.2" fill="#2563eb" opacity="0.9"/>
+<text x="1234.4" y="318.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">8.89 (1.3 nM) · 0 KIT</text>
+<text x="910.0" y="339.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="end">VICRIVIROC (CCR5)</text>
+<rect x="918" y="330.5" width="297.0" height="11.9" rx="2.2" fill="#2563eb" opacity="0.9"/>
+<text x="1221.0" y="339.7" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">8.68 (2.1 nM) · 0 KIT</text>
+<text x="910.0" y="360.9" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="end">CENICRIVIROC (CCR5)</text>
+<rect x="918" y="351.7" width="286.9" height="11.9" rx="2.2" fill="#2563eb" opacity="0.9"/>
+<text x="1210.9" y="360.9" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">8.52 (3.0 nM) · 0 KIT</text>
+<text x="910.0" y="382.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="end">BMS-813160 (CCR5, &lt;500 Da)</text>
+<rect x="918" y="373.0" width="281.8" height="11.9" rx="2.2" fill="#2563eb" opacity="0.9"/>
+<text x="1205.8" y="382.1" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">8.44 (3.6 nM) · 0 KIT</text>
+<text x="910.0" y="403.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#065f46" style="fill:#065f46;" text-anchor="end">MAVORIXAFOR (CXCR4, Tier A)</text>
+<rect x="918" y="394.2" width="231.0" height="11.9" rx="2.2" fill="#059669" opacity="0.9"/>
+<text x="1155.0" y="403.4" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#065f46" style="fill:#065f46;" text-anchor="start">7.64 (22.9 nM) · 0 KIT</text>
+<text x="910.0" y="424.6" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#92400e" style="fill:#92400e;" text-anchor="end">IGURATIMOD (MIF, Weak uM)</text>
+<rect x="918" y="415.4" width="74.3" height="11.9" rx="2.2" fill="#d97706" opacity="0.9"/>
+<text x="998.3" y="424.6" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#92400e" style="fill:#92400e;" text-anchor="start">5.17 (6.8 uM) · 0 KIT</text>
+<text x="748.0" y="489.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">Bars: Blue/Green/Amber = intended escape target median pChEMBL; Red = human KIT max pChEMBL (hidden catches: LINIFANIB 8.77, EDICOTINIB 7.70).</text>
+<text x="38.0" y="546.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">C. Human Vitiligo Skin Border, Melanocyte Exposure &amp; JAK1-KD Retention (P4 PASS)</text>
+<text x="38.0" y="564.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.7" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">5/6 drug targets pass P4; MIF is expressed in 72.4% of human skin melanocytes (sole MELANOCYTE_EXPOSURE_WATCH)</text>
+<text x="40.0" y="594.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="700" fill="#334155" style="fill:#334155;" text-anchor="start">Escape Target</text>
+<text x="200.0" y="594.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" style="fill:#334155;" text-anchor="start">GSE311770 Border</text>
+<text x="345.0" y="594.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" style="fill:#334155;" text-anchor="start">GSE298871 Mel %+</text>
+<text x="500.0" y="594.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" style="fill:#334155;" text-anchor="start">GSE234070 JAK1-KD Retained</text>
+<line x1="38" y1="602" x2="692" y2="602" stroke="#94a3b8" stroke-width="1"/>
+<line x1="549.3" y1="605" x2="549.3" y2="862.5" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,3"/>
+<text x="40.0" y="629.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">CXCR4 (MAVORIXAFOR)</text>
+<rect x="200" y="619.0" width="84.3" height="14" rx="2.5" fill="#2563eb" opacity="0.88"/>
+<text x="289.3" y="629.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" style="fill:#334155;" text-anchor="start">98%</text>
+<rect x="345" y="619.0" width="2.5" height="14" rx="2.5" fill="#059669" opacity="0.9"/>
+<text x="352.5" y="629.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#047857" style="fill:#047857;" text-anchor="start">0.0% clean</text>
+<rect x="500.0" y="619.0" width="129.8" height="14" rx="2.5" fill="#059669" opacity="0.88"/>
+<rect x="632.8" y="619.0" width="32" height="14" rx="2" fill="#ffffff"/>
+<text x="634.8" y="629.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#065f46" style="fill:#065f46;" text-anchor="start">158%</text>
+<rect x="38" y="648.0" width="654" height="43.0" fill="#f8fafc"/>
+<text x="40.0" y="672.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">CSF1R (AXATILIMAB)</text>
+<rect x="200" y="662.0" width="86.0" height="14" rx="2.5" fill="#2563eb" opacity="0.88"/>
+<text x="291.0" y="672.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" style="fill:#334155;" text-anchor="start">100%</text>
+<rect x="345" y="662.0" width="2.5" height="14" rx="2.5" fill="#059669" opacity="0.9"/>
+<text x="352.5" y="672.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#047857" style="fill:#047857;" text-anchor="start">0.0% clean</text>
+<rect x="500.0" y="662.0" width="121.7" height="14" rx="2.5" fill="#059669" opacity="0.88"/>
+<rect x="624.7" y="662.0" width="32" height="14" rx="2" fill="#f8fafc"/>
+<text x="626.7" y="672.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#065f46" style="fill:#065f46;" text-anchor="start">148%</text>
+<text x="40.0" y="715.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">IL2RG (BASILIXIMAB)</text>
+<rect x="200" y="705.0" width="50.6" height="14" rx="2.5" fill="#2563eb" opacity="0.88"/>
+<text x="255.6" y="715.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" style="fill:#334155;" text-anchor="start">59%</text>
+<rect x="345" y="705.0" width="2.5" height="14" rx="2.5" fill="#059669" opacity="0.9"/>
+<text x="352.5" y="715.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#047857" style="fill:#047857;" text-anchor="start">0.0% clean</text>
+<rect x="500.0" y="705.0" width="87.1" height="14" rx="2.5" fill="#059669" opacity="0.88"/>
+<rect x="590.1" y="705.0" width="32" height="14" rx="2" fill="#ffffff"/>
+<text x="592.1" y="715.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#065f46" style="fill:#065f46;" text-anchor="start">106%</text>
+<rect x="38" y="734.0" width="654" height="43.0" fill="#f8fafc"/>
+<text x="40.0" y="758.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">IFNG (EMAPALUMAB)</text>
+<rect x="200" y="748.0" width="2.5" height="14" rx="2.5" fill="#94a3b8" opacity="0.88"/>
+<text x="207.5" y="758.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" style="fill:#334155;" text-anchor="start">0%</text>
+<rect x="345" y="748.0" width="2.5" height="14" rx="2.5" fill="#059669" opacity="0.9"/>
+<text x="352.5" y="758.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#047857" style="fill:#047857;" text-anchor="start">0.0% clean</text>
+<rect x="500.0" y="748.0" width="82.2" height="14" rx="2.5" fill="#059669" opacity="0.88"/>
+<rect x="585.2" y="748.0" width="32" height="14" rx="2" fill="#f8fafc"/>
+<text x="587.2" y="758.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#065f46" style="fill:#065f46;" text-anchor="start">100%</text>
+<text x="40.0" y="801.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">CCR5 (MARAVIROC)</text>
+<rect x="200" y="791.0" width="13.5" height="14" rx="2.5" fill="#94a3b8" opacity="0.88"/>
+<text x="218.5" y="801.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" style="fill:#334155;" text-anchor="start">16%</text>
+<rect x="345" y="791.0" width="2.5" height="14" rx="2.5" fill="#059669" opacity="0.9"/>
+<text x="352.5" y="801.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#047857" style="fill:#047857;" text-anchor="start">0.0% clean</text>
+<rect x="500.0" y="791.0" width="36.7" height="14" rx="2.5" fill="#f59e0b" opacity="0.88"/>
+<rect x="539.7" y="791.0" width="32" height="14" rx="2" fill="#ffffff"/>
+<text x="541.7" y="801.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#92400e" style="fill:#92400e;" text-anchor="start">45%</text>
+<rect x="38" y="820.0" width="654" height="43.0" fill="#f8fafc"/>
+<text x="40.0" y="844.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="700" fill="#991b1b" style="fill:#991b1b;" text-anchor="start">MIF (IGURATIMOD)</text>
+<rect x="200" y="834.0" width="86.0" height="14" rx="2.5" fill="#2563eb" opacity="0.88"/>
+<text x="291.0" y="844.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#334155" style="fill:#334155;" text-anchor="start">100%</text>
+<rect x="345" y="834.0" width="66.6" height="14" rx="2.5" fill="#dc2626" opacity="0.9"/>
+<text x="416.6" y="844.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#b91c1c" style="fill:#b91c1c;" text-anchor="start">72.4% WATCH!</text>
+<rect x="500.0" y="834.0" width="87.4" height="14" rx="2.5" fill="#059669" opacity="0.88"/>
+<rect x="590.4" y="834.0" width="32" height="14" rx="2" fill="#f8fafc"/>
+<text x="592.4" y="844.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#065f46" style="fill:#065f46;" text-anchor="start">106%</text>
+<rect x="38" y="874" width="654" height="50" rx="6" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+<text x="50.0" y="894.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.9" font-weight="600" fill="#92400e" style="fill:#92400e;" text-anchor="start">Key Tissue Safety Distinction: CXCR4 (98% border, 0% Mel, 158% retained) &amp; CSF1R (100% border, 0% Mel, 148% retained) are</text>
+<text x="50.0" y="911.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.9" font-weight="400" fill="#78350f" style="fill:#78350f;" text-anchor="start">strictly immune-compartment targets; MIF (72.4% Mel + 22.4% CD74) demands Stage-1 HEM toxicity counter-screening.</text>
+<text x="748.0" y="546.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">D. Apache-2.0 Assay-Ready Lead Portfolio: VAL-NICHE-2026-V1 (P5 PASS)</text>
+<text x="748.0" y="564.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.7" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">5 clean JAK1-escape circuits matched to delivery route &amp; 10x ChEMBL IC50 screening concentration (&lt; perturbation_in_vitro)</text>
+<text x="746.0" y="594.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" style="fill:#334155;" text-anchor="start">Circuit</text>
+<text x="862.0" y="594.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" style="fill:#334155;" text-anchor="middle">Tier</text>
+<text x="902.0" y="594.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" style="fill:#334155;" text-anchor="start">Clinical Candidate</text>
+<text x="1056.0" y="594.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" style="fill:#334155;" text-anchor="start">Delivery Route</text>
+<text x="1152.0" y="594.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#334155" style="fill:#334155;" text-anchor="start">10x Screen Conc. &amp; Safety Note</text>
+<line x1="744" y1="602" x2="1404" y2="602" stroke="#94a3b8" stroke-width="1"/>
+<text x="746.0" y="626.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">CXCL12-&gt;CXCR4</text>
+<rect x="836" y="614.0" width="52" height="17" rx="8" fill="#059669"/>
+<text x="862.0" y="626.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff" style="fill:#ffffff;" text-anchor="middle">Tier A</text>
+<text x="902.0" y="626.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">MAVORIXAFOR (Appr.)</text>
+<text x="1056.0" y="626.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="500" fill="#334155" style="fill:#334155;" text-anchor="start">Passive topical</text>
+<text x="1152.0" y="626.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">229 nM (10x 22.9 nM) · 0% Mel</text>
+<line x1="744" y1="638.0" x2="1404" y2="638.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="744" y="639.0" width="660" height="29.0" fill="#f8fafc"/>
+<text x="746.0" y="655.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">CCL5-&gt;CCR5</text>
+<rect x="836" y="643.0" width="52" height="17" rx="8" fill="#2563eb"/>
+<text x="862.0" y="655.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff" style="fill:#ffffff;" text-anchor="middle">Tier B</text>
+<text x="902.0" y="655.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">MARAVIROC (Appr.)</text>
+<text x="1056.0" y="655.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="500" fill="#334155" style="fill:#334155;" text-anchor="start">Enhanced top.</text>
+<text x="1152.0" y="655.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">12.9 nM (10x 1.3 nM) · 0/2,732 pigm.</text>
+<text x="746.0" y="684.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">CCL5-&gt;CCR5</text>
+<rect x="836" y="672.0" width="52" height="17" rx="8" fill="#2563eb"/>
+<text x="862.0" y="684.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff" style="fill:#ffffff;" text-anchor="middle">Tier B</text>
+<text x="902.0" y="684.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">BMS-813160 (Ph2)</text>
+<text x="1056.0" y="684.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="500" fill="#334155" style="fill:#334155;" text-anchor="start">Enhanced top.</text>
+<text x="1152.0" y="684.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">36.3 nM (&lt;500 Da dual CCR2/5)</text>
+<line x1="744" y1="696.0" x2="1404" y2="696.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="744" y="697.0" width="660" height="29.0" fill="#f8fafc"/>
+<text x="746.0" y="713.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">CCL5-&gt;CCR5</text>
+<rect x="836" y="701.0" width="52" height="17" rx="8" fill="#7c3aed"/>
+<text x="862.0" y="713.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff" style="fill:#ffffff;" text-anchor="middle">Tier C</text>
+<text x="902.0" y="713.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">LERONLIMAB (Ph3)</text>
+<text x="1056.0" y="713.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="500" fill="#334155" style="fill:#334155;" text-anchor="start">Intralesional</text>
+<text x="1152.0" y="713.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">10 ug/mL mAb · 0/543 CT.gov pigm.</text>
+<text x="746.0" y="742.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">CSF1-&gt;CSF1R</text>
+<rect x="836" y="730.0" width="52" height="17" rx="8" fill="#7c3aed"/>
+<text x="862.0" y="742.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff" style="fill:#ffffff;" text-anchor="middle">Tier C</text>
+<text x="902.0" y="742.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">AXATILIMAB (Appr.)</text>
+<text x="1056.0" y="742.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="500" fill="#334155" style="fill:#334155;" text-anchor="start">Intralesional</text>
+<text x="1152.0" y="742.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">10 ug/mL mAb · 0/279 pigm., 0 KIT</text>
+<rect x="744" y="755.0" width="660" height="29.0" fill="#f8fafc"/>
+<text x="746.0" y="771.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">IFNG-&gt;IFNGR1</text>
+<rect x="836" y="759.0" width="52" height="17" rx="8" fill="#7c3aed"/>
+<text x="862.0" y="771.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff" style="fill:#ffffff;" text-anchor="middle">Tier C</text>
+<text x="902.0" y="771.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">EMAPALUMAB (Appr.)</text>
+<text x="1056.0" y="771.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="500" fill="#334155" style="fill:#334155;" text-anchor="start">Intralesional</text>
+<text x="1152.0" y="771.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">10 ug/mL mAb · 0/202 pigm., 0% Mel</text>
+<text x="746.0" y="800.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">IL2RG (Matrix)</text>
+<rect x="836" y="788.0" width="52" height="17" rx="8" fill="#7c3aed"/>
+<text x="862.0" y="800.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff" style="fill:#ffffff;" text-anchor="middle">Tier C</text>
+<text x="902.0" y="800.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">BASILIXIMAB (Appr.)</text>
+<text x="1056.0" y="800.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="500" fill="#334155" style="fill:#334155;" text-anchor="start">Intralesional</text>
+<text x="1152.0" y="800.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">10 ug/mL mAb · 0/2,346 pigm.</text>
+<line x1="744" y1="812.0" x2="1404" y2="812.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="744" y="813.0" width="660" height="29.0" fill="#f8fafc"/>
+<text x="746.0" y="829.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">MIF-&gt;CD74</text>
+<rect x="836" y="817.0" width="52" height="17" rx="8" fill="#d97706"/>
+<text x="862.0" y="829.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff" style="fill:#ffffff;" text-anchor="middle">Watch</text>
+<text x="902.0" y="829.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">IGURATIMOD (Appr.)</text>
+<text x="1056.0" y="829.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="500" fill="#334155" style="fill:#334155;" text-anchor="start">Oral / Enh. top.</text>
+<text x="1152.0" y="829.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">Weak 6.8 uM + 72.4% Mel MIF watch</text>
+<line x1="744" y1="841.0" x2="1404" y2="841.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="746.0" y="858.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">CSF1R TKIs (7)</text>
+<rect x="836" y="846.0" width="52" height="17" rx="8" fill="#dc2626"/>
+<text x="862.0" y="858.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff" style="fill:#ffffff;" text-anchor="middle">Tier D</text>
+<text x="902.0" y="858.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">LINIFANIB, EDICOT. +5</text>
+<text x="1056.0" y="858.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#b91c1c" style="fill:#b91c1c;" text-anchor="start">BLOCKED</text>
+<text x="1152.0" y="858.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">6/6 assayed hit KIT (7.7-9.7)</text>
+<rect x="744" y="871.0" width="660" height="29.0" fill="#f8fafc"/>
+<text x="746.0" y="887.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="9.1" font-weight="700" fill="#0f172a" style="fill:#0f172a;" text-anchor="start">CCR5 (Halt)</text>
+<rect x="836" y="875.0" width="52" height="17" rx="8" fill="#dc2626"/>
+<text x="862.0" y="887.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff" style="fill:#ffffff;" text-anchor="middle">Tier D</text>
+<text x="902.0" y="887.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#1e293b" style="fill:#1e293b;" text-anchor="start">APLAVIROC HCl (Ph3)</text>
+<text x="1056.0" y="887.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#b91c1c" style="fill:#b91c1c;" text-anchor="start">BLOCKED</text>
+<text x="1152.0" y="887.5" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#475569" style="fill:#475569;" text-anchor="start">Phase 3 severe hepatotoxicity halt</text>
+<text x="746.0" y="926.0" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#64748b" style="fill:#64748b;" text-anchor="start">Apache-2.0 code &amp; analysis; ChEMBL 37 biochemical data attributed under CC BY-SA 3.0. All candidates require ex-vivo falsification.</text>
+</svg>

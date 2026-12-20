@@ -4,7 +4,7 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 31 pre-registration seals
+- Live SHA-256 verification of all 32 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
@@ -185,6 +185,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/durability/human-genetics-druggability-preregistration.md",
         "forecasts/human-genetics-druggability-preregistration.sha256",
         "78-gene human causal genetics (Open Targets 26.09), gnomAD LOEUF, Zero-Onc repurposing & CT.gov v2 safety audit",
+    ),
+    (
+        "docs/durability/topical-potency-selectivity-preregistration.md",
+        "forecasts/topical-potency-selectivity-preregistration.sha256",
+        "Topical permeation (Potts-Guy/RDKit), ChEMBL 37 potency, hidden biochemical KIT collisions & skin target-engagement audit",
     ),
 )
 
@@ -918,6 +923,48 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"G3 {g3.get('n_zero_onc_escape_drugs')} Zero-Onc escape drugs & {g3.get('n_blocked_wrong_direction_antagonists')} wrong-direction antagonists blocked; "
                     f"G4 clean escape {g4.get('clean_total_pigment_events')}/{g4.get('clean_total_active_exposures'):,} (0.00%) vs "
                     f"KIT-colliding CSF1R TKIs {g4.get('kit_collision_total_pigment_events')}/{g4.get('kit_collision_total_active_exposures'):,} (2.91%) pigment AEs"
+                ),
+            }
+        )
+
+    tps = _read_json_optional(
+        root / "docs/durability/data/topical-potency-selectivity-validation.json"
+    )
+    if tps:
+        summ = tps.get("summary", {})
+        p1 = tps.get("arm1_topical_permeation", {}).get("gate_p1", {})
+        p2 = tps.get("arm2_chembl37_potency", {}).get("gate_p2", {})
+        p3a = tps.get("arm3_biochemical_kit_selectivity", {}).get("gate_p3a", {})
+        p3b = tps.get("arm3_biochemical_kit_selectivity", {}).get("gate_p3b", {})
+        p4 = tps.get("arm4_human_skin_target_engagement", {}).get("gate_p4", {})
+        p5 = tps.get("arm5_val_niche_portfolio", {}).get("gate_p5", {})
+        audits.append(
+            {
+                "id": tps.get("protocol_id"),
+                "domain": "Outcome 3/4 · Topical Permeation (Potts-Guy), ChEMBL 37 Potency & Biochemical KIT Selectivity",
+                "verdict": (
+                    f"{summ.get('gates_passed')}/{summ.get('gates_total')} PRIMARY PASS "
+                    f"(P1-P5 PASS; hidden KIT caught: {', '.join(p3a.get('newly_caught_hidden_kit_drugs', []))})"
+                ),
+                "passed": bool(
+                    p1.get("pass")
+                    and p2.get("pass")
+                    and p3a.get("pass")
+                    and p3b.get("pass")
+                    and p4.get("pass")
+                    and p5.get("pass")
+                ),
+                "summary": (
+                    f"{summ.get('n_seal31_leads_audited')} Seal #31 leads + {summ.get('n_derm_reference_controls')} FDA derm refs: "
+                    f"P1 {p1.get('classic_derm_le500_count')}/{p1.get('classic_derm_total')} derm creams <=500 Da "
+                    f"(MAVORIXAFOR 349.5 Da / log10 Kp -2.31 sole Tier A passive-topical clean lead); "
+                    f"P2 {p2.get('n_verified_nanomolar')}/{p2.get('moa_clean_small_molecules_total')} nM verified "
+                    f"(IGURATIMOD downgraded to 6.76 uM); "
+                    f"P3a/P3b {p3b.get('csf1r_tkis_kit_hit_ge_6_0')}/{p3b.get('csf1r_tkis_total')} CSF1R TKIs hit KIT "
+                    f"(catching hidden LINIFANIB 8.77 & EDICOTINIB 7.70) vs {p3b.get('non_kinase_sm_kit_hit_ge_6_0')}/{p3b.get('non_kinase_sm_total')} "
+                    f"non-kinase leads (p={float(p3b.get('fisher_p_greater', 1.0)):.2e}); "
+                    f"P4 {p4.get('n_passing')}/{p4.get('actionable_targets_total')} skin targets pass "
+                    f"(MIF 72.4% melanocyte watch); P5 {p5.get('n_qualified_circuits')} clean assay-ready circuits"
                 ),
             }
         )

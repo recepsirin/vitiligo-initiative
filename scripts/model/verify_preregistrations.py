@@ -45,6 +45,7 @@ SEALS = {
     "docs/durability/biopsy-compartment-deconv-preregistration.md": "forecasts/biopsy-compartment-deconv-preregistration.sha256",
     "docs/durability/spatial-lr-niche-preregistration.md": "forecasts/spatial-lr-niche-preregistration.sha256",
     "docs/durability/human-genetics-druggability-preregistration.md": "forecasts/human-genetics-druggability-preregistration.sha256",
+    "docs/durability/topical-potency-selectivity-preregistration.md": "forecasts/topical-potency-selectivity-preregistration.sha256",
 }
 
 
