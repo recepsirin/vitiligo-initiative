@@ -53,10 +53,14 @@ def test_mde_inverts_power_and_linear_pct() -> None:
     assert log2_drop_to_linear_pct(1.0) == pytest.approx(50.0, abs=1e-6)
     assert log2_drop_to_linear_pct(EFFECT_30PCT_TOX_LOG2) == pytest.approx(30.0, abs=1e-6)
 
-    n_req = min_sample_size_for_power(EFFECT_50PCT_DROP_LOG2, 0.50, target_power=0.80, design="paired", alpha=0.01)
+    n_req = min_sample_size_for_power(
+        EFFECT_50PCT_DROP_LOG2, 0.50, target_power=0.80, design="paired", alpha=0.01
+    )
     assert n_req is not None and n_req >= 4
     assert exact_t_power(EFFECT_50PCT_DROP_LOG2, 0.50, n_req, design="paired", alpha=0.01) >= 0.80
-    assert exact_t_power(EFFECT_50PCT_DROP_LOG2, 0.50, n_req - 1, design="paired", alpha=0.01) < 0.80
+    assert (
+        exact_t_power(EFFECT_50PCT_DROP_LOG2, 0.50, n_req - 1, design="paired", alpha=0.01) < 0.80
+    )
 
 
 def test_synthetic_end_to_end_wetlab_package_no_geo_files_required() -> None:
@@ -71,7 +75,9 @@ def test_synthetic_end_to_end_wetlab_package_no_geo_files_required() -> None:
     g129: dict[str, dict[str, float]] = {}
     for d in ("D1", "D2", "D3", "D4"):
         for cond, scale in (("PBS", 40.0), ("IFNg", 18.0), ("DMSO", 42.0)):
-            g129[f"{d}_{cond}"] = {g: float(max(0.1, scale * (1.0 + 0.1 * rng.normal()))) for g in genes}
+            g129[f"{d}_{cond}"] = {
+                g: float(max(0.1, scale * (1.0 + 0.1 * rng.normal()))) for g in genes
+            }
 
     g272 = {g: np.maximum(1.0, 100.0 + rng.normal(0.0, 5.0, size=24)) for g in genes}
     seal31 = {
@@ -79,10 +85,18 @@ def test_synthetic_end_to_end_wetlab_package_no_geo_files_required() -> None:
         "seal": {"sha256_prefix": "aaa111"},
         "arm4_ctgov_human_safety": {
             "escape_candidate_audits": [
-                {"drug_name": "MARAVIROC", "active_exposures": 2732, "active_pigment_vitiligo_events": 0}
+                {
+                    "drug_name": "MARAVIROC",
+                    "active_exposures": 2732,
+                    "active_pigment_vitiligo_events": 0,
+                }
             ],
             "kit_collision_polypharmacology_audits": [
-                {"drug_name": "PAZOPANIB", "active_exposures": 1525, "active_pigment_vitiligo_events": 76}
+                {
+                    "drug_name": "PAZOPANIB",
+                    "active_exposures": 1525,
+                    "active_pigment_vitiligo_events": 76,
+                }
             ],
             "locked_wrong_direction_controls": [],
         },
@@ -92,7 +106,12 @@ def test_synthetic_end_to_end_wetlab_package_no_geo_files_required() -> None:
         "seal": {"sha256_prefix": "bbb222"},
         "arm1_topical_permeation": {
             "dermatology_references": [
-                {"name": "RUXOLITINIB", "mw": 306.4, "potts_guy_log10_kp": -2.13, "permeation_class": "PASSIVE_TOPICAL_WINDOW"}
+                {
+                    "name": "RUXOLITINIB",
+                    "mw": 306.4,
+                    "potts_guy_log10_kp": -2.13,
+                    "permeation_class": "PASSIVE_TOPICAL_WINDOW",
+                }
             ]
         },
         "arm4_human_skin_target_engagement": {

@@ -596,9 +596,15 @@ def build_power_table(
             )
         curves[eff_name] = pts
 
-    mde_n6_05 = minimum_detectable_log2_effect(spec.sd_log2, 6, target_power=0.80, design=spec.design, alpha=0.05)
-    mde_n6_paired_05 = minimum_detectable_log2_effect(paired_sd, 6, target_power=0.80, design="paired", alpha=0.05)
-    mde_n8_05 = minimum_detectable_log2_effect(spec.sd_log2, 8, target_power=0.80, design=spec.design, alpha=0.05)
+    mde_n6_05 = minimum_detectable_log2_effect(
+        spec.sd_log2, 6, target_power=0.80, design=spec.design, alpha=0.05
+    )
+    mde_n6_paired_05 = minimum_detectable_log2_effect(
+        paired_sd, 6, target_power=0.80, design="paired", alpha=0.05
+    )
+    mde_n8_05 = minimum_detectable_log2_effect(
+        spec.sd_log2, 8, target_power=0.80, design=spec.design, alpha=0.05
+    )
 
     return {
         "cohort": spec.cohort,
@@ -614,14 +620,50 @@ def build_power_table(
         "vehicle_sd_log2": spec.vehicle_sd_log2,
         "notes": spec.notes,
         "min_n_80pct_power": {
-            "drop_50pct_alpha_05": min_sample_size_for_power(EFFECT_50PCT_DROP_LOG2, spec.sd_log2, target_power=0.80, design=spec.design, alpha=0.05),
-            "drop_50pct_alpha_01": min_sample_size_for_power(EFFECT_50PCT_DROP_LOG2, spec.sd_log2, target_power=0.80, design=spec.design, alpha=0.01),
-            "drop_35pct_alpha_05": min_sample_size_for_power(EFFECT_35PCT_DROP_LOG2, spec.sd_log2, target_power=0.80, design=spec.design, alpha=0.05),
-            "tox_30pct_alpha_05": min_sample_size_for_power(EFFECT_30PCT_TOX_LOG2, spec.sd_log2, target_power=0.80, design=spec.design, alpha=0.05),
-            "tox_30pct_alpha_01": min_sample_size_for_power(EFFECT_30PCT_TOX_LOG2, spec.sd_log2, target_power=0.80, design=spec.design, alpha=0.01),
-            "drop_50pct_paired_alpha_05": min_sample_size_for_power(EFFECT_50PCT_DROP_LOG2, paired_sd, target_power=0.80, design="paired", alpha=0.05),
-            "drop_50pct_paired_alpha_01": min_sample_size_for_power(EFFECT_50PCT_DROP_LOG2, paired_sd, target_power=0.80, design="paired", alpha=0.01),
-            "tox_30pct_paired_alpha_01": min_sample_size_for_power(EFFECT_30PCT_TOX_LOG2, paired_sd, target_power=0.80, design="paired", alpha=0.01),
+            "drop_50pct_alpha_05": min_sample_size_for_power(
+                EFFECT_50PCT_DROP_LOG2,
+                spec.sd_log2,
+                target_power=0.80,
+                design=spec.design,
+                alpha=0.05,
+            ),
+            "drop_50pct_alpha_01": min_sample_size_for_power(
+                EFFECT_50PCT_DROP_LOG2,
+                spec.sd_log2,
+                target_power=0.80,
+                design=spec.design,
+                alpha=0.01,
+            ),
+            "drop_35pct_alpha_05": min_sample_size_for_power(
+                EFFECT_35PCT_DROP_LOG2,
+                spec.sd_log2,
+                target_power=0.80,
+                design=spec.design,
+                alpha=0.05,
+            ),
+            "tox_30pct_alpha_05": min_sample_size_for_power(
+                EFFECT_30PCT_TOX_LOG2,
+                spec.sd_log2,
+                target_power=0.80,
+                design=spec.design,
+                alpha=0.05,
+            ),
+            "tox_30pct_alpha_01": min_sample_size_for_power(
+                EFFECT_30PCT_TOX_LOG2,
+                spec.sd_log2,
+                target_power=0.80,
+                design=spec.design,
+                alpha=0.01,
+            ),
+            "drop_50pct_paired_alpha_05": min_sample_size_for_power(
+                EFFECT_50PCT_DROP_LOG2, paired_sd, target_power=0.80, design="paired", alpha=0.05
+            ),
+            "drop_50pct_paired_alpha_01": min_sample_size_for_power(
+                EFFECT_50PCT_DROP_LOG2, paired_sd, target_power=0.80, design="paired", alpha=0.01
+            ),
+            "tox_30pct_paired_alpha_01": min_sample_size_for_power(
+                EFFECT_30PCT_TOX_LOG2, paired_sd, target_power=0.80, design="paired", alpha=0.01
+            ),
         },
         "mde_80pct_power": {
             "n6_alpha_05_log2": round(mde_n6_05, 4),
@@ -813,8 +855,16 @@ def build_val_niche_wetlab_package(
     seal32: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build complete empirically powered VAL-NICHE-2026-V1 wet-lab JSON package."""
-    s31 = seal31 if seal31 is not None else json.loads((root / DEFAULT_SEAL31_JSON).read_text(encoding="utf-8"))
-    s32 = seal32 if seal32 is not None else json.loads((root / DEFAULT_SEAL32_JSON).read_text(encoding="utf-8"))
+    s31 = (
+        seal31
+        if seal31 is not None
+        else json.loads((root / DEFAULT_SEAL31_JSON).read_text(encoding="utf-8"))
+    )
+    s32 = (
+        seal32
+        if seal32 is not None
+        else json.loads((root / DEFAULT_SEAL32_JSON).read_text(encoding="utf-8"))
+    )
     g234 = (
         gse234070_by_gsm
         if gse234070_by_gsm is not None
@@ -859,7 +909,9 @@ def build_val_niche_wetlab_package(
             "power_at_recommended_n_30pct_tox_alpha01": exact_t_power(
                 EFFECT_30PCT_TOX_LOG2, mel_trophic["sd_log2"], 6, design="paired", alpha=0.01
             ),
-            "mde_linear_pct_at_n6_alpha05": mel_trophic["mde_80pct_power"]["n6_paired_alpha_05_linear_pct"],
+            "mde_linear_pct_at_n6_alpha05": mel_trophic["mde_80pct_power"][
+                "n6_paired_alpha_05_linear_pct"
+            ],
             "controls": [
                 "Vehicle neutral: 0.1% DMSO / isotype IgG (empirical GSE129921 drift +0.21 +/- 0.10 log2)",
                 "Positive KIT toxicity control: Pazopanib (100 nM / 1 uM; 76/1,525 CT.gov pigment AEs)",
@@ -908,7 +960,9 @@ def build_val_niche_wetlab_package(
             "power_at_recommended_n_50pct_drop_unpaired_alpha05": exact_t_power(
                 EFFECT_50PCT_DROP_LOG2, explant_ifn["sd_log2"], 8, design="two_sample", alpha=0.05
             ),
-            "mde_linear_pct_at_n8_alpha05": explant_ifn["mde_80pct_power"]["n8_alpha_05_linear_pct"],
+            "mde_linear_pct_at_n8_alpha05": explant_ifn["mde_80pct_power"][
+                "n8_alpha_05_linear_pct"
+            ],
             "controls": [
                 "Unstimulated matched explant baseline (vehicle control)",
                 "IFN-gamma + sub-maximal ruxolitinib (30 nM) monotherapy comparator (models incomplete JAK1 blockade)",
@@ -935,7 +989,9 @@ def build_val_niche_wetlab_package(
         "n_calibration_cohorts": 3,
         "n_endpoints_calibrated": len(endpoints),
         "n_qualified_leads": sum(1 for r in reagents if str(r["role"]).startswith("TEST_LEAD_")),
-        "n_controls_and_watches": sum(1 for r in reagents if not str(r["role"]).startswith("TEST_LEAD_")),
+        "n_controls_and_watches": sum(
+            1 for r in reagents if not str(r["role"]).startswith("TEST_LEAD_")
+        ),
         "explant_ifn_jak_sd_log2": explant_ifn["sd_log2"],
         "explant_cxcl9_sd_log2": explant_cxcl9["sd_log2"],
         "explant_composite_sd_reduction_ratio": round(
@@ -1031,11 +1087,27 @@ def render_val_niche_protocol_markdown(pkg: dict[str, Any]) -> str:
     for ep in pkg["endpoints"]:
         mn = ep["min_n_80pct_power"]
         mde = ep["mde_80pct_power"]
-        delta_s = f"`{ep['empirical_delta_log2']:+.3f}`" if ep["empirical_delta_log2"] is not None else "—"
+        delta_s = (
+            f"`{ep['empirical_delta_log2']:+.3f}`"
+            if ep["empirical_delta_log2"] is not None
+            else "—"
+        )
         n50 = f"`{mn['drop_50pct_alpha_05']}`" if mn["drop_50pct_alpha_05"] is not None else "`>80`"
-        n50p = f"`{mn['drop_50pct_paired_alpha_01']}`" if mn["drop_50pct_paired_alpha_01"] is not None else "`>80`"
-        n30p = f"`{mn['tox_30pct_paired_alpha_01']}`" if mn["tox_30pct_paired_alpha_01"] is not None else "`>80`"
-        mde_pct = mde["n6_paired_alpha_05_linear_pct"] if ep["observed_design"] == "paired" else mde["n6_alpha_05_linear_pct"]
+        n50p = (
+            f"`{mn['drop_50pct_paired_alpha_01']}`"
+            if mn["drop_50pct_paired_alpha_01"] is not None
+            else "`>80`"
+        )
+        n30p = (
+            f"`{mn['tox_30pct_paired_alpha_01']}`"
+            if mn["tox_30pct_paired_alpha_01"] is not None
+            else "`>80`"
+        )
+        mde_pct = (
+            mde["n6_paired_alpha_05_linear_pct"]
+            if ep["observed_design"] == "paired"
+            else mde["n6_alpha_05_linear_pct"]
+        )
         lines.append(
             f"| `{ep['cohort']}` | {ep['endpoint_label']} | `{ep['observed_design']}` | {delta_s} | `{ep['sd_log2']:.3f}` | {n50} | {n50p} | {n30p} | `{mde_pct:.1f}%` |"
         )
@@ -1051,9 +1123,21 @@ def render_val_niche_protocol_markdown(pkg: dict[str, Any]) -> str:
     ]
     for r in pkg["reagent_ladder"]:
         mw_s = f"`{r['mw_da']:.1f}`" if isinstance(r["mw_da"], (int, float)) else "—"
-        kp_s = f"`{r['potts_guy_log10_kp']:.2f}`" if isinstance(r["potts_guy_log10_kp"], (int, float)) else "—"
-        ic_s = f"`{r['chembl_median_ic50_nm']:.2f} nM`" if isinstance(r["chembl_median_ic50_nm"], (int, float)) else "Biologic/Ref"
-        kit_s = f"**`{r['kit_max_pchembl']:.2f}`**" if isinstance(r["kit_max_pchembl"], (int, float)) else "clean"
+        kp_s = (
+            f"`{r['potts_guy_log10_kp']:.2f}`"
+            if isinstance(r["potts_guy_log10_kp"], (int, float))
+            else "—"
+        )
+        ic_s = (
+            f"`{r['chembl_median_ic50_nm']:.2f} nM`"
+            if isinstance(r["chembl_median_ic50_nm"], (int, float))
+            else "Biologic/Ref"
+        )
+        kit_s = (
+            f"**`{r['kit_max_pchembl']:.2f}`**"
+            if isinstance(r["kit_max_pchembl"], (int, float))
+            else "clean"
+        )
         ae_s = (
             f"`{r['ctgov_pigment_aes']}/{r['ctgov_active_n']:,}`"
             if isinstance(r["ctgov_active_n"], int) and r["ctgov_active_n"] > 0
