@@ -114,8 +114,8 @@ Specialized submodules containing domain-specific concept notes and health-econo
 
 Internal working drafts documenting the underlying methodology (rendered offline to HTML + print-ready PDF via `scripts/review/render_preprints.py`, `19` Apache-2.0 pure-Python vector SVG figures [incl. Seals #31–#32 Figures 15–16] + `3` segregated `CC BY-NC 4.0` Kinome SVGs = `22` committed SVGs total):
 
-* **[`methods-preprint-draft.md`](methods-preprint-draft.md):** Technical manuscript draft (`v1.8`, `14` vector SVGs + runtime benchmark) describing the multi-registry evidence engine, hybrid retrieval, relation graph, all `14` Apache-2.0 pre-registered translational validation seals (including Seals #29–#30 1 mm biopsy compartment deconvolution and 7-cohort spatial L–R / `JAK1`-escape niche interactome), and the 6-layer 33-target translational convergence matrix.
-* **[`forecasting-preprint-draft.md`](forecasting-preprint-draft.md):** Methodological draft (`v0.3`, `3` vector SVGs) detailing sealed Bayesian forecasting, prospective baselines, and registry evaluation (`30/30` repo-wide verified seals, `2026-12-20` watch sync).
+* **[`methods-preprint-draft.md`](methods-preprint-draft.md):** Technical manuscript draft (`v1.9`, `16` vector SVGs + runtime benchmark) describing the multi-registry evidence engine, hybrid retrieval, relation graph, all `16` Apache-2.0 pre-registered translational validation seals (including Seals #29–#32: 1 mm biopsy compartment deconvolution, 7-cohort spatial L–R / `JAK1`-escape niche interactome, 78-gene human genetics / `9,575`-patient CT.gov `KIT` safety proof, and `ChEMBL 37` / `Potts–Guy` topical permeation & hidden `KIT` selectivity audit), and the 6-layer 33-target translational convergence matrix.
+* **[`forecasting-preprint-draft.md`](forecasting-preprint-draft.md):** Methodological draft (`v0.3`, `3` vector SVGs) detailing sealed Bayesian forecasting, prospective baselines, and registry evaluation (`32/32` repo-wide verified seals, `2026-12-20` watch sync).
 
 ---
 

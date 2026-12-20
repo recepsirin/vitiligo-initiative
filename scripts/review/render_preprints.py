@@ -27,7 +27,7 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_OUT = ROOT / "exports" / "preprints"
 DEFAULT_PREPRINTS: tuple[tuple[str, Path], ...] = (
-    ("vitiligo-methods-preprint-v1.8", ROOT / "docs" / "methods-preprint-draft.md"),
+    ("vitiligo-methods-preprint-v1.9", ROOT / "docs" / "methods-preprint-draft.md"),
     ("vitiligo-forecasting-preprint-v0.3", ROOT / "docs" / "forecasting-preprint-draft.md"),
     ("vitiligo-kinome-technical-note-v1.1", ROOT / "docs" / "kinome" / "kinome-preprint-draft.md"),
 )

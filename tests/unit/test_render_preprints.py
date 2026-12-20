@@ -69,7 +69,7 @@ def test_preprocess_preserves_currency_dollars(tmp_path: Path) -> None:
 def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     """All three manuscripts inline every SVG with zero leaked tokens or raw LaTeX."""
     expected_svgs = {
-        "vitiligo-methods-preprint-v1.8": 14,
+        "vitiligo-methods-preprint-v1.9": 16,
         "vitiligo-forecasting-preprint-v0.3": 3,
         "vitiligo-kinome-technical-note-v1.1": 3,
     }
@@ -94,15 +94,17 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     methods_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[0][1])
     assert "$45/year" in methods_html
     assert "$14,658/year" in methods_html
-    assert "25/25" in methods_html
-    assert "30/30" in methods_html
+    assert "27/27" in methods_html
+    assert "32/32" in methods_html
     assert "848.3 MB" in methods_html
     assert "COMPUTATIONAL_RESCUE_INSUFFICIENT_SEPARATION_REQUIRED" in methods_html
     assert "receptor blindness" in methods_html
+    assert "MAVORIXAFOR" in methods_html
+    assert "LINIFANIB" in methods_html
 
     forecasting_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[1][1])
-    assert "25/25" in forecasting_html
-    assert "30/30" in forecasting_html
+    assert "27/27" in forecasting_html
+    assert "32/32" in forecasting_html
     assert "2026-12-20" in forecasting_html
 
     kinome_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[2][1])
