@@ -4,6 +4,15 @@ All notable changes to the Vitiligo Initiative Evidence Engine are documented he
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versioning follows [SemVer](https://semver.org/).
 
+## [1.6.1] - 2026-12-20
+
+### Added
+
+- **Empirically Powered Ex-Vivo Wet-Lab Validation Package (`VAL-NICHE-2026-V1`), Interactive HF Space Topical & `KIT` Safety Explorer, & Published Zenodo `v1.6.1` Snapshot ([`10.5281/zenodo.25452855`](https://doi.org/10.5281/zenodo.25452855))** (`src/vitiligo/models/wetlab_validation_design.py`, `scripts/durability/{build_val_niche_wetlab_protocol,make_val_niche_wetlab_figure}.py`, `docs/durability/val-niche-wetlab-protocol.md`, `docs/durability/data/val-niche-wetlab-power.json`, `docs/figures/methods/fig17_val_niche_wetlab_power.svg`, `docs/community-field-report-v1.6.0.md`, `tests/unit/test_wetlab_validation_design.py`, `scripts/generate_hf_space.py`, `scripts/release/build_zenodo_snapshot.py`, `CITATION.cff`, `README.md`):
+  - Built exact non-central *t* small-sample power & MDE engine calibrated across primary human skin explants (`GSE234070`, `IFN_JAK_16g` cuts SD `2.86×` vs. single-gene `CXCL9`, `94.4%` power at `N = 8` matched donors, `α = 0.01`), paired primary human melanocytes (`GSE129921`, `TROPHIC_5g` cuts SD `2.61×` vs. `KIT` alone, `84.8%` power at `N = 6` paired donors for `>= 30%` toxicity), and plate-blocked 3D pigmented human epidermis (`GSE272551`, `MEL-300-B`, `2.48×` lower SD), paired with `ChEMBL 37`-anchored `1×/10×/100×` dose ladders and visually verified Figure 17 (`23` committed SVGs, `< perturbation_in_vitro`).
+  - Deployed interactive **Topical & KIT safety** tab (`#combinations-topical`, Space commit `8c2fefab`) surfacing all 29 Seal #31–#32 leads, `9,575`-patient CT.gov `KIT` safety comparisons, and `VAL-NICHE-2026-V1` wet-lab power tables + CSV exports.
+  - Published Apache-2.0 Zenodo `v1.6.1` archival snapshot (`zenodo-snapshot-v1.6.1.tar.gz` [`344` checksummed files] + `vitiligo-methods-preprint-v1.9.pdf` + `vitiligo-forecasting-preprint-v0.3.pdf`) under DOI [`10.5281/zenodo.25452855`](https://doi.org/10.5281/zenodo.25452855) (Concept DOI [`10.5281/zenodo.25288392`](https://doi.org/10.5281/zenodo.25288392)).
+
 ## [1.6.0] - 2026-12-20
 
 ### Added

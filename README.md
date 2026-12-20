@@ -2,7 +2,7 @@
 
 <p>
   <a href="https://github.com/recepsirin/vitiligo-initiative/actions/workflows/ci.yml"><img src="https://github.com/recepsirin/vitiligo-initiative/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://doi.org/10.5281/zenodo.25288393"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25288393.svg" alt="DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25452855"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25452855.svg" alt="DOI"></a>
   <a href="https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery"><img src="https://img.shields.io/badge/🤗%20Space-Live%20Discovery%20Suite-yellow.svg" alt="Hugging Face Space"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.11%2B-blue.svg" alt="Python 3.11+"></a>
@@ -111,8 +111,8 @@ See the full index in **[`docs/README.md`](docs/README.md)**:
 
 ## Status, licensing & citation
 
-`v1.6.0` is the current release. Core code and analyses are licensed [Apache 2.0](LICENSE) ([NOTICE](NOTICE)); `ChEMBL 37` biochemical annotations carry `CC BY-SA 3.0` attribution; segregated non-commercial companion audits ([`docs/kinome/`](docs/kinome/README.md) `CC BY-NC 4.0`, [`docs/embeddinggemma/`](docs/embeddinggemma/README.md) `HAI-DEF`) are strictly excluded from Apache-2.0 Zenodo archives.
+`v1.6.1` is the current release. Core code and analyses are licensed [Apache 2.0](LICENSE) ([NOTICE](NOTICE)); `ChEMBL 37` biochemical annotations carry `CC BY-SA 3.0` attribution; segregated non-commercial companion audits ([`docs/kinome/`](docs/kinome/README.md) `CC BY-NC 4.0`, [`docs/embeddinggemma/`](docs/embeddinggemma/README.md) `HAI-DEF`) are strictly excluded from Apache-2.0 Zenodo archives.
 
 Questions and collaboration ideas: [GitHub Discussions](https://github.com/recepsirin/vitiligo-initiative/discussions) · Bugs: [Issues](https://github.com/recepsirin/vitiligo-initiative/issues).
 
-If you use this software, knowledge graph, or sealed audits in research, please cite [`CITATION.cff`](CITATION.cff) or the Zenodo archive (concept DOI for all versions: [10.5281/zenodo.25288392](https://doi.org/10.5281/zenodo.25288392); published `v1.4.0`: [10.5281/zenodo.25288393](https://doi.org/10.5281/zenodo.25288393)).
+If you use this software, knowledge graph, or sealed audits in research, please cite [`CITATION.cff`](CITATION.cff) or the Zenodo archive (concept DOI for all versions: [10.5281/zenodo.25288392](https://doi.org/10.5281/zenodo.25288392); published `v1.6.1`: [10.5281/zenodo.25452855](https://doi.org/10.5281/zenodo.25452855)).
