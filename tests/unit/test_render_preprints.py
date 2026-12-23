@@ -67,9 +67,9 @@ def test_preprocess_preserves_currency_dollars(tmp_path: Path) -> None:
 
 
 def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
-    """All three manuscripts inline every SVG with zero leaked tokens or raw LaTeX."""
+    """All three manuscripts inline every SVG with zero leaked tokens, relative links, or raw LaTeX."""
     expected_svgs = {
-        "vitiligo-methods-preprint-v1.9": 16,
+        "vitiligo-methods-preprint-v2.0": 17,
         "vitiligo-forecasting-preprint-v0.3": 3,
         "vitiligo-kinome-technical-note-v1.1": 3,
     }
@@ -80,6 +80,13 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
         assert "<img " not in html_out
         assert "ZZTOKEN" not in html_out
         assert "\U0001d540" not in html_out
+        assert "/Users/" not in html_out
+
+        # Every hyperlink in rendered preprints must be absolute or an in-page fragment (zero relative links)
+        for href in re.findall(r'href="([^"]+)"', html_out):
+            assert href.startswith(("http://", "https://", "mailto:", "#")), (
+                f"Relative link leaked into {slug}: {href}"
+            )
 
         # Strip <svg>, <pre>, and <style> before auditing visible prose + inline code for raw LaTeX
         body = re.search(r"<body>(.*)</body>", html_out, re.S)
@@ -90,7 +97,7 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
         raw_latex = re.findall(r"\\[A-Za-z]+", text_only)
         assert raw_latex == [], f"Unexpected raw LaTeX in {slug}: {raw_latex}"
 
-    # Verify Methods currency figures, runtime table, Forecasting 2026-12-20 sync, and Kinome v1.1
+    # Verify Methods v2.0 bioRxiv readiness: currency figures, v1.6.1 Zenodo DOI, VAL-NICHE Fig 17, References
     methods_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[0][1])
     assert "$45/year" in methods_html
     assert "$14,658/year" in methods_html
@@ -101,11 +108,18 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     assert "receptor blindness" in methods_html
     assert "MAVORIXAFOR" in methods_html
     assert "LINIFANIB" in methods_html
+    assert "VAL-NICHE-2026-V1" in methods_html
+    assert "10.5281/zenodo.25452855" in methods_html
+    assert "25288393" not in methods_html
+    assert "<h2>7. References</h2>" in methods_html
 
     forecasting_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[1][1])
     assert "27/27" in forecasting_html
     assert "32/32" in forecasting_html
     assert "2026-12-20" in forecasting_html
+    assert "10.5281/zenodo.25452855" in forecasting_html
+    assert "25288393" not in forecasting_html
+    assert "<h2>8. References</h2>" in forecasting_html
 
     kinome_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[2][1])
     assert "CC BY-NC 4.0" in kinome_html

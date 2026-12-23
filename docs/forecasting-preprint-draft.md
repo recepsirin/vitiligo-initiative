@@ -1,8 +1,8 @@
 # Sealed Forecasts and Pre-Registered Models: An Open, Self-Checking Evaluation of JAK-Inhibitor Evidence in Vitiligo
 
-**Version:** v0.3 (December 2026) — full manuscript with model equations, priors, resolved prospective STOP-V T-VASI50 results, `v0.6`–`v0.8` structural isolation series, prospective simple baselines, and data-generated vector figures. Every number cites its source file in the repository. Companion to the evidence-engine manuscript ([`methods-preprint-draft.md`](methods-preprint-draft.md)).  
+**Version:** v0.3 (December 2026) — `medRxiv`-scoped companion clinical trial forecasting manuscript with model equations, priors, resolved prospective STOP-V T-VASI50 results, `v0.6`–`v0.8` structural isolation series, prospective simple baselines, and data-generated vector figures. Every number cites its source file in the repository. Companion to the evidence-engine manuscript ([`methods-preprint-draft.md`](methods-preprint-draft.md)).  
 **Author:** Recep Sirin (Independent Researcher, The Vitiligo Initiative)  
-**Repository & Archive:** https://github.com/recepsirin/vitiligo-initiative (Apache 2.0) · Zenodo Archive: https://doi.org/10.5281/zenodo.25288393
+**Repository & Archive:** https://github.com/recepsirin/vitiligo-initiative (Apache 2.0) · Zenodo Archive (`v1.6.1`): https://doi.org/10.5281/zenodo.25452855 (Concept DOI: https://doi.org/10.5281/zenodo.25288392)
 
 ---
 
@@ -275,7 +275,7 @@ Several limitations bound interpretation of these results:
 
 ## 6. Reproducibility and Availability
 
-All source code, harmonized tables, curation records, sealed forecasts, and verification scripts are open source under Apache 2.0 at https://github.com/recepsirin/vitiligo-initiative, and the `v1.4.0` SHA-256-verified reproducibility snapshot is archived on Zenodo at https://doi.org/10.5281/zenodo.25288393 (concept DOI for all versions: https://doi.org/10.5281/zenodo.25288392; `320` checksummed Apache-2.0 files, commit `4d91e38`). Key verification commands:
+All source code, harmonized tables, curation records, sealed forecasts, and verification scripts are open source under Apache 2.0 at https://github.com/recepsirin/vitiligo-initiative, and the `v1.6.1` SHA-256-verified reproducibility snapshot is archived on Zenodo at https://doi.org/10.5281/zenodo.25452855 (concept DOI for all versions: https://doi.org/10.5281/zenodo.25288392; `344` checksummed Apache-2.0 files). Key verification commands:
 
 ```bash
 # Verify all SHA-256 pre-registration seals (27 Apache-2.0 + 4 CC BY-NC + 1 HAI-DEF = 32/32)
@@ -300,3 +300,22 @@ python scripts/release/build_zenodo_snapshot.py --tarball
 - **Competing Interests:** The author declares no competing financial or non-financial interests.
 - **Ethics Approval & Data Governance:** This study analyzed exclusively publicly available, de-identified aggregate clinical trial summary tables from ClinicalTrials.gov, EU CTIS/EudraCT, WHO ICTRP, and peer-reviewed publications/public sponsor press releases. No individual patient-level data or protected health information were accessed, and IRB approval was not required.
 - **Research-Only Disclaimer:** Sealed forecasts and VoI rankings are methodological research outputs and do not represent clinical prescribing guidance or regulatory efficacy determinations.
+
+---
+
+## 8. References
+
+1. Rosmarin D, Passeron T, Pandya AG, et al. Two phase 3, randomized, controlled trials of ruxolitinib cream for vitiligo (`TRuE-V1/V2`). *N Engl J Med*. 2022;387(16):1445–1455. doi:10.1056/NEJMoa2118828. PMID:36260792.
+2. Ezzedine K, Peeva E, Yamaguchi Y, et al. Efficacy and safety of oral ritlecitinib for the treatment of active nonsegmental vitiligo: a randomized phase 2b clinical trial. *J Am Acad Dermatol*. 2023;88(2):395–403. doi:10.1016/j.jaad.2022.11.005. PMID:36370907.
+3. Ezzedine K, Lui H, Eleftheriadou V, et al. Povorcitinib for nonsegmental vitiligo: two randomized, controlled, phase 3 STOP-V trials. *Nat Med*. 2026. doi:10.1038/s41591-026-04739-2. PMID:42972109.
+4. Thomas KS, Batchelor JM, Akram P, et al. Randomized controlled trial of topical corticosteroid and home-based narrowband ultraviolet B for active and limited vitiligo: results of the HI-Light Vitiligo Trial (`ISRCTN17160087`). *Br J Dermatol*. 2021;184(5):828–839. doi:10.1111/bjd.19592. PMID:33006767.
+5. Passeron T, Lebwohl M, Lynde C, et al. Vitiligo biomarker CXCL10 correlates with clinical response to ruxolitinib cream in the phase 2 randomized TRuE-V mechanism-of-action trial (`NCT04896385`). *J Invest Dermatol*. 2026. doi:10.1016/j.jid.2026.09.857. PMID:42869214.
+6. Manski CF. Nonparametric bounds on treatment effects. *Am Econ Rev*. 1990;80(2):319–323.
+7. Frisoli ML, Essien K, Harris JE. Vitiligo: mechanisms of pathogenesis and treatment. *Annu Rev Immunol*. 2020;38:621–648. doi:10.1146/annurev-immunol-100919-023531. PMID:32017656.
+8. Richmond JM, Strassner JP, Zapata L Jr, et al. Antibody blockade of IL-15 signaling has the potential to durably reverse vitiligo. *Sci Transl Med*. 2018;10(450):eaam7710. doi:10.1126/scitranslmed.aam7710. PMID:30021889.
+9. Shiu J, Zhang L, Lentsch G, et al. Multimodal analyses of vitiligo skin identify tissue characteristics of stable disease (`GSE203262`). *JCI Insight*. 2022;7(13):e154585. doi:10.1172/jci.insight.154585. PMID:35653192.
+10. Tang Q, Sousa J, Echeverria D, et al. Rational design of a JAK1-selective siRNA inhibitor for the modulation of autoimmunity in the skin (`GSE234070`). *Nat Commun*. 2023;14(1):7099. doi:10.1038/s41467-023-42714-4. PMID:37925520.
+11. Brunner PM, Del Duca E, He H, et al. Transcriptomic profiling of vitiligo patients shows polar immune dysregulation in involved and uninvolved skin (`GSE298871`). *J Allergy Clin Immunol*. 2025;156(4):993–1007. doi:10.1016/j.jaci.2025.06.002. PMID:40513622.
+12. Berrevoet D, Belpaire A, Van Caelenberg E, et al. Minimally invasive 1 mm skin biopsies capture site-specific transcriptomic heterogeneity in vitiligo (`GSE311770`). *Front Immunol*. 2026;17:1829996. doi:10.3389/fimmu.2026.1829996. PMID:42220516.
+13. Yang F, Yang L, Lai S, et al. Aberrant laminin signaling drives melanocyte dedifferentiation and unveils a tractable therapeutic axis in vitiligo (`GSE326094`). *Nat Commun*. 2026;17. doi:10.1038/s41467-026-72064-w. PMID:41997929.
+14. Sirin R. Vitiligo Initiative `v1.6.1`: open evidence engine, knowledge graph, pre-registered validations, and wet-lab power package (`Apache-2.0`). *Zenodo*. 2026. doi:10.5281/zenodo.25452855.

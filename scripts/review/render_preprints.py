@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Render medRxiv-ready standalone HTML and vector-embedded PDF preprints.
+"""Render bioRxiv/medRxiv-ready standalone HTML and vector-embedded PDF preprints.
 
 Converts ``docs/methods-preprint-draft.md``, ``docs/forecasting-preprint-draft.md``,
 and the segregated CC BY-NC 4.0 companion ``docs/kinome/kinome-preprint-draft.md``
-into self-contained HTML (inlined vector SVGs + deterministic offline LaTeX math
-rendering, zero external CDN calls) and optional print-ready PDFs via headless
-Google Chrome into local gitignored ``exports/preprints/``.
+into self-contained HTML (inlined vector SVGs, canonical public GitHub links, and
+deterministic offline LaTeX math rendering, zero external CDN calls) and optional
+print-ready PDFs via headless Google Chrome into local gitignored ``exports/preprints/``.
 
 Usage:
     python scripts/review/render_preprints.py
@@ -26,8 +26,9 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_OUT = ROOT / "exports" / "preprints"
+REPO_BLOB_BASE = "https://github.com/recepsirin/vitiligo-initiative/blob/master"
 DEFAULT_PREPRINTS: tuple[tuple[str, Path], ...] = (
-    ("vitiligo-methods-preprint-v1.9", ROOT / "docs" / "methods-preprint-draft.md"),
+    ("vitiligo-methods-preprint-v2.0", ROOT / "docs" / "methods-preprint-draft.md"),
     ("vitiligo-forecasting-preprint-v0.3", ROOT / "docs" / "forecasting-preprint-draft.md"),
     ("vitiligo-kinome-technical-note-v1.1", ROOT / "docs" / "kinome" / "kinome-preprint-draft.md"),
 )
@@ -324,6 +325,30 @@ def _inline_local_svgs(html_body: str, md_path: Path) -> str:
     return img_re.sub(_replace, html_body)
 
 
+def _rewrite_relative_repo_links(html_body: str, md_path: Path) -> str:
+    """Rewrite relative repo file links to canonical public GitHub URLs for PDFs."""
+    href_re = re.compile(r'href="([^"]+)"')
+
+    def _replace(m: re.Match[str]) -> str:
+        raw_href = html.unescape(m.group(1)).strip()
+        if not raw_href or raw_href.startswith(("#", "http://", "https://", "mailto:")):
+            return m.group(0)
+        path_part, sep, frag = raw_href.partition("#")
+        if not path_part:
+            return m.group(0)
+        resolved = (md_path.parent / path_part).resolve()
+        try:
+            rel = resolved.relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            return m.group(0)
+        url = f"{REPO_BLOB_BASE}/{rel}"
+        if sep and frag:
+            url = f"{url}#{frag}"
+        return f'href="{html.escape(url, quote=True)}"'
+
+    return href_re.sub(_replace, html_body)
+
+
 PRINT_CSS = """
 @page {
   size: letter portrait;
@@ -415,6 +440,15 @@ tbody tr:nth-child(even) { background: #f8fafc; }
   break-after: avoid;
   page-break-after: avoid;
 }
+.preprint-figure + p {
+  font-size: 9pt;
+  line-height: 1.44;
+  color: #334155;
+  margin-bottom: 14px;
+  break-before: avoid;
+  page-break-before: avoid;
+}
+ol li { overflow-wrap: break-word; }
 .math-display {
   margin: 10px 0 12px;
   padding: 8px 12px;
@@ -470,6 +504,7 @@ def render_markdown_to_html(md_path: Path) -> str:
             body = body.replace(key, val)
 
     body = _inline_local_svgs(body, md_path)
+    body = _rewrite_relative_repo_links(body, md_path)
 
     title_match = re.search(r"^#\s+(.+)$", raw, re.MULTILINE)
     title = title_match.group(1).strip() if title_match else md_path.stem
