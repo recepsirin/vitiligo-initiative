@@ -1,0 +1,204 @@
+{
+  "benchmark_name": "vitiligo-bench",
+  "benchmark_version": "1.0.0",
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25T12:53:01.652400+00:00",
+  "license": "Apache-2.0",
+  "causal_ladder_tier": "strictly_below_perturbation_in_vitro",
+  "noise_ceilings": {
+    "crisaborole": {
+      "r_tot": 0.9209,
+      "r_sb": 0.9588
+    },
+    "PF-07038124": {
+      "r_tot": 0.8598,
+      "r_sb": 0.9246
+    }
+  },
+  "pass_gates": {
+    "task1_skin_small_molecule": {
+      "min_coverage": 0.5,
+      "min_mean_pearson_r": 0.25,
+      "min_pct_sb_ceiling": 25.0,
+      "min_active_minus_haloperidol_margin": 0.1
+    },
+    "task2_pbmc_cytokine": {
+      "min_auroc": 0.85,
+      "min_hedges_g": 1.5,
+      "max_exact_perm_p": 0.05
+    },
+    "task3_tcell_crispri": {
+      "min_auroc_vs_skin_neg": 0.75,
+      "max_exact_perm_p_skin_neg": 0.05,
+      "min_auroc_vs_all_neg": 0.75
+    },
+    "task4_donor_il15_blunting": {
+      "direction": "PV < HC",
+      "max_exact_perm_p": 0.05
+    }
+  },
+  "tasks": {
+    "task1_skin_small_molecule": [
+      {
+        "entry_id": "ceiling_gse272551_split_half",
+        "model": "Empirical Biological Ceiling (GSE272551 Split-Half r_SB)",
+        "kind": "reference_ceiling",
+        "crisaborole_r": 0.9588,
+        "pf07038124_r": 0.9246,
+        "mean_active_r": 0.9417,
+        "mean_pct_sb_ceiling": 100.0,
+        "haloperidol_neg_r": null,
+        "verdict": "CEILING",
+        "caveats": []
+      },
+      {
+        "entry_id": "cellgemma_e4b_emeraldbay",
+        "model": "google/cellgemma-e4b (emeraldbay)",
+        "kind": "model",
+        "crisaborole_r": 0.081,
+        "pf07038124_r": -0.0114,
+        "mean_active_r": 0.0348,
+        "mean_pct_sb_ceiling": 3.61,
+        "haloperidol_neg_r": 0.0345,
+        "verdict": "FAIL",
+        "caveats": [
+          "truncated_at_512_tokens_550_floor"
+        ]
+      },
+      {
+        "entry_id": "cellgemma_e4b_l1000",
+        "model": "google/cellgemma-e4b (l1000)",
+        "kind": "model",
+        "crisaborole_r": 0.0269,
+        "pf07038124_r": 0.034,
+        "mean_active_r": 0.0305,
+        "mean_pct_sb_ceiling": 3.25,
+        "haloperidol_neg_r": 0.0369,
+        "verdict": "FAIL",
+        "caveats": [
+          "truncated_at_512_tokens_550_floor"
+        ]
+      },
+      {
+        "entry_id": "cellgemma_e4b_sciplex",
+        "model": "google/cellgemma-e4b (sciplex)",
+        "kind": "model",
+        "crisaborole_r": 0.0852,
+        "pf07038124_r": -0.0453,
+        "mean_active_r": 0.0199,
+        "mean_pct_sb_ceiling": 2.0,
+        "haloperidol_neg_r": 0.095,
+        "verdict": "FAIL*",
+        "caveats": [
+          "truncated_at_512_tokens_550_floor",
+          "unadjusted_sciplex_1index_offset"
+        ]
+      },
+      {
+        "entry_id": "cellgemma_e4b_tahoe",
+        "model": "google/cellgemma-e4b (tahoe)",
+        "kind": "model",
+        "crisaborole_r": 0.0509,
+        "pf07038124_r": -0.096,
+        "mean_active_r": -0.0226,
+        "mean_pct_sb_ceiling": -2.54,
+        "haloperidol_neg_r": 0.0928,
+        "verdict": "FAIL",
+        "caveats": [
+          "truncated_at_512_tokens_550_floor"
+        ]
+      },
+      {
+        "entry_id": "baseline_static_mean_shift_tahoe",
+        "model": "Static Prior Baseline (tahoe mean_delta_global)",
+        "kind": "zero_model_baseline",
+        "crisaborole_r": 0.0261,
+        "pf07038124_r": -0.1602,
+        "mean_active_r": -0.067,
+        "mean_pct_sb_ceiling": -7.3,
+        "haloperidol_neg_r": 0.0261,
+        "verdict": "BASELINE",
+        "caveats": [
+          "zero_model_global_prior"
+        ]
+      }
+    ],
+    "task2_pbmc_cytokine": [
+      {
+        "entry_id": "cellgemma_e4b_dong",
+        "model": "google/cellgemma-e4b (dong)",
+        "kind": "model",
+        "auroc_4v3": 1.0,
+        "hedges_g_4v3": 6.998,
+        "gap_4v3": 0.34598,
+        "exact_perm_p_4v3": 0.028571,
+        "expanded_10v6_p": null,
+        "verdict": "PASS"
+      },
+      {
+        "entry_id": "cellgemma_e4b_parse",
+        "model": "google/cellgemma-e4b (parse)",
+        "kind": "model",
+        "auroc_4v3": 1.0,
+        "hedges_g_4v3": 5.486,
+        "gap_4v3": 0.61262,
+        "exact_perm_p_4v3": 0.028571,
+        "expanded_10v6_p": 0.000125,
+        "verdict": "PASS"
+      },
+      {
+        "entry_id": "baseline_zero_shift",
+        "model": "Zero-Shift Null Baseline",
+        "kind": "zero_model_baseline",
+        "auroc_4v3": 0.5,
+        "hedges_g_4v3": 0.0,
+        "gap_4v3": 0.0,
+        "exact_perm_p_4v3": 1.0,
+        "expanded_10v6_p": 1.0,
+        "verdict": "BASELINE"
+      }
+    ],
+    "task3_tcell_crispri": [
+      {
+        "entry_id": "baseline_zero_shift",
+        "model": "Zero-Shift Null Baseline",
+        "kind": "zero_model_baseline",
+        "auroc_vs_skin_8v6": 0.5,
+        "hedges_g_vs_skin": 0.0,
+        "exact_perm_p_skin": 1.0,
+        "auroc_vs_all_8v10": 0.5,
+        "verdict": "BASELINE"
+      },
+      {
+        "entry_id": "cellgemma_e4b_jurkat",
+        "model": "google/cellgemma-e4b (jurkat)",
+        "kind": "model",
+        "auroc_vs_skin_8v6": 0.4792,
+        "hedges_g_vs_skin": -0.001,
+        "exact_perm_p_skin": 0.575092,
+        "auroc_vs_all_8v10": 0.5625,
+        "verdict": "FAIL"
+      }
+    ],
+    "task4_donor_il15_blunting": [
+      {
+        "entry_id": "cellgemma_e4b_parse",
+        "model": "google/cellgemma-e4b (parse)",
+        "kind": "model",
+        "delta_pv_minus_hc": -0.17439,
+        "hedges_g": -4.257,
+        "exact_perm_p_one_sided": 0.017857,
+        "verdict": "PASS"
+      },
+      {
+        "entry_id": "cellgemma_e4b_dong",
+        "model": "google/cellgemma-e4b (dong)",
+        "kind": "model",
+        "delta_pv_minus_hc": -0.03127,
+        "hedges_g": -0.363,
+        "exact_perm_p_one_sided": 0.357143,
+        "verdict": "FAIL (non-sig, same sign)"
+      }
+    ]
+  }
+}
