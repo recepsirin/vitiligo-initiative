@@ -1,0 +1,4236 @@
+{
+  "schema_version": "1.0",
+  "title": "Zero-Leakage Frozen-Cutoff Temporal Backtest of the Vitiligo Relational GNN",
+  "generated_at": "2026-12-25T13:12:34.937512+00:00",
+  "license": "Apache-2.0",
+  "study_design": "retrospective_frozen_temporal_backtest",
+  "causal_ladder_tier": "strictly_below_perturbation_in_vitro",
+  "anti_leakage_guarantees": [
+    "All edges with earliest resolved date > cutoff_year removed across all predicates",
+    "All undated clinical/trial/OpenTargets/ICTRP TREATS/TESTED_IN/INVESTIGATES edges removed",
+    "Investigational code-name aliases (INCB054707->povorcitinib, ABT-494->upadacitinib, BMS-986165->deucravacitinib, PF-06651600->ritlecitinib, SHR0302/ARQ-252->ivarmacitinib) canonicalized prior to cutoff filtering",
+    "Vitiligo outcome nodes (VASI/Repigmentation/VES/VIDA) and adverse-event edges sourced from vitiligo trials checked per evidence item and excluded for unseen/masked drugs",
+    "Multimodal node_features (2026 BiomedBERT + 2025-2026 GEO) completely masked (node_features=None)",
+    "Programmatic zero-leakage assertion verified 0 leaked edges across all four leakage classes",
+    "Multi-seed (N=3) RGAT+ComplEx ensemble benchmarked head-to-head against 2-hop Adamic-Adar and node-degree confounder controls"
+  ],
+  "cutoff_2020_primary": {
+    "cutoff_year": 2020,
+    "extra_masked_clinical_drugs": [],
+    "seeds": [
+      42,
+      101,
+      202
+    ],
+    "num_epochs": 30,
+    "elapsed_seconds": 36.8,
+    "graph_audit": {
+      "total_edges_full_kg": 95238,
+      "frozen_edges_retained": 64221,
+      "edges_dropped_post_cutoff_or_undated_clinical": 31015,
+      "edges_dropped_extra_clinical_mask": 0,
+      "node_features_masked_zero_leakage": true,
+      "verified_clinical_leakage_edges": 0,
+      "pre_cutoff_known_vitiligo_drugs": 514,
+      "evaluable_untested_mechanistic_drugs": 234,
+      "future_trial_evaluable_count": 8,
+      "future_trial_cold_start_count": 4,
+      "future_any_treats_evaluable_count": 66
+    },
+    "future_trial_evaluable": [
+      "abrocitinib",
+      "beclomethasone",
+      "desoximetasone",
+      "deucravacitinib",
+      "fluoxetine",
+      "povorcitinib",
+      "roflumilast",
+      "trimeprazine"
+    ],
+    "future_trial_cold_start": [
+      "anifrolumab",
+      "ivarmacitinib",
+      "pioglitazone",
+      "tanshinone"
+    ],
+    "per_seed_future_trial_auroc": [
+      0.4336,
+      0.4895,
+      0.693
+    ],
+    "future_clinical_trials_eval": {
+      "frozen_gnn_ensemble": {
+        "method": "frozen_gnn_ensemble",
+        "n_candidates": 234,
+        "n_positives": 8,
+        "auroc": 0.5758,
+        "auroc_ci95": [
+          0.3728,
+          0.7705
+        ],
+        "hedges_g": 0.233,
+        "exact_perm_p_auroc_one_sided": 0.235938,
+        "aupr": 0.0549,
+        "aupr_lift_over_random": 1.61,
+        "median_rank": 101.5,
+        "median_percentile": 57.0,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 1,
+            "total_positives": 8,
+            "recall_at_k": 0.125,
+            "enrichment_fold": 1.46,
+            "hypergeom_p": 0.516256
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 3,
+            "total_positives": 8,
+            "recall_at_k": 0.375,
+            "enrichment_fold": 1.76,
+            "hypergeom_p": 0.231363
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "abrocitinib",
+            "rank": 11,
+            "percentile": 95.7,
+            "score": 1.1985,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "deucravacitinib",
+            "rank": 33,
+            "percentile": 86.3,
+            "score": 0.7308,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "beclomethasone",
+            "rank": 40,
+            "percentile": 83.3,
+            "score": 0.6488,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "desoximetasone",
+            "rank": 91,
+            "percentile": 61.5,
+            "score": 0.2617,
+            "first_trial_year": 2022,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "povorcitinib",
+            "rank": 112,
+            "percentile": 52.6,
+            "score": 0.0734,
+            "first_trial_year": 2021,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 148,
+            "percentile": 37.2,
+            "score": -0.2173,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 149,
+            "percentile": 36.8,
+            "score": -0.2439,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 219,
+            "percentile": 6.8,
+            "score": -1.1438,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          }
+        ]
+      },
+      "two_hop_adamic_adar": {
+        "method": "two_hop_adamic_adar",
+        "n_candidates": 234,
+        "n_positives": 8,
+        "auroc": 0.6383,
+        "auroc_ci95": [
+          0.4309,
+          0.8213
+        ],
+        "hedges_g": 0.374,
+        "exact_perm_p_auroc_one_sided": 0.093495,
+        "aupr": 0.0726,
+        "aupr_lift_over_random": 2.12,
+        "median_rank": 59.5,
+        "median_percentile": 75.0,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 1,
+            "total_positives": 8,
+            "recall_at_k": 0.125,
+            "enrichment_fold": 1.46,
+            "hypergeom_p": 0.516256
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 2,
+            "total_positives": 8,
+            "recall_at_k": 0.25,
+            "enrichment_fold": 1.17,
+            "hypergeom_p": 0.539166
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "deucravacitinib",
+            "rank": 6,
+            "percentile": 97.9,
+            "score": 19.4833,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "abrocitinib",
+            "rank": 34,
+            "percentile": 85.9,
+            "score": 8.5609,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "povorcitinib",
+            "rank": 54,
+            "percentile": 77.4,
+            "score": 5.9551,
+            "first_trial_year": 2021,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "beclomethasone",
+            "rank": 57,
+            "percentile": 76.1,
+            "score": 5.8395,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "desoximetasone",
+            "rank": 62,
+            "percentile": 73.9,
+            "score": 5.2813,
+            "first_trial_year": 2022,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 98,
+            "percentile": 58.5,
+            "score": 3.0834,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 163,
+            "percentile": 30.8,
+            "score": 1.082,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 215,
+            "percentile": 8.5,
+            "score": 0.0,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          }
+        ]
+      },
+      "node_degree_hub": {
+        "method": "node_degree_hub",
+        "n_candidates": 234,
+        "n_positives": 8,
+        "auroc": 0.573,
+        "auroc_ci95": [
+          0.3302,
+          0.8233
+        ],
+        "hedges_g": 1.041,
+        "exact_perm_p_auroc_one_sided": 0.238938,
+        "aupr": 0.1891,
+        "aupr_lift_over_random": 5.53,
+        "median_rank": 100.5,
+        "median_percentile": 57.5,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 3,
+            "total_positives": 8,
+            "recall_at_k": 0.375,
+            "enrichment_fold": 4.39,
+            "hypergeom_p": 0.022806
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 3,
+            "total_positives": 8,
+            "recall_at_k": 0.375,
+            "enrichment_fold": 1.76,
+            "hypergeom_p": 0.231363
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "deucravacitinib",
+            "rank": 2,
+            "percentile": 99.6,
+            "score": 5.4116,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "abrocitinib",
+            "rank": 4,
+            "percentile": 98.7,
+            "score": 4.9972,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "povorcitinib",
+            "rank": 11,
+            "percentile": 95.7,
+            "score": 4.0604,
+            "first_trial_year": 2021,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 97,
+            "percentile": 59.0,
+            "score": 1.3863,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "beclomethasone",
+            "rank": 104,
+            "percentile": 56.0,
+            "score": 1.0986,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "desoximetasone",
+            "rank": 180,
+            "percentile": 23.5,
+            "score": 0.6931,
+            "first_trial_year": 2022,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 186,
+            "percentile": 20.9,
+            "score": 0.6931,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 227,
+            "percentile": 3.4,
+            "score": 0.6931,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          }
+        ]
+      }
+    },
+    "future_all_treats_eval": {
+      "frozen_gnn_ensemble": {
+        "method": "frozen_gnn_ensemble",
+        "n_candidates": 234,
+        "n_positives": 66,
+        "auroc": 0.5183,
+        "auroc_ci95": [
+          0.4381,
+          0.601
+        ],
+        "hedges_g": 0.026,
+        "exact_perm_p_auroc_one_sided": 0.334633,
+        "aupr": 0.2854,
+        "aupr_lift_over_random": 1.01,
+        "median_rank": 110.5,
+        "median_percentile": 53.2,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 5,
+            "total_positives": 66,
+            "recall_at_k": 0.0758,
+            "enrichment_fold": 0.89,
+            "hypergeom_p": 0.715544
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 14,
+            "total_positives": 66,
+            "recall_at_k": 0.2121,
+            "enrichment_fold": 0.99,
+            "hypergeom_p": 0.578844
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "palbociclib",
+            "rank": 9,
+            "percentile": 96.6,
+            "score": 1.3234,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "abrocitinib",
+            "rank": 11,
+            "percentile": 95.7,
+            "score": 1.1985,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "venetoclax",
+            "rank": 14,
+            "percentile": 94.4,
+            "score": 1.0232,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "paramethasone",
+            "rank": 16,
+            "percentile": 93.6,
+            "score": 0.9633,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "formoterol",
+            "rank": 17,
+            "percentile": 93.2,
+            "score": 0.9201,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "cabozantinib",
+            "rank": 27,
+            "percentile": 88.9,
+            "score": 0.8243,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 9
+          },
+          {
+            "drug": "2- 4-morpholinyl -8-phenyl-4h-1-benzopyran-4-one",
+            "rank": 29,
+            "percentile": 88.0,
+            "score": 0.8185,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 8
+          },
+          {
+            "drug": "deucravacitinib",
+            "rank": 33,
+            "percentile": 86.3,
+            "score": 0.7308,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "naringenin",
+            "rank": 35,
+            "percentile": 85.5,
+            "score": 0.7017,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "acetaminophen",
+            "rank": 37,
+            "percentile": 84.6,
+            "score": 0.6755,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "amitriptyline",
+            "rank": 39,
+            "percentile": 83.8,
+            "score": 0.6498,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "beclomethasone",
+            "rank": 40,
+            "percentile": 83.3,
+            "score": 0.6488,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "chlorpromazine",
+            "rank": 42,
+            "percentile": 82.5,
+            "score": 0.6378,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "masoprocol",
+            "rank": 43,
+            "percentile": 82.1,
+            "score": 0.6345,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "cetirizine",
+            "rank": 61,
+            "percentile": 74.4,
+            "score": 0.4729,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "ixekizumab",
+            "rank": 62,
+            "percentile": 73.9,
+            "score": 0.4705,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "rosiglitazone",
+            "rank": 64,
+            "percentile": 73.1,
+            "score": 0.4583,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "vortioxetine",
+            "rank": 67,
+            "percentile": 71.8,
+            "score": 0.453,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "timolol",
+            "rank": 68,
+            "percentile": 71.4,
+            "score": 0.4201,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "alvocidib",
+            "rank": 70,
+            "percentile": 70.5,
+            "score": 0.4127,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "golimumab",
+            "rank": 75,
+            "percentile": 68.4,
+            "score": 0.3963,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "fluphenazine",
+            "rank": 76,
+            "percentile": 67.9,
+            "score": 0.3651,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "cannabidiol",
+            "rank": 78,
+            "percentile": 67.1,
+            "score": 0.3602,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "celecoxib",
+            "rank": 80,
+            "percentile": 66.2,
+            "score": 0.3008,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "lansoprazole",
+            "rank": 83,
+            "percentile": 65.0,
+            "score": 0.2969,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "disulfides",
+            "rank": 84,
+            "percentile": 64.5,
+            "score": 0.2913,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "lenalidomide",
+            "rank": 88,
+            "percentile": 62.8,
+            "score": 0.2775,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 8
+          },
+          {
+            "drug": "desoximetasone",
+            "rank": 91,
+            "percentile": 61.5,
+            "score": 0.2617,
+            "first_trial_year": 2022,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "fulvestrant",
+            "rank": 97,
+            "percentile": 59.0,
+            "score": 0.2015,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "desonide",
+            "rank": 99,
+            "percentile": 58.1,
+            "score": 0.1955,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "vilazodone",
+            "rank": 100,
+            "percentile": 57.7,
+            "score": 0.192,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "fedratinib",
+            "rank": 106,
+            "percentile": 55.1,
+            "score": 0.1571,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "metoprolol",
+            "rank": 109,
+            "percentile": 53.8,
+            "score": 0.1245,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "povorcitinib",
+            "rank": 112,
+            "percentile": 52.6,
+            "score": 0.0734,
+            "first_trial_year": 2021,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "desloratadine",
+            "rank": 116,
+            "percentile": 50.9,
+            "score": 0.0245,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "caffeine",
+            "rank": 117,
+            "percentile": 50.4,
+            "score": 0.0199,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "glpg0634",
+            "rank": 119,
+            "percentile": 49.6,
+            "score": 0.0083,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "amlodipine",
+            "rank": 120,
+            "percentile": 49.1,
+            "score": 0.004,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "alectinib",
+            "rank": 122,
+            "percentile": 48.3,
+            "score": -0.0004,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "difamilast",
+            "rank": 124,
+            "percentile": 47.4,
+            "score": -0.0204,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "mirtazapine",
+            "rank": 129,
+            "percentile": 45.3,
+            "score": -0.0487,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "bromocriptine",
+            "rank": 131,
+            "percentile": 44.4,
+            "score": -0.077,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "rotigotine",
+            "rank": 133,
+            "percentile": 43.6,
+            "score": -0.0977,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "honokiol",
+            "rank": 135,
+            "percentile": 42.7,
+            "score": -0.1076,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "lapatinib",
+            "rank": 138,
+            "percentile": 41.5,
+            "score": -0.1298,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 148,
+            "percentile": 37.2,
+            "score": -0.2173,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 149,
+            "percentile": 36.8,
+            "score": -0.2439,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "pazopanib",
+            "rank": 162,
+            "percentile": 31.2,
+            "score": -0.3633,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 10
+          },
+          {
+            "drug": "toripalimab",
+            "rank": 171,
+            "percentile": 27.4,
+            "score": -0.4066,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "calcifediol",
+            "rank": 175,
+            "percentile": 25.6,
+            "score": -0.534,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "cobicistat",
+            "rank": 178,
+            "percentile": 24.4,
+            "score": -0.5755,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "nobiletin",
+            "rank": 185,
+            "percentile": 21.4,
+            "score": -0.6311,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "abemaciclib",
+            "rank": 186,
+            "percentile": 20.9,
+            "score": -0.6401,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "hydrochlorothiazide",
+            "rank": 190,
+            "percentile": 19.2,
+            "score": -0.6561,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "nemolizumab",
+            "rank": 193,
+            "percentile": 17.9,
+            "score": -0.6887,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "maxacalcitol",
+            "rank": 199,
+            "percentile": 15.4,
+            "score": -0.755,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "peficitinib",
+            "rank": 204,
+            "percentile": 13.2,
+            "score": -0.8084,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "venlafaxine",
+            "rank": 208,
+            "percentile": 11.5,
+            "score": -0.8196,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "letrozole",
+            "rank": 210,
+            "percentile": 10.7,
+            "score": -0.8903,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "spartalizumab",
+            "rank": 214,
+            "percentile": 9.0,
+            "score": -1.0508,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "palmitic acid",
+            "rank": 218,
+            "percentile": 7.3,
+            "score": -1.1222,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 219,
+            "percentile": 6.8,
+            "score": -1.1438,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "tislelizumab",
+            "rank": 222,
+            "percentile": 5.6,
+            "score": -1.2121,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "chlorthalidone",
+            "rank": 223,
+            "percentile": 5.1,
+            "score": -1.2428,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "trimetazidine",
+            "rank": 225,
+            "percentile": 4.3,
+            "score": -1.2893,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "psilocybin",
+            "rank": 227,
+            "percentile": 3.4,
+            "score": -1.319,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          }
+        ]
+      },
+      "two_hop_adamic_adar": {
+        "method": "two_hop_adamic_adar",
+        "n_candidates": 234,
+        "n_positives": 66,
+        "auroc": 0.6044,
+        "auroc_ci95": [
+          0.5257,
+          0.6839
+        ],
+        "hedges_g": 0.204,
+        "exact_perm_p_auroc_one_sided": 0.00675,
+        "aupr": 0.353,
+        "aupr_lift_over_random": 1.25,
+        "median_rank": 87.0,
+        "median_percentile": 63.2,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 6,
+            "total_positives": 66,
+            "recall_at_k": 0.0909,
+            "enrichment_fold": 1.06,
+            "hypergeom_p": 0.516296
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 15,
+            "total_positives": 66,
+            "recall_at_k": 0.2273,
+            "enrichment_fold": 1.06,
+            "hypergeom_p": 0.438304
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "lenalidomide",
+            "rank": 2,
+            "percentile": 99.6,
+            "score": 38.8814,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 8
+          },
+          {
+            "drug": "naringenin",
+            "rank": 4,
+            "percentile": 98.7,
+            "score": 24.1206,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "deucravacitinib",
+            "rank": 6,
+            "percentile": 97.9,
+            "score": 19.4833,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "nobiletin",
+            "rank": 10,
+            "percentile": 96.2,
+            "score": 12.2977,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "golimumab",
+            "rank": 14,
+            "percentile": 94.4,
+            "score": 11.0992,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "2- 4-morpholinyl -8-phenyl-4h-1-benzopyran-4-one",
+            "rank": 16,
+            "percentile": 93.6,
+            "score": 10.9036,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 8
+          },
+          {
+            "drug": "caffeine",
+            "rank": 25,
+            "percentile": 89.7,
+            "score": 9.692,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "pazopanib",
+            "rank": 32,
+            "percentile": 86.8,
+            "score": 9.0165,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 10
+          },
+          {
+            "drug": "peficitinib",
+            "rank": 33,
+            "percentile": 86.3,
+            "score": 8.8744,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "abrocitinib",
+            "rank": 34,
+            "percentile": 85.9,
+            "score": 8.5609,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "fluphenazine",
+            "rank": 38,
+            "percentile": 84.2,
+            "score": 7.3987,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "chlorpromazine",
+            "rank": 40,
+            "percentile": 83.3,
+            "score": 7.3055,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "fedratinib",
+            "rank": 43,
+            "percentile": 82.1,
+            "score": 6.76,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "acetaminophen",
+            "rank": 47,
+            "percentile": 80.3,
+            "score": 6.5144,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "amitriptyline",
+            "rank": 50,
+            "percentile": 79.1,
+            "score": 6.0006,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "nemolizumab",
+            "rank": 53,
+            "percentile": 77.8,
+            "score": 5.9551,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "povorcitinib",
+            "rank": 54,
+            "percentile": 77.4,
+            "score": 5.9551,
+            "first_trial_year": 2021,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "ixekizumab",
+            "rank": 56,
+            "percentile": 76.5,
+            "score": 5.9123,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "beclomethasone",
+            "rank": 57,
+            "percentile": 76.1,
+            "score": 5.8395,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "vortioxetine",
+            "rank": 60,
+            "percentile": 74.8,
+            "score": 5.3891,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "desonide",
+            "rank": 61,
+            "percentile": 74.4,
+            "score": 5.2813,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "desoximetasone",
+            "rank": 62,
+            "percentile": 73.9,
+            "score": 5.2813,
+            "first_trial_year": 2022,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "paramethasone",
+            "rank": 63,
+            "percentile": 73.5,
+            "score": 5.2813,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "desloratadine",
+            "rank": 66,
+            "percentile": 72.2,
+            "score": 5.1666,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "bromocriptine",
+            "rank": 69,
+            "percentile": 70.9,
+            "score": 4.8595,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "palbociclib",
+            "rank": 71,
+            "percentile": 70.1,
+            "score": 4.3587,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "glpg0634",
+            "rank": 77,
+            "percentile": 67.5,
+            "score": 4.062,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "cabozantinib",
+            "rank": 78,
+            "percentile": 67.1,
+            "score": 4.0335,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 9
+          },
+          {
+            "drug": "celecoxib",
+            "rank": 79,
+            "percentile": 66.7,
+            "score": 3.9696,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "vilazodone",
+            "rank": 80,
+            "percentile": 66.2,
+            "score": 3.8792,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "difamilast",
+            "rank": 81,
+            "percentile": 65.8,
+            "score": 3.7047,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "timolol",
+            "rank": 82,
+            "percentile": 65.4,
+            "score": 3.6865,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "lapatinib",
+            "rank": 84,
+            "percentile": 64.5,
+            "score": 3.6143,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "formoterol",
+            "rank": 90,
+            "percentile": 62.0,
+            "score": 3.2789,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "fulvestrant",
+            "rank": 91,
+            "percentile": 61.5,
+            "score": 3.2435,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "spartalizumab",
+            "rank": 95,
+            "percentile": 59.8,
+            "score": 3.1138,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "tislelizumab",
+            "rank": 96,
+            "percentile": 59.4,
+            "score": 3.1138,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "toripalimab",
+            "rank": 97,
+            "percentile": 59.0,
+            "score": 3.1138,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 98,
+            "percentile": 58.5,
+            "score": 3.0834,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "cobicistat",
+            "rank": 100,
+            "percentile": 57.7,
+            "score": 3.0606,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "venetoclax",
+            "rank": 101,
+            "percentile": 57.3,
+            "score": 3.047,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "cannabidiol",
+            "rank": 102,
+            "percentile": 56.8,
+            "score": 3.046,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "rotigotine",
+            "rank": 103,
+            "percentile": 56.4,
+            "score": 2.973,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "rosiglitazone",
+            "rank": 114,
+            "percentile": 51.7,
+            "score": 2.5449,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "calcifediol",
+            "rank": 120,
+            "percentile": 49.1,
+            "score": 2.2756,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "maxacalcitol",
+            "rank": 121,
+            "percentile": 48.7,
+            "score": 2.2756,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "metoprolol",
+            "rank": 129,
+            "percentile": 45.3,
+            "score": 1.9494,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "mirtazapine",
+            "rank": 130,
+            "percentile": 44.9,
+            "score": 1.7613,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "masoprocol",
+            "rank": 139,
+            "percentile": 41.0,
+            "score": 1.4757,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "chlorthalidone",
+            "rank": 140,
+            "percentile": 40.6,
+            "score": 1.4427,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "honokiol",
+            "rank": 154,
+            "percentile": 34.6,
+            "score": 1.2427,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "cetirizine",
+            "rank": 162,
+            "percentile": 31.2,
+            "score": 1.082,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 163,
+            "percentile": 30.8,
+            "score": 1.082,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "alectinib",
+            "rank": 168,
+            "percentile": 28.6,
+            "score": 0.8049,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "amlodipine",
+            "rank": 169,
+            "percentile": 28.2,
+            "score": 0.7213,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "psilocybin",
+            "rank": 177,
+            "percentile": 24.8,
+            "score": 0.6792,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "trimetazidine",
+            "rank": 185,
+            "percentile": 21.4,
+            "score": 0.6213,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "letrozole",
+            "rank": 191,
+            "percentile": 18.8,
+            "score": 0.5139,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "abemaciclib",
+            "rank": 200,
+            "percentile": 15.0,
+            "score": 0.0,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "alvocidib",
+            "rank": 203,
+            "percentile": 13.7,
+            "score": 0.0,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "disulfides",
+            "rank": 211,
+            "percentile": 10.3,
+            "score": 0.0,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 215,
+            "percentile": 8.5,
+            "score": 0.0,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "hydrochlorothiazide",
+            "rank": 218,
+            "percentile": 7.3,
+            "score": 0.0,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "lansoprazole",
+            "rank": 220,
+            "percentile": 6.4,
+            "score": 0.0,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "palmitic acid",
+            "rank": 225,
+            "percentile": 4.3,
+            "score": 0.0,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "venlafaxine",
+            "rank": 232,
+            "percentile": 1.3,
+            "score": 0.0,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          }
+        ]
+      },
+      "node_degree_hub": {
+        "method": "node_degree_hub",
+        "n_candidates": 234,
+        "n_positives": 66,
+        "auroc": 0.5546,
+        "auroc_ci95": [
+          0.4747,
+          0.6363
+        ],
+        "hedges_g": 0.181,
+        "exact_perm_p_auroc_one_sided": 0.091795,
+        "aupr": 0.387,
+        "aupr_lift_over_random": 1.37,
+        "median_rank": 101.5,
+        "median_percentile": 57.0,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 5,
+            "total_positives": 66,
+            "recall_at_k": 0.0758,
+            "enrichment_fold": 0.89,
+            "hypergeom_p": 0.715544
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 15,
+            "total_positives": 66,
+            "recall_at_k": 0.2273,
+            "enrichment_fold": 1.06,
+            "hypergeom_p": 0.438304
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "fedratinib",
+            "rank": 1,
+            "percentile": 100.0,
+            "score": 5.4765,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "deucravacitinib",
+            "rank": 2,
+            "percentile": 99.6,
+            "score": 5.4116,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "abrocitinib",
+            "rank": 4,
+            "percentile": 98.7,
+            "score": 4.9972,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "ixekizumab",
+            "rank": 10,
+            "percentile": 96.2,
+            "score": 4.1589,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "povorcitinib",
+            "rank": 11,
+            "percentile": 95.7,
+            "score": 4.0604,
+            "first_trial_year": 2021,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "cabozantinib",
+            "rank": 21,
+            "percentile": 91.5,
+            "score": 2.3979,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 9
+          },
+          {
+            "drug": "pazopanib",
+            "rank": 22,
+            "percentile": 91.0,
+            "score": 2.3979,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 10
+          },
+          {
+            "drug": "lenalidomide",
+            "rank": 25,
+            "percentile": 89.7,
+            "score": 2.3026,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 8
+          },
+          {
+            "drug": "2- 4-morpholinyl -8-phenyl-4h-1-benzopyran-4-one",
+            "rank": 27,
+            "percentile": 88.9,
+            "score": 2.1972,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 8
+          },
+          {
+            "drug": "acetaminophen",
+            "rank": 30,
+            "percentile": 87.6,
+            "score": 2.0794,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "amitriptyline",
+            "rank": 31,
+            "percentile": 87.2,
+            "score": 2.0794,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "chlorpromazine",
+            "rank": 32,
+            "percentile": 86.8,
+            "score": 2.0794,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "fluphenazine",
+            "rank": 34,
+            "percentile": 85.9,
+            "score": 2.0794,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "naringenin",
+            "rank": 43,
+            "percentile": 82.1,
+            "score": 1.9459,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "vortioxetine",
+            "rank": 49,
+            "percentile": 79.5,
+            "score": 1.9459,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "desloratadine",
+            "rank": 51,
+            "percentile": 78.6,
+            "score": 1.7918,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "disulfides",
+            "rank": 52,
+            "percentile": 78.2,
+            "score": 1.7918,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "metoprolol",
+            "rank": 56,
+            "percentile": 76.5,
+            "score": 1.7918,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "timolol",
+            "rank": 60,
+            "percentile": 74.8,
+            "score": 1.7918,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "vilazodone",
+            "rank": 61,
+            "percentile": 74.4,
+            "score": 1.7918,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "alvocidib",
+            "rank": 64,
+            "percentile": 73.1,
+            "score": 1.6094,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "bromocriptine",
+            "rank": 65,
+            "percentile": 72.6,
+            "score": 1.6094,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "celecoxib",
+            "rank": 66,
+            "percentile": 72.2,
+            "score": 1.6094,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "difamilast",
+            "rank": 68,
+            "percentile": 71.4,
+            "score": 1.6094,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "fulvestrant",
+            "rank": 69,
+            "percentile": 70.9,
+            "score": 1.6094,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "masoprocol",
+            "rank": 70,
+            "percentile": 70.5,
+            "score": 1.6094,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "venetoclax",
+            "rank": 75,
+            "percentile": 68.4,
+            "score": 1.6094,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "cannabidiol",
+            "rank": 79,
+            "percentile": 66.7,
+            "score": 1.3863,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "formoterol",
+            "rank": 86,
+            "percentile": 63.7,
+            "score": 1.3863,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "palbociclib",
+            "rank": 94,
+            "percentile": 60.3,
+            "score": 1.3863,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 97,
+            "percentile": 59.0,
+            "score": 1.3863,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "rosiglitazone",
+            "rank": 98,
+            "percentile": 58.5,
+            "score": 1.3863,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "alectinib",
+            "rank": 99,
+            "percentile": 58.1,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "beclomethasone",
+            "rank": 104,
+            "percentile": 56.0,
+            "score": 1.0986,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "caffeine",
+            "rank": 107,
+            "percentile": 54.7,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "cetirizine",
+            "rank": 112,
+            "percentile": 52.6,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "chlorthalidone",
+            "rank": 113,
+            "percentile": 52.1,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "cobicistat",
+            "rank": 115,
+            "percentile": 51.3,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "golimumab",
+            "rank": 124,
+            "percentile": 47.4,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "honokiol",
+            "rank": 127,
+            "percentile": 46.2,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "lapatinib",
+            "rank": 129,
+            "percentile": 45.3,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "mirtazapine",
+            "rank": 130,
+            "percentile": 44.9,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "nobiletin",
+            "rank": 132,
+            "percentile": 44.0,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "peficitinib",
+            "rank": 136,
+            "percentile": 42.3,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "rotigotine",
+            "rank": 143,
+            "percentile": 39.3,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "toripalimab",
+            "rank": 146,
+            "percentile": 38.0,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "abemaciclib",
+            "rank": 159,
+            "percentile": 32.5,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "amlodipine",
+            "rank": 162,
+            "percentile": 31.2,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "calcifediol",
+            "rank": 171,
+            "percentile": 27.4,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "desonide",
+            "rank": 179,
+            "percentile": 23.9,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "desoximetasone",
+            "rank": 180,
+            "percentile": 23.5,
+            "score": 0.6931,
+            "first_trial_year": 2022,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 186,
+            "percentile": 20.9,
+            "score": 0.6931,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "glpg0634",
+            "rank": 188,
+            "percentile": 20.1,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "hydrochlorothiazide",
+            "rank": 190,
+            "percentile": 19.2,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "lansoprazole",
+            "rank": 195,
+            "percentile": 17.1,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "letrozole",
+            "rank": 197,
+            "percentile": 16.2,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "maxacalcitol",
+            "rank": 200,
+            "percentile": 15.0,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "nemolizumab",
+            "rank": 202,
+            "percentile": 14.1,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "palmitic acid",
+            "rank": 206,
+            "percentile": 12.4,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "paramethasone",
+            "rank": 208,
+            "percentile": 11.5,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "psilocybin",
+            "rank": 212,
+            "percentile": 9.8,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "spartalizumab",
+            "rank": 216,
+            "percentile": 8.1,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "tislelizumab",
+            "rank": 224,
+            "percentile": 4.7,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 227,
+            "percentile": 3.4,
+            "score": 0.6931,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "trimetazidine",
+            "rank": 228,
+            "percentile": 3.0,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "venlafaxine",
+            "rank": 232,
+            "percentile": 1.3,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          }
+        ]
+      }
+    }
+  },
+  "cutoff_2022_sensitivity": {
+    "cutoff_year": 2022,
+    "extra_masked_clinical_drugs": [],
+    "seeds": [
+      42,
+      101,
+      202
+    ],
+    "num_epochs": 30,
+    "elapsed_seconds": 40.1,
+    "graph_audit": {
+      "total_edges_full_kg": 95238,
+      "frozen_edges_retained": 71594,
+      "edges_dropped_post_cutoff_or_undated_clinical": 23642,
+      "edges_dropped_extra_clinical_mask": 0,
+      "node_features_masked_zero_leakage": true,
+      "verified_clinical_leakage_edges": 0,
+      "pre_cutoff_known_vitiligo_drugs": 629,
+      "evaluable_untested_mechanistic_drugs": 246,
+      "future_trial_evaluable_count": 5,
+      "future_trial_cold_start_count": 2,
+      "future_any_treats_evaluable_count": 43
+    },
+    "future_trial_evaluable": [
+      "abrocitinib",
+      "deucravacitinib",
+      "fluoxetine",
+      "roflumilast",
+      "trimeprazine"
+    ],
+    "future_trial_cold_start": [
+      "anifrolumab",
+      "ivarmacitinib"
+    ],
+    "per_seed_future_trial_auroc": [
+      0.7004,
+      0.5627,
+      0.4647
+    ],
+    "future_clinical_trials_eval": {
+      "frozen_gnn_ensemble": {
+        "method": "frozen_gnn_ensemble",
+        "n_candidates": 246,
+        "n_positives": 5,
+        "auroc": 0.5925,
+        "auroc_ci95": [
+          0.4456,
+          0.7593
+        ],
+        "hedges_g": 0.309,
+        "exact_perm_p_auroc_one_sided": 0.246038,
+        "aupr": 0.0314,
+        "aupr_lift_over_random": 1.54,
+        "median_rank": 130.0,
+        "median_percentile": 47.6,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 0,
+            "total_positives": 5,
+            "recall_at_k": 0.0,
+            "enrichment_fold": 0.0,
+            "hypergeom_p": 1.0
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 1,
+            "total_positives": 5,
+            "recall_at_k": 0.2,
+            "enrichment_fold": 0.98,
+            "hypergeom_p": 0.682285
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "abrocitinib",
+            "rank": 23,
+            "percentile": 91.1,
+            "score": 1.0343,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "deucravacitinib",
+            "rank": 84,
+            "percentile": 66.3,
+            "score": 0.2606,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 10
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 130,
+            "percentile": 47.6,
+            "score": -0.0415,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 133,
+            "percentile": 46.3,
+            "score": -0.0866,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 136,
+            "percentile": 45.1,
+            "score": -0.0994,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          }
+        ]
+      },
+      "two_hop_adamic_adar": {
+        "method": "two_hop_adamic_adar",
+        "n_candidates": 246,
+        "n_positives": 5,
+        "auroc": 0.6261,
+        "auroc_ci95": [
+          0.429,
+          0.8307
+        ],
+        "hedges_g": 0.844,
+        "exact_perm_p_auroc_one_sided": 0.170941,
+        "aupr": 0.1243,
+        "aupr_lift_over_random": 6.12,
+        "median_rank": 101.0,
+        "median_percentile": 59.3,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 1,
+            "total_positives": 5,
+            "recall_at_k": 0.2,
+            "enrichment_fold": 2.46,
+            "hypergeom_p": 0.347945
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 1,
+            "total_positives": 5,
+            "recall_at_k": 0.2,
+            "enrichment_fold": 0.98,
+            "hypergeom_p": 0.682285
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "deucravacitinib",
+            "rank": 2,
+            "percentile": 99.6,
+            "score": 55.0395,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 10
+          },
+          {
+            "drug": "abrocitinib",
+            "rank": 63,
+            "percentile": 74.8,
+            "score": 9.6374,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 101,
+            "percentile": 59.3,
+            "score": 5.3198,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 136,
+            "percentile": 45.1,
+            "score": 3.0834,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 164,
+            "percentile": 33.7,
+            "score": 1.864,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          }
+        ]
+      },
+      "node_degree_hub": {
+        "method": "node_degree_hub",
+        "n_candidates": 246,
+        "n_positives": 5,
+        "auroc": 0.6602,
+        "auroc_ci95": [
+          0.383,
+          0.9174
+        ],
+        "hedges_g": 1.304,
+        "exact_perm_p_auroc_one_sided": 0.109395,
+        "aupr": 0.3548,
+        "aupr_lift_over_random": 17.46,
+        "median_rank": 103.0,
+        "median_percentile": 58.5,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 2,
+            "total_positives": 5,
+            "recall_at_k": 0.4,
+            "enrichment_fold": 4.92,
+            "hypergeom_p": 0.054227
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 2,
+            "total_positives": 5,
+            "recall_at_k": 0.4,
+            "enrichment_fold": 1.97,
+            "hypergeom_p": 0.268593
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "deucravacitinib",
+            "rank": 1,
+            "percentile": 100.0,
+            "score": 5.6131,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 10
+          },
+          {
+            "drug": "abrocitinib",
+            "rank": 3,
+            "percentile": 99.2,
+            "score": 5.1358,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 103,
+            "percentile": 58.5,
+            "score": 1.3863,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 118,
+            "percentile": 52.4,
+            "score": 1.3863,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 240,
+            "percentile": 2.8,
+            "score": 0.6931,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          }
+        ]
+      }
+    },
+    "future_all_treats_eval": {
+      "frozen_gnn_ensemble": {
+        "method": "frozen_gnn_ensemble",
+        "n_candidates": 246,
+        "n_positives": 43,
+        "auroc": 0.5974,
+        "auroc_ci95": [
+          0.5125,
+          0.6811
+        ],
+        "hedges_g": 0.304,
+        "exact_perm_p_auroc_one_sided": 0.019849,
+        "aupr": 0.2187,
+        "aupr_lift_over_random": 1.25,
+        "median_rank": 98.0,
+        "median_percentile": 60.6,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 3,
+            "total_positives": 43,
+            "recall_at_k": 0.0698,
+            "enrichment_fold": 0.86,
+            "hypergeom_p": 0.716128
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 9,
+            "total_positives": 43,
+            "recall_at_k": 0.2093,
+            "enrichment_fold": 1.03,
+            "hypergeom_p": 0.52897
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "kynurenic acid",
+            "rank": 2,
+            "percentile": 99.6,
+            "score": 1.8519,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "abemaciclib",
+            "rank": 9,
+            "percentile": 96.7,
+            "score": 1.2335,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "palbociclib",
+            "rank": 10,
+            "percentile": 96.3,
+            "score": 1.2211,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "abrocitinib",
+            "rank": 23,
+            "percentile": 91.1,
+            "score": 1.0343,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "timolol",
+            "rank": 30,
+            "percentile": 88.2,
+            "score": 0.8418,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "vilazodone",
+            "rank": 31,
+            "percentile": 87.8,
+            "score": 0.8347,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "bromocriptine",
+            "rank": 33,
+            "percentile": 87.0,
+            "score": 0.8105,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "amitriptyline",
+            "rank": 42,
+            "percentile": 83.3,
+            "score": 0.6908,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "tapinarof",
+            "rank": 47,
+            "percentile": 81.3,
+            "score": 0.6491,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "chlorpromazine",
+            "rank": 52,
+            "percentile": 79.3,
+            "score": 0.6049,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "fedratinib",
+            "rank": 58,
+            "percentile": 76.8,
+            "score": 0.5499,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "cobicistat",
+            "rank": 61,
+            "percentile": 75.6,
+            "score": 0.5414,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "guselkumab",
+            "rank": 69,
+            "percentile": 72.4,
+            "score": 0.4427,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "risankizumab",
+            "rank": 72,
+            "percentile": 71.1,
+            "score": 0.4253,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "desloratadine",
+            "rank": 74,
+            "percentile": 70.3,
+            "score": 0.379,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "psilocybin",
+            "rank": 75,
+            "percentile": 69.9,
+            "score": 0.3594,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "fluphenazine",
+            "rank": 81,
+            "percentile": 67.5,
+            "score": 0.2979,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "cabozantinib",
+            "rank": 82,
+            "percentile": 67.1,
+            "score": 0.279,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 9
+          },
+          {
+            "drug": "deucravacitinib",
+            "rank": 84,
+            "percentile": 66.3,
+            "score": 0.2606,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 10
+          },
+          {
+            "drug": "deferoxamine",
+            "rank": 94,
+            "percentile": 62.2,
+            "score": 0.2081,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "vortioxetine",
+            "rank": 96,
+            "percentile": 61.4,
+            "score": 0.1936,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "pazopanib",
+            "rank": 98,
+            "percentile": 60.6,
+            "score": 0.1818,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 10
+          },
+          {
+            "drug": "lapatinib",
+            "rank": 102,
+            "percentile": 58.9,
+            "score": 0.1565,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "bimekizumab",
+            "rank": 103,
+            "percentile": 58.5,
+            "score": 0.1529,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "difamilast",
+            "rank": 105,
+            "percentile": 57.7,
+            "score": 0.1378,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "hydrochlorothiazide",
+            "rank": 116,
+            "percentile": 53.3,
+            "score": 0.0605,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "fulvestrant",
+            "rank": 124,
+            "percentile": 50.0,
+            "score": 0.0046,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 130,
+            "percentile": 47.6,
+            "score": -0.0415,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "caffeine",
+            "rank": 131,
+            "percentile": 47.2,
+            "score": -0.059,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "rosiglitazone",
+            "rank": 132,
+            "percentile": 46.7,
+            "score": -0.0669,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 133,
+            "percentile": 46.3,
+            "score": -0.0866,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 136,
+            "percentile": 45.1,
+            "score": -0.0994,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "mirtazapine",
+            "rank": 144,
+            "percentile": 41.9,
+            "score": -0.2009,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "letrozole",
+            "rank": 159,
+            "percentile": 35.8,
+            "score": -0.342,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "disulfides",
+            "rank": 165,
+            "percentile": 33.3,
+            "score": -0.3817,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "maxacalcitol",
+            "rank": 168,
+            "percentile": 32.1,
+            "score": -0.4024,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "alectinib",
+            "rank": 173,
+            "percentile": 30.1,
+            "score": -0.4548,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "paramethasone",
+            "rank": 177,
+            "percentile": 28.5,
+            "score": -0.4751,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "nemolizumab",
+            "rank": 179,
+            "percentile": 27.6,
+            "score": -0.4922,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "honokiol",
+            "rank": 183,
+            "percentile": 26.0,
+            "score": -0.5499,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "venlafaxine",
+            "rank": 204,
+            "percentile": 17.5,
+            "score": -0.6655,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "palmitic acid",
+            "rank": 229,
+            "percentile": 7.3,
+            "score": -0.9675,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "amlodipine",
+            "rank": 244,
+            "percentile": 1.2,
+            "score": -1.5629,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          }
+        ]
+      },
+      "two_hop_adamic_adar": {
+        "method": "two_hop_adamic_adar",
+        "n_candidates": 246,
+        "n_positives": 43,
+        "auroc": 0.5637,
+        "auroc_ci95": [
+          0.4728,
+          0.6545
+        ],
+        "hedges_g": 0.278,
+        "exact_perm_p_auroc_one_sided": 0.090045,
+        "aupr": 0.2418,
+        "aupr_lift_over_random": 1.38,
+        "median_rank": 107.0,
+        "median_percentile": 56.9,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 7,
+            "total_positives": 43,
+            "recall_at_k": 0.1628,
+            "enrichment_fold": 2.0,
+            "hypergeom_p": 0.039668
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 8,
+            "total_positives": 43,
+            "recall_at_k": 0.186,
+            "enrichment_fold": 0.92,
+            "hypergeom_p": 0.69004
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "deucravacitinib",
+            "rank": 2,
+            "percentile": 99.6,
+            "score": 55.0395,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 10
+          },
+          {
+            "drug": "bimekizumab",
+            "rank": 4,
+            "percentile": 98.8,
+            "score": 42.3316,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "guselkumab",
+            "rank": 6,
+            "percentile": 98.0,
+            "score": 42.3316,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "risankizumab",
+            "rank": 7,
+            "percentile": 97.6,
+            "score": 42.3316,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "bromocriptine",
+            "rank": 17,
+            "percentile": 93.5,
+            "score": 19.7681,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "tapinarof",
+            "rank": 18,
+            "percentile": 93.1,
+            "score": 17.8581,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "kynurenic acid",
+            "rank": 19,
+            "percentile": 92.7,
+            "score": 17.845,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "caffeine",
+            "rank": 42,
+            "percentile": 83.3,
+            "score": 12.123,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "pazopanib",
+            "rank": 57,
+            "percentile": 77.2,
+            "score": 10.366,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 10
+          },
+          {
+            "drug": "abrocitinib",
+            "rank": 63,
+            "percentile": 74.8,
+            "score": 9.6374,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "fluphenazine",
+            "rank": 65,
+            "percentile": 74.0,
+            "score": 9.2919,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "chlorpromazine",
+            "rank": 66,
+            "percentile": 73.6,
+            "score": 9.1987,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "fedratinib",
+            "rank": 74,
+            "percentile": 70.3,
+            "score": 7.8365,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "vortioxetine",
+            "rank": 76,
+            "percentile": 69.5,
+            "score": 7.6253,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "palbociclib",
+            "rank": 79,
+            "percentile": 68.3,
+            "score": 7.1719,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "nemolizumab",
+            "rank": 82,
+            "percentile": 67.1,
+            "score": 7.0317,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "difamilast",
+            "rank": 84,
+            "percentile": 66.3,
+            "score": 6.9656,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "amitriptyline",
+            "rank": 86,
+            "percentile": 65.4,
+            "score": 6.7826,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "paramethasone",
+            "rank": 88,
+            "percentile": 64.6,
+            "score": 6.6751,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "desloratadine",
+            "rank": 97,
+            "percentile": 61.0,
+            "score": 5.9486,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 101,
+            "percentile": 59.3,
+            "score": 5.3198,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "vilazodone",
+            "rank": 107,
+            "percentile": 56.9,
+            "score": 4.6612,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "lapatinib",
+            "rank": 108,
+            "percentile": 56.5,
+            "score": 4.6193,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "timolol",
+            "rank": 110,
+            "percentile": 55.7,
+            "score": 4.5107,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "cabozantinib",
+            "rank": 117,
+            "percentile": 52.8,
+            "score": 4.0335,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 9
+          },
+          {
+            "drug": "fulvestrant",
+            "rank": 122,
+            "percentile": 50.8,
+            "score": 3.8016,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 136,
+            "percentile": 45.1,
+            "score": 3.0834,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "cobicistat",
+            "rank": 137,
+            "percentile": 44.7,
+            "score": 3.0606,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "rosiglitazone",
+            "rank": 139,
+            "percentile": 43.9,
+            "score": 3.0398,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "abemaciclib",
+            "rank": 147,
+            "percentile": 40.7,
+            "score": 2.9538,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "maxacalcitol",
+            "rank": 149,
+            "percentile": 39.8,
+            "score": 2.7307,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "mirtazapine",
+            "rank": 151,
+            "percentile": 39.0,
+            "score": 2.5433,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 164,
+            "percentile": 33.7,
+            "score": 1.864,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "letrozole",
+            "rank": 167,
+            "percentile": 32.5,
+            "score": 1.8205,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "deferoxamine",
+            "rank": 172,
+            "percentile": 30.5,
+            "score": 1.5595,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "honokiol",
+            "rank": 185,
+            "percentile": 25.2,
+            "score": 1.2427,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "alectinib",
+            "rank": 197,
+            "percentile": 20.3,
+            "score": 0.8049,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "amlodipine",
+            "rank": 200,
+            "percentile": 19.1,
+            "score": 0.7213,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "hydrochlorothiazide",
+            "rank": 205,
+            "percentile": 17.1,
+            "score": 0.7213,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "psilocybin",
+            "rank": 206,
+            "percentile": 16.7,
+            "score": 0.6792,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "disulfides",
+            "rank": 228,
+            "percentile": 7.7,
+            "score": 0.0,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "palmitic acid",
+            "rank": 238,
+            "percentile": 3.7,
+            "score": 0.0,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "venlafaxine",
+            "rank": 245,
+            "percentile": 0.8,
+            "score": 0.0,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          }
+        ]
+      },
+      "node_degree_hub": {
+        "method": "node_degree_hub",
+        "n_candidates": 246,
+        "n_positives": 43,
+        "auroc": 0.6291,
+        "auroc_ci95": [
+          0.5316,
+          0.7229
+        ],
+        "hedges_g": 0.513,
+        "exact_perm_p_auroc_one_sided": 0.00295,
+        "aupr": 0.358,
+        "aupr_lift_over_random": 2.05,
+        "median_rank": 79.0,
+        "median_percentile": 68.3,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 6,
+            "total_positives": 43,
+            "recall_at_k": 0.1395,
+            "enrichment_fold": 1.72,
+            "hypergeom_p": 0.112538
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 16,
+            "total_positives": 43,
+            "recall_at_k": 0.3721,
+            "enrichment_fold": 1.83,
+            "hypergeom_p": 0.003573
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "deucravacitinib",
+            "rank": 1,
+            "percentile": 100.0,
+            "score": 5.6131,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 10
+          },
+          {
+            "drug": "fedratinib",
+            "rank": 2,
+            "percentile": 99.6,
+            "score": 5.4765,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "abrocitinib",
+            "rank": 3,
+            "percentile": 99.2,
+            "score": 5.1358,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "guselkumab",
+            "rank": 5,
+            "percentile": 98.4,
+            "score": 4.9698,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "risankizumab",
+            "rank": 6,
+            "percentile": 98.0,
+            "score": 4.9628,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "bimekizumab",
+            "rank": 15,
+            "percentile": 94.3,
+            "score": 3.7136,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "pazopanib",
+            "rank": 25,
+            "percentile": 90.2,
+            "score": 2.6391,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 10
+          },
+          {
+            "drug": "cabozantinib",
+            "rank": 27,
+            "percentile": 89.4,
+            "score": 2.5649,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 9
+          },
+          {
+            "drug": "palbociclib",
+            "rank": 35,
+            "percentile": 86.2,
+            "score": 2.3026,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "timolol",
+            "rank": 36,
+            "percentile": 85.8,
+            "score": 2.3026,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "disulfides",
+            "rank": 37,
+            "percentile": 85.4,
+            "score": 2.1972,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "amitriptyline",
+            "rank": 42,
+            "percentile": 83.3,
+            "score": 2.0794,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "bromocriptine",
+            "rank": 43,
+            "percentile": 82.9,
+            "score": 2.0794,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "chlorpromazine",
+            "rank": 44,
+            "percentile": 82.5,
+            "score": 2.0794,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "fluphenazine",
+            "rank": 45,
+            "percentile": 82.1,
+            "score": 2.0794,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 7
+          },
+          {
+            "drug": "abemaciclib",
+            "rank": 48,
+            "percentile": 80.9,
+            "score": 1.9459,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "hydrochlorothiazide",
+            "rank": 56,
+            "percentile": 77.6,
+            "score": 1.9459,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "kynurenic acid",
+            "rank": 57,
+            "percentile": 77.2,
+            "score": 1.9459,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "vortioxetine",
+            "rank": 63,
+            "percentile": 74.8,
+            "score": 1.9459,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "desloratadine",
+            "rank": 66,
+            "percentile": 73.6,
+            "score": 1.7918,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "vilazodone",
+            "rank": 74,
+            "percentile": 70.3,
+            "score": 1.7918,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 5
+          },
+          {
+            "drug": "difamilast",
+            "rank": 79,
+            "percentile": 68.3,
+            "score": 1.6094,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "fulvestrant",
+            "rank": 80,
+            "percentile": 67.9,
+            "score": 1.6094,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "tapinarof",
+            "rank": 87,
+            "percentile": 65.0,
+            "score": 1.6094,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 4
+          },
+          {
+            "drug": "caffeine",
+            "rank": 95,
+            "percentile": 61.8,
+            "score": 1.3863,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 103,
+            "percentile": 58.5,
+            "score": 1.3863,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 118,
+            "percentile": 52.4,
+            "score": 1.3863,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "rosiglitazone",
+            "rank": 119,
+            "percentile": 52.0,
+            "score": 1.3863,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "alectinib",
+            "rank": 122,
+            "percentile": 50.8,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "cobicistat",
+            "rank": 134,
+            "percentile": 45.9,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "honokiol",
+            "rank": 146,
+            "percentile": 41.1,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "lapatinib",
+            "rank": 149,
+            "percentile": 39.8,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "letrozole",
+            "rank": 150,
+            "percentile": 39.4,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "mirtazapine",
+            "rank": 152,
+            "percentile": 38.6,
+            "score": 1.0986,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "amlodipine",
+            "rank": 189,
+            "percentile": 23.6,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "deferoxamine",
+            "rank": 203,
+            "percentile": 17.9,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "maxacalcitol",
+            "rank": 218,
+            "percentile": 11.8,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "nemolizumab",
+            "rank": 221,
+            "percentile": 10.6,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2026,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "palmitic acid",
+            "rank": 222,
+            "percentile": 10.2,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "paramethasone",
+            "rank": 223,
+            "percentile": 9.8,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "psilocybin",
+            "rank": 227,
+            "percentile": 8.1,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 240,
+            "percentile": 2.8,
+            "score": 0.6931,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "venlafaxine",
+            "rank": 245,
+            "percentile": 0.8,
+            "score": 0.6931,
+            "first_trial_year": null,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          }
+        ]
+      }
+    }
+  },
+  "leave_upadacitinib_out_2020": {
+    "graph_audit": {
+      "total_edges_full_kg": 95238,
+      "frozen_edges_retained": 64219,
+      "edges_dropped_post_cutoff_or_undated_clinical": 31001,
+      "edges_dropped_extra_clinical_mask": 16,
+      "node_features_masked_zero_leakage": true,
+      "verified_clinical_leakage_edges": 0,
+      "pre_cutoff_known_vitiligo_drugs": 513,
+      "evaluable_untested_mechanistic_drugs": 235,
+      "future_trial_evaluable_count": 9,
+      "future_trial_cold_start_count": 4,
+      "future_any_treats_evaluable_count": 67
+    },
+    "upadacitinib_zero_shot_ranks": {
+      "frozen_gnn_ensemble": {
+        "drug": "upadacitinib",
+        "rank": 5,
+        "percentile": 98.3,
+        "score": 1.4262,
+        "first_trial_year": 2019,
+        "first_vitiligo_year": 2019,
+        "frozen_mech_targets": 3,
+        "out_of": 235
+      },
+      "two_hop_adamic_adar": {
+        "drug": "upadacitinib",
+        "rank": 13,
+        "percentile": 94.9,
+        "score": 11.5357,
+        "first_trial_year": 2019,
+        "first_vitiligo_year": 2019,
+        "frozen_mech_targets": 3,
+        "out_of": 235
+      },
+      "node_degree_hub": {
+        "drug": "upadacitinib",
+        "rank": 1,
+        "percentile": 100.0,
+        "score": 7.0423,
+        "first_trial_year": 2019,
+        "first_vitiligo_year": 2019,
+        "frozen_mech_targets": 3,
+        "out_of": 235
+      }
+    },
+    "future_clinical_trials_eval": {
+      "frozen_gnn_ensemble": {
+        "method": "frozen_gnn_ensemble",
+        "n_candidates": 235,
+        "n_positives": 9,
+        "auroc": 0.5801,
+        "auroc_ci95": [
+          0.4194,
+          0.7517
+        ],
+        "hedges_g": 0.442,
+        "exact_perm_p_auroc_one_sided": 0.20959,
+        "aupr": 0.1082,
+        "aupr_lift_over_random": 2.83,
+        "median_rank": 135.0,
+        "median_percentile": 43.0,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 2,
+            "total_positives": 9,
+            "recall_at_k": 0.2222,
+            "enrichment_fold": 2.61,
+            "hypergeom_p": 0.172579
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 2,
+            "total_positives": 9,
+            "recall_at_k": 0.2222,
+            "enrichment_fold": 1.04,
+            "hypergeom_p": 0.605779
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "abrocitinib",
+            "rank": 4,
+            "percentile": 98.7,
+            "score": 1.4942,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "upadacitinib",
+            "rank": 5,
+            "percentile": 98.3,
+            "score": 1.4262,
+            "first_trial_year": 2019,
+            "first_vitiligo_year": 2019,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "deucravacitinib",
+            "rank": 73,
+            "percentile": 69.4,
+            "score": 0.3722,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "beclomethasone",
+            "rank": 92,
+            "percentile": 61.3,
+            "score": 0.2292,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 135,
+            "percentile": 43.0,
+            "score": -0.0366,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 137,
+            "percentile": 42.1,
+            "score": -0.0776,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "desoximetasone",
+            "rank": 145,
+            "percentile": 38.7,
+            "score": -0.1748,
+            "first_trial_year": 2022,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "povorcitinib",
+            "rank": 148,
+            "percentile": 37.4,
+            "score": -0.1842,
+            "first_trial_year": 2021,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 160,
+            "percentile": 32.3,
+            "score": -0.2748,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          }
+        ]
+      },
+      "two_hop_adamic_adar": {
+        "method": "two_hop_adamic_adar",
+        "n_candidates": 235,
+        "n_positives": 9,
+        "auroc": 0.6745,
+        "auroc_ci95": [
+          0.471,
+          0.8481
+        ],
+        "hedges_g": 0.451,
+        "exact_perm_p_auroc_one_sided": 0.037748,
+        "aupr": 0.0904,
+        "aupr_lift_over_random": 2.36,
+        "median_rank": 57.0,
+        "median_percentile": 76.2,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 2,
+            "total_positives": 9,
+            "recall_at_k": 0.2222,
+            "enrichment_fold": 2.61,
+            "hypergeom_p": 0.172579
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 3,
+            "total_positives": 9,
+            "recall_at_k": 0.3333,
+            "enrichment_fold": 1.57,
+            "hypergeom_p": 0.294234
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "deucravacitinib",
+            "rank": 7,
+            "percentile": 97.4,
+            "score": 18.8304,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "upadacitinib",
+            "rank": 13,
+            "percentile": 94.9,
+            "score": 11.5357,
+            "first_trial_year": 2019,
+            "first_vitiligo_year": 2019,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "abrocitinib",
+            "rank": 35,
+            "percentile": 85.5,
+            "score": 7.843,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "beclomethasone",
+            "rank": 52,
+            "percentile": 78.3,
+            "score": 5.8395,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "povorcitinib",
+            "rank": 57,
+            "percentile": 76.2,
+            "score": 5.6716,
+            "first_trial_year": 2021,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "desoximetasone",
+            "rank": 63,
+            "percentile": 73.6,
+            "score": 5.2813,
+            "first_trial_year": 2022,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 99,
+            "percentile": 58.3,
+            "score": 3.0834,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 164,
+            "percentile": 30.6,
+            "score": 1.082,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 216,
+            "percentile": 8.5,
+            "score": 0.0,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          }
+        ]
+      },
+      "node_degree_hub": {
+        "method": "node_degree_hub",
+        "n_candidates": 235,
+        "n_positives": 9,
+        "auroc": 0.6205,
+        "auroc_ci95": [
+          0.3825,
+          0.855
+        ],
+        "hedges_g": 1.518,
+        "exact_perm_p_auroc_one_sided": 0.105695,
+        "aupr": 0.3201,
+        "aupr_lift_over_random": 8.36,
+        "median_rank": 98.0,
+        "median_percentile": 58.7,
+        "enrichment": {
+          "top_20": {
+            "k": 20,
+            "hits": 4,
+            "total_positives": 9,
+            "recall_at_k": 0.4444,
+            "enrichment_fold": 5.22,
+            "hypergeom_p": 0.003704
+          },
+          "top_50": {
+            "k": 50,
+            "hits": 4,
+            "total_positives": 9,
+            "recall_at_k": 0.4444,
+            "enrichment_fold": 2.09,
+            "hypergeom_p": 0.0993
+          }
+        },
+        "positive_drug_ranks": [
+          {
+            "drug": "upadacitinib",
+            "rank": 1,
+            "percentile": 100.0,
+            "score": 7.0423,
+            "first_trial_year": 2019,
+            "first_vitiligo_year": 2019,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "deucravacitinib",
+            "rank": 3,
+            "percentile": 99.1,
+            "score": 5.4116,
+            "first_trial_year": 2024,
+            "first_vitiligo_year": 2024,
+            "frozen_mech_targets": 6
+          },
+          {
+            "drug": "abrocitinib",
+            "rank": 5,
+            "percentile": 98.3,
+            "score": 4.9972,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "povorcitinib",
+            "rank": 12,
+            "percentile": 95.3,
+            "score": 4.0604,
+            "first_trial_year": 2021,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "roflumilast",
+            "rank": 98,
+            "percentile": 58.7,
+            "score": 1.3863,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 3
+          },
+          {
+            "drug": "beclomethasone",
+            "rank": 105,
+            "percentile": 55.7,
+            "score": 1.0986,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2021,
+            "frozen_mech_targets": 2
+          },
+          {
+            "drug": "desoximetasone",
+            "rank": 181,
+            "percentile": 23.4,
+            "score": 0.6931,
+            "first_trial_year": 2022,
+            "first_vitiligo_year": 2022,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "fluoxetine",
+            "rank": 187,
+            "percentile": 20.9,
+            "score": 0.6931,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2023,
+            "frozen_mech_targets": 1
+          },
+          {
+            "drug": "trimeprazine",
+            "rank": 228,
+            "percentile": 3.4,
+            "score": 0.6931,
+            "first_trial_year": 2025,
+            "first_vitiligo_year": 2025,
+            "frozen_mech_targets": 1
+          }
+        ]
+      }
+    }
+  }
+}
