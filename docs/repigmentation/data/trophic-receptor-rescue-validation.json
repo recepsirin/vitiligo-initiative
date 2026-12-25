@@ -1,0 +1,593 @@
+{
+  "schema_version": "1.0",
+  "seal": {
+    "protocol_id": "PREREG-TROPHIC-RECEPTOR-RESCUE-ACRAL-2026-V1",
+    "sha256": "f6dbc7a062dbe4a01a258ac6ed71c608bef1659b66b734d930c44f7bc168e198",
+    "sha256_prefix": "f6dbc7a062db",
+    "verified": true
+  },
+  "generated_at_utc": "2026-12-25T17:00:32.885849+00:00",
+  "license": "Apache-2.0",
+  "locked_panels": {
+    "TROPHIC_5g": [
+      "KIT",
+      "MET",
+      "EDNRB",
+      "FZD1",
+      "CDH1"
+    ],
+    "MEL_DIFF_5g": [
+      "TYR",
+      "DCT",
+      "PMEL",
+      "MLANA",
+      "MITF"
+    ]
+  },
+  "summary": {
+    "gates_passed": 2,
+    "gates_total": 6,
+    "r1_jak1_kd_rescues_trophic5": false,
+    "r2_pde4i_rescues_trophic5": false,
+    "r3_nbuvb_mcbg_and_responders": false,
+    "r4_hairless_acral_trophic5_collapse": false,
+    "r5_hcq_negative_control_clean": true,
+    "r6_topical_rescue_axes_qualified": [
+      "HTR1A",
+      "PDE4",
+      "ROCK1_2"
+    ],
+    "r6_n_qualified_addons": 3
+  },
+  "R1_gse234070_jak1_kd": {
+    "gate": "R1",
+    "cohort": "GSE234070",
+    "n_per_arm": 4,
+    "ifng_vs_unstim_trophic5_delta_log2": 0.5349,
+    "jak1_kd_rescue_trophic5_delta_log2": 0.0667,
+    "jak1_kd_rescue_mel_diff5_delta_log2": 0.0877,
+    "welch_p_one_sided": 0.332086,
+    "receptors_positive_count": 2,
+    "per_gene_trophic5": {
+      "KIT": {
+        "ntc_stim_mean_log2": 3.0274,
+        "jak1_kd_stim_mean_log2": 3.7621,
+        "delta_log2": 0.7347
+      },
+      "MET": {
+        "ntc_stim_mean_log2": 4.9924,
+        "jak1_kd_stim_mean_log2": 4.7902,
+        "delta_log2": -0.2022
+      },
+      "EDNRB": {
+        "ntc_stim_mean_log2": 5.5045,
+        "jak1_kd_stim_mean_log2": 5.2158,
+        "delta_log2": -0.2887
+      },
+      "FZD1": {
+        "ntc_stim_mean_log2": 3.2371,
+        "jak1_kd_stim_mean_log2": 3.3973,
+        "delta_log2": 0.1602
+      },
+      "CDH1": {
+        "ntc_stim_mean_log2": 5.5813,
+        "jak1_kd_stim_mean_log2": 5.511,
+        "delta_log2": -0.0703
+      }
+    },
+    "gse129921_melanocyte_ifng_anchor_delta_log2": -1.0326,
+    "verdict": "FAIL_JAK1_ALONE_INSUFFICIENT_FOR_TROPHIC_RESCUE",
+    "passed": false
+  },
+  "R2_gse272551_pde4i": {
+    "gate": "R2",
+    "cohort": "GSE272551",
+    "arms": {
+      "crisaborole": {
+        "trophic5_delta_log2": 0.0667,
+        "trophic5_welch_p_one_sided": 0.014518,
+        "mel_diff5_delta_log2": 0.4567,
+        "receptors_up_count": 3,
+        "per_gene_trophic5_delta_log2": {
+          "KIT": 0.0256,
+          "MET": 0.0995,
+          "EDNRB": 0.3079,
+          "FZD1": -0.0295,
+          "CDH1": -0.0701
+        },
+        "arm_passed": false
+      },
+      "pf_07038124": {
+        "trophic5_delta_log2": 0.1085,
+        "trophic5_welch_p_one_sided": 0.001484,
+        "mel_diff5_delta_log2": 0.51,
+        "receptors_up_count": 3,
+        "per_gene_trophic5_delta_log2": {
+          "KIT": 0.0909,
+          "MET": 0.1215,
+          "EDNRB": 0.4896,
+          "FZD1": -0.0531,
+          "CDH1": -0.1063
+        },
+        "arm_passed": false
+      }
+    },
+    "verdict": "FAIL_PDE4I_ENZYME_WITHOUT_FULL_TROPHIC5_RESCUE",
+    "passed": false
+  },
+  "R3_nbuvb_mcbg_responders": {
+    "gate": "R3",
+    "r3a_gse150954_mcbg": {
+      "mcbg_trophic5_delta_log2": 0.5825,
+      "kcbg_trophic5_delta_log2": 1.0313,
+      "mcbg_mel_diff5_delta_log2": 1.0214,
+      "mcbg_receptors_up": 4,
+      "per_gene_mcbg": {
+        "KIT": 0.7786,
+        "MET": 1.1746,
+        "EDNRB": 1.2497,
+        "FZD1": -0.4871,
+        "CDH1": 0.1966
+      },
+      "per_gene_kcbg": {
+        "KIT": 0.7137,
+        "MET": 1.3555,
+        "EDNRB": 1.7685,
+        "FZD1": 0.9172,
+        "CDH1": 0.4018
+      },
+      "passed": false
+    },
+    "r3b_gse256271_responders": {
+      "responder_minus_nonresponder_trophic5_delta_log2": 2.759,
+      "auroc": 0.9375,
+      "paired_patients_positive": 3,
+      "per_gene_delta_log2": {
+        "KIT": 5.545,
+        "CDH1": -0.5642,
+        "MET": 1.7496,
+        "EDNRB": 1.405,
+        "FZD1": 5.6594
+      },
+      "passed": true
+    },
+    "verdict": "PARTIAL_R3",
+    "passed": false
+  },
+  "R4_gse302067_hairless_acral": {
+    "gate": "R4",
+    "cohort": "GSE302067",
+    "n_vitiligo": 3,
+    "n_control": 4,
+    "trophic5_delta_log2": -0.444,
+    "mel_diff5_delta_log2": -2.1096,
+    "collapse_auroc": 1.0,
+    "mwu_p_one_sided": 0.028571,
+    "receptors_down_count": 5,
+    "per_gene_delta_log2": {
+      "Kit": -0.4111,
+      "Met": -0.1083,
+      "Ednrb": -1.2043,
+      "Fzd1": -0.0677,
+      "Cdh1": -0.4287
+    },
+    "verdict": "FAIL_HAIRLESS_TROPHIC5_PARTIAL_OR_SPARED",
+    "passed": false
+  },
+  "R5_specificity_controls": {
+    "gate": "R5",
+    "r5a_hcq_negative_control": {
+      "cohort": "GSE188603",
+      "trophic5_delta_log2": 0.0342,
+      "per_gene_delta_log2": {
+        "KIT": -0.0835,
+        "MET": -0.0555,
+        "EDNRB": 0.1158,
+        "FZD1": 0.1874,
+        "CDH1": 0.007
+      },
+      "passed": true
+    },
+    "r5b_fluoxetine_vs_nbuvb_day3": {
+      "cohort": "GSE344141",
+      "fluoxetine_trophic5_delta_log2": -0.0375,
+      "fluoxetine_mel_diff5_delta_log2": 0.3053,
+      "fluoxetine_per_gene": {
+        "Kit": 0.2795,
+        "Met": -0.146,
+        "Ednrb": -0.173,
+        "Fzd1": -0.2014,
+        "Cdh1": 0.0532
+      },
+      "nbuvb_trophic5_delta_log2": -0.0841,
+      "nbuvb_mel_diff5_delta_log2": -0.9488,
+      "nbuvb_per_gene": {
+        "Kit": -0.218,
+        "Met": 0.2997,
+        "Ednrb": 0.3057,
+        "Fzd1": -0.6331,
+        "Cdh1": -0.1747
+      }
+    },
+    "r5c_chemical_phenols": {
+      "cohort": "GSE31641",
+      "tbp_late_trophic5_delta_log2": -1.035,
+      "tbp_late_per_gene": {
+        "KIT": -2.8302,
+        "MET": 0.1672,
+        "EDNRB": -0.9175,
+        "FZD1": -0.459,
+        "CDH1": -1.1355
+      },
+      "mbeh_late_trophic5_delta_log2": 0.0672,
+      "mbeh_late_per_gene": {
+        "KIT": 0.0802,
+        "MET": 0.6959,
+        "EDNRB": -0.4374,
+        "FZD1": -1.0817,
+        "CDH1": 1.0788
+      }
+    },
+    "verdict": "PASS",
+    "passed": true
+  },
+  "R6_chembl37_topical_rescue_portfolio": {
+    "gate": "R6",
+    "n_candidates_audited": 14,
+    "n_qualified_addons": 3,
+    "qualified_axes": [
+      "HTR1A",
+      "PDE4",
+      "ROCK1_2"
+    ],
+    "candidates": [
+      {
+        "drug": "VILAZODONE",
+        "axis": "HTR1A",
+        "targets": [
+          "HTR1A",
+          "SLC6A4"
+        ],
+        "approved_status": "FDA_approved_oral",
+        "chembl_id": "CHEMBL439849",
+        "max_phase": "4.0",
+        "mw_da": 441.5,
+        "potts_guy_log10_kp": -2.55,
+        "target_median_pchembl": 9.4,
+        "target_median_ic50_nm": 0.4,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 0,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": true,
+          "nanomolar_potency": true,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": true
+      },
+      {
+        "drug": "ROFLUMILAST",
+        "axis": "PDE4",
+        "targets": [
+          "PDE4B",
+          "PDE4D"
+        ],
+        "approved_status": "FDA_approved_topical",
+        "chembl_id": "CHEMBL193240",
+        "max_phase": "4.0",
+        "mw_da": 403.2,
+        "potts_guy_log10_kp": -1.61,
+        "target_median_pchembl": 9.16,
+        "target_median_ic50_nm": 0.69,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 0,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": true,
+          "nanomolar_potency": true,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": true
+      },
+      {
+        "drug": "NETARSUDIL",
+        "axis": "ROCK1_2",
+        "targets": [
+          "ROCK1",
+          "ROCK2"
+        ],
+        "approved_status": "FDA_approved_topical_ophth",
+        "chembl_id": "CHEMBL4594250",
+        "max_phase": "4.0",
+        "mw_da": 453.5,
+        "potts_guy_log10_kp": -2.02,
+        "target_median_pchembl": 7.75,
+        "target_median_ic50_nm": 17.78,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 0,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": true,
+          "nanomolar_potency": true,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": true
+      },
+      {
+        "drug": "AFAMELANOTIDE",
+        "axis": "MC1R",
+        "targets": [
+          "MC1R"
+        ],
+        "approved_status": "FDA_approved_implant_peptide",
+        "chembl_id": "CHEMBL441738",
+        "max_phase": "4.0",
+        "mw_da": 1646.9,
+        "potts_guy_log10_kp": -15.68,
+        "target_median_pchembl": 9.06,
+        "target_median_ic50_nm": 0.87,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 2,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": false,
+          "nanomolar_potency": true,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": false
+      },
+      {
+        "drug": "TANDOSPIRONE",
+        "axis": "HTR1A",
+        "targets": [
+          "HTR1A"
+        ],
+        "approved_status": "Approved_oral",
+        "chembl_id": "CHEMBL274047",
+        "max_phase": "2.0",
+        "mw_da": 383.5,
+        "potts_guy_log10_kp": -4.06,
+        "target_median_pchembl": 7.87,
+        "target_median_ic50_nm": 13.49,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 0,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": false,
+          "nanomolar_potency": true,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": false
+      },
+      {
+        "drug": "BUSPIRONE",
+        "axis": "HTR1A",
+        "targets": [
+          "HTR1A"
+        ],
+        "approved_status": "FDA_approved_oral",
+        "chembl_id": "CHEMBL49",
+        "max_phase": "4.0",
+        "mw_da": 385.5,
+        "potts_guy_log10_kp": -3.59,
+        "target_median_pchembl": 7.7,
+        "target_median_ic50_nm": 19.95,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 0,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": false,
+          "nanomolar_potency": true,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": false
+      },
+      {
+        "drug": "RIPASUDIL",
+        "axis": "ROCK1_2",
+        "targets": [
+          "ROCK1",
+          "ROCK2"
+        ],
+        "approved_status": "PMDA_approved_topical_ophth",
+        "chembl_id": "CHEMBL3426621",
+        "max_phase": "3.0",
+        "mw_da": 323.4,
+        "potts_guy_log10_kp": -3.45,
+        "target_median_pchembl": 7.48,
+        "target_median_ic50_nm": 33.11,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 0,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": false,
+          "nanomolar_potency": true,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": false
+      },
+      {
+        "drug": "APREMILAST",
+        "axis": "PDE4",
+        "targets": [
+          "PDE4B",
+          "PDE4D"
+        ],
+        "approved_status": "FDA_approved_oral",
+        "chembl_id": "CHEMBL514800",
+        "max_phase": "4.0",
+        "mw_da": 460.5,
+        "potts_guy_log10_kp": -3.8,
+        "target_median_pchembl": 7.47,
+        "target_median_ic50_nm": 33.88,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 40,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": false,
+          "nanomolar_potency": true,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": false
+      },
+      {
+        "drug": "TIDEGLUSIB",
+        "axis": "GSK3B_WNT",
+        "targets": [
+          "GSK3B"
+        ],
+        "approved_status": "Phase_2_clinical",
+        "chembl_id": "CHEMBL3545157",
+        "max_phase": "2.0",
+        "mw_da": 334.4,
+        "potts_guy_log10_kp": -2.44,
+        "target_median_pchembl": 6.99,
+        "target_median_ic50_nm": 102.33,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 0,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": true,
+          "nanomolar_potency": false,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": false
+      },
+      {
+        "drug": "CRISABOROLE",
+        "axis": "PDE4",
+        "targets": [
+          "PDE4B",
+          "PDE4D"
+        ],
+        "approved_status": "FDA_approved_topical",
+        "chembl_id": "CHEMBL484785",
+        "max_phase": "4.0",
+        "mw_da": 251.1,
+        "potts_guy_log10_kp": -3.14,
+        "target_median_pchembl": 6.87,
+        "target_median_ic50_nm": 134.9,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 3,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": false,
+          "nanomolar_potency": false,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": false
+      },
+      {
+        "drug": "FASUDIL",
+        "axis": "ROCK1_2",
+        "targets": [
+          "ROCK1",
+          "ROCK2"
+        ],
+        "approved_status": "Approved_systemic",
+        "chembl_id": "CHEMBL38380",
+        "max_phase": "3.0",
+        "mw_da": 291.4,
+        "potts_guy_log10_kp": -3.63,
+        "target_median_pchembl": 6.5,
+        "target_median_ic50_nm": 316.23,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 0,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": false,
+          "nanomolar_potency": false,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": false
+      },
+      {
+        "drug": "BELUMOSUDIL",
+        "axis": "ROCK1_2",
+        "targets": [
+          "ROCK2",
+          "ROCK1"
+        ],
+        "approved_status": "FDA_approved_oral",
+        "chembl_id": "CHEMBL2005186",
+        "max_phase": "4.0",
+        "mw_da": 452.5,
+        "potts_guy_log10_kp": -2.06,
+        "target_median_pchembl": 6.3,
+        "target_median_ic50_nm": 501.19,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 0,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": true,
+          "nanomolar_potency": false,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": false
+      },
+      {
+        "drug": "DERSIMELAGON",
+        "axis": "MC1R",
+        "targets": [
+          "MC1R"
+        ],
+        "approved_status": "Phase_3_oral",
+        "chembl_id": "CHEMBL4802160",
+        "max_phase": "3.0",
+        "mw_da": 675.8,
+        "potts_guy_log10_kp": -2.62,
+        "target_median_pchembl": null,
+        "target_median_ic50_nm": null,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 0,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": false,
+          "nanomolar_potency": false,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": false
+      },
+      {
+        "drug": "DIFAMILAST",
+        "axis": "PDE4",
+        "targets": [
+          "PDE4B",
+          "PDE4D"
+        ],
+        "approved_status": "PMDA_approved_topical",
+        "chembl_id": "CHEMBL3989968",
+        "max_phase": "3.0",
+        "mw_da": 446.4,
+        "potts_guy_log10_kp": -1.85,
+        "target_median_pchembl": null,
+        "target_median_ic50_nm": null,
+        "kit_max_pchembl": null,
+        "ctgov_posted_trials": 0,
+        "ctgov_pigment_ae_events": 0,
+        "gates": {
+          "topical_passive": true,
+          "nanomolar_potency": false,
+          "kit_clean": true,
+          "ctgov_pigment_clean": true
+        },
+        "qualified_topical_rescue_addon": false
+      }
+    ],
+    "verdict": "PASS",
+    "passed": true
+  }
+}

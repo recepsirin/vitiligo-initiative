@@ -1,0 +1,744 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "VAL-NICHE-2026-V1",
+  "generated_at_utc": "2026-12-25T17:00:16.078252+00:00",
+  "license": "Apache-2.0",
+  "causal_ladder_ceiling": "< perturbation_in_vitro",
+  "randomization_seed": 2026,
+  "source_seals": {
+    "seal_31_protocol": "PREREG-HUMAN-GENETICS-DRUGGABILITY-SAFETY-NICHE-2026-V1",
+    "seal_31_sha256_prefix": "be92477aa5e7",
+    "seal_32_protocol": "PREREG-TOPICAL-PERMEATION-POTENCY-KIT-SELECTIVITY-2026-V1",
+    "seal_32_sha256_prefix": "96aee903a2d0"
+  },
+  "qpcr_gene_panels": {
+    "IFN_JAK_6g_min_core": [
+      "CXCL9",
+      "CXCL10",
+      "STAT1",
+      "IRF1",
+      "GBP1",
+      "HLA-DRA"
+    ],
+    "IFN_JAK_16g_full": [
+      "CXCL9",
+      "CXCL10",
+      "CXCL11",
+      "STAT1",
+      "IRF1",
+      "GBP1",
+      "GBP5",
+      "IDO1",
+      "HLA-DRA",
+      "ISG15",
+      "MX1",
+      "OAS1",
+      "IFIT1",
+      "IFIT3",
+      "IFITM1",
+      "SOCS1"
+    ],
+    "TROPHIC_5g_receptor_blindness": [
+      "KIT",
+      "MET",
+      "EDNRB",
+      "FZD1",
+      "CDH1"
+    ],
+    "MEL_DIFF_5g_pigment_identity": [
+      "TYR",
+      "DCT",
+      "PMEL",
+      "MLANA",
+      "MITF"
+    ],
+    "EPIDERMAL_HOUSEKEEPING_3g": [
+      "PPIA",
+      "RPL13A",
+      "B2M"
+    ]
+  },
+  "reagent_bom": [
+    {
+      "compound": "MAVORIXAFOR",
+      "target": "CXCR4",
+      "modality": "small_molecule",
+      "protocol_role": "TEST_LEAD_TIER_A_PASSIVE_TOPICAL",
+      "stages": "Stage 1 -> 2 -> 3",
+      "mw_da": 349.48,
+      "chembl_ic50_nm": 22.91,
+      "dose_ladder": "22.91 nM (1x), 229.1 nM (10x), 2291.0 nM (100x)",
+      "stock_preparation": "10 mM in cell-culture DMSO (3.49 mg/mL); store -20 C single-use aliquots; final DMSO <= 0.1%",
+      "procurement_quantity": "5 mg research-grade (>=98% HPLC, CoA required)",
+      "kit_max_pchembl": null,
+      "ctgov_pigment_aes": "none_posted"
+    },
+    {
+      "compound": "MARAVIROC",
+      "target": "CCR5",
+      "modality": "small_molecule",
+      "protocol_role": "TEST_LEAD_TIER_B_ENHANCED_TOPICAL",
+      "stages": "Stage 1 -> 2 -> 3",
+      "mw_da": 513.68,
+      "chembl_ic50_nm": 1.29,
+      "dose_ladder": "1.29 nM (1x), 12.9 nM (10x), 129.0 nM (100x)",
+      "stock_preparation": "10 mM in cell-culture DMSO (5.14 mg/mL); store -20 C single-use aliquots; final DMSO <= 0.1%",
+      "procurement_quantity": "5 mg research-grade (>=98% HPLC, CoA required)",
+      "kit_max_pchembl": null,
+      "ctgov_pigment_aes": "0/2732"
+    },
+    {
+      "compound": "AXATILIMAB",
+      "target": "CSF1R",
+      "modality": "antibody",
+      "protocol_role": "TEST_LEAD_TIER_C_SELECTIVE_BIOLOGIC",
+      "stages": "Stage 1 -> 3",
+      "mw_da": null,
+      "chembl_ic50_nm": null,
+      "dose_ladder": "1 ug/mL, 10 ug/mL, 50 ug/mL (isotype IgG matched)",
+      "stock_preparation": "5 mg/mL sterile PBS (low-endotoxin < 0.1 EU/mg); store 4 C; match human IgG1/IgG4 isotype control",
+      "procurement_quantity": "500 ug research-grade low-endotoxin biosimilar/mAb",
+      "kit_max_pchembl": null,
+      "ctgov_pigment_aes": "0/279"
+    },
+    {
+      "compound": "BASILIXIMAB",
+      "target": "IL2RG",
+      "modality": "antibody",
+      "protocol_role": "TEST_LEAD_TIER_C_SELECTIVE_BIOLOGIC",
+      "stages": "Stage 1 -> 3",
+      "mw_da": null,
+      "chembl_ic50_nm": null,
+      "dose_ladder": "1 ug/mL, 10 ug/mL, 50 ug/mL (isotype IgG matched)",
+      "stock_preparation": "5 mg/mL sterile PBS (low-endotoxin < 0.1 EU/mg); store 4 C; match human IgG1/IgG4 isotype control",
+      "procurement_quantity": "500 ug research-grade low-endotoxin biosimilar/mAb",
+      "kit_max_pchembl": null,
+      "ctgov_pigment_aes": "0/2346"
+    },
+    {
+      "compound": "EMAPALUMAB",
+      "target": "IFNG",
+      "modality": "antibody",
+      "protocol_role": "TEST_LEAD_TIER_C_SELECTIVE_BIOLOGIC",
+      "stages": "Stage 1 -> 3",
+      "mw_da": null,
+      "chembl_ic50_nm": null,
+      "dose_ladder": "1 ug/mL, 10 ug/mL, 50 ug/mL (isotype IgG matched)",
+      "stock_preparation": "5 mg/mL sterile PBS (low-endotoxin < 0.1 EU/mg); store 4 C; match human IgG1/IgG4 isotype control",
+      "procurement_quantity": "500 ug research-grade low-endotoxin biosimilar/mAb",
+      "kit_max_pchembl": null,
+      "ctgov_pigment_aes": "0/202"
+    },
+    {
+      "compound": "RUXOLITINIB",
+      "target": "JAK1/JAK2",
+      "modality": "small_molecule",
+      "protocol_role": "BENCHMARK_APPROVED_TOPICAL_VITILIGO",
+      "stages": "Stage 2 & 3 positive efficacy benchmark + add-on backbone",
+      "mw_da": 306.4,
+      "chembl_ic50_nm": 3.3,
+      "dose_ladder": "30 nM (sub-maximal add-on), 300 nM (full JAK1 blockade), 1.5% cream ref",
+      "stock_preparation": "10 mM in cell-culture DMSO (3.06 mg/mL); store -20 C single-use aliquots; final DMSO <= 0.1%",
+      "procurement_quantity": "5 mg research-grade (>=98% HPLC, CoA required)",
+      "kit_max_pchembl": null,
+      "ctgov_pigment_aes": "none_posted"
+    },
+    {
+      "compound": "IGURATIMOD",
+      "target": "MIF",
+      "modality": "small_molecule",
+      "protocol_role": "DOWNGRADED_WATCH_SECONDARY",
+      "stages": "Stage 1 toxicity check only",
+      "mw_da": 374.37,
+      "chembl_ic50_nm": 6760.83,
+      "dose_ladder": "6760.83 nM (1x), 67608.3 nM (10x), 676083.0 nM (100x)",
+      "stock_preparation": "10 mM in cell-culture DMSO (3.74 mg/mL); store -20 C single-use aliquots; final DMSO <= 0.1%",
+      "procurement_quantity": "5 mg research-grade (>=98% HPLC, CoA required)",
+      "kit_max_pchembl": null,
+      "ctgov_pigment_aes": "none_posted"
+    },
+    {
+      "compound": "PAZOPANIB",
+      "target": "CSF1R",
+      "modality": "small_molecule",
+      "protocol_role": "POSITIVE_CONTROL_KIT_DEPIGMENTATION",
+      "stages": "Stage 1 & 2 positive toxicity control",
+      "mw_da": 437.53,
+      "chembl_ic50_nm": 33.88,
+      "dose_ladder": "33.88 nM (1x), 338.8 nM (10x), 3388.0 nM (100x)",
+      "stock_preparation": "10 mM in cell-culture DMSO (4.38 mg/mL); store -20 C single-use aliquots; final DMSO <= 0.1%",
+      "procurement_quantity": "5 mg research-grade (>=98% HPLC, CoA required)",
+      "kit_max_pchembl": 8.74,
+      "ctgov_pigment_aes": "76/1525"
+    },
+    {
+      "compound": "LINIFANIB",
+      "target": "CSF1R",
+      "modality": "small_molecule",
+      "protocol_role": "BLOCKED_HIDDEN_KIT_COLLISION",
+      "stages": "Optional Stage 1 validation of Seal #32 catch",
+      "mw_da": 375.41,
+      "chembl_ic50_nm": 3.2,
+      "dose_ladder": "3.2 nM (1x), 32.0 nM (10x), 320.0 nM (100x)",
+      "stock_preparation": "10 mM in cell-culture DMSO (3.75 mg/mL); store -20 C single-use aliquots; final DMSO <= 0.1%",
+      "procurement_quantity": "5 mg research-grade (>=98% HPLC, CoA required)",
+      "kit_max_pchembl": 8.77,
+      "ctgov_pigment_aes": "0/30"
+    }
+  ],
+  "blinded_plate_designs": {
+    "stage1_melanocyte_safety": {
+      "stage_code": "S1",
+      "n_donors": 6,
+      "n_arms": 12,
+      "total_samples": 72,
+      "blinded_unblinding_key": [
+        {
+          "blind_code": "S1-ARM-01",
+          "arm_key": "DMSO_VEH",
+          "compound": "DMSO Vehicle (0.1%)",
+          "dose": "0.1% v/v",
+          "role": "Vehicle neutral"
+        },
+        {
+          "blind_code": "S1-ARM-02",
+          "arm_key": "MAV_100X",
+          "compound": "MAVORIXAFOR",
+          "dose": "2,291 nM (100x IC50)",
+          "role": "Tier A therapeutic window check"
+        },
+        {
+          "blind_code": "S1-ARM-03",
+          "arm_key": "PAZO_10X",
+          "compound": "PAZOPANIB",
+          "dose": "339 nM (10x IC50)",
+          "role": "Positive KIT depigmentation toxicity control"
+        },
+        {
+          "blind_code": "S1-ARM-04",
+          "arm_key": "RUX_300",
+          "compound": "RUXOLITINIB",
+          "dose": "300 nM (full JAK1)",
+          "role": "Approved vitiligo benchmark"
+        },
+        {
+          "blind_code": "S1-ARM-05",
+          "arm_key": "EMA_10",
+          "compound": "EMAPALUMAB",
+          "dose": "10 ug/mL",
+          "role": "Tier C anti-IFNG benchmark biologic"
+        },
+        {
+          "blind_code": "S1-ARM-06",
+          "arm_key": "MAV_1X",
+          "compound": "MAVORIXAFOR",
+          "dose": "22.9 nM (1x IC50)",
+          "role": "Tier A passive topical lead"
+        },
+        {
+          "blind_code": "S1-ARM-07",
+          "arm_key": "MAR_10X",
+          "compound": "MARAVIROC",
+          "dose": "12.9 nM (10x IC50)",
+          "role": "Tier B enhanced topical lead"
+        },
+        {
+          "blind_code": "S1-ARM-08",
+          "arm_key": "LIN_10X",
+          "compound": "LINIFANIB",
+          "dose": "32.0 nM (10x IC50)",
+          "role": "Optional Seal #32 hidden-KIT validation control"
+        },
+        {
+          "blind_code": "S1-ARM-09",
+          "arm_key": "BAS_10",
+          "compound": "BASILIXIMAB",
+          "dose": "10 ug/mL",
+          "role": "Tier C selective IL2RA/IL2RG biologic"
+        },
+        {
+          "blind_code": "S1-ARM-10",
+          "arm_key": "AXA_10",
+          "compound": "AXATILIMAB",
+          "dose": "10 ug/mL",
+          "role": "Tier C selective CSF1R biologic"
+        },
+        {
+          "blind_code": "S1-ARM-11",
+          "arm_key": "MAV_10X",
+          "compound": "MAVORIXAFOR",
+          "dose": "229 nM (10x IC50)",
+          "role": "Tier A passive topical lead (primary gate)"
+        },
+        {
+          "blind_code": "S1-ARM-12",
+          "arm_key": "IFNG_CTRL",
+          "compound": "Recombinant hIFN-gamma",
+          "dose": "10 ng/mL",
+          "role": "Cytokine receptor-blindness positive control"
+        }
+      ],
+      "donor_matched_layouts": [
+        {
+          "donor_id": "S1-DONOR-01",
+          "well_or_punch_order": [
+            "S1-ARM-06",
+            "S1-ARM-11",
+            "S1-ARM-05",
+            "S1-ARM-12",
+            "S1-ARM-07",
+            "S1-ARM-03",
+            "S1-ARM-09",
+            "S1-ARM-02",
+            "S1-ARM-01",
+            "S1-ARM-04",
+            "S1-ARM-08",
+            "S1-ARM-10"
+          ]
+        },
+        {
+          "donor_id": "S1-DONOR-02",
+          "well_or_punch_order": [
+            "S1-ARM-08",
+            "S1-ARM-02",
+            "S1-ARM-12",
+            "S1-ARM-01",
+            "S1-ARM-10",
+            "S1-ARM-09",
+            "S1-ARM-03",
+            "S1-ARM-05",
+            "S1-ARM-07",
+            "S1-ARM-04",
+            "S1-ARM-06",
+            "S1-ARM-11"
+          ]
+        },
+        {
+          "donor_id": "S1-DONOR-03",
+          "well_or_punch_order": [
+            "S1-ARM-07",
+            "S1-ARM-06",
+            "S1-ARM-01",
+            "S1-ARM-03",
+            "S1-ARM-08",
+            "S1-ARM-12",
+            "S1-ARM-04",
+            "S1-ARM-10",
+            "S1-ARM-05",
+            "S1-ARM-11",
+            "S1-ARM-09",
+            "S1-ARM-02"
+          ]
+        },
+        {
+          "donor_id": "S1-DONOR-04",
+          "well_or_punch_order": [
+            "S1-ARM-12",
+            "S1-ARM-03",
+            "S1-ARM-09",
+            "S1-ARM-01",
+            "S1-ARM-04",
+            "S1-ARM-11",
+            "S1-ARM-05",
+            "S1-ARM-10",
+            "S1-ARM-02",
+            "S1-ARM-07",
+            "S1-ARM-08",
+            "S1-ARM-06"
+          ]
+        },
+        {
+          "donor_id": "S1-DONOR-05",
+          "well_or_punch_order": [
+            "S1-ARM-04",
+            "S1-ARM-03",
+            "S1-ARM-06",
+            "S1-ARM-02",
+            "S1-ARM-01",
+            "S1-ARM-11",
+            "S1-ARM-10",
+            "S1-ARM-08",
+            "S1-ARM-12",
+            "S1-ARM-05",
+            "S1-ARM-09",
+            "S1-ARM-07"
+          ]
+        },
+        {
+          "donor_id": "S1-DONOR-06",
+          "well_or_punch_order": [
+            "S1-ARM-06",
+            "S1-ARM-05",
+            "S1-ARM-03",
+            "S1-ARM-01",
+            "S1-ARM-11",
+            "S1-ARM-04",
+            "S1-ARM-10",
+            "S1-ARM-08",
+            "S1-ARM-07",
+            "S1-ARM-02",
+            "S1-ARM-09",
+            "S1-ARM-12"
+          ]
+        }
+      ]
+    },
+    "stage2_3d_skin_topical": {
+      "stage_code": "S2",
+      "n_donors": 6,
+      "n_arms": 6,
+      "total_samples": 36,
+      "blinded_unblinding_key": [
+        {
+          "blind_code": "S2-ARM-01",
+          "arm_key": "VEH_TOP",
+          "compound": "Matched Topical Cream/Hydrogel Vehicle",
+          "dose": "10 uL/cm2",
+          "role": "Plate-blocked vehicle control"
+        },
+        {
+          "blind_code": "S2-ARM-02",
+          "arm_key": "RUX_TOP",
+          "compound": "RUXOLITINIB 1.5% cream / 300 nM ref",
+          "dose": "10 uL/cm2",
+          "role": "Approved vitiligo topical benchmark"
+        },
+        {
+          "blind_code": "S2-ARM-03",
+          "arm_key": "MAR_TOP",
+          "compound": "MARAVIROC 1.0% permeation-enhanced gel",
+          "dose": "10 uL/cm2",
+          "role": "Tier B enhanced topical formulation"
+        },
+        {
+          "blind_code": "S2-ARM-04",
+          "arm_key": "MAV_TOP_1",
+          "compound": "MAVORIXAFOR 0.5% passive topical gel",
+          "dose": "10 uL/cm2",
+          "role": "Tier A passive topical formulation"
+        },
+        {
+          "blind_code": "S2-ARM-05",
+          "arm_key": "MAV_TOP_2",
+          "compound": "MAVORIXAFOR 1.5% passive topical gel",
+          "dose": "10 uL/cm2",
+          "role": "Tier A passive topical high-strength"
+        },
+        {
+          "blind_code": "S2-ARM-06",
+          "arm_key": "PAZO_TOP",
+          "compound": "PAZOPANIB 0.5% topical control",
+          "dose": "10 uL/cm2",
+          "role": "Positive KIT pigment-loss toxicity control"
+        }
+      ],
+      "donor_matched_layouts": [
+        {
+          "donor_id": "S2-DONOR-01",
+          "well_or_punch_order": [
+            "S2-ARM-01",
+            "S2-ARM-05",
+            "S2-ARM-02",
+            "S2-ARM-04",
+            "S2-ARM-03",
+            "S2-ARM-06"
+          ]
+        },
+        {
+          "donor_id": "S2-DONOR-02",
+          "well_or_punch_order": [
+            "S2-ARM-06",
+            "S2-ARM-04",
+            "S2-ARM-01",
+            "S2-ARM-05",
+            "S2-ARM-03",
+            "S2-ARM-02"
+          ]
+        },
+        {
+          "donor_id": "S2-DONOR-03",
+          "well_or_punch_order": [
+            "S2-ARM-01",
+            "S2-ARM-06",
+            "S2-ARM-03",
+            "S2-ARM-04",
+            "S2-ARM-05",
+            "S2-ARM-02"
+          ]
+        },
+        {
+          "donor_id": "S2-DONOR-04",
+          "well_or_punch_order": [
+            "S2-ARM-01",
+            "S2-ARM-05",
+            "S2-ARM-04",
+            "S2-ARM-06",
+            "S2-ARM-02",
+            "S2-ARM-03"
+          ]
+        },
+        {
+          "donor_id": "S2-DONOR-05",
+          "well_or_punch_order": [
+            "S2-ARM-03",
+            "S2-ARM-01",
+            "S2-ARM-02",
+            "S2-ARM-06",
+            "S2-ARM-05",
+            "S2-ARM-04"
+          ]
+        },
+        {
+          "donor_id": "S2-DONOR-06",
+          "well_or_punch_order": [
+            "S2-ARM-05",
+            "S2-ARM-02",
+            "S2-ARM-01",
+            "S2-ARM-04",
+            "S2-ARM-06",
+            "S2-ARM-03"
+          ]
+        }
+      ]
+    },
+    "stage3_explant_escape_addon": {
+      "stage_code": "S3",
+      "n_donors": 8,
+      "n_arms": 9,
+      "total_samples": 72,
+      "blinded_unblinding_key": [
+        {
+          "blind_code": "S3-ARM-01",
+          "arm_key": "IFNG_RUX30",
+          "compound": "hIFN-gamma + RUXOLITINIB (sub-max backbone)",
+          "dose": "30 nM",
+          "role": "Incomplete JAK1 blockade comparator"
+        },
+        {
+          "blind_code": "S3-ARM-02",
+          "arm_key": "ADD_MAR",
+          "compound": "Backbone (IFNG + RUX 30 nM) + MARAVIROC",
+          "dose": "12.9 nM (10x)",
+          "role": "Tier B enhanced topical add-on"
+        },
+        {
+          "blind_code": "S3-ARM-03",
+          "arm_key": "UNSTIM_VEH",
+          "compound": "Unstimulated + Vehicle (0.1% DMSO)",
+          "dose": "0.1% v/v",
+          "role": "Matched donor healthy skin baseline"
+        },
+        {
+          "blind_code": "S3-ARM-04",
+          "arm_key": "ADD_BAS",
+          "compound": "Backbone (IFNG + RUX 30 nM) + BASILIXIMAB",
+          "dose": "10 ug/mL",
+          "role": "Tier C IL2RA/IL2RG biologic add-on"
+        },
+        {
+          "blind_code": "S3-ARM-05",
+          "arm_key": "ADD_AXA",
+          "compound": "Backbone (IFNG + RUX 30 nM) + AXATILIMAB",
+          "dose": "10 ug/mL",
+          "role": "Tier C selective CSF1R biologic add-on"
+        },
+        {
+          "blind_code": "S3-ARM-06",
+          "arm_key": "IFNG_VEH",
+          "compound": "hIFN-gamma (10 ng/mL) + Vehicle",
+          "dose": "10 ng/mL",
+          "role": "Untreated inflammatory injury control"
+        },
+        {
+          "blind_code": "S3-ARM-07",
+          "arm_key": "IFNG_RUX300",
+          "compound": "hIFN-gamma + RUXOLITINIB (maximal JAK1)",
+          "dose": "300 nM",
+          "role": "Full JAK1 suppression benchmark"
+        },
+        {
+          "blind_code": "S3-ARM-08",
+          "arm_key": "ADD_MAV",
+          "compound": "Backbone (IFNG + RUX 30 nM) + MAVORIXAFOR",
+          "dose": "229 nM (10x)",
+          "role": "Tier A passive topical add-on"
+        },
+        {
+          "blind_code": "S3-ARM-09",
+          "arm_key": "ADD_EMA",
+          "compound": "Backbone (IFNG + RUX 30 nM) + EMAPALUMAB",
+          "dose": "10 ug/mL",
+          "role": "Tier C anti-IFNG neutralization control"
+        }
+      ],
+      "donor_matched_layouts": [
+        {
+          "donor_id": "S3-DONOR-01",
+          "well_or_punch_order": [
+            "S3-ARM-03",
+            "S3-ARM-07",
+            "S3-ARM-05",
+            "S3-ARM-09",
+            "S3-ARM-04",
+            "S3-ARM-02",
+            "S3-ARM-01",
+            "S3-ARM-06",
+            "S3-ARM-08"
+          ]
+        },
+        {
+          "donor_id": "S3-DONOR-02",
+          "well_or_punch_order": [
+            "S3-ARM-09",
+            "S3-ARM-07",
+            "S3-ARM-03",
+            "S3-ARM-08",
+            "S3-ARM-06",
+            "S3-ARM-05",
+            "S3-ARM-04",
+            "S3-ARM-01",
+            "S3-ARM-02"
+          ]
+        },
+        {
+          "donor_id": "S3-DONOR-03",
+          "well_or_punch_order": [
+            "S3-ARM-06",
+            "S3-ARM-08",
+            "S3-ARM-09",
+            "S3-ARM-03",
+            "S3-ARM-07",
+            "S3-ARM-01",
+            "S3-ARM-05",
+            "S3-ARM-02",
+            "S3-ARM-04"
+          ]
+        },
+        {
+          "donor_id": "S3-DONOR-04",
+          "well_or_punch_order": [
+            "S3-ARM-02",
+            "S3-ARM-08",
+            "S3-ARM-07",
+            "S3-ARM-04",
+            "S3-ARM-05",
+            "S3-ARM-06",
+            "S3-ARM-09",
+            "S3-ARM-01",
+            "S3-ARM-03"
+          ]
+        },
+        {
+          "donor_id": "S3-DONOR-05",
+          "well_or_punch_order": [
+            "S3-ARM-07",
+            "S3-ARM-06",
+            "S3-ARM-01",
+            "S3-ARM-03",
+            "S3-ARM-02",
+            "S3-ARM-05",
+            "S3-ARM-08",
+            "S3-ARM-04",
+            "S3-ARM-09"
+          ]
+        },
+        {
+          "donor_id": "S3-DONOR-06",
+          "well_or_punch_order": [
+            "S3-ARM-06",
+            "S3-ARM-01",
+            "S3-ARM-02",
+            "S3-ARM-04",
+            "S3-ARM-08",
+            "S3-ARM-05",
+            "S3-ARM-07",
+            "S3-ARM-09",
+            "S3-ARM-03"
+          ]
+        },
+        {
+          "donor_id": "S3-DONOR-07",
+          "well_or_punch_order": [
+            "S3-ARM-02",
+            "S3-ARM-03",
+            "S3-ARM-05",
+            "S3-ARM-07",
+            "S3-ARM-06",
+            "S3-ARM-01",
+            "S3-ARM-08",
+            "S3-ARM-04",
+            "S3-ARM-09"
+          ]
+        },
+        {
+          "donor_id": "S3-DONOR-08",
+          "well_or_punch_order": [
+            "S3-ARM-05",
+            "S3-ARM-03",
+            "S3-ARM-02",
+            "S3-ARM-04",
+            "S3-ARM-08",
+            "S3-ARM-01",
+            "S3-ARM-07",
+            "S3-ARM-09",
+            "S3-ARM-06"
+          ]
+        }
+      ]
+    }
+  },
+  "illustrative_budget_and_timeline": [
+    {
+      "stage": "Stage 1: Primary Human Melanocytes (N=6 paired donors, 12 arms, +/- IFNG)",
+      "total_wells_or_explants": 144,
+      "duration_weeks": "3-4 weeks",
+      "academic_core_est_usd": "$6,000 - $12,000",
+      "cro_fee_for_service_est_usd": "$15,000 - $28,000",
+      "key_deliverables": "CellTiter-Glo viability + RT-qPCR (TROPHIC_5g, MEL_DIFF_5g, IFN_JAK_6g) + raw Ct CSV"
+    },
+    {
+      "stage": "Stage 2: 3D Pigmented Epidermis MEL-300-B (N=6 plate-blocked inserts/arm, 6 arms)",
+      "total_wells_or_explants": 36,
+      "duration_weeks": "3-4 weeks",
+      "academic_core_est_usd": "$9,000 - $16,000",
+      "cro_fee_for_service_est_usd": "$22,000 - $38,000",
+      "key_deliverables": "Epidermal free drug LC-MS/MS (24h) + Fontana-Masson melanin + MEL_DIFF_5g/TROPHIC_5g RT-qPCR"
+    },
+    {
+      "stage": "Stage 3: Ex Vivo Human Skin Explants (N=8 matched donors, 9 arms, dispase epidermis)",
+      "total_wells_or_explants": 72,
+      "duration_weeks": "4-6 weeks",
+      "academic_core_est_usd": "$12,000 - $22,000",
+      "cro_fee_for_service_est_usd": "$30,000 - $55,000",
+      "key_deliverables": "Bulk RNA-seq or 29-gene RT-qPCR (IFN_JAK_16g + TROPHIC_5g + MEL_DIFF_5g) + CDH1/KIT IF optional"
+    }
+  ],
+  "cro_and_lab_rfq_checklist": [
+    "Can you source N=6-8 de-identified human skin donors (Fitzpatrick phototypes III-V preferred for basal melanin signal) with matched paired punches allocated across all arms within each donor?",
+    "What is your validated viability window (48h vs 72h) for ex vivo human skin explants (4-6 mm punches) stimulated with recombinant hIFN-gamma (10 ng/mL)?",
+    "Can you perform enzymatic epidermal-dermal separation (dispase) prior to RNA extraction so epidermal S_TRM / TROPHIC_5g readouts are not diluted by dermal endothelium (90.7% S1PR1 confounding per Seal #29)?",
+    "For Stage 2 (MatTek MEL-300-B or equivalent reconstructed pigmented epidermis), can you plate-block all 6 arms within each tissue lot and quantify 24h free epidermal tissue drug concentration by LC-MS/MS?",
+    "Can you execute blinded arm codes (S1-ARM-01..S3-ARM-09) provided by sponsor and return raw, unnormalized RT-qPCR Ct tables / FASTQ counts + viability spreadsheets under an open Apache-2.0 data-release agreement?",
+    "Do you confirm strict vehicle parity (<= 0.1% DMSO final concentration across all small-molecule arms and matched IgG isotype for biologic arms)?",
+    "Will positive controls (Pazopanib 339 nM KIT toxicity in Stage 1/2; Ruxolitinib 30 nM vs 300 nM in Stage 3) be run on every donor plate with pre-specified QC pass thresholds?",
+    "What is the exact itemized pricing and lead time to run Stage 1 standalone first as a fast Go/No-Go gate before committing budget to Stages 2 and 3?"
+  ],
+  "candidate_execution_partners": [
+    {
+      "name": "Genoskin",
+      "modality": "NativeSkin / HypoSkin ex vivo human skin explants (Stage 3)"
+    },
+    {
+      "name": "MatTek Life Sciences",
+      "modality": "MelanoDerm MEL-300-B 3D pigmented human epidermis (Stage 2)"
+    },
+    {
+      "name": "StratiCELL / Bioalternatives / QIMA Life Sciences",
+      "modality": "Primary human melanocytes, 3D skin, & ex vivo cytokine-challenged dermatology CROs (Stages 1-3)"
+    },
+    {
+      "name": "Academic Vitiligo Wet Labs (UMass Chan, UC Irvine, CHU Bordeaux, Amsterdam UMC)",
+      "modality": "Partnered investigator-initiated execution + suction-blister T_RM co-culture extension"
+    }
+  ]
+}

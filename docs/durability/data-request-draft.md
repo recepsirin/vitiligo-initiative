@@ -8,7 +8,7 @@ Incyte's published data sharing process (PDF metadata dated 2020; check for a ne
 - interventional studies other than phase 1, of products and indications approved since 2020 in a major market;
 - data shared after the primary publication, or 2 years after the study ended.
 
-**Ruxolitinib cream for vitiligo meets both:** it was approved in the US in 2022, the long-term extension's primary completion was November 2022, and its primary publication is in 2026.
+**Ruxolitinib cream for vitiligo meets both:** it was approved in the US in 2022, the long-term extension's primary completion was November 2022, and its primary publication appeared in 2026 (`PMID 41453117` *BJD*; `PMID 41985560` *JAAD*). With oral upadacitinib now also FDA-approved (November 2026), identifying clinical predictors of post-withdrawal relapse in TRuE-V LTE is directly relevant to both topical and oral JAK withdrawal counseling.
 
 **The process will not support** re-evaluating safety or efficacy questions already addressed in the product labelling. This request asks a different question: who keeps their response after stopping.
 
