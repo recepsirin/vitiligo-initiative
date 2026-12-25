@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 495" width="1120" height="495" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;background:#ffffff;">
+  <rect x="0" y="0" width="1120" height="495" fill="#ffffff" rx="8"/>
+  <text x="24" y="30" font-size="16" font-weight="700" fill="#0f172a">Figure 4. Two Failure Mechanisms Caught by Pre-Registered Negative Controls &amp; Prior Decomposition</text>
+  <text x="24" y="49" font-size="11" fill="#475569">A. Unexpressed skin-only CRISPRi controls trigger Jurkat cytotoxic regression · B. TISCH2 prior-flip &amp; non-fallback sparsity</text>
+  <line x1="24" y1="59" x2="1096" y2="59" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="72" width="535" height="399" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="38" y="94" font-size="12.5" font-weight="700" fill="#0f172a">A. Jurkat CRISPRi Lineage Regression on Unexpressed Genes</text>
+  <text x="38" y="110" font-size="10" fill="#64748b">GSE231794 PV CD8+ T cells: unexpressed KRT14/MITF/EDNRB match JAK1/STAT1 downregulation</text>
+  <line x1="203.7" y1="130" x2="203.7" y2="405" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="203.7" y="419" text-anchor="middle" font-size="9" fill="#475569">-0.3</text>
+  <line x1="290.3" y1="130" x2="290.3" y2="405" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="290.3" y="419" text-anchor="middle" font-size="9" fill="#475569">-0.2</text>
+  <line x1="377.0" y1="130" x2="377.0" y2="405" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="377.0" y="419" text-anchor="middle" font-size="9" fill="#475569">-0.1</text>
+  <line x1="463.7" y1="130" x2="463.7" y2="405" stroke="#94a3b8" stroke-width="1"/>
+  <text x="463.7" y="419" text-anchor="middle" font-size="9" fill="#475569">+0.0</text>
+  <text x="351.0" y="435" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">Predicted TRM_CYTOTOXIC 18-Gene Mean LFC (lower = stronger drop)</text>
+  <text x="161" y="147.5" text-anchor="end" font-size="9.5" font-weight="700" fill="#2563eb">KD:JAK1</text>
+  <rect x="211.8" y="137.0" width="251.8" height="14" rx="2.5" fill="#2563eb" opacity="0.88"/>
+  <text x="206.8" y="147.5" text-anchor="end" font-size="8.6" fill="#1e293b">-0.291</text>
+  <text x="161" y="171.6" text-anchor="end" font-size="9.5" font-weight="700" fill="#2563eb">KD:STAT1</text>
+  <rect x="298.4" y="161.1" width="165.2" height="14" rx="2.5" fill="#2563eb" opacity="0.88"/>
+  <text x="293.4" y="171.6" text-anchor="end" font-size="8.6" fill="#1e293b">-0.191</text>
+  <text x="161" y="195.7" text-anchor="end" font-size="9.5" font-weight="700" fill="#2563eb">KD:JAK3</text>
+  <rect x="368.7" y="185.2" width="95.0" height="14" rx="2.5" fill="#2563eb" opacity="0.88"/>
+  <text x="363.7" y="195.7" text-anchor="end" font-size="8.6" fill="#1e293b">-0.110</text>
+  <text x="161" y="219.8" text-anchor="end" font-size="9.5" font-weight="700" fill="#2563eb">KD:STAT3</text>
+  <rect x="390.6" y="209.3" width="73.0" height="14" rx="2.5" fill="#2563eb" opacity="0.88"/>
+  <text x="385.6" y="219.8" text-anchor="end" font-size="8.6" fill="#1e293b">-0.084</text>
+  <text x="161" y="243.9" text-anchor="end" font-size="9.5" font-weight="700" fill="#dc2626">KD:KRT14</text>
+  <rect x="299.2" y="233.4" width="164.5" height="14" rx="2.5" fill="#dc2626" opacity="0.88"/>
+  <text x="294.2" y="243.9" text-anchor="end" font-size="8.6" fill="#1e293b">-0.190</text>
+  <text x="161" y="268.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#dc2626">KD:MITF</text>
+  <rect x="322.4" y="257.5" width="141.3" height="14" rx="2.5" fill="#dc2626" opacity="0.88"/>
+  <text x="317.4" y="268.0" text-anchor="end" font-size="8.6" fill="#1e293b">-0.163</text>
+  <text x="161" y="292.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#dc2626">KD:EDNRB</text>
+  <rect x="364.5" y="281.5" width="99.1" height="14" rx="2.5" fill="#dc2626" opacity="0.88"/>
+  <text x="359.5" y="292.0" text-anchor="end" font-size="8.6" fill="#1e293b">-0.114</text>
+  <text x="161" y="316.1" text-anchor="end" font-size="9.5" font-weight="700" fill="#dc2626">KD:TYR</text>
+  <rect x="437.6" y="305.6" width="26.1" height="14" rx="2.5" fill="#dc2626" opacity="0.88"/>
+  <text x="432.6" y="316.1" text-anchor="end" font-size="8.6" fill="#1e293b">-0.030</text>
+  <text x="161" y="340.2" text-anchor="end" font-size="9.5" font-weight="700" fill="#64748b">KD:MDH1</text>
+  <rect x="413.9" y="329.7" width="49.8" height="14" rx="2.5" fill="#64748b" opacity="0.88"/>
+  <text x="408.9" y="340.2" text-anchor="end" font-size="8.6" fill="#1e293b">-0.057</text>
+  <text x="161" y="364.3" text-anchor="end" font-size="9.5" font-weight="700" fill="#64748b">KD:ACTN4</text>
+  <rect x="463.7" y="353.8" width="12.0" height="14" rx="2.5" fill="#64748b" opacity="0.88"/>
+  <text x="480.6" y="364.3" text-anchor="start" font-size="8.6" fill="#1e293b">+0.014</text>
+  <text x="161" y="388.4" text-anchor="end" font-size="9.5" font-weight="700" fill="#64748b">KD:TALDO1</text>
+  <rect x="463.7" y="377.9" width="12.0" height="14" rx="2.5" fill="#64748b" opacity="0.88"/>
+  <text x="480.6" y="388.4" text-anchor="start" font-size="8.6" fill="#1e293b">+0.014</text>
+  <rect x="42" y="451" width="9" height="9" fill="#2563eb"/>
+  <text x="55" y="459" font-size="8.8" fill="#1e293b">Positive immune target (n=8)</text>
+  <rect x="210" y="451" width="9" height="9" fill="#dc2626"/>
+  <text x="223" y="459" font-size="8.8" fill="#1e293b">Skin-only neg (AUROC=0.479)</text>
+  <rect x="386" y="451" width="9" height="9" fill="#64748b"/>
+  <text x="399" y="459" font-size="8.8" fill="#1e293b">Expressed T-cell neg</text>
+  <rect x="575" y="72" width="521" height="399" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="589" y="94" font-size="12.5" font-weight="700" fill="#0f172a">B. TISCH2 Prior-Flip &amp; Non-Fallback Sparsity (Track 3C)</text>
+  <text x="589" y="110" font-size="10" fill="#64748b">Anti-PD-1 + Anti-CTLA-4 on GSE231794 CD8+ (38/1,464 DEGs emitted = 2.60% non-fallback)</text>
+  <text x="715" y="151" text-anchor="end" font-size="9.3" font-weight="600" fill="#0f172a">Stage-1 +/- tokens</text>
+  <rect x="723" y="138" width="86.8" height="18" rx="3" fill="#dc2626" opacity="0.88"/>
+  <text x="900.0" y="151" font-size="8.8" fill="#1e293b">11/38 (28.9%, p=0.014)</text>
+  <text x="715" y="181" text-anchor="end" font-size="9.3" font-weight="600" fill="#0f172a">Stage-2 res_vec (MLP)</text>
+  <rect x="723" y="168" width="118.4" height="18" rx="3" fill="#f59e0b" opacity="0.88"/>
+  <text x="900.0" y="181" font-size="8.8" fill="#1e293b">15/38 (39.5%, 4 flips)</text>
+  <text x="715" y="211" text-anchor="end" font-size="9.3" font-weight="600" fill="#0f172a">Total pred - ctrl</text>
+  <rect x="723" y="198" width="126.3" height="18" rx="3" fill="#2563eb" opacity="0.88"/>
+  <text x="900.0" y="211" font-size="8.8" fill="#1e293b">16/38 (42.1%, p=0.418)</text>
+  <text x="715" y="241" text-anchor="end" font-size="9.3" font-weight="600" fill="#0f172a">Static mean_shift only</text>
+  <rect x="723" y="228" width="134.2" height="18" rx="3" fill="#64748b" opacity="0.88"/>
+  <text x="900.0" y="241" font-size="8.8" fill="#1e293b">17/38 (44.7%, prior only)</text>
+  <line x1="873.0" y1="132" x2="873.0" y2="254" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="873.0" y="129" text-anchor="middle" font-size="8.4" fill="#64748b">50% chance</text>
+  <line x1="589" y1="268" x2="1082" y2="268" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="591" y="282" font-size="10" font-weight="700" fill="#0f172a">Single-Gene Example (NKG7, observed PV CD8+ delta &gt; 0):</text>
+  <rect x="591" y="292" width="112" height="44" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="647.0" y="309" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">Stage-1 Emitted</text>
+  <text x="647.0" y="325" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">-NKG7 (-1)</text>
+  <text x="710" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">&#8594;</text>
+  <rect x="717" y="292" width="112" height="44" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="773.0" y="309" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">Stage-2 MLP res_vec</text>
+  <text x="773.0" y="325" text-anchor="middle" font-size="9.5" font-weight="700" fill="#d97706">-0.321 log1p</text>
+  <text x="836" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">&#8594;</text>
+  <rect x="843" y="292" width="112" height="44" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="899.0" y="309" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">+ Global mean_shift</text>
+  <text x="899.0" y="325" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563eb">+0.434 log1p</text>
+  <text x="962" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">&#8594;</text>
+  <rect x="969" y="292" width="112" height="44" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="1025.0" y="309" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">Total pred - ctrl</text>
+  <text x="1025.0" y="325" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">+0.113 (flipped!)</text>
+  <text x="591" y="356" font-size="9.3" font-weight="700" fill="#0f172a">Per-sample non-fallback across 1,464 PV CD8+ DEGs (0/16 IFN/JAK hits across all 4 arms):</text>
+  <text x="595" y="374" font-size="9" fill="#334155">• Anti-PD-1: 42/1,464 (2.87%) non-fallback · Pearson r = +0.021</text>
+  <text x="595" y="391" font-size="9" fill="#334155">• Anti-PD-1 + Anti-CTLA-4: 38/1,464 (2.60%) non-fallback · Pearson r = -0.064</text>
+  <text x="595" y="408" font-size="9" fill="#334155">• Chemotherapy: 2/1,464 (0.14%) non-fallback · Pearson r = -0.023</text>
+  <text x="595" y="425" font-size="9" fill="#334155">• Cisplatin: 55/1,464 (3.76%) non-fallback · Pearson r = -0.096</text>
+</svg>

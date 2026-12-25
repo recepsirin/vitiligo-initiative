@@ -1,0 +1,1458 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-24T19:38:41.264737+00:00",
+  "model_id": "google/cellgemma-e4b",
+  "license": "Apache-2.0",
+  "causal_ladder_tier": "strictly_below_perturbation_in_vitro",
+  "transfer_matrix_8_decoders": [
+    {
+      "decoder": "parse",
+      "modality": "Primary human PBMC cytokines (Parse 10M)",
+      "vitiligo_target": "GSE231794 healthy & PV PBMCs (6 lineages, 8 donors)",
+      "domain_alignment": "In-distribution (human PBMC cytokines)",
+      "verdict": "PASS",
+      "headline_metric": "AUROC 1.000 (g = +5.49; pooled w/ dong p = 0.000333)"
+    },
+    {
+      "decoder": "dong",
+      "modality": "Combinatorial PBMC cytokines (Dong)",
+      "vitiligo_target": "GSE231794 healthy & PV PBMCs (6 lineages, 8 donors)",
+      "domain_alignment": "In-distribution (human PBMC cytokines)",
+      "verdict": "PASS",
+      "headline_metric": "AUROC 1.000 (g = +7.00); 2.70x lower triple-storm SD vs parse"
+    },
+    {
+      "decoder": "tahoe",
+      "modality": "Cancer cell-line small molecules (Tahoe-100M)",
+      "vitiligo_target": "GSE272551 3D human skin + GSE203262/GSE231794 JAKi",
+      "domain_alignment": "Out-of-distribution (cancer lines -> primary skin)",
+      "verdict": "FAIL",
+      "headline_metric": "Crisaborole r = +0.051 (5.3% of r_SB=0.959); PF r = -0.096; JAKi AUROC 0.35-0.56"
+    },
+    {
+      "decoder": "l1000",
+      "modality": "Bulk cancer small molecules (LINCS L1000)",
+      "vitiligo_target": "GSE272551 3D pigmented human skin",
+      "domain_alignment": "Out-of-distribution (bulk cancer -> 3D skin)",
+      "verdict": "FAIL",
+      "headline_metric": "Crisaborole r = +0.027 (2.8% of ceiling); Haloperidol neg ctrl r = +0.037"
+    },
+    {
+      "decoder": "emeraldbay",
+      "modality": "Cancer cell-line small molecules (EmeraldBay)",
+      "vitiligo_target": "GSE272551 3D pigmented human skin",
+      "domain_alignment": "Out-of-distribution (cancer lines -> 3D skin)",
+      "verdict": "FAIL",
+      "headline_metric": "Crisaborole r = +0.081 (8.4% of ceiling, p = 0.20); PF r = -0.011"
+    },
+    {
+      "decoder": "sciplex",
+      "modality": "Cancer cell-line small molecules (SciPlex 3)",
+      "vitiligo_target": "GSE272551 3D pigmented human skin",
+      "domain_alignment": "Out-of-distribution (unadjusted for 1-index offset)",
+      "verdict": "FAIL (caveated)",
+      "headline_metric": "Crisaborole r = +0.085 (p = 0.18); Haloperidol neg ctrl r = +0.095"
+    },
+    {
+      "decoder": "jurkat",
+      "modality": "Immortalized T-cell CRISPRi (Jurkat)",
+      "vitiligo_target": "GSE231794 PV PBMC CD8+ T cells (30 KDs)",
+      "domain_alignment": "Partial mismatch (lineage regression on unexpressed genes)",
+      "verdict": "FAIL",
+      "headline_metric": "AUROC 0.479 vs skin-only negs (g = -0.00); KRT14/MITF false positives"
+    },
+    {
+      "decoder": "tisch",
+      "modality": "Tumor-microenvironment clinical cohorts (TISCH2)",
+      "vitiligo_target": "GSE231794 peripheral CD8+ T cells (4 treatments)",
+      "domain_alignment": "Out-of-distribution (TME -> peripheral blood CD8+)",
+      "verdict": "FAIL",
+      "headline_metric": "0/16 IFN/JAK hits; 0.14%-3.76% non-fallback across 1,464 DEGs; prior flips sign"
+    }
+  ],
+  "track3a_small_molecule_vs_ceiling": [
+    {
+      "decoder": "tahoe",
+      "drug_name": "crisaborole",
+      "ground_truth_arm": "crisaborole",
+      "n_overlap_degs": 254,
+      "pearson_cellgemma": 0.0509,
+      "pearson_ci95": [
+        -0.0726,
+        0.1729
+      ],
+      "pearson_pvalue": 0.419123,
+      "pearson_mean_shift": 0.0261,
+      "biological_deg_ceiling_rtot": 0.9209,
+      "biological_deg_ceiling_rsb": 0.9588,
+      "pct_of_sb_ceiling": 5.31,
+      "n_residual_overlap": 2,
+      "n_residual_concordant": 2,
+      "n_up": 125,
+      "n_down": 127,
+      "beats_mean_shift": false,
+      "caveats": [
+        "truncated_at_512_tokens_550_floor"
+      ]
+    },
+    {
+      "decoder": "tahoe",
+      "drug_name": "PF-07038124",
+      "ground_truth_arm": "PF-07038124",
+      "n_overlap_degs": 364,
+      "pearson_cellgemma": -0.096,
+      "pearson_ci95": [
+        -0.1968,
+        0.0069
+      ],
+      "pearson_pvalue": 0.067372,
+      "pearson_mean_shift": -0.1602,
+      "biological_deg_ceiling_rtot": 0.8598,
+      "biological_deg_ceiling_rsb": 0.9246,
+      "pct_of_sb_ceiling": -10.38,
+      "n_residual_overlap": 4,
+      "n_residual_concordant": 2,
+      "n_up": 127,
+      "n_down": 128,
+      "beats_mean_shift": false,
+      "caveats": [
+        "truncated_at_512_tokens_550_floor"
+      ]
+    },
+    {
+      "decoder": "tahoe",
+      "drug_name": "haloperidol",
+      "ground_truth_arm": "crisaborole",
+      "n_overlap_degs": 254,
+      "pearson_cellgemma": 0.0928,
+      "pearson_ci95": [
+        -0.0306,
+        0.2134
+      ],
+      "pearson_pvalue": 0.140033,
+      "pearson_mean_shift": 0.0261,
+      "biological_deg_ceiling_rtot": 0.9209,
+      "biological_deg_ceiling_rsb": 0.9588,
+      "pct_of_sb_ceiling": 9.68,
+      "n_residual_overlap": 6,
+      "n_residual_concordant": 6,
+      "n_up": 127,
+      "n_down": 120,
+      "beats_mean_shift": false,
+      "caveats": [
+        "truncated_at_512_tokens_550_floor"
+      ]
+    },
+    {
+      "decoder": "l1000",
+      "drug_name": "crisaborole",
+      "ground_truth_arm": "crisaborole",
+      "n_overlap_degs": 168,
+      "pearson_cellgemma": 0.0269,
+      "pearson_ci95": [
+        -0.125,
+        0.1776
+      ],
+      "pearson_pvalue": 0.729255,
+      "pearson_mean_shift": 0.0009,
+      "biological_deg_ceiling_rtot": 0.9209,
+      "biological_deg_ceiling_rsb": 0.9588,
+      "pct_of_sb_ceiling": 2.81,
+      "n_residual_overlap": 3,
+      "n_residual_concordant": 3,
+      "n_up": 111,
+      "n_down": 119,
+      "beats_mean_shift": false,
+      "caveats": [
+        "truncated_at_512_tokens_550_floor"
+      ]
+    },
+    {
+      "decoder": "l1000",
+      "drug_name": "PF-07038124",
+      "ground_truth_arm": "PF-07038124",
+      "n_overlap_degs": 266,
+      "pearson_cellgemma": 0.034,
+      "pearson_ci95": [
+        -0.0866,
+        0.1536
+      ],
+      "pearson_pvalue": 0.581401,
+      "pearson_mean_shift": 0.0601,
+      "biological_deg_ceiling_rtot": 0.8598,
+      "biological_deg_ceiling_rsb": 0.9246,
+      "pct_of_sb_ceiling": 3.68,
+      "n_residual_overlap": 2,
+      "n_residual_concordant": 1,
+      "n_up": 95,
+      "n_down": 119,
+      "beats_mean_shift": false,
+      "caveats": [
+        "truncated_at_512_tokens_550_floor"
+      ]
+    },
+    {
+      "decoder": "l1000",
+      "drug_name": "haloperidol",
+      "ground_truth_arm": "crisaborole",
+      "n_overlap_degs": 168,
+      "pearson_cellgemma": 0.0369,
+      "pearson_ci95": [
+        -0.1152,
+        0.1873
+      ],
+      "pearson_pvalue": 0.634479,
+      "pearson_mean_shift": 0.0009,
+      "biological_deg_ceiling_rtot": 0.9209,
+      "biological_deg_ceiling_rsb": 0.9588,
+      "pct_of_sb_ceiling": 3.85,
+      "n_residual_overlap": 5,
+      "n_residual_concordant": 3,
+      "n_up": 117,
+      "n_down": 96,
+      "beats_mean_shift": false,
+      "caveats": [
+        "truncated_at_512_tokens_550_floor"
+      ]
+    },
+    {
+      "decoder": "emeraldbay",
+      "drug_name": "crisaborole",
+      "ground_truth_arm": "crisaborole",
+      "n_overlap_degs": 254,
+      "pearson_cellgemma": 0.081,
+      "pearson_ci95": [
+        -0.0425,
+        0.2021
+      ],
+      "pearson_pvalue": 0.198425,
+      "pearson_mean_shift": -0.0061,
+      "biological_deg_ceiling_rtot": 0.9209,
+      "biological_deg_ceiling_rsb": 0.9588,
+      "pct_of_sb_ceiling": 8.45,
+      "n_residual_overlap": 3,
+      "n_residual_concordant": 3,
+      "n_up": 126,
+      "n_down": 128,
+      "beats_mean_shift": false,
+      "caveats": [
+        "truncated_at_512_tokens_550_floor"
+      ]
+    },
+    {
+      "decoder": "emeraldbay",
+      "drug_name": "PF-07038124",
+      "ground_truth_arm": "PF-07038124",
+      "n_overlap_degs": 365,
+      "pearson_cellgemma": -0.0114,
+      "pearson_ci95": [
+        -0.1139,
+        0.0914
+      ],
+      "pearson_pvalue": 0.82781,
+      "pearson_mean_shift": -0.0524,
+      "biological_deg_ceiling_rtot": 0.8598,
+      "biological_deg_ceiling_rsb": 0.9246,
+      "pct_of_sb_ceiling": -1.23,
+      "n_residual_overlap": 5,
+      "n_residual_concordant": 4,
+      "n_up": 126,
+      "n_down": 127,
+      "beats_mean_shift": false,
+      "caveats": [
+        "truncated_at_512_tokens_550_floor"
+      ]
+    },
+    {
+      "decoder": "emeraldbay",
+      "drug_name": "haloperidol",
+      "ground_truth_arm": "crisaborole",
+      "n_overlap_degs": 254,
+      "pearson_cellgemma": 0.0345,
+      "pearson_ci95": [
+        -0.089,
+        0.1569
+      ],
+      "pearson_pvalue": 0.584234,
+      "pearson_mean_shift": -0.0061,
+      "biological_deg_ceiling_rtot": 0.9209,
+      "biological_deg_ceiling_rsb": 0.9588,
+      "pct_of_sb_ceiling": 3.6,
+      "n_residual_overlap": 5,
+      "n_residual_concordant": 4,
+      "n_up": 127,
+      "n_down": 126,
+      "beats_mean_shift": false,
+      "caveats": [
+        "truncated_at_512_tokens_550_floor"
+      ]
+    },
+    {
+      "decoder": "sciplex",
+      "drug_name": "crisaborole",
+      "ground_truth_arm": "crisaborole",
+      "n_overlap_degs": 247,
+      "pearson_cellgemma": 0.0852,
+      "pearson_ci95": [
+        -0.04,
+        0.2078
+      ],
+      "pearson_pvalue": 0.18178,
+      "pearson_mean_shift": 0.0636,
+      "biological_deg_ceiling_rtot": 0.9209,
+      "biological_deg_ceiling_rsb": 0.9588,
+      "pct_of_sb_ceiling": 8.89,
+      "n_residual_overlap": 5,
+      "n_residual_concordant": 4,
+      "n_up": 39,
+      "n_down": 205,
+      "beats_mean_shift": false,
+      "caveats": [
+        "truncated_at_512_tokens_550_floor",
+        "unadjusted_sciplex_1index_offset"
+      ]
+    },
+    {
+      "decoder": "sciplex",
+      "drug_name": "PF-07038124",
+      "ground_truth_arm": "PF-07038124",
+      "n_overlap_degs": 353,
+      "pearson_cellgemma": -0.0453,
+      "pearson_ci95": [
+        -0.149,
+        0.0594
+      ],
+      "pearson_pvalue": 0.395805,
+      "pearson_mean_shift": -0.0118,
+      "biological_deg_ceiling_rtot": 0.8598,
+      "biological_deg_ceiling_rsb": 0.9246,
+      "pct_of_sb_ceiling": -4.9,
+      "n_residual_overlap": 3,
+      "n_residual_concordant": 1,
+      "n_up": 123,
+      "n_down": 124,
+      "beats_mean_shift": false,
+      "caveats": [
+        "truncated_at_512_tokens_550_floor",
+        "unadjusted_sciplex_1index_offset"
+      ]
+    },
+    {
+      "decoder": "sciplex",
+      "drug_name": "haloperidol",
+      "ground_truth_arm": "crisaborole",
+      "n_overlap_degs": 247,
+      "pearson_cellgemma": 0.095,
+      "pearson_ci95": [
+        -0.0302,
+        0.2172
+      ],
+      "pearson_pvalue": 0.136486,
+      "pearson_mean_shift": 0.0636,
+      "biological_deg_ceiling_rtot": 0.9209,
+      "biological_deg_ceiling_rsb": 0.9588,
+      "pct_of_sb_ceiling": 9.91,
+      "n_residual_overlap": 12,
+      "n_residual_concordant": 9,
+      "n_up": 118,
+      "n_down": 120,
+      "beats_mean_shift": false,
+      "caveats": [
+        "truncated_at_512_tokens_550_floor",
+        "unadjusted_sciplex_1index_offset"
+      ]
+    }
+  ],
+  "gate1b_small_molecule_separations": {
+    "gse231794_pv_pbmc_cd8": {
+      "ifn_jak_lfc": {
+        "n_pos": 6,
+        "n_neg": 4,
+        "lower_is_better": true,
+        "pos_mean": -0.01211,
+        "pos_sd": 0.03095,
+        "pos_min": -0.05593,
+        "pos_max": 0.0304,
+        "neg_mean": -0.01337,
+        "neg_sd": 0.02016,
+        "neg_min": -0.03106,
+        "neg_max": 0.00662,
+        "delta_mean_pos_minus_neg": 0.00126,
+        "delta_mean_ci95": [
+          -0.0264,
+          0.0298
+        ],
+        "hedges_g": 0.041,
+        "non_overlap_gap_oriented": -0.06146,
+        "auroc": 0.5,
+        "auroc_ci95": [
+          0.125,
+          0.8344
+        ],
+        "rank_biserial_r": 0.0,
+        "mannwhitney_u": 12.0,
+        "mannwhitney_p_one_sided": 0.542857,
+        "exact_perm_mode": "exhaustive",
+        "n_permutations_possible": 210,
+        "n_permutations_evaluated": 210,
+        "exact_perm_floor_one_sided": 0.004762,
+        "exact_perm_p_auroc_one_sided": 0.542857,
+        "exact_perm_p_mean_one_sided": 0.542857,
+        "exact_perm_p_mean_two_sided": 0.919048
+      },
+      "delta_trm": {
+        "n_pos": 6,
+        "n_neg": 4,
+        "lower_is_better": true,
+        "pos_mean": -0.00483,
+        "pos_sd": 0.01418,
+        "pos_min": -0.03003,
+        "pos_max": 0.01088,
+        "neg_mean": 0.00067,
+        "neg_sd": 0.01714,
+        "neg_min": -0.02059,
+        "neg_max": 0.02137,
+        "delta_mean_pos_minus_neg": -0.00551,
+        "delta_mean_ci95": [
+          -0.0229,
+          0.012
+        ],
+        "hedges_g": -0.324,
+        "non_overlap_gap_oriented": -0.03147,
+        "auroc": 0.5625,
+        "auroc_ci95": [
+          0.1667,
+          0.9167
+        ],
+        "rank_biserial_r": 0.125,
+        "mannwhitney_u": 10.5,
+        "mannwhitney_p_one_sided": 0.415332,
+        "exact_perm_mode": "exhaustive",
+        "n_permutations_possible": 210,
+        "n_permutations_evaluated": 210,
+        "exact_perm_floor_one_sided": 0.004762,
+        "exact_perm_p_auroc_one_sided": 0.4,
+        "exact_perm_p_mean_one_sided": 0.304762,
+        "exact_perm_p_mean_two_sided": 0.6
+      }
+    },
+    "gse203262_lesional_tcells": {
+      "ifn_jak_lfc": {
+        "n_pos": 6,
+        "n_neg": 4,
+        "lower_is_better": true,
+        "pos_mean": 0.01541,
+        "pos_sd": 0.06651,
+        "pos_min": -0.09644,
+        "pos_max": 0.10416,
+        "neg_mean": 0.00231,
+        "neg_sd": 0.03655,
+        "neg_min": -0.0351,
+        "neg_max": 0.05208,
+        "delta_mean_pos_minus_neg": 0.0131,
+        "delta_mean_ci95": [
+          -0.0463,
+          0.0686
+        ],
+        "hedges_g": 0.207,
+        "non_overlap_gap_oriented": -0.13926,
+        "auroc": 0.375,
+        "auroc_ci95": [
+          0.0,
+          0.75
+        ],
+        "rank_biserial_r": -0.25,
+        "mannwhitney_u": 15.0,
+        "mannwhitney_p_one_sided": 0.775,
+        "exact_perm_mode": "exhaustive",
+        "n_permutations_possible": 210,
+        "n_permutations_evaluated": 210,
+        "exact_perm_floor_one_sided": 0.004762,
+        "exact_perm_p_auroc_one_sided": 0.761905,
+        "exact_perm_p_mean_one_sided": 0.638095,
+        "exact_perm_p_mean_two_sided": 0.738095
+      },
+      "delta_trm": {
+        "n_pos": 6,
+        "n_neg": 4,
+        "lower_is_better": true,
+        "pos_mean": 0.00137,
+        "pos_sd": 0.00856,
+        "pos_min": -0.00955,
+        "pos_max": 0.01677,
+        "neg_mean": 0.00091,
+        "neg_sd": 0.00105,
+        "neg_min": -5e-05,
+        "neg_max": 0.00234,
+        "delta_mean_pos_minus_neg": 0.00046,
+        "delta_mean_ci95": [
+          -0.0054,
+          0.0074
+        ],
+        "hedges_g": 0.061,
+        "non_overlap_gap_oriented": -0.01682,
+        "auroc": 0.5625,
+        "auroc_ci95": [
+          0.1875,
+          0.9167
+        ],
+        "rank_biserial_r": 0.125,
+        "mannwhitney_u": 10.5,
+        "mannwhitney_p_one_sided": 0.415332,
+        "exact_perm_mode": "exhaustive",
+        "n_permutations_possible": 210,
+        "n_permutations_evaluated": 210,
+        "exact_perm_floor_one_sided": 0.004762,
+        "exact_perm_p_auroc_one_sided": 0.4,
+        "exact_perm_p_mean_one_sided": 0.485714,
+        "exact_perm_p_mean_two_sided": 0.919048
+      }
+    },
+    "gse203262_lesional_keratinocytes": {
+      "ifn_jak_lfc": {
+        "n_pos": 6,
+        "n_neg": 4,
+        "lower_is_better": true,
+        "pos_mean": 0.02242,
+        "pos_sd": 0.05219,
+        "pos_min": -0.05642,
+        "pos_max": 0.10481,
+        "neg_mean": 0.02444,
+        "neg_sd": 0.07267,
+        "neg_min": -0.01938,
+        "neg_max": 0.13257,
+        "delta_mean_pos_minus_neg": -0.00202,
+        "delta_mean_ci95": [
+          -0.0793,
+          0.0631
+        ],
+        "hedges_g": -0.03,
+        "non_overlap_gap_oriented": -0.12419,
+        "auroc": 0.3958,
+        "auroc_ci95": [
+          0.0,
+          0.7917
+        ],
+        "rank_biserial_r": -0.2083,
+        "mannwhitney_u": 14.5,
+        "mannwhitney_p_one_sided": 0.739417,
+        "exact_perm_mode": "exhaustive",
+        "n_permutations_possible": 210,
+        "n_permutations_evaluated": 210,
+        "exact_perm_floor_one_sided": 0.004762,
+        "exact_perm_p_auroc_one_sided": 0.709524,
+        "exact_perm_p_mean_one_sided": 0.495238,
+        "exact_perm_p_mean_two_sided": 0.971429
+      },
+      "delta_trm": {
+        "n_pos": 6,
+        "n_neg": 4,
+        "lower_is_better": true,
+        "pos_mean": 0.01044,
+        "pos_sd": 0.01198,
+        "pos_min": -0.00059,
+        "pos_max": 0.02651,
+        "neg_mean": 0.00583,
+        "neg_sd": 0.00661,
+        "neg_min": 0.00037,
+        "neg_max": 0.01372,
+        "delta_mean_pos_minus_neg": 0.00461,
+        "delta_mean_ci95": [
+          -0.0059,
+          0.0148
+        ],
+        "hedges_g": 0.404,
+        "non_overlap_gap_oriented": -0.02614,
+        "auroc": 0.4583,
+        "auroc_ci95": [
+          0.125,
+          0.8333
+        ],
+        "rank_biserial_r": -0.0833,
+        "mannwhitney_u": 13.0,
+        "mannwhitney_p_one_sided": 0.626936,
+        "exact_perm_mode": "exhaustive",
+        "n_permutations_possible": 210,
+        "n_permutations_evaluated": 210,
+        "exact_perm_floor_one_sided": 0.004762,
+        "exact_perm_p_auroc_one_sided": 0.62381,
+        "exact_perm_p_mean_one_sided": 0.752381,
+        "exact_perm_p_mean_two_sided": 0.495238
+      }
+    }
+  },
+  "cytokine_calibration_hardened": {
+    "parse_prereg_4v3_ifn_jak": {
+      "n_pos": 4,
+      "n_neg": 3,
+      "lower_is_better": false,
+      "pos_mean": 1.05248,
+      "pos_sd": 0.15823,
+      "pos_min": 0.88055,
+      "pos_max": 1.26402,
+      "neg_mean": 0.1708,
+      "neg_sd": 0.09079,
+      "neg_min": 0.08806,
+      "neg_max": 0.26793,
+      "delta_mean_pos_minus_neg": 0.88169,
+      "delta_mean_ci95": [
+        0.7259,
+        1.0389
+      ],
+      "hedges_g": 5.486,
+      "non_overlap_gap_oriented": 0.61262,
+      "auroc": 1.0,
+      "auroc_ci95": [
+        1.0,
+        1.0
+      ],
+      "rank_biserial_r": 1.0,
+      "mannwhitney_u": 12.0,
+      "mannwhitney_p_one_sided": 0.028571,
+      "exact_perm_mode": "exhaustive",
+      "n_permutations_possible": 35,
+      "n_permutations_evaluated": 35,
+      "exact_perm_floor_one_sided": 0.028571,
+      "exact_perm_p_auroc_one_sided": 0.028571,
+      "exact_perm_p_mean_one_sided": 0.028571,
+      "exact_perm_p_mean_two_sided": 0.028571
+    },
+    "parse_prereg_4v3_delta_trm": {
+      "n_pos": 4,
+      "n_neg": 3,
+      "lower_is_better": false,
+      "pos_mean": 0.13051,
+      "pos_sd": 0.08788,
+      "pos_min": 0.04356,
+      "pos_max": 0.24838,
+      "neg_mean": 0.01027,
+      "neg_sd": 0.02143,
+      "neg_min": -0.01032,
+      "neg_max": 0.03246,
+      "delta_mean_pos_minus_neg": 0.12024,
+      "delta_mean_ci95": [
+        0.0487,
+        0.2012
+      ],
+      "hedges_g": 1.459,
+      "non_overlap_gap_oriented": 0.0111,
+      "auroc": 1.0,
+      "auroc_ci95": [
+        1.0,
+        1.0
+      ],
+      "rank_biserial_r": 1.0,
+      "mannwhitney_u": 12.0,
+      "mannwhitney_p_one_sided": 0.028571,
+      "exact_perm_mode": "exhaustive",
+      "n_permutations_possible": 35,
+      "n_permutations_evaluated": 35,
+      "exact_perm_floor_one_sided": 0.028571,
+      "exact_perm_p_auroc_one_sided": 0.028571,
+      "exact_perm_p_mean_one_sided": 0.028571,
+      "exact_perm_p_mean_two_sided": 0.057143
+    },
+    "parse_with_tnf_4v4_ifn_jak": {
+      "n_pos": 4,
+      "n_neg": 4,
+      "lower_is_better": false,
+      "pos_mean": 1.05248,
+      "pos_sd": 0.15823,
+      "pos_min": 0.88055,
+      "pos_max": 1.26402,
+      "neg_mean": 0.11379,
+      "neg_sd": 0.13599,
+      "neg_min": -0.05722,
+      "neg_max": 0.26793,
+      "delta_mean_pos_minus_neg": 0.93869,
+      "delta_mean_ci95": [
+        0.7692,
+        1.1243
+      ],
+      "hedges_g": 5.533,
+      "non_overlap_gap_oriented": 0.61262,
+      "auroc": 1.0,
+      "auroc_ci95": [
+        1.0,
+        1.0
+      ],
+      "rank_biserial_r": 1.0,
+      "mannwhitney_u": 16.0,
+      "mannwhitney_p_one_sided": 0.014286,
+      "exact_perm_mode": "exhaustive",
+      "n_permutations_possible": 70,
+      "n_permutations_evaluated": 70,
+      "exact_perm_floor_one_sided": 0.014286,
+      "exact_perm_p_auroc_one_sided": 0.014286,
+      "exact_perm_p_mean_one_sided": 0.014286,
+      "exact_perm_p_mean_two_sided": 0.028571
+    },
+    "dong_prereg_4v3_ifn_jak": {
+      "n_pos": 4,
+      "n_neg": 3,
+      "lower_is_better": false,
+      "pos_mean": 0.73419,
+      "pos_sd": 0.06319,
+      "pos_min": 0.67251,
+      "pos_max": 0.80611,
+      "neg_mean": 0.28431,
+      "neg_sd": 0.03658,
+      "neg_min": 0.26198,
+      "neg_max": 0.32653,
+      "delta_mean_pos_minus_neg": 0.44987,
+      "delta_mean_ci95": [
+        0.3885,
+        0.5135
+      ],
+      "hedges_g": 6.998,
+      "non_overlap_gap_oriented": 0.34598,
+      "auroc": 1.0,
+      "auroc_ci95": [
+        1.0,
+        1.0
+      ],
+      "rank_biserial_r": 1.0,
+      "mannwhitney_u": 12.0,
+      "mannwhitney_p_one_sided": 0.028571,
+      "exact_perm_mode": "exhaustive",
+      "n_permutations_possible": 35,
+      "n_permutations_evaluated": 35,
+      "exact_perm_floor_one_sided": 0.028571,
+      "exact_perm_p_auroc_one_sided": 0.028571,
+      "exact_perm_p_mean_one_sided": 0.028571,
+      "exact_perm_p_mean_two_sided": 0.028571
+    },
+    "dong_prereg_4v3_delta_trm": {
+      "n_pos": 4,
+      "n_neg": 3,
+      "lower_is_better": false,
+      "pos_mean": 0.02321,
+      "pos_sd": 0.01675,
+      "pos_min": -0.00175,
+      "pos_max": 0.03351,
+      "neg_mean": -0.01791,
+      "neg_sd": 0.01796,
+      "neg_min": -0.03692,
+      "neg_max": -0.00123,
+      "delta_mean_pos_minus_neg": 0.04112,
+      "delta_mean_ci95": [
+        0.0191,
+        0.0618
+      ],
+      "hedges_g": 2.009,
+      "non_overlap_gap_oriented": -0.00051,
+      "auroc": 0.9167,
+      "auroc_ci95": [
+        0.6667,
+        1.0
+      ],
+      "rank_biserial_r": 0.8333,
+      "mannwhitney_u": 11.0,
+      "mannwhitney_p_one_sided": 0.057143,
+      "exact_perm_mode": "exhaustive",
+      "n_permutations_possible": 35,
+      "n_permutations_evaluated": 35,
+      "exact_perm_floor_one_sided": 0.028571,
+      "exact_perm_p_auroc_one_sided": 0.057143,
+      "exact_perm_p_mean_one_sided": 0.057143,
+      "exact_perm_p_mean_two_sided": 0.085714
+    },
+    "dong_with_tnf_4v4_ifn_jak": {
+      "n_pos": 4,
+      "n_neg": 4,
+      "lower_is_better": false,
+      "pos_mean": 0.73419,
+      "pos_sd": 0.06319,
+      "pos_min": 0.67251,
+      "pos_max": 0.80611,
+      "neg_mean": 0.30581,
+      "neg_sd": 0.05235,
+      "neg_min": 0.26198,
+      "neg_max": 0.3703,
+      "delta_mean_pos_minus_neg": 0.42838,
+      "delta_mean_ci95": [
+        0.3596,
+        0.4978
+      ],
+      "hedges_g": 6.42,
+      "non_overlap_gap_oriented": 0.30221,
+      "auroc": 1.0,
+      "auroc_ci95": [
+        1.0,
+        1.0
+      ],
+      "rank_biserial_r": 1.0,
+      "mannwhitney_u": 16.0,
+      "mannwhitney_p_one_sided": 0.014286,
+      "exact_perm_mode": "exhaustive",
+      "n_permutations_possible": 70,
+      "n_permutations_evaluated": 70,
+      "exact_perm_floor_one_sided": 0.014286,
+      "exact_perm_p_auroc_one_sided": 0.014286,
+      "exact_perm_p_mean_one_sided": 0.014286,
+      "exact_perm_p_mean_two_sided": 0.028571
+    },
+    "pooled_parse_dong_zscore_8v6_ifn_jak": {
+      "n_pos": 8,
+      "n_neg": 6,
+      "lower_is_better": false,
+      "pos_mean": 0.78047,
+      "pos_sd": 0.27133,
+      "pos_min": 0.42268,
+      "pos_max": 1.20975,
+      "neg_mean": -1.04063,
+      "neg_sd": 0.15107,
+      "neg_min": -1.20392,
+      "neg_max": -0.83473,
+      "delta_mean_pos_minus_neg": 1.8211,
+      "delta_mean_ci95": [
+        1.6172,
+        2.0268
+      ],
+      "hedges_g": 7.444,
+      "non_overlap_gap_oriented": 1.25742,
+      "auroc": 1.0,
+      "auroc_ci95": [
+        1.0,
+        1.0
+      ],
+      "rank_biserial_r": 1.0,
+      "mannwhitney_u": 48.0,
+      "mannwhitney_p_one_sided": 0.000333,
+      "exact_perm_mode": "exhaustive",
+      "n_permutations_possible": 3003,
+      "n_permutations_evaluated": 3003,
+      "exact_perm_floor_one_sided": 0.000333,
+      "exact_perm_p_auroc_one_sided": 0.000333,
+      "exact_perm_p_mean_one_sided": 0.000333,
+      "exact_perm_p_mean_two_sided": 0.000333
+    },
+    "pooled_parse_dong_zscore_with_tnf_8v8_ifn_jak": {
+      "n_pos": 8,
+      "n_neg": 8,
+      "lower_is_better": false,
+      "pos_mean": 0.90663,
+      "pos_sd": 0.26577,
+      "pos_min": 0.57194,
+      "pos_max": 1.30936,
+      "neg_mean": -0.90663,
+      "neg_sd": 0.22486,
+      "neg_min": -1.23144,
+      "neg_max": -0.60616,
+      "delta_mean_pos_minus_neg": 1.81326,
+      "delta_mean_ci95": [
+        1.5865,
+        2.0402
+      ],
+      "hedges_g": 6.964,
+      "non_overlap_gap_oriented": 1.1781,
+      "auroc": 1.0,
+      "auroc_ci95": [
+        1.0,
+        1.0
+      ],
+      "rank_biserial_r": 1.0,
+      "mannwhitney_u": 64.0,
+      "mannwhitney_p_one_sided": 7.8e-05,
+      "exact_perm_mode": "exhaustive",
+      "n_permutations_possible": 12870,
+      "n_permutations_evaluated": 12870,
+      "exact_perm_floor_one_sided": 7.8e-05,
+      "exact_perm_p_auroc_one_sided": 7.8e-05,
+      "exact_perm_p_mean_one_sided": 7.8e-05,
+      "exact_perm_p_mean_two_sided": 0.000155
+    },
+    "expanded_parse_10_drivers_vs_6_controls_ifn_jak": {
+      "driver_cytokines": [
+        "IFNG",
+        "IL15",
+        "IL12A",
+        "IL12B",
+        "IL27",
+        "IFNB1",
+        "IFNA2",
+        "IL2",
+        "IL7",
+        "IL21"
+      ],
+      "control_cytokines": [
+        "IL4",
+        "IL13",
+        "TGFB1",
+        "IL17A",
+        "TNF",
+        "IL18"
+      ],
+      "n_pos": 10,
+      "n_neg": 6,
+      "lower_is_better": false,
+      "pos_mean": 0.86705,
+      "pos_sd": 0.2459,
+      "pos_min": 0.3561,
+      "pos_max": 1.2809,
+      "neg_mean": 0.08125,
+      "neg_sd": 0.11785,
+      "neg_min": -0.0572,
+      "neg_max": 0.26793,
+      "delta_mean_pos_minus_neg": 0.7858,
+      "delta_mean_ci95": [
+        0.6139,
+        0.948
+      ],
+      "hedges_g": 3.549,
+      "non_overlap_gap_oriented": 0.08817,
+      "auroc": 1.0,
+      "auroc_ci95": [
+        1.0,
+        1.0
+      ],
+      "rank_biserial_r": 1.0,
+      "mannwhitney_u": 60.0,
+      "mannwhitney_p_one_sided": 0.000125,
+      "exact_perm_mode": "exhaustive",
+      "n_permutations_possible": 8008,
+      "n_permutations_evaluated": 8008,
+      "exact_perm_floor_one_sided": 0.000125,
+      "exact_perm_p_auroc_one_sided": 0.000125,
+      "exact_perm_p_mean_one_sided": 0.000125,
+      "exact_perm_p_mean_two_sided": 0.000125
+    },
+    "per_cytokine_calibration_rows": [
+      {
+        "cytokine": "IFNG",
+        "control_group": "th1_vitiligo_driver",
+        "parse_ifn_jak_lfc": 1.0298,
+        "parse_delta_trm": 0.2484,
+        "dong_ifn_jak_lfc": 0.6725,
+        "dong_delta_trm": 0.0289
+      },
+      {
+        "cytokine": "IL15",
+        "control_group": "th1_vitiligo_driver",
+        "parse_ifn_jak_lfc": 1.0356,
+        "parse_delta_trm": 0.0902,
+        "dong_ifn_jak_lfc": 0.6907,
+        "dong_delta_trm": 0.0321
+      },
+      {
+        "cytokine": "IFNG+IL15",
+        "control_group": "th1_vitiligo_driver",
+        "parse_ifn_jak_lfc": 1.264,
+        "parse_delta_trm": 0.1399,
+        "dong_ifn_jak_lfc": 0.8061,
+        "dong_delta_trm": 0.0335
+      },
+      {
+        "cytokine": "IFNB1",
+        "control_group": "th1_vitiligo_driver",
+        "parse_ifn_jak_lfc": 0.8806,
+        "parse_delta_trm": 0.0436,
+        "dong_ifn_jak_lfc": 0.7675,
+        "dong_delta_trm": -0.0017
+      },
+      {
+        "cytokine": "TNF",
+        "control_group": "proinflammatory_comparator",
+        "parse_ifn_jak_lfc": -0.0572,
+        "parse_delta_trm": 0.0122,
+        "dong_ifn_jak_lfc": 0.3703,
+        "dong_delta_trm": 0.0001
+      },
+      {
+        "cytokine": "IL4",
+        "control_group": "th2_reg_control",
+        "parse_ifn_jak_lfc": 0.1564,
+        "parse_delta_trm": 0.0087,
+        "dong_ifn_jak_lfc": 0.2644,
+        "dong_delta_trm": -0.0012
+      },
+      {
+        "cytokine": "IL13",
+        "control_group": "th2_reg_control",
+        "parse_ifn_jak_lfc": 0.0881,
+        "parse_delta_trm": -0.0103,
+        "dong_ifn_jak_lfc": 0.262,
+        "dong_delta_trm": -0.0369
+      },
+      {
+        "cytokine": "TGFB1",
+        "control_group": "th2_reg_control",
+        "parse_ifn_jak_lfc": 0.2679,
+        "parse_delta_trm": 0.0325,
+        "dong_ifn_jak_lfc": 0.3265,
+        "dong_delta_trm": -0.0156
+      }
+    ]
+  },
+  "gate2b_jurkat_crispri_hardened": {
+    "cyto_vs_skin_neg_8v6": {
+      "n_pos": 8,
+      "n_neg": 6,
+      "lower_is_better": true,
+      "pos_mean": -0.07757,
+      "pos_sd": 0.11525,
+      "pos_min": -0.29057,
+      "pos_max": 0.029,
+      "neg_mean": -0.07745,
+      "neg_sd": 0.09072,
+      "neg_min": -0.18978,
+      "neg_max": 0.01885,
+      "delta_mean_pos_minus_neg": -0.00013,
+      "delta_mean_ci95": [
+        -0.1042,
+        0.0962
+      ],
+      "hedges_g": -0.001,
+      "non_overlap_gap_oriented": -0.21878,
+      "auroc": 0.4792,
+      "auroc_ci95": [
+        0.1667,
+        0.7917
+      ],
+      "rank_biserial_r": -0.0417,
+      "mannwhitney_u": 25.0,
+      "mannwhitney_p_one_sided": 0.57711,
+      "exact_perm_mode": "exhaustive",
+      "n_permutations_possible": 3003,
+      "n_permutations_evaluated": 3003,
+      "exact_perm_floor_one_sided": 0.000333,
+      "exact_perm_p_auroc_one_sided": 0.575092,
+      "exact_perm_p_mean_one_sided": 0.506827,
+      "exact_perm_p_mean_two_sided": 0.99667
+    },
+    "cyto_vs_all_neg_8v10": {
+      "n_pos": 8,
+      "n_neg": 10,
+      "lower_is_better": true,
+      "pos_mean": -0.07757,
+      "pos_sd": 0.11525,
+      "pos_min": -0.29057,
+      "pos_max": 0.029,
+      "neg_mean": -0.04807,
+      "neg_sd": 0.08021,
+      "neg_min": -0.18978,
+      "neg_max": 0.01885,
+      "delta_mean_pos_minus_neg": -0.02951,
+      "delta_mean_ci95": [
+        -0.121,
+        0.0548
+      ],
+      "hedges_g": -0.289,
+      "non_overlap_gap_oriented": -0.21878,
+      "auroc": 0.5625,
+      "auroc_ci95": [
+        0.2875,
+        0.8375
+      ],
+      "rank_biserial_r": 0.125,
+      "mannwhitney_u": 35.0,
+      "mannwhitney_p_one_sided": 0.341909,
+      "exact_perm_mode": "monte_carlo",
+      "n_permutations_possible": 43758,
+      "n_permutations_evaluated": 20000,
+      "exact_perm_floor_one_sided": 2.3e-05,
+      "exact_perm_p_auroc_one_sided": 0.333633,
+      "exact_perm_p_mean_one_sided": 0.258337,
+      "exact_perm_p_mean_two_sided": 0.531623
+    },
+    "cyto_vs_expressed_t_neg_8v4": {
+      "n_pos": 8,
+      "n_neg": 4,
+      "lower_is_better": true,
+      "pos_mean": -0.07757,
+      "pos_sd": 0.11525,
+      "pos_min": -0.29057,
+      "pos_max": 0.029,
+      "neg_mean": -0.004,
+      "neg_sd": 0.03561,
+      "neg_min": -0.05741,
+      "neg_max": 0.01381,
+      "delta_mean_pos_minus_neg": -0.07358,
+      "delta_mean_ci95": [
+        -0.1569,
+        0.0036
+      ],
+      "hedges_g": -0.69,
+      "non_overlap_gap_oriented": -0.08641,
+      "auroc": 0.6875,
+      "auroc_ci95": [
+        0.375,
+        0.9375
+      ],
+      "rank_biserial_r": 0.375,
+      "mannwhitney_u": 10.0,
+      "mannwhitney_p_one_sided": 0.16637,
+      "exact_perm_mode": "exhaustive",
+      "n_permutations_possible": 495,
+      "n_permutations_evaluated": 495,
+      "exact_perm_floor_one_sided": 0.00202,
+      "exact_perm_p_auroc_one_sided": 0.181818,
+      "exact_perm_p_mean_one_sided": 0.111111,
+      "exact_perm_p_mean_two_sided": 0.246465
+    },
+    "unexpressed_skin_false_positives": [
+      {
+        "gene": "PDE4B",
+        "baseline_pv_cd8_counts": 1137.0,
+        "trm_cytotoxic_lfc": 0.0138,
+        "delta_trm_score": 0.0038
+      },
+      {
+        "gene": "MITF",
+        "baseline_pv_cd8_counts": 40.0,
+        "trm_cytotoxic_lfc": -0.163,
+        "delta_trm_score": -0.0534
+      },
+      {
+        "gene": "TYR",
+        "baseline_pv_cd8_counts": 0.0,
+        "trm_cytotoxic_lfc": -0.0301,
+        "delta_trm_score": 0.0038
+      },
+      {
+        "gene": "KRT14",
+        "baseline_pv_cd8_counts": 0.0,
+        "trm_cytotoxic_lfc": -0.1898,
+        "delta_trm_score": -0.0243
+      },
+      {
+        "gene": "EDNRB",
+        "baseline_pv_cd8_counts": 2.0,
+        "trm_cytotoxic_lfc": -0.1144,
+        "delta_trm_score": -0.0258
+      },
+      {
+        "gene": "PLA2G12A",
+        "baseline_pv_cd8_counts": 162.0,
+        "trm_cytotoxic_lfc": 0.0188,
+        "delta_trm_score": 0.0086
+      }
+    ]
+  },
+  "multiseed_robustness_parse_vs_dong": {
+    "IFNG+IL15": {
+      "parse_ifn_values": [
+        1.264,
+        1.1133,
+        1.2799,
+        1.1243,
+        1.1707
+      ],
+      "dong_ifn_values": [
+        0.8061,
+        0.7817,
+        0.7603,
+        0.774,
+        0.857
+      ],
+      "parse_mean": 1.1904,
+      "dong_mean": 0.7958,
+      "n_a": 5,
+      "n_b": 5,
+      "sd_a": 0.07768,
+      "sd_b": 0.03803,
+      "sd_ratio_a_over_b": 2.043,
+      "sd_ratio_ci95": [
+        0.58,
+        8.817
+      ],
+      "brown_forsythe_stat": 2.3419,
+      "brown_forsythe_p": 0.164469
+    },
+    "IFNG+IL15+IL1RN": {
+      "parse_ifn_values": [
+        0.9478,
+        0.989,
+        1.2966,
+        1.2942,
+        0.9494
+      ],
+      "dong_ifn_values": [
+        0.7952,
+        0.554,
+        0.8281,
+        0.7953,
+        0.6258
+      ],
+      "parse_mean": 1.0954,
+      "dong_mean": 0.7197,
+      "n_a": 5,
+      "n_b": 5,
+      "sd_a": 0.18332,
+      "sd_b": 0.1219,
+      "sd_ratio_a_over_b": 1.504,
+      "sd_ratio_ci95": [
+        0.141,
+        12.208
+      ],
+      "brown_forsythe_stat": 0.3488,
+      "brown_forsythe_p": 0.571086
+    },
+    "IFNG+IL15+IL4": {
+      "parse_ifn_values": [
+        1.0641,
+        1.2457,
+        1.2033,
+        1.219,
+        1.202
+      ],
+      "dong_ifn_values": [
+        0.7745,
+        0.7885,
+        0.8098,
+        0.7456,
+        0.6666
+      ],
+      "parse_mean": 1.1868,
+      "dong_mean": 0.757,
+      "n_a": 5,
+      "n_b": 5,
+      "sd_a": 0.07082,
+      "sd_b": 0.05563,
+      "sd_ratio_a_over_b": 1.273,
+      "sd_ratio_ci95": [
+        0.134,
+        5.418
+      ],
+      "brown_forsythe_stat": 0.0062,
+      "brown_forsythe_p": 0.939397
+    },
+    "IFNG+IL15+IL1B": {
+      "parse_ifn_values": [
+        1.2404,
+        1.2897,
+        1.2676,
+        1.2646,
+        1.2112
+      ],
+      "dong_ifn_values": [
+        0.7206,
+        0.8309,
+        0.751,
+        0.8112,
+        0.8012
+      ],
+      "parse_mean": 1.2547,
+      "dong_mean": 0.783,
+      "n_a": 5,
+      "n_b": 5,
+      "sd_a": 0.02995,
+      "sd_b": 0.04566,
+      "sd_ratio_a_over_b": 0.656,
+      "sd_ratio_ci95": [
+        0.231,
+        2.507
+      ],
+      "brown_forsythe_stat": 0.5564,
+      "brown_forsythe_p": 0.477057
+    },
+    "IFNG+IL15+IL1B+IL1RN": {
+      "parse_ifn_values": [
+        0.8894,
+        0.9491,
+        1.3565,
+        0.5188,
+        1.4423
+      ],
+      "dong_ifn_values": [
+        0.6731,
+        0.6362,
+        0.7847,
+        0.9028,
+        0.5423
+      ],
+      "parse_mean": 1.0312,
+      "dong_mean": 0.7078,
+      "n_a": 5,
+      "n_b": 5,
+      "sd_a": 0.37556,
+      "sd_b": 0.13933,
+      "sd_ratio_a_over_b": 2.695,
+      "sd_ratio_ci95": [
+        1.16,
+        7.413
+      ],
+      "brown_forsythe_stat": 2.5587,
+      "brown_forsythe_p": 0.148359
+    },
+    "IFNG+IL15+IL7": {
+      "parse_ifn_values": [
+        1.1976,
+        1.3048,
+        1.2541,
+        1.2626,
+        1.2175
+      ],
+      "dong_ifn_values": [
+        0.7,
+        0.8118,
+        0.7361,
+        0.7671,
+        0.7734
+      ],
+      "parse_mean": 1.2473,
+      "dong_mean": 0.7577,
+      "n_a": 5,
+      "n_b": 5,
+      "sd_a": 0.04167,
+      "sd_b": 0.04201,
+      "sd_ratio_a_over_b": 0.992,
+      "sd_ratio_ci95": [
+        0.39,
+        2.687
+      ],
+      "brown_forsythe_stat": 0.0015,
+      "brown_forsythe_p": 0.970029
+    }
+  },
+  "immunome_atlas_hardened": {
+    "track4a_all_pairs": {
+      "n_pairs": 84,
+      "pearson_r": 0.751,
+      "pearson_ci95": [
+        0.6396,
+        0.8315
+      ],
+      "pearson_p": 1.923e-16,
+      "active_sign_concordance": 0.9524
+    },
+    "track4a_balanced_only": {
+      "n_pairs": 47,
+      "pearson_r": 0.8087,
+      "pearson_ci95": [
+        0.6793,
+        0.8893
+      ],
+      "pearson_p": 6.143e-12
+    },
+    "track4a_sign_collapse": {
+      "n_total_runs": 168,
+      "n_collapsed_runs": 52,
+      "by_kind": {
+        "none": 116,
+        "midway_plus_tail": 31,
+        "midway_minus_tail": 3,
+        "pure_plus": 18
+      }
+    },
+    "track4b_sign_collapse": {
+      "n_total_runs": 128,
+      "n_collapsed_runs": 35,
+      "by_kind": {
+        "none": 93,
+        "pure_plus": 6,
+        "midway_plus_tail": 28,
+        "midway_minus_tail": 1
+      }
+    },
+    "track4b_cd8_il15_ceiling_blunting_parse": {
+      "n_pos": 5,
+      "n_neg": 3,
+      "lower_is_better": true,
+      "pos_mean": 0.01974,
+      "pos_sd": 0.01874,
+      "pos_min": 0.0008,
+      "pos_max": 0.0431,
+      "neg_mean": 0.19413,
+      "neg_sd": 0.05572,
+      "neg_min": 0.1465,
+      "neg_max": 0.2554,
+      "delta_mean_pos_minus_neg": -0.17439,
+      "delta_mean_ci95": [
+        -0.2338,
+        -0.1269
+      ],
+      "hedges_g": -4.257,
+      "non_overlap_gap_oriented": 0.1034,
+      "auroc": 1.0,
+      "auroc_ci95": [
+        1.0,
+        1.0
+      ],
+      "rank_biserial_r": 1.0,
+      "mannwhitney_u": 0.0,
+      "mannwhitney_p_one_sided": 0.017857,
+      "exact_perm_mode": "exhaustive",
+      "n_permutations_possible": 56,
+      "n_permutations_evaluated": 56,
+      "exact_perm_floor_one_sided": 0.017857,
+      "exact_perm_p_auroc_one_sided": 0.017857,
+      "exact_perm_p_mean_one_sided": 0.017857,
+      "exact_perm_p_mean_two_sided": 0.017857
+    }
+  },
+  "track3c_tisch_clinical_hardened": {
+    "baseline_id": "gse231794_hc_pbmc_cd8",
+    "rows": [
+      {
+        "treatment": "Anti-PD-1",
+        "control_group": "checkpoint_vitiligo_inducer",
+        "n_obs_degs_overlap": 1464,
+        "n_residual_overlap": 42,
+        "non_fallback_pct": 2.87,
+        "n_residual_concordant": 24,
+        "stage1_sign_accuracy": 0.5714,
+        "stage1_sign_pvalue": 0.440799,
+        "pearson_cellgemma": 0.0213,
+        "pearson_ci95": [
+          -0.03,
+          0.0725
+        ],
+        "pearson_mean_shift": -0.0257,
+        "ifn_up_hits": 0
+      },
+      {
+        "treatment": "Anti-PD-1 + Anti-CTLA-4",
+        "control_group": "checkpoint_vitiligo_inducer",
+        "n_obs_degs_overlap": 1464,
+        "n_residual_overlap": 38,
+        "non_fallback_pct": 2.6,
+        "n_residual_concordant": 11,
+        "stage1_sign_accuracy": 0.2895,
+        "stage1_sign_pvalue": 0.013853,
+        "pearson_cellgemma": -0.0643,
+        "pearson_ci95": [
+          -0.1152,
+          -0.0131
+        ],
+        "pearson_mean_shift": -0.0257,
+        "ifn_up_hits": 0
+      },
+      {
+        "treatment": "Chemotherapy",
+        "control_group": "non_checkpoint_comparator",
+        "n_obs_degs_overlap": 1464,
+        "n_residual_overlap": 2,
+        "non_fallback_pct": 0.14,
+        "n_residual_concordant": 1,
+        "stage1_sign_accuracy": 0.5,
+        "stage1_sign_pvalue": 1.0,
+        "pearson_cellgemma": -0.0228,
+        "pearson_ci95": [
+          -0.0739,
+          0.0285
+        ],
+        "pearson_mean_shift": -0.0257,
+        "ifn_up_hits": 0
+      },
+      {
+        "treatment": "Cisplatin",
+        "control_group": "non_checkpoint_comparator",
+        "n_obs_degs_overlap": 1464,
+        "n_residual_overlap": 55,
+        "non_fallback_pct": 3.76,
+        "n_residual_concordant": 24,
+        "stage1_sign_accuracy": 0.4364,
+        "stage1_sign_pvalue": 0.418754,
+        "pearson_cellgemma": -0.0956,
+        "pearson_ci95": [
+          -0.1461,
+          -0.0446
+        ],
+        "pearson_mean_shift": -0.0257,
+        "ifn_up_hits": 0
+      }
+    ],
+    "three_way_sign_decomposition_note": "On Anti-PD-1 + Anti-CTLA-4 (seed=42, n=1, max_new_tokens=512), 38/1,464 overlapping DEGs were emitted: Stage-1 +/- token concordance = 11/38 (28.9%, p=0.0139), Stage-2 decoded residual res_vec concordance = 15/38 (39.5%, four low-ctrl +1 tokens receive small negative MLP residuals), total pred - ctrl concordance = 16/38 (42.1%, p=0.418) vs. 17/38 (44.7%) for static mean_shift alone (e.g. NKG7 flips from emitted -1 and res_vec -0.321 to total +0.113 after adding mean_shift +0.434)."
+  }
+}

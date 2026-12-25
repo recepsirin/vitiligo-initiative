@@ -46,6 +46,11 @@ def test_render_latex_html_core_constructs() -> None:
     assert 'class="m-bar"' in bar_hat
     assert 'class="m-hat"' in bar_hat
 
+    binom = rp.render_latex_html(r"1/\binom{n_1+n_2}{n_1}")
+    assert "binom" not in binom
+    assert '<span class="m-rm">C</span>(' in binom
+    assert "<sub>" in binom
+
 
 def test_preprocess_preserves_currency_dollars(tmp_path: Path) -> None:
     """Currency dollar figures on the same line are not misparsed as inline math."""
@@ -70,6 +75,7 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     """All three manuscripts inline every SVG with zero leaked tokens, relative links, or raw LaTeX."""
     expected_svgs = {
         "vitiligo-methods-preprint-v2.0": 17,
+        "vitiligo-cellgemma-preprint-v1.0": 4,
         "vitiligo-forecasting-preprint-v0.3": 3,
         "vitiligo-kinome-technical-note-v1.1": 3,
     }
@@ -113,7 +119,16 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     assert "25288393" not in methods_html
     assert "<h2>7. References</h2>" in methods_html
 
-    forecasting_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[1][1])
+    cellgemma_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[1][1])
+    assert "Hedges" in cellgemma_html
+    assert '<span class="m-rm">binom</span>' not in cellgemma_html
+    assert "1/3,003" in cellgemma_html or "3,003" in cellgemma_html
+    assert "NKG7" in cellgemma_html
+    assert "sciplex" in cellgemma_html
+    assert "10.5281/zenodo.25452855" in cellgemma_html
+    assert "<h2>7. References</h2>" in cellgemma_html
+
+    forecasting_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[2][1])
     assert "27/27" in forecasting_html
     assert "32/32" in forecasting_html
     assert "2026-12-20" in forecasting_html
@@ -121,7 +136,7 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     assert "25288393" not in forecasting_html
     assert "<h2>8. References</h2>" in forecasting_html
 
-    kinome_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[2][1])
+    kinome_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[3][1])
     assert "CC BY-NC 4.0" in kinome_html
     assert "11,466" in kinome_html
     assert "NCT01801358" in kinome_html
@@ -135,7 +150,7 @@ def test_all_committed_figure_svgs_are_valid_xml() -> None:
         list((ROOT / "docs" / "figures").rglob("*.svg"))
         + list((ROOT / "docs" / "kinome" / "figures").rglob("*.svg"))
     )
-    assert len(svgs) == 23
+    assert len(svgs) == 27
     for svg in svgs:
         root = ET.parse(svg).getroot()
         assert root.tag.endswith("svg"), f"Unexpected root tag in {svg}: {root.tag}"

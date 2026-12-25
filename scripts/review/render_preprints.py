@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Render bioRxiv/medRxiv-ready standalone HTML and vector-embedded PDF preprints.
 
-Converts ``docs/methods-preprint-draft.md``, ``docs/forecasting-preprint-draft.md``,
-and the segregated CC BY-NC 4.0 companion ``docs/kinome/kinome-preprint-draft.md``
-into self-contained HTML (inlined vector SVGs, canonical public GitHub links, and
-deterministic offline LaTeX math rendering, zero external CDN calls) and optional
-print-ready PDFs via headless Google Chrome into local gitignored ``exports/preprints/``.
+Converts ``docs/methods-preprint-draft.md``, ``docs/cellgemma-preprint-draft.md``,
+``docs/forecasting-preprint-draft.md``, and the segregated CC BY-NC 4.0 companion
+``docs/kinome/kinome-preprint-draft.md`` into self-contained HTML (inlined vector SVGs,
+canonical public GitHub links, and deterministic offline LaTeX math rendering, zero
+external CDN calls) and optional print-ready PDFs via headless Google Chrome into local
+gitignored ``exports/preprints/``.
 
 Usage:
     python scripts/review/render_preprints.py
@@ -29,6 +30,7 @@ DEFAULT_OUT = ROOT / "exports" / "preprints"
 REPO_BLOB_BASE = "https://github.com/recepsirin/vitiligo-initiative/blob/master"
 DEFAULT_PREPRINTS: tuple[tuple[str, Path], ...] = (
     ("vitiligo-methods-preprint-v2.0", ROOT / "docs" / "methods-preprint-draft.md"),
+    ("vitiligo-cellgemma-preprint-v1.0", ROOT / "docs" / "cellgemma-preprint-draft.md"),
     ("vitiligo-forecasting-preprint-v0.3", ROOT / "docs" / "forecasting-preprint-draft.md"),
     ("vitiligo-kinome-technical-note-v1.1", ROOT / "docs" / "kinome" / "kinome-preprint-draft.md"),
 )
@@ -180,6 +182,14 @@ def render_latex_html(expr: str, *, display: bool = False) -> str:
                     f'<span class="m-num">{render_latex_html(num)}</span>'
                     f'<span class="m-den">{render_latex_html(den)}</span>'
                     f"</span>"
+                )
+                continue
+            if cmd == "binom":
+                top, i = _read_braced(expr, i)
+                bot, i = _read_braced(expr, i)
+                out.append(
+                    f'<span class="m-rm">C</span>({render_latex_html(top)},&thinsp;'
+                    f"{render_latex_html(bot)})"
                 )
                 continue
             if cmd == "sqrt":

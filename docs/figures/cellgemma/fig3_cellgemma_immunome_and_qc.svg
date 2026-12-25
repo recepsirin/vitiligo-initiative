@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" width="1120" height="480" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;background:#ffffff;">
+  <rect x="0" y="0" width="1120" height="480" fill="#ffffff" rx="8"/>
+  <text x="24" y="30" font-size="16" font-weight="700" fill="#0f172a">Figure 3. Dual-Decoder 6-Lineage Immunome Atlas, Stage-1 Sign-Collapse QC &amp; 8-Donor Ceiling Blunting</text>
+  <text x="24" y="49" font-size="11" fill="#475569">296 scored runs across 135,256 GSE231794 PBMCs (6 mutually exclusive lineages, 5 PV vs. 3 HC biological donors)</text>
+  <line x1="24" y1="59" x2="1096" y2="59" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="72" width="430" height="384" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="38" y="94" font-size="12.5" font-weight="700" fill="#0f172a">A. Cross-Decoder Concordance (84 Matched Pairs)</text>
+  <text x="38" y="110" font-size="10" fill="#64748b">All r=0.751 [0.64, 0.83] -&gt; Balanced-only r=0.809 [0.68, 0.89]</text>
+  <line x1="111.1" y1="130" x2="111.1" y2="388" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="80" y1="365.2" x2="432" y2="365.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="111.1" y="402" text-anchor="middle" font-size="8.8" fill="#475569">-0.2</text>
+  <text x="74" y="368.2" text-anchor="end" font-size="8.8" fill="#475569">-0.2</text>
+  <line x1="152.5" y1="130" x2="152.5" y2="388" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="80" y1="334.9" x2="432" y2="334.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="152.5" y="402" text-anchor="middle" font-size="8.8" fill="#475569">+0.0</text>
+  <text x="74" y="337.9" text-anchor="end" font-size="8.8" fill="#475569">+0.0</text>
+  <line x1="235.3" y1="130" x2="235.3" y2="388" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="80" y1="274.2" x2="432" y2="274.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="235.3" y="402" text-anchor="middle" font-size="8.8" fill="#475569">+0.4</text>
+  <text x="74" y="277.2" text-anchor="end" font-size="8.8" fill="#475569">+0.4</text>
+  <line x1="318.1" y1="130" x2="318.1" y2="388" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="80" y1="213.5" x2="432" y2="213.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="318.1" y="402" text-anchor="middle" font-size="8.8" fill="#475569">+0.8</text>
+  <text x="74" y="216.5" text-anchor="end" font-size="8.8" fill="#475569">+0.8</text>
+  <line x1="400.9" y1="130" x2="400.9" y2="388" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="80" y1="152.8" x2="432" y2="152.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="400.9" y="402" text-anchor="middle" font-size="8.8" fill="#475569">+1.2</text>
+  <text x="74" y="155.8" text-anchor="end" font-size="8.8" fill="#475569">+1.2</text>
+  <line x1="100.7" y1="372.8" x2="411.3" y2="145.2" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <circle cx="306.0" cy="295.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="176.1" cy="286.9" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="168.8" cy="290.3" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="203.2" cy="263.9" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="178.7" cy="291.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="176.3" cy="301.1" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="181.9" cy="295.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="351.4" cy="213.2" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="333.6" cy="257.7" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="235.6" cy="224.0" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="368.4" cy="256.3" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="202.7" cy="271.7" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="199.2" cy="260.0" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="161.5" cy="287.3" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="184.2" cy="295.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="260.6" cy="259.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="155.0" cy="295.5" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="238.3" cy="263.9" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="219.6" cy="308.9" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="166.8" cy="301.3" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="243.6" cy="295.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="382.9" cy="228.9" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="329.7" cy="292.8" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="166.8" cy="305.6" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="335.8" cy="274.1" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="166.8" cy="295.5" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="161.4" cy="270.8" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="149.5" cy="301.4" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="418.1" cy="210.8" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="413.7" cy="222.1" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="417.5" cy="215.6" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="364.3" cy="218.3" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="166.8" cy="275.4" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="303.3" cy="242.1" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="327.4" cy="279.6" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="214.7" cy="282.8" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="239.0" cy="273.7" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="121.1" cy="320.4" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="193.5" cy="270.3" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="170.5" cy="313.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="157.4" cy="295.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="157.4" cy="295.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="205.6" cy="266.2" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="180.6" cy="295.5" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="395.0" cy="258.7" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="188.4" cy="280.7" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="166.8" cy="295.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="163.6" cy="296.6" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="166.8" cy="295.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="394.5" cy="297.1" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="218.7" cy="293.9" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="338.3" cy="251.7" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="276.0" cy="248.3" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="140.3" cy="301.0" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="196.1" cy="307.2" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="166.8" cy="295.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="222.2" cy="284.4" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="309.1" cy="246.2" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="166.8" cy="301.6" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="189.8" cy="258.1" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="103.8" cy="303.4" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="183.2" cy="280.7" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="166.8" cy="271.4" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="385.7" cy="227.0" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="374.6" cy="226.8" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="355.7" cy="282.1" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="369.6" cy="245.5" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="418.2" cy="263.2" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="332.4" cy="255.6" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="166.8" cy="266.9" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="405.5" cy="201.6" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="400.5" cy="219.1" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="274.0" cy="286.8" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="367.9" cy="223.2" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="219.4" cy="295.5" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="217.5" cy="246.0" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="379.1" cy="237.9" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="230.2" cy="273.2" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="265.6" cy="260.4" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="202.7" cy="292.2" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="227.6" cy="275.2" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="179.9" cy="294.1" r="3.8" fill="#2563eb" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="179.5" cy="295.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <circle cx="166.8" cy="295.5" r="3.8" fill="#f97316" opacity="0.75" stroke="#ffffff" stroke-width="0.6"/>
+  <text x="256.0" y="417" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">parse IFN-gamma/JAK Mean LFC</text>
+  <text x="39" y="259.0" transform="rotate(-90 39 259.0)" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">dong IFN-gamma/JAK Mean LFC</text>
+  <circle cx="42" cy="441" r="3.8" fill="#2563eb"/>
+  <text x="50" y="444" font-size="8.8" fill="#1e293b">Balanced pair (n=47, r=0.809)</text>
+  <circle cx="230" cy="441" r="3.8" fill="#f97316"/>
+  <text x="238" y="444" font-size="8.8" fill="#1e293b">Collapsed (&gt;=1 decoder, n=37)</text>
+  <rect x="470" y="72" width="305" height="384" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="484" y="94" font-size="12.5" font-weight="700" fill="#0f172a">B. Stage-1 Sign-Collapse QC</text>
+  <text x="484" y="110" font-size="10" fill="#64748b">87 / 296 (29.4%) atlas runs collapse to single-sign tails</text>
+  <text x="488" y="142" font-size="10" font-weight="700" fill="#0f172a">Track 4A (6 Lineages, n=168)</text>
+  <rect x="488.0" y="150" width="185.7" height="34" fill="#10b981" stroke="#ffffff" stroke-width="1"/>
+  <text x="580.9" y="171" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">116</text>
+  <rect x="673.7" y="150" width="49.6" height="34" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+  <text x="698.6" y="171" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">31</text>
+  <rect x="723.4" y="150" width="28.8" height="34" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
+  <text x="737.8" y="171" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">18</text>
+  <rect x="752.2" y="150" width="4.8" height="34" fill="#8b5cf6" stroke="#ffffff" stroke-width="1"/>
+  <text x="488" y="200" font-size="9" fill="#475569">Balanced: 116/168 (69.0%) · Collapsed: 52 (31.0%)</text>
+  <text x="488" y="247" font-size="10" font-weight="700" fill="#0f172a">Track 4B (8 Donors, n=128)</text>
+  <rect x="488.0" y="255" width="195.4" height="34" fill="#10b981" stroke="#ffffff" stroke-width="1"/>
+  <text x="585.7" y="276" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">93</text>
+  <rect x="683.4" y="255" width="58.8" height="34" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+  <text x="712.9" y="276" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">28</text>
+  <rect x="742.3" y="255" width="12.6" height="34" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
+  <rect x="754.9" y="255" width="2.1" height="34" fill="#8b5cf6" stroke="#ffffff" stroke-width="1"/>
+  <text x="488" y="305" font-size="9" fill="#475569">Balanced: 93/128 (72.7%) · Collapsed: 35 (27.3%)</text>
+  <rect x="488" y="391" width="10" height="10" rx="2" fill="#10b981"/>
+  <text x="503" y="400" font-size="9.2" fill="#1e293b">Balanced (+/-)</text>
+  <rect x="630" y="391" width="10" height="10" rx="2" fill="#f59e0b"/>
+  <text x="645" y="400" font-size="9.2" fill="#1e293b">Midway + + tail</text>
+  <rect x="488" y="411" width="10" height="10" rx="2" fill="#ef4444"/>
+  <text x="503" y="420" font-size="9.2" fill="#1e293b">Pure + only</text>
+  <rect x="630" y="411" width="10" height="10" rx="2" fill="#8b5cf6"/>
+  <text x="645" y="420" font-size="9.2" fill="#1e293b">Midway - - tail</text>
+  <rect x="791" y="72" width="305" height="384" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="805" y="94" font-size="12.5" font-weight="700" fill="#0f172a">C. 8-Donor CD8+ IL15 Ceiling Blunting</text>
+  <text x="805" y="110" font-size="10" fill="#64748b">PV (n=5) vs. HC (n=3): g = -4.26, exact perm p = 1/56</text>
+  <line x1="843" y1="356.2" x2="1080" y2="356.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="837" y="359.2" text-anchor="end" font-size="8.8" fill="#475569">+0.00</text>
+  <line x1="843" y1="316.6" x2="1080" y2="316.6" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="837" y="319.6" text-anchor="end" font-size="8.8" fill="#475569">+0.05</text>
+  <line x1="843" y1="276.9" x2="1080" y2="276.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="837" y="279.9" text-anchor="end" font-size="8.8" fill="#475569">+0.10</text>
+  <line x1="843" y1="237.2" x2="1080" y2="237.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="837" y="240.2" text-anchor="end" font-size="8.8" fill="#475569">+0.15</text>
+  <line x1="843" y1="197.5" x2="1080" y2="197.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="837" y="200.5" text-anchor="end" font-size="8.8" fill="#475569">+0.20</text>
+  <line x1="843" y1="157.8" x2="1080" y2="157.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="837" y="160.8" text-anchor="end" font-size="8.8" fill="#475569">+0.25</text>
+  <text x="806" y="261.0" transform="rotate(-90 806 261.0)" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">Sealed delta S_TRM (parse)</text>
+  <line x1="869" y1="202.2" x2="921" y2="202.2" stroke="#059669" stroke-width="2.6"/>
+  <circle cx="875.0" cy="213.0" r="4.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+  <text x="867.0" y="216.0" text-anchor="end" font-size="7.8" font-weight="600" fill="#334155">HC1</text>
+  <circle cx="895.0" cy="240.0" r="4.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+  <text x="895.0" y="254.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">HC2</text>
+  <circle cx="915.0" cy="153.5" r="4.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+  <text x="915.0" y="144.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">HC3</text>
+  <text x="895" y="406" text-anchor="middle" font-size="9.3" font-weight="700" fill="#0f172a">Healthy (HC, n=3)</text>
+  <text x="895" y="419" text-anchor="middle" font-size="8.6" fill="#475569">mean +0.194</text>
+  <line x1="976" y1="340.6" x2="1052" y2="340.6" stroke="#dc2626" stroke-width="2.6"/>
+  <circle cx="979.0" cy="355.6" r="4.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+  <text x="971.0" y="358.6" text-anchor="end" font-size="7.8" font-weight="600" fill="#334155">PV1</text>
+  <circle cx="996.5" cy="349.6" r="4.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+  <text x="996.5" y="363.6" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">PV2</text>
+  <circle cx="1014.0" cy="348.3" r="4.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+  <text x="1016.0" y="362.3" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">PV3</text>
+  <circle cx="1031.5" cy="322.0" r="4.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+  <text x="1029.5" y="313.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">PV4</text>
+  <circle cx="1049.0" cy="327.4" r="4.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+  <text x="1057.0" y="330.4" text-anchor="start" font-size="7.8" font-weight="600" fill="#334155">PV5</text>
+  <text x="1014" y="406" text-anchor="middle" font-size="9.3" font-weight="700" fill="#0f172a">Vitiligo (PV, n=5)</text>
+  <text x="1014" y="419" text-anchor="middle" font-size="8.6" fill="#475569">mean +0.020</text>
+  <text x="943.5" y="444" text-anchor="middle" font-size="8.6" fill="#475569">dong same sign (-0.031, g=-0.36, p=0.51; weaker)</text>
+</svg>

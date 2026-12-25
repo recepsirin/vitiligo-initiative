@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;background:#ffffff;">
+  <rect x="0" y="0" width="1120" height="560" fill="#ffffff" rx="8"/>
+  <text x="24" y="30" font-size="16" font-weight="700" fill="#0f172a">Figure 1. Eight-Decoder Transfer-Boundary Map of CellGemma-E4B on Primary Human Vitiligo</text>
+  <text x="24" y="49" font-size="11" fill="#475569">Pre-registered pass/fail verdicts across 8 pretrained ExpressionDecoders (515 scored runs) vs. GSE272551 biological split-half DEG ceilings · Apache-2.0</text>
+  <line x1="24" y1="59" x2="1096" y2="59" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="72" width="540" height="464" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="38" y="94" font-size="12.5" font-weight="700" fill="#0f172a">A. Pre-Registered Domain-Transfer Map (8 of 13 Decoders)</text>
+  <text x="38" y="110" font-size="10" fill="#64748b">Only in-distribution human PBMC cytokine decoders pass locked positive-vs-negative gates</text>
+  <rect x="36" y="126" width="516" height="41" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+  <rect x="44" y="135" width="84" height="22" rx="4" fill="#0f172a"/>
+  <text x="86" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">parse</text>
+  <rect x="490" y="135" width="52" height="22" rx="4" fill="#059669"/>
+  <text x="516" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">PASS</text>
+  <text x="138" y="143" font-size="10.5" font-weight="700" fill="#0f172a">Primary human PBMC cytokines (Parse 10M)</text>
+  <text x="138" y="159" font-size="9.5" fill="#334155">AUROC 1.000 (g = +5.49; pooled w/ dong p = 0.000333)</text>
+  <rect x="36" y="174" width="516" height="41" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+  <rect x="44" y="183" width="84" height="22" rx="4" fill="#0f172a"/>
+  <text x="86" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">dong</text>
+  <rect x="490" y="183" width="52" height="22" rx="4" fill="#059669"/>
+  <text x="516" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">PASS</text>
+  <text x="138" y="191" font-size="10.5" font-weight="700" fill="#0f172a">Combinatorial PBMC cytokines (Dong)</text>
+  <text x="138" y="207" font-size="9.5" fill="#334155">AUROC 1.000 (g = +7.00); 2.70x lower triple-storm SD vs parse</text>
+  <rect x="36" y="222" width="516" height="41" rx="5" fill="#fef2f2" stroke="#f87171" stroke-width="1"/>
+  <rect x="44" y="231" width="84" height="22" rx="4" fill="#0f172a"/>
+  <text x="86" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">tahoe</text>
+  <rect x="490" y="231" width="52" height="22" rx="4" fill="#dc2626"/>
+  <text x="516" y="246" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">FAIL</text>
+  <text x="138" y="239" font-size="10.5" font-weight="700" fill="#0f172a">Cancer cell-line small molecules (Tahoe-100M)</text>
+  <text x="138" y="255" font-size="9.5" fill="#334155">Crisaborole r = +0.051 (5.3% of r_SB=0.959); PF r = -0.096; JAKi ...</text>
+  <rect x="36" y="270" width="516" height="41" rx="5" fill="#fef2f2" stroke="#f87171" stroke-width="1"/>
+  <rect x="44" y="279" width="84" height="22" rx="4" fill="#0f172a"/>
+  <text x="86" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">l1000</text>
+  <rect x="490" y="279" width="52" height="22" rx="4" fill="#dc2626"/>
+  <text x="516" y="294" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">FAIL</text>
+  <text x="138" y="287" font-size="10.5" font-weight="700" fill="#0f172a">Bulk cancer small molecules (LINCS L1000)</text>
+  <text x="138" y="303" font-size="9.5" fill="#334155">Crisaborole r = +0.027 (2.8% of ceiling); Haloperidol neg ctrl r ...</text>
+  <rect x="36" y="318" width="516" height="41" rx="5" fill="#fef2f2" stroke="#f87171" stroke-width="1"/>
+  <rect x="44" y="327" width="84" height="22" rx="4" fill="#0f172a"/>
+  <text x="86" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">emeraldbay</text>
+  <rect x="490" y="327" width="52" height="22" rx="4" fill="#dc2626"/>
+  <text x="516" y="342" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">FAIL</text>
+  <text x="138" y="335" font-size="10.5" font-weight="700" fill="#0f172a">Cancer cell-line small molecules (EmeraldBay)</text>
+  <text x="138" y="351" font-size="9.5" fill="#334155">Crisaborole r = +0.081 (8.4% of ceiling, p = 0.20); PF r = -0.011</text>
+  <rect x="36" y="366" width="516" height="41" rx="5" fill="#fef2f2" stroke="#f87171" stroke-width="1"/>
+  <rect x="44" y="375" width="84" height="22" rx="4" fill="#0f172a"/>
+  <text x="86" y="390" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">sciplex</text>
+  <rect x="490" y="375" width="52" height="22" rx="4" fill="#dc2626"/>
+  <text x="516" y="390" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">FAIL*</text>
+  <text x="138" y="383" font-size="10.5" font-weight="700" fill="#0f172a">Cancer cell-line small molecules (SciPlex 3)</text>
+  <text x="138" y="399" font-size="9.5" fill="#334155">Crisaborole r = +0.085 (p = 0.18); Haloperidol neg ctrl r = +0.095</text>
+  <rect x="36" y="414" width="516" height="41" rx="5" fill="#fef2f2" stroke="#f87171" stroke-width="1"/>
+  <rect x="44" y="423" width="84" height="22" rx="4" fill="#0f172a"/>
+  <text x="86" y="438" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">jurkat</text>
+  <rect x="490" y="423" width="52" height="22" rx="4" fill="#dc2626"/>
+  <text x="516" y="438" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">FAIL</text>
+  <text x="138" y="431" font-size="10.5" font-weight="700" fill="#0f172a">Immortalized T-cell CRISPRi (Jurkat)</text>
+  <text x="138" y="447" font-size="9.5" fill="#334155">AUROC 0.479 vs skin-only negs (g = -0.00); KRT14/MITF false posit...</text>
+  <rect x="36" y="462" width="516" height="41" rx="5" fill="#fef2f2" stroke="#f87171" stroke-width="1"/>
+  <rect x="44" y="471" width="84" height="22" rx="4" fill="#0f172a"/>
+  <text x="86" y="486" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">tisch</text>
+  <rect x="490" y="471" width="52" height="22" rx="4" fill="#dc2626"/>
+  <text x="516" y="486" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">FAIL</text>
+  <text x="138" y="479" font-size="10.5" font-weight="700" fill="#0f172a">Tumor-microenvironment clinical cohorts (TISCH2)</text>
+  <text x="138" y="495" font-size="9.5" fill="#334155">0/16 IFN/JAK hits; 0.14%-3.76% non-fallback across 1,464 DEGs; pr...</text>
+  <text x="38" y="526" font-size="9" fill="#64748b">*sciplex is flagged as unadjusted for a known 1-index gene shift; all 12/12 Track 3A runs hit max_new_tokens=512 (550 floor).</text>
+  <rect x="580" y="72" width="516" height="464" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="594" y="94" font-size="12.5" font-weight="700" fill="#0f172a">B. Small-Molecule Transfer vs. Biological Split-Half Ceilings</text>
+  <text x="594" y="110" font-size="10" fill="#64748b">GSE272551 3D pigmented human skin DEGs: CellGemma Pearson r (95% Fisher-z CI) vs. r_SB</text>
+  <line x1="769.2" y1="134" x2="769.2" y2="468" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="769.2" y="483" text-anchor="middle" font-size="9.5" fill="#475569">-0.2</text>
+  <line x1="817.7" y1="134" x2="817.7" y2="468" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="817.7" y="483" text-anchor="middle" font-size="9.5" fill="#475569">+0.0</text>
+  <line x1="866.1" y1="134" x2="866.1" y2="468" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="866.1" y="483" text-anchor="middle" font-size="9.5" fill="#475569">+0.2</text>
+  <line x1="914.6" y1="134" x2="914.6" y2="468" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="914.6" y="483" text-anchor="middle" font-size="9.5" fill="#475569">+0.4</text>
+  <line x1="963.0" y1="134" x2="963.0" y2="468" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="963.0" y="483" text-anchor="middle" font-size="9.5" fill="#475569">+0.6</text>
+  <line x1="1011.4" y1="134" x2="1011.4" y2="468" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1011.4" y="483" text-anchor="middle" font-size="9.5" fill="#475569">+0.8</text>
+  <line x1="1059.9" y1="134" x2="1059.9" y2="468" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1059.9" y="483" text-anchor="middle" font-size="9.5" fill="#475569">+1.0</text>
+  <text x="908.5" y="499" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155">Pearson r on GSE272551 DESeq2 DEGs</text>
+  <line x1="1049.9" y1="134" x2="1049.9" y2="468" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="1041.6" y1="134" x2="1041.6" y2="468" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="1033.6" y="146" text-anchor="end" font-size="8.8" font-weight="700" fill="#059669">Crisaborole r_SB=0.96 &#8594;</text>
+  <text x="1033.6" y="159" text-anchor="end" font-size="8.8" font-weight="700" fill="#0284c7">PF-07038124 r_SB=0.92 &#8594;</text>
+  <text x="737" y="167.5" text-anchor="end" font-size="9.5" fill="#1e293b">tahoe: crisaborole</text>
+  <line x1="800.1" y1="164.0" x2="859.5" y2="164.0" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="830.0" cy="164.0" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="824.0,160.5 827.5,164.0 824.0,167.5 820.5,164.0" fill="#f59e0b" opacity="0.85"/>
+  <text x="865.5" y="167.5" font-size="9" fill="#334155">+0.051</text>
+  <text x="737" y="192.7" text-anchor="end" font-size="9.5" fill="#1e293b">tahoe: PF-07038124</text>
+  <line x1="770.0" y1="189.2" x2="819.3" y2="189.2" stroke="#7c3aed" stroke-width="2.2"/>
+  <circle cx="794.4" cy="189.2" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="778.9,185.7 782.4,189.2 778.9,192.7 775.4,189.2" fill="#f59e0b" opacity="0.85"/>
+  <text x="825.3" y="192.7" font-size="9" fill="#334155">-0.096</text>
+  <text x="737" y="217.8" text-anchor="end" font-size="9.5" fill="#1e293b">tahoe: haloperidol (neg)</text>
+  <line x1="810.3" y1="214.3" x2="869.4" y2="214.3" stroke="#94a3b8" stroke-width="2.2"/>
+  <circle cx="840.1" cy="214.3" r="4.2" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="824.0,210.8 827.5,214.3 824.0,217.8 820.5,214.3" fill="#f59e0b" opacity="0.85"/>
+  <text x="875.4" y="217.8" font-size="9" fill="#334155">+0.093</text>
+  <text x="737" y="243.0" text-anchor="end" font-size="9.5" fill="#1e293b">l1000: crisaborole</text>
+  <line x1="787.4" y1="239.5" x2="860.7" y2="239.5" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="824.2" cy="239.5" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="817.9,236.0 821.4,239.5 817.9,243.0 814.4,239.5" fill="#f59e0b" opacity="0.85"/>
+  <text x="866.7" y="243.0" font-size="9" fill="#334155">+0.027</text>
+  <text x="737" y="268.2" text-anchor="end" font-size="9.5" fill="#1e293b">l1000: PF-07038124</text>
+  <line x1="796.7" y1="264.7" x2="854.9" y2="264.7" stroke="#7c3aed" stroke-width="2.2"/>
+  <circle cx="825.9" cy="264.7" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="832.2,261.2 835.7,264.7 832.2,268.2 828.7,264.7" fill="#f59e0b" opacity="0.85"/>
+  <text x="860.9" y="268.2" font-size="9" fill="#334155">+0.034</text>
+  <text x="737" y="293.3" text-anchor="end" font-size="9.5" fill="#1e293b">l1000: haloperidol (neg)</text>
+  <line x1="789.8" y1="289.8" x2="863.0" y2="289.8" stroke="#94a3b8" stroke-width="2.2"/>
+  <circle cx="826.6" cy="289.8" r="4.2" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="817.9,286.3 821.4,289.8 817.9,293.3 814.4,289.8" fill="#f59e0b" opacity="0.85"/>
+  <text x="869.0" y="293.3" font-size="9" fill="#334155">+0.037</text>
+  <text x="737" y="318.5" text-anchor="end" font-size="9.5" fill="#1e293b">emeraldbay: crisaborole</text>
+  <line x1="807.4" y1="315.0" x2="866.6" y2="315.0" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="837.3" cy="315.0" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="816.2,311.5 819.7,315.0 816.2,318.5 812.7,315.0" fill="#f59e0b" opacity="0.85"/>
+  <text x="872.6" y="318.5" font-size="9" fill="#334155">+0.081</text>
+  <text x="737" y="343.7" text-anchor="end" font-size="9.5" fill="#1e293b">emeraldbay: PF-07038124</text>
+  <line x1="790.1" y1="340.2" x2="839.8" y2="340.2" stroke="#7c3aed" stroke-width="2.2"/>
+  <circle cx="814.9" cy="340.2" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="805.0,336.7 808.5,340.2 805.0,343.7 801.5,340.2" fill="#f59e0b" opacity="0.85"/>
+  <text x="845.8" y="343.7" font-size="9" fill="#334155">-0.011</text>
+  <text x="737" y="368.8" text-anchor="end" font-size="9.5" fill="#1e293b">emeraldbay: haloperidol (neg)</text>
+  <line x1="796.1" y1="365.3" x2="855.7" y2="365.3" stroke="#94a3b8" stroke-width="2.2"/>
+  <circle cx="826.0" cy="365.3" r="4.2" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="816.2,361.8 819.7,365.3 816.2,368.8 812.7,365.3" fill="#f59e0b" opacity="0.85"/>
+  <text x="861.7" y="368.8" font-size="9" fill="#334155">+0.035</text>
+  <text x="737" y="394.0" text-anchor="end" font-size="9.5" fill="#1e293b">sciplex: crisaborole</text>
+  <line x1="808.0" y1="390.5" x2="868.0" y2="390.5" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="838.3" cy="390.5" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="833.1,387.0 836.6,390.5 833.1,394.0 829.6,390.5" fill="#f59e0b" opacity="0.85"/>
+  <text x="874.0" y="394.0" font-size="9" fill="#334155">+0.085</text>
+  <text x="737" y="419.2" text-anchor="end" font-size="9.5" fill="#1e293b">sciplex: PF-07038124</text>
+  <line x1="781.6" y1="415.7" x2="832.1" y2="415.7" stroke="#7c3aed" stroke-width="2.2"/>
+  <circle cx="806.7" cy="415.7" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="814.8,412.2 818.3,415.7 814.8,419.2 811.3,415.7" fill="#f59e0b" opacity="0.85"/>
+  <text x="838.1" y="419.2" font-size="9" fill="#334155">-0.045</text>
+  <text x="737" y="444.3" text-anchor="end" font-size="9.5" fill="#1e293b">sciplex: haloperidol (neg)</text>
+  <line x1="810.4" y1="440.8" x2="870.3" y2="440.8" stroke="#94a3b8" stroke-width="2.2"/>
+  <circle cx="840.7" cy="440.8" r="4.2" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="833.1,437.3 836.6,440.8 833.1,444.3 829.6,440.8" fill="#f59e0b" opacity="0.85"/>
+  <text x="876.3" y="444.3" font-size="9" fill="#334155">+0.095</text>
+  <circle cx="598" cy="521" r="3.8" fill="#2563eb"/>
+  <text x="606" y="524" font-size="9" fill="#334155">Crisaborole</text>
+  <circle cx="676" cy="521" r="3.8" fill="#7c3aed"/>
+  <text x="684" y="524" font-size="9" fill="#334155">PF-07038124</text>
+  <circle cx="764" cy="521" r="3.8" fill="#94a3b8"/>
+  <text x="772" y="524" font-size="9" fill="#334155">Haloperidol (neg ctrl)</text>
+  <polygon points="894,517 898,521 894,525 890,521" fill="#f59e0b"/>
+  <text x="903" y="524" font-size="9" fill="#334155">Static mean_shift baseline</text>
+</svg>
