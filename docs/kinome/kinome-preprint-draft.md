@@ -17,7 +17,7 @@
 
 **Conclusions.** Coupling proteome-wide structural kinase predictions to pre-registered evolutionary homology, automated membrane topology, 3D AlphaFold DB v6 steric accessibility, human vitiligo single-cell and `8` $\mu\text{m}$ spatial co-residency, human `gnomAD`/MGI genetics, causal `JAK1`-siRNA escape persistence, full-proteome ChEMBL selectivity, and posted human clinical safety denominators eliminates major biological and pharmacological failure modes before wet-lab spending. All code, seals, offline caches, and nine viewer-ready dataset tables are released under `CC BY-NC 4.0` to guide the `VAL-KINOME-2026-V1` primary human skin assay cascade.
 
-**Availability.** Code, seals, and protocol: https://github.com/recepsirin/vitiligo-initiative/tree/master/docs/kinome. Segregated `CC BY-NC 4.0` Hugging Face Dataset (`9` configs, `405` rows): https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit. Interactive Space card: https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-validations.
+**Availability.** Code, seals, and protocol: https://github.com/recepsirin/vitiligo-initiative/tree/master/docs/kinome. Segregated `CC BY-NC 4.0` Hugging Face Dataset (`9` configs, `405` rows): https://huggingface.co/datasets/vitiligo-initiative/vitiligo-alphafold-kinome-audit. Interactive Space card: https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite#methods-validations.
 
 ---
 
@@ -182,8 +182,8 @@ python scripts/model/verify_preregistrations.py
 ```
 
 - **Source code, SHA-256 seals, and `VAL-KINOME-2026-V1` protocol:** https://github.com/recepsirin/vitiligo-initiative/tree/master/docs/kinome
-- **Segregated `CC BY-NC 4.0` Hugging Face Dataset (`9` viewer-ready configs, `405` rows):** https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit
-- **Interactive discovery card:** https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-validations
+- **Segregated `CC BY-NC 4.0` Hugging Face Dataset (`9` viewer-ready configs, `405` rows):** https://huggingface.co/datasets/vitiligo-initiative/vitiligo-alphafold-kinome-audit
+- **Interactive discovery card:** https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite#methods-validations
 
 ---
 

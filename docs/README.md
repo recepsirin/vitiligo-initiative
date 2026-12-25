@@ -17,7 +17,7 @@ docs/
 └── Internal Working Manuscript Drafts       (Engine & forecasting preprint drafts)
 ```
 
-Interactive exploration of candidate rankings, clinical trial outcomes, and open data exports is hosted live at the **[Vitiligo Translational Discovery Suite](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery)** on Hugging Face Spaces.
+Interactive exploration of candidate rankings, clinical trial outcomes, and open data exports is hosted live at the **[Vitiligo Translational Discovery Suite](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite)** on Hugging Face Spaces.
 
 ---
 
@@ -39,17 +39,17 @@ Core technical documentation for developers, bioinformaticians, and system admin
 
 ### 2. In Silico Translational Research Dossiers
 
-To keep the repository clean and developer-focused, the computational pharmacology dossiers and dynamic GNN screening datasets have been migrated into the **[Translational Discovery Suite](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery)** on Hugging Face Spaces. Researchers can explore them interactively and download the full Markdown dossiers and raw CSV tables:
+To keep the repository clean and developer-focused, the computational pharmacology dossiers and dynamic GNN screening datasets have been migrated into the **[Translational Discovery Suite](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite)** on Hugging Face Spaces. Researchers can explore them interactively and download the full Markdown dossiers and raw CSV tables:
 
 | Dossier / Asset | Key Focus | Live Space Location & Downloads |
 |---|---|---|
-| **Multi-Target Investigator Brief** | Overcoming the oral kinase plateau (~15% clearance) via concurrent immune shielding, McSC mobilization, and PDE4B barrier suppression. | [Methods & data → Documents](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-dossiers) · Markdown |
-| **Preclinical Assay Cascade (VAL-DOSSIER-2026-V1)** | Three-stage experimental assay pipeline: in vitro HEM rescue, ex vivo organotypic skin explants, and suction blister roof flow cytometry. | [Methods & data → Documents](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-dossiers) · Markdown |
-| **Dual-Action Formulation & Delivery Guide** | Physicochemical logP matching, Franz cell diffusion testing, vehicle bases, and follicular reservoir accumulation. | [Methods & data → Documents](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-dossiers) · Markdown |
-| **Clinical Protocol Bridges & Trial Concepts** | Synchronized NB-UVB phototherapy (`NCT05247489`), testing the exploratory `PDE4B` cAMP-barrier hypothesis, and step-down maintenance design. | [Methods & data → Documents](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#methods-dossiers) · Markdown |
-| **Stage-2 Reranked Candidate Ledger** | 5-fold cross-validated reranking of the screen's top 81 of 939 drugs (AUROC 0.8890). | [Drug discovery → Single agents](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#combinations-rerank) · CSV |
-| **Pairwise In-Silico Combination Hypotheses** | Cross-axis pathway complementarity and target orthogonality across top shortlisted compounds (graph-derived hypotheses, not measured assays). | [Drug discovery → Combinations](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#combinations-pairs) · CSV |
-| **Reverse Target Screening Ledger** | ComplEx decoder link prediction identifying candidates targeting PDE4B, EDNRB, MITF, and IL-15. | [Drug discovery → Target screen](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#combinations-reverse) · CSV |
+| **Multi-Target Investigator Brief** | Overcoming the oral kinase plateau (~15% clearance) via concurrent immune shielding, McSC mobilization, and PDE4B barrier suppression. | [Methods & data → Documents](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite#methods-dossiers) · Markdown |
+| **Preclinical Assay Cascade (VAL-DOSSIER-2026-V1)** | Three-stage experimental assay pipeline: in vitro HEM rescue, ex vivo organotypic skin explants, and suction blister roof flow cytometry. | [Methods & data → Documents](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite#methods-dossiers) · Markdown |
+| **Dual-Action Formulation & Delivery Guide** | Physicochemical logP matching, Franz cell diffusion testing, vehicle bases, and follicular reservoir accumulation. | [Methods & data → Documents](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite#methods-dossiers) · Markdown |
+| **Clinical Protocol Bridges & Trial Concepts** | Synchronized NB-UVB phototherapy (`NCT05247489`), testing the exploratory `PDE4B` cAMP-barrier hypothesis, and step-down maintenance design. | [Methods & data → Documents](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite#methods-dossiers) · Markdown |
+| **Stage-2 Reranked Candidate Ledger** | 5-fold cross-validated reranking of the screen's top 81 of 939 drugs (AUROC 0.8890). | [Drug discovery → Single agents](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite#combinations-rerank) · CSV |
+| **Pairwise In-Silico Combination Hypotheses** | Cross-axis pathway complementarity and target orthogonality across top shortlisted compounds (graph-derived hypotheses, not measured assays). | [Drug discovery → Combinations](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite#combinations-pairs) · CSV |
+| **Reverse Target Screening Ledger** | ComplEx decoder link prediction identifying candidates targeting PDE4B, EDNRB, MITF, and IL-15. | [Drug discovery → Target screen](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite#combinations-reverse) · CSV |
 | [`scientific-brief.md`](scientific-brief.md) | Disease biology, auto-antigen pathogenesis, and structural evidence gaps in non-segmental vitiligo. | In-repo background brief |
 | [`governance-ethics-brief.md`](governance-ethics-brief.md) | Governance principles, patient safety guardrails, transparency, and data privacy framework. | In-repo policy document |
 
@@ -122,9 +122,9 @@ Internal working drafts documenting the underlying methodology (rendered offline
 ### 6. Public Exploration & Data Downloads
 
 Code, models, and the static Space are released under **Apache 2.0**; the knowledge graph dataset is released under **CC BY 4.0** (with ChEMBL/DrugCentral subsets under **CC BY-SA 4.0** and WHO ICTRP subsets under WHO's non-commercial terms). Pre-registered AlphaFold Kinome audit outputs under [`docs/kinome/`](kinome/alphafold-kinome-vitiligo-result.md) derive from EMBL-EBI / Google DeepMind AlphaFold Kinome data licensed under **CC BY-NC 4.0** (non-commercial research only) and are strictly excluded from the Apache-2.0 / CC BY 4.0 Knowledge Graph and Zenodo releases:
-* **Live Discovery Space:** [https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery)
-* **Knowledge Graph Dataset:** [https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph](https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph)
-* **CellGemma Perturbation Benchmark Dataset:** [https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark](https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark)
-* **AlphaFold Kinome & ChEMBL 37 Audit Dataset (`CC BY-NC 4.0`, non-commercial only):** [https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit](https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit)
-* **Relational GNN Model:** [https://huggingface.co/re-cep/vitiligo-relational-gnn](https://huggingface.co/re-cep/vitiligo-relational-gnn)
-* **Relation Extractor Model:** [https://huggingface.co/re-cep/vitiligo-relation-extractor](https://huggingface.co/re-cep/vitiligo-relation-extractor)
+* **Live Discovery Space:** [https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite)
+* **Knowledge Graph Dataset:** [https://huggingface.co/datasets/vitiligo-initiative/vitiligo-knowledge-graph](https://huggingface.co/datasets/vitiligo-initiative/vitiligo-knowledge-graph)
+* **CellGemma Perturbation Benchmark Dataset:** [https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark](https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark)
+* **AlphaFold Kinome & ChEMBL 37 Audit Dataset (`CC BY-NC 4.0`, non-commercial only):** [https://huggingface.co/datasets/vitiligo-initiative/vitiligo-alphafold-kinome-audit](https://huggingface.co/datasets/vitiligo-initiative/vitiligo-alphafold-kinome-audit)
+* **Relational GNN Model:** [https://huggingface.co/vitiligo-initiative/vitiligo-relational-gnn](https://huggingface.co/vitiligo-initiative/vitiligo-relational-gnn)
+* **Relation Extractor Model:** [https://huggingface.co/vitiligo-initiative/vitiligo-relation-extractor](https://huggingface.co/vitiligo-initiative/vitiligo-relation-extractor)

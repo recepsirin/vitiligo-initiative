@@ -72,7 +72,7 @@ Access to approved targeted vitiligo therapy (currently only topical ruxolitinib
 
 **Oral JAK filing horizon:** Incyte expects to submit **povorcitinib** (30 mg QD) for regulatory review in H1 2027 following STOP-V1/V2; Pfizer (`ritlecitinib` Tranquillo) and AbbVie (`upadacitinib` Viti-Up) have not yet received vitiligo approvals.
 
-**Maintenance pharmacoeconomics (Roadmap 4.1):** In the [Translational Discovery Suite (Pharmacoeconomics)](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#economics) (`docs/durability/data/maintenance-cost.json`), proactive twice-weekly generic tacrolimus 0.1% ointment costs **$45/year** vs **$14,658/year** for continuous ruxolitinib 1.5% cream (**99.7% lower drug cost**, or **$166–$340** vs **$47,747–$100,271 per relapse prevented** across 27%–73% one-year off-treatment relapse rates; caveat: tacrolimus's HR of 0.47 rests on one small 35-patient RCT, `PMID 25521460`).
+**Maintenance pharmacoeconomics (Roadmap 4.1):** In the [Translational Discovery Suite (Pharmacoeconomics)](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite#economics) (`docs/durability/data/maintenance-cost.json`), proactive twice-weekly generic tacrolimus 0.1% ointment costs **$45/year** vs **$14,658/year** for continuous ruxolitinib 1.5% cream (**99.7% lower drug cost**, or **$166–$340** vs **$47,747–$100,271 per relapse prevented** across 27%–73% one-year off-treatment relapse rates; caveat: tacrolimus's HR of 0.47 rests on one small 35-patient RCT, `PMID 25521460`).
 
 ---
 

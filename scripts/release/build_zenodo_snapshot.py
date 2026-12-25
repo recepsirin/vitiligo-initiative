@@ -29,8 +29,8 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_DB = ROOT / "data" / "vitiligo.db"
 
 # Strictly excluded from Apache-2.0 / CC BY 4.0 Zenodo archives:
-# - CC BY-NC 4.0 AlphaFold Kinome seals (published at re-cep/vitiligo-alphafold-kinome-audit)
-# - HAI-DEF EmbeddingGemma for Biomedicine seal (published at re-cep/vitiligo-embeddinggemma-biomed-audit)
+# - CC BY-NC 4.0 AlphaFold Kinome seals (published at vitiligo-initiative/vitiligo-alphafold-kinome-audit)
+# - HAI-DEF EmbeddingGemma for Biomedicine seal (published at vitiligo-initiative/vitiligo-embeddinggemma-biomed-audit)
 NON_COMMERCIAL_EXCLUDED_FORECAST_SEALS: frozenset[str] = frozenset(
     {
         "alphafold-kinome-vitiligo-preregistration.sha256",
@@ -252,9 +252,9 @@ def build_snapshot(
         "generated_at": datetime.now(UTC).isoformat(),
         "git_commit": _git_commit(),
         "repository": "https://github.com/recepsirin/vitiligo-initiative",
-        "hf_space": "https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery",
-        "hf_cellgemma_benchmark": "https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark",
-        "hf_knowledge_graph": "https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph",
+        "hf_space": "https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite",
+        "hf_cellgemma_benchmark": "https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark",
+        "hf_knowledge_graph": "https://huggingface.co/datasets/vitiligo-initiative/vitiligo-knowledge-graph",
         "includes_sqlite_db": bool(include_db and db_path.is_file()),
         "corpus": _corpus_provenance(db_path),
     }
@@ -271,7 +271,7 @@ def build_snapshot(
 - **Git commit:** `{provenance["git_commit"]}`
 - **Repository:** {provenance["repository"]}
 - **License:** Apache-2.0 (see `LICENSE` and `NOTICE`)
-- **License Segregation:** Non-Apache-2.0 companion audits are deliberately excluded from this Apache-2.0 archive and published separately: AlphaFold Kinome x ChEMBL 37 (`docs/kinome/`, Seals #24-#27, `CC BY-NC 4.0 / CC BY-SA 3.0`) at https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit , and EmbeddingGemma for Biomedicine (`docs/embeddinggemma/`, Seal #28, `HAI-DEF Terms of Use`) at https://huggingface.co/datasets/re-cep/vitiligo-embeddinggemma-biomed-audit .
+- **License Segregation:** Non-Apache-2.0 companion audits are deliberately excluded from this Apache-2.0 archive and published separately: AlphaFold Kinome x ChEMBL 37 (`docs/kinome/`, Seals #24-#27, `CC BY-NC 4.0 / CC BY-SA 3.0`) at https://huggingface.co/datasets/vitiligo-initiative/vitiligo-alphafold-kinome-audit , and EmbeddingGemma for Biomedicine (`docs/embeddinggemma/`, Seal #28, `HAI-DEF Terms of Use`) at https://huggingface.co/datasets/vitiligo-initiative/vitiligo-embeddinggemma-biomed-audit .
 
 ## Verification Commands
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build and publish the CC BY-NC 4.0 AlphaFold Kinome vitiligo audit dataset on Hugging Face.
 
-Strictly segregated from our Apache-2.0 (`re-cep/vitiligo-cellgemma-benchmark`) and
-CC BY 4.0 (`re-cep/vitiligo-knowledge-graph`) datasets to honor EMBL-EBI / Google DeepMind's
+Strictly segregated from our Apache-2.0 (`vitiligo-initiative/vitiligo-cellgemma-benchmark`) and
+CC BY 4.0 (`vitiligo-initiative/vitiligo-knowledge-graph`) datasets to honor EMBL-EBI / Google DeepMind's
 CC BY-NC 4.0 non-commercial license on AlphaFold Kinome and ChEMBL 37's CC BY-SA 3.0 terms.
 
 Usage:
@@ -20,7 +20,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_OUT_DIR = ROOT / "exports" / "hf_kinome_audit"
-DEFAULT_REPO_ID = "re-cep/vitiligo-alphafold-kinome-audit"
+DEFAULT_REPO_ID = "vitiligo-initiative/vitiligo-alphafold-kinome-audit"
 
 SEAL24_JSON = ROOT / "docs" / "kinome" / "data" / "alphafold-kinome-vitiligo-validation.json"
 SEAL25_JSON = ROOT / "docs" / "kinome" / "data" / "kinome-chembl-repurposing-validation.json"
@@ -564,7 +564,7 @@ configs:
 
 # Vitiligo AlphaFold Kinome & ChEMBL 37 Pre-Registered Signaling Audit
 
-> **License & Causal-Ladder Notice:** Upstream kinase-substrate predictions derive from EMBL-EBI / Google DeepMind **AlphaFold Kinome** (**CC BY-NC 4.0**, non-commercial research only) and clinical pharmacology derives from **ChEMBL 37** (**CC BY-SA 3.0**) and **Open Targets 26.09**. This dataset is strictly segregated from our Apache-2.0 (`re-cep/vitiligo-cellgemma-benchmark`) and CC BY 4.0 (`re-cep/vitiligo-knowledge-graph`) releases. All predictions sit **strictly below `perturbation_in_vitro`** (`in_silico_structural_prediction` / `in_silico_repurposing_hypothesis`) and require wet-lab validation before clinical claims.
+> **License & Causal-Ladder Notice:** Upstream kinase-substrate predictions derive from EMBL-EBI / Google DeepMind **AlphaFold Kinome** (**CC BY-NC 4.0**, non-commercial research only) and clinical pharmacology derives from **ChEMBL 37** (**CC BY-SA 3.0**) and **Open Targets 26.09**. This dataset is strictly segregated from our Apache-2.0 (`vitiligo-initiative/vitiligo-cellgemma-benchmark`) and CC BY 4.0 (`vitiligo-initiative/vitiligo-knowledge-graph`) releases. All predictions sit **strictly below `perturbation_in_vitro`** (`in_silico_structural_prediction` / `in_silico_repurposing_hypothesis`) and require wet-lab validation before clinical claims.
 
 ![AlphaFold Kinome x ChEMBL 37 Signaling & Clinical Repurposing Summary](assets/fig_kinome_signaling_and_repurposing.svg)
 
@@ -601,8 +601,8 @@ Two cryptographically pre-registered empirical stress tests (**Seal #24** `PRERE
 ## Links & Reproducibility
 
 - Full code, SHA-256 seals, and laboratory assay-cascade protocol (`VAL-KINOME-2026-V1`): [github.com/recepsirin/vitiligo-initiative/tree/master/docs/kinome](https://github.com/recepsirin/vitiligo-initiative/tree/master/docs/kinome)
-- Interactive Vitiligo Discovery Suite: [re-cep/vitiligo-curative-discovery](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery)
-- Separate Apache-2.0 CellGemma Benchmark: [re-cep/vitiligo-cellgemma-benchmark](https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark)
+- Interactive Vitiligo Discovery Suite: [vitiligo-initiative/vitiligo-discovery-suite](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite)
+- Separate Apache-2.0 CellGemma Benchmark: [vitiligo-initiative/vitiligo-cellgemma-benchmark](https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark)
 """
     (out_dir / "README.md").write_text(readme, encoding="utf-8")
     return counts

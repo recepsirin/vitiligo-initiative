@@ -47,4 +47,4 @@ On `IL1B`-stimulated monocytes/DCs, **3 of 4** `(decoder, disease)` strata repro
 
 ## 3. Causal-Ladder Note & Public Data
 
-All 296 Phase B CellGemma perturbation runs remain strictly **in silico** (below `perturbation_in_vitro`) and are published alongside the 219 Gate 1–3 runs in the unified **515-row `default` split** (plus dedicated `immunome_lineage_atlas` [168 rows] and `immunome_donor_priming` [128 rows] configs) at [`re-cep/vitiligo-cellgemma-benchmark`](https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark).
+All 296 Phase B CellGemma perturbation runs remain strictly **in silico** (below `perturbation_in_vitro`) and are published alongside the 219 Gate 1–3 runs in the unified **515-row `default` split** (plus dedicated `immunome_lineage_atlas` [168 rows] and `immunome_donor_priming` [128 rows] configs) at [`vitiligo-initiative/vitiligo-cellgemma-benchmark`](https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark).

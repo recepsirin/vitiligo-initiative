@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build and publish the segregated HAI-DEF EmbeddingGemma vitiligo audit dataset on Hugging Face.
 
-Strictly segregated from our Apache-2.0 (`re-cep/vitiligo-cellgemma-benchmark`) and
-CC BY 4.0 (`re-cep/vitiligo-knowledge-graph`) datasets to honor Google's Health AI Developer
+Strictly segregated from our Apache-2.0 (`vitiligo-initiative/vitiligo-cellgemma-benchmark`) and
+CC BY 4.0 (`vitiligo-initiative/vitiligo-knowledge-graph`) datasets to honor Google's Health AI Developer
 Foundations (HAI-DEF) Terms of Use on `google/embeddinggemma-biomed`.
 
 Usage:
@@ -20,7 +20,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_OUT_DIR = ROOT / "exports" / "hf_embeddinggemma_audit"
-DEFAULT_REPO_ID = "re-cep/vitiligo-embeddinggemma-biomed-audit"
+DEFAULT_REPO_ID = "vitiligo-initiative/vitiligo-embeddinggemma-biomed-audit"
 
 SEAL28_JSON = (
     ROOT / "docs" / "embeddinggemma" / "data" / "embeddinggemma-biomed-vitiligo-validation.json"

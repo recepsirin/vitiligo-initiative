@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deploy or sync exports/hf_space to Hugging Face Space (re-cep/vitiligo-curative-discovery).
+Deploy or sync exports/hf_space to Hugging Face Space (vitiligo-initiative/vitiligo-discovery-suite).
 
 Runs ``scripts/generate_hf_space.py --strict`` first and uploads nothing if it
 fails: a missing file, a data file that differs from its pipeline output, a gzip
@@ -50,7 +50,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Deploy exports/hf_space to Hugging Face Space.")
     parser.add_argument(
         "--repo-id",
-        default="re-cep/vitiligo-curative-discovery",
+        default="vitiligo-initiative/vitiligo-discovery-suite",
         help="Target HF Space repo ID",
     )
     parser.add_argument(

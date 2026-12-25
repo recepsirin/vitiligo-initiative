@@ -4,7 +4,7 @@
     python scripts/export_space_genes.py --out exports/hf_space/genes.json
 
 Reads the knowledge-graph release in ``data/release/knowledge-graph`` (the files
-published as re-cep/vitiligo-knowledge-graph), the GWAS associations of the Space's
+published as vitiligo-initiative/vitiligo-knowledge-graph), the GWAS associations of the Space's
 ``data_pipeline.json`` and the relapse panel of its ``trm_signature.json``, and writes
 the rows ``vitiligo.reports.space_genes`` defines, one gene per line. Run it after
 ``export_space_pipeline.py``.
@@ -57,7 +57,7 @@ def build() -> dict[str, Any]:
             "difference is an association, not a cause."
         ),
         "produced_by": "scripts/export_space_genes.py (vitiligo.reports.space_genes)",
-        "source": "https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph",
+        "source": "https://huggingface.co/datasets/vitiligo-initiative/vitiligo-knowledge-graph",
         "counts": {
             "genes": len(genes),
             "expressed_differently": sum(1 for g in genes if g.get("expression")),

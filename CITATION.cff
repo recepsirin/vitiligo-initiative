@@ -14,7 +14,7 @@ identifiers:
     description: "Zenodo concept DOI (resolves to latest version)"
 license: Apache-2.0
 repository-code: "https://github.com/recepsirin/vitiligo-initiative"
-url: "https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery"
+url: "https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite"
 authors:
   - family-names: Sirin
     given-names: Recep

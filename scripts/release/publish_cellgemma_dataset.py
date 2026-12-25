@@ -30,7 +30,7 @@ MULTI_JSON = ROOT / "exports" / "cellgemma_multidecoder_benchmark.json"
 IMMUNOME_JSON = ROOT / "exports" / "cellgemma_immunome_atlas.json"
 NOISE_CEILING_JSON = ROOT / "docs" / "cellgemma-noise-ceiling-audit.json"
 OUT_DIR = ROOT / "exports" / "hf_cellgemma_benchmark"
-DEFAULT_REPO_ID = "re-cep/vitiligo-cellgemma-benchmark"
+DEFAULT_REPO_ID = "vitiligo-initiative/vitiligo-cellgemma-benchmark"
 
 
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -181,8 +181,8 @@ Pre-registered empirical benchmark and immune-lineage perturbation atlas of Goog
 
 Built by **[The Vitiligo Initiative](https://github.com/recepsirin/vitiligo-initiative)** to map **where CellGemma generalizes cleanly, where lineage or assay mismatch breaks zero-shot transfer, and where multi-cytokine prompts show stochastic mode-switching** in primary human skin and blood cells.
 
-- **Interactive Space:** [re-cep/vitiligo-curative-discovery](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery#combinations-cytokines)
-- **Vitiligo Knowledge Graph:** [re-cep/vitiligo-knowledge-graph](https://huggingface.co/datasets/re-cep/vitiligo-knowledge-graph)
+- **Interactive Space:** [vitiligo-initiative/vitiligo-discovery-suite](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite#combinations-cytokines)
+- **Vitiligo Knowledge Graph:** [vitiligo-initiative/vitiligo-knowledge-graph](https://huggingface.co/datasets/vitiligo-initiative/vitiligo-knowledge-graph)
 - **Evaluated Model:** [google/cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b)
 - **Reproducible Code:** [`src/vitiligo/cellgemma/`](https://github.com/recepsirin/vitiligo-initiative/tree/master/src/vitiligo/cellgemma)
 
@@ -262,7 +262,7 @@ Following the split-half reproducibility methodology raised on [`google/cellgemm
 from datasets import load_dataset
 
 # Load the unified 8-decoder master benchmark table (default split)
-ds = load_dataset("re-cep/vitiligo-cellgemma-benchmark", split="test")
+ds = load_dataset("vitiligo-initiative/vitiligo-cellgemma-benchmark", split="test")
 print(len(ds), sorted(set(ds["decoder"])))
 
 # Filter to the two validated PBMC cytokine decoders without Stage-1 sign collapse

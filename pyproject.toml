@@ -82,7 +82,7 @@ gnn = [
 vitiligo = "vitiligo.cli:app"
 
 [project.urls]
-Homepage = "https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery"
+Homepage = "https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite"
 Repository = "https://github.com/recepsirin/vitiligo-initiative"
 Contributing = "https://github.com/recepsirin/vitiligo-initiative/blob/master/CONTRIBUTING.md"
 Funding = "https://github.com/sponsors/recepsirin"

@@ -4,7 +4,7 @@
 **Author:** Recep Sirin¹  
 **Affiliation:** ¹ Independent Researcher, The Vitiligo Initiative  
 **Keywords:** single-cell perturbation prediction; virtual cell foundation model; CellGemma; transfer learning; pre-registration; noise ceiling; vitiligo; human immunology  
-**Repository, Dataset & Archive:** https://github.com/recepsirin/vitiligo-initiative (Apache-2.0) · Hugging Face Benchmark (`18` configs, `515` scored runs): https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark · Zenodo Archive (`v1.6.1`): https://doi.org/10.5281/zenodo.25452855 (Concept DOI: https://doi.org/10.5281/zenodo.25288392)
+**Repository, Dataset & Archive:** https://github.com/recepsirin/vitiligo-initiative (Apache-2.0) · Hugging Face Benchmark (`18` configs, `515` scored runs): https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark · Zenodo Archive (`v1.6.1`): https://doi.org/10.5281/zenodo.25452855 (Concept DOI: https://doi.org/10.5281/zenodo.25288392)
 
 ---
 
@@ -26,7 +26,7 @@ Virtual-cell foundation models promise to predict transcriptional responses to u
 
 When downstream biomedical groups adopt such a model for an autoimmune disease like non-segmental vitiligo—where IFN-$\gamma$/CXCL10-driven CD8⁺ tissue-resident memory T cells ($T_{\text{RM}}$) destroy epidermal melanocytes [1–3]—the central practical question is not headline whole-transcriptome correlation on held-out cancer cell lines, but **where zero-shot transfer holds and where it silently breaks on primary human tissue**. Three evaluation hazards routinely obscure that boundary: (i) evaluating against an unknown experimental noise floor (making it unclear whether low correlation reflects assay noise or model domain shift); (ii) omitting unexpressed negative controls and static `mean_delta_global` floors (allowing lineage regression or dataset priors to masquerade as drug-specific signal); and (iii) relying on single-seed stochastic generations or small-$n$ AUROCs without reporting discrete permutation floors, effect sizes, or Stage-1 decoding artifacts.
 
-To map `google/cellgemma-e4b`'s transfer boundary cleanly, we executed six sequential, pre-registered empirical benchmarks (`PREREG-CELLGEMMA` V1–V6; `515` scored runs) spanning 8 of the 13 pretrained decoders across three independent primary human vitiligo cohorts (`GSE272551`, `GSE203262`, `GSE231794`) [4–6], accompanied by a model-free 5-cohort biological split-half noise-ceiling audit and hardened small-sample statistical checks. Rather than cherry-picking favorable runs, every failed modality was halted under its locked stop rule, excluded from downstream drug discovery rankings, and preserved in a public benchmark dataset (`re-cep/vitiligo-cellgemma-benchmark`).
+To map `google/cellgemma-e4b`'s transfer boundary cleanly, we executed six sequential, pre-registered empirical benchmarks (`PREREG-CELLGEMMA` V1–V6; `515` scored runs) spanning 8 of the 13 pretrained decoders across three independent primary human vitiligo cohorts (`GSE272551`, `GSE203262`, `GSE231794`) [4–6], accompanied by a model-free 5-cohort biological split-half noise-ceiling audit and hardened small-sample statistical checks. Rather than cherry-picking favorable runs, every failed modality was halted under its locked stop rule, excluded from downstream drug discovery rankings, and preserved in a public benchmark dataset (`vitiligo-initiative/vitiligo-cellgemma-benchmark`).
 
 ---
 
@@ -161,9 +161,9 @@ Our audit yields an operational transfer-boundary map for researchers deploying 
 ## 5. Data and Code Availability
 
 - **Source Code & Pre-Registration Seals (Apache-2.0):** https://github.com/recepsirin/vitiligo-initiative (`src/vitiligo/cellgemma/`, `scripts/cellgemma/build_cellgemma_hardened_stats.py`, `scripts/cellgemma/make_cellgemma_preprint_figures.py`, `docs/cellgemma-hardened-stats.json`, `docs/cellgemma-noise-ceiling-audit.json`).
-- **Unified Hugging Face Benchmark Dataset (Apache-2.0, `18` configs, `515` scored runs + biological noise ceilings):** https://huggingface.co/datasets/re-cep/vitiligo-cellgemma-benchmark.
+- **Unified Hugging Face Benchmark Dataset (Apache-2.0, `18` configs, `515` scored runs + biological noise ceilings):** https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark.
 - **Zenodo Archival Reproducibility Snapshot (`v1.6.1`, Apache-2.0, `344` checksummed files):** https://doi.org/10.5281/zenodo.25452855 (Concept DOI: https://doi.org/10.5281/zenodo.25288392).
-- **Interactive Explorer:** https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery.
+- **Interactive Explorer:** https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite.
 - **Evaluated Upstream Model:** https://huggingface.co/google/cellgemma-e4b (Apache-2.0).
 
 ---

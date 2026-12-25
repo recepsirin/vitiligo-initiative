@@ -1,7 +1,7 @@
 # Space browser suite
 
 End-to-end checks for the Hugging Face Space
-([re-cep/vitiligo-curative-discovery](https://huggingface.co/spaces/re-cep/vitiligo-curative-discovery)),
+([vitiligo-initiative/vitiligo-discovery-suite](https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite)),
 driven through headless Chrome by a dependency-free DevTools driver (`cdp.mjs`, Node 22
 or later). Expected values are computed from the Space's JSON files, independently of
 `app.js`, so a check fails when the page shows something its data does not say.
@@ -13,7 +13,7 @@ and after, against the live Space.
 python -m http.server 8765 --directory exports/hf_space    # in one shell
 node tests/space/test_space.mjs http://127.0.0.1:8765 exports/hf_space /tmp/space-downloads
 TRACE=1 node tests/space/test_space.mjs ...                 # print every passing check
-node tests/space/test_space.mjs https://re-cep-vitiligo-curative-discovery.static.hf.space \
+node tests/space/test_space.mjs https://vitiligo-initiative-vitiligo-discovery-suite.static.hf.space \
   exports/hf_space /tmp/space-downloads                     # the live Space
 ```
 

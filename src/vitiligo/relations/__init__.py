@@ -7,7 +7,7 @@ test split before anything it reads reaches the graph. It produces the same
 eight relation types PubTator does, so the graph loader that checks
 PubTator's relations checks these too.
 
-The model in use is published as re-cep/vitiligo-relation-extractor on
+The model in use is published as vitiligo-initiative/vitiligo-relation-extractor on
 Hugging Face. It is BiomedBERT with ATLOP localized context pooling, closest-
 mention between-span pooling, and entity-type domain masking, trained first on
 PubTator's reading of 11,106 abstracts in this corpus, then on BioRED's 400
