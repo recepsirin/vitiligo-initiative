@@ -4,7 +4,7 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 33 pre-registration seals
+- Live SHA-256 verification of all 34 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
@@ -195,6 +195,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/repigmentation/trophic-receptor-rescue-preregistration.md",
         "forecasts/trophic-receptor-rescue-preregistration.sha256",
         "TROPHIC_5g melanocyte receptor-blindness rescue & acral repigmentation audit (6 GEO cohorts + ChEMBL 37 topical qualification)",
+    ),
+    (
+        "docs/durability/topical-coformulation-exposure-safety-preregistration.md",
+        "forecasts/topical-coformulation-exposure-safety-preregistration.sha256",
+        "Topical co-formulation J_max flux, viable-epidermis margin, human skin ADME (CES1/2 vs CYP3A4) & live openFDA FAERS safety audit",
     ),
 )
 
@@ -1009,6 +1014,45 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"(AUROC {float(r3b.get('auroc', 0.0)):.3f}); "
                     f"R4 hairless vitiligo (GSE302067) drops {r4.get('receptors_down_count')}/5 receptors (AUROC {float(r4.get('collapse_auroc', 0.0)):.3f}); "
                     f"R6 qualified {r6.get('n_qualified_addons')} KIT-clean topical add-ons ({', '.join(qual_drugs)}) across {len(r6.get('qualified_axes', []))} axes"
+                ),
+            }
+        )
+
+    tcs = _read_json_optional(
+        root / "docs/durability/data/topical-coformulation-exposure-safety.json"
+    )
+    if tcs:
+        summ = tcs.get("summary", {})
+        f1 = tcs.get("arm1_epidermal_flux_and_margin", {}).get("gate_f1", {})
+        f2 = tcs.get("arm1_epidermal_flux_and_margin", {}).get("gate_f2", {})
+        f3 = tcs.get("arm2_cutaneous_adme_expression", {}).get("gate_f3", {})
+        f4 = tcs.get("arm3_openfda_labels_and_faers", {}).get("gate_f4", {})
+        f5 = tcs.get("arm4_coformulation_matrix", {}).get("gate_f5", {})
+        audits.append(
+            {
+                "id": tcs.get("protocol_id"),
+                "domain": "Outcome 3/4 · Topical Co-Formulation Flux, Human Skin ADME & Live openFDA FAERS Safety",
+                "verdict": (
+                    f"{summ.get('gates_passed')}/{summ.get('gates_total')} PRIMARY PASS "
+                    f"(F1-F5 PASS; sole single-vehicle lead: {', '.join(f5.get('single_vehicle_compatible_leads', []))})"
+                ),
+                "passed": bool(
+                    f1.get("pass")
+                    and f2.get("pass")
+                    and f3.get("pass")
+                    and f4.get("pass")
+                    and f5.get("pass")
+                ),
+                "summary": (
+                    f"{summ.get('n_compounds_audited')} compounds + 3 human skin cohorts + live openFDA FAERS (< perturbation_in_vitro): "
+                    f"F1 flux AUROC {float(f1.get('auroc', 0.0)):.3f} (p={float(f1.get('mann_whitney_p_greater', 1.0)):.4f}); "
+                    f"F2 RUXOLITINIB margin {float(f2.get('ruxolitinib_margin_central', 0.0)):.1f}x, "
+                    f"{f2.get('n_leads_clearing_10x')}/5 add-ons >=10x ({', '.join(f2.get('leads_clearing_10x', []))}); "
+                    f"F3 PL/LS CES1 {float(f3.get('pl_ls_median_ces1_cpm', 0.0)):.1f} & CES2 {float(f3.get('pl_ls_median_ces2_cpm', 0.0)):.1f} "
+                    f"vs CYP3A4 {float(f3.get('pl_ls_median_cyp3a4_cpm', 0.0)):.2f} CPM (p={float(f3.get('wilcoxon_p_ces_gt_cyp3a4', 1.0)):.1e}); "
+                    f"F4 FAERS {len(f4.get('kit_controls_passing', []))}/{f4.get('kit_controls_total')} KIT controls vs "
+                    f"{len(f4.get('addon_leads_flagged', []))}/{f4.get('addon_leads_total')} add-ons flagged; "
+                    f"F5 single-vehicle lead: {', '.join(f5.get('single_vehicle_compatible_leads', []))}"
                 ),
             }
         )

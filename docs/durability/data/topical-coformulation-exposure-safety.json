@@ -1,0 +1,2077 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PREREG-TOPICAL-COFORMULATION-EXPOSURE-SAFETY-2026-V1",
+  "seal": {
+    "prereg_id": "PREREG-TOPICAL-COFORMULATION-EXPOSURE-SAFETY-2026-V1",
+    "seal_number": 34,
+    "verified": true,
+    "sha256": "b64e01f17e466a7010e2a6a30f261179c5b429ce5cba70c48bf4496583e5dd30",
+    "sha256_prefix": "b64e01f17e46",
+    "sealed_at_utc": "2026-12-25T18:17:19Z",
+    "doc_path": "docs/durability/topical-coformulation-exposure-safety-preregistration.md"
+  },
+  "generated_at_utc": "2026-12-25T18:25:06.943035+00:00",
+  "license": "Apache-2.0",
+  "causal_ladder_ceiling": "< perturbation_in_vitro",
+  "summary": {
+    "gates_passed": 5,
+    "gates_total": 5,
+    "gate_results": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": true
+    },
+    "n_compounds_audited": 20,
+    "f1_flux_auroc": 1.0,
+    "f1_flux_mwu_p": 0.00202020202020202,
+    "f2_ruxolitinib_margin": 148.76,
+    "f2_leads_clearing_10x": [
+      "ROFLUMILAST",
+      "VILAZODONE"
+    ],
+    "f3_pl_ls_ces1_cpm": 22.932,
+    "f3_pl_ls_ces2_cpm": 105.236,
+    "f3_pl_ls_cyp3a4_cpm": 0.267,
+    "f4_kit_controls_flagged": [
+      "IMATINIB",
+      "PAZOPANIB",
+      "PEXIDARTINIB"
+    ],
+    "f4_addon_leads_flagged": [],
+    "f5_single_vehicle_compatible_leads": [
+      "ROFLUMILAST"
+    ]
+  },
+  "arm1_epidermal_flux_and_margin": {
+    "central_cl_cap_cm_h": 0.1,
+    "sensitivity_cl_cap_cm_h": [
+      0.05,
+      0.2
+    ],
+    "per_compound": [
+      {
+        "drug": "RUXOLITINIB",
+        "role": "TOPICAL_BACKBONE",
+        "target": "JAK1",
+        "chembl_id": "CHEMBL1789941",
+        "max_phase": "4.0",
+        "desalted_smiles": "N#CC[C@H](C1CCCC1)n1cc(-c2ncnc3[nH]ccc23)cn1",
+        "mw": 306.37,
+        "clogp": 3.466,
+        "tpsa": 83.18,
+        "hbd": 1,
+        "hba": 4,
+        "rotatable_bonds": 4,
+        "qed": 0.8,
+        "potts_guy_log10_kp_cm_h": -2.128,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [],
+        "aromatic_proportion": 0.6087,
+        "esol_log10_s_mol_l": -4.11,
+        "esol_s_ug_ml": 23.8088,
+        "j_max_ug_cm2_h": 0.177313,
+        "log10_j_max_ug_cm2_h": -0.751,
+        "j_max_nmol_cm2_h": 0.578754,
+        "fu_epi": 0.0848,
+        "c_u_epi_central_nm": 490.908,
+        "c_u_epi_sensitivity_nm": [
+          245.454,
+          981.816
+        ],
+        "ic50_nm": 3.3,
+        "epidermal_margin_central": 148.76,
+        "epidermal_margin_sensitivity": [
+          74.38,
+          297.52
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 0,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "ROFLUMILAST",
+        "role": "TOPICAL_CONTROL_AND_LEAD",
+        "target": "PDE4B",
+        "chembl_id": "CHEMBL193240",
+        "max_phase": "4.0",
+        "desalted_smiles": "O=C(Nc1c(Cl)cncc1Cl)c1ccc(OC(F)F)c(OCC2CC2)c1",
+        "mw": 403.21,
+        "clogp": 5.031,
+        "tpsa": 60.45,
+        "hbd": 1,
+        "hba": 4,
+        "rotatable_bonds": 7,
+        "qed": 0.705,
+        "potts_guy_log10_kp_cm_h": -1.608,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [],
+        "aromatic_proportion": 0.4615,
+        "esol_log10_s_mol_l": -5.389,
+        "esol_s_ug_ml": 1.6465,
+        "j_max_ug_cm2_h": 0.040643,
+        "log10_j_max_ug_cm2_h": -1.391,
+        "j_max_nmol_cm2_h": 0.1008,
+        "fu_epi": 0.0151,
+        "c_u_epi_central_nm": 15.183,
+        "c_u_epi_sensitivity_nm": [
+          7.592,
+          30.367
+        ],
+        "ic50_nm": 0.69,
+        "epidermal_margin_central": 22.0,
+        "epidermal_margin_sensitivity": [
+          11.0,
+          44.01
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 0,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": true,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "CRISABOROLE",
+        "role": "TOPICAL_CONTROL",
+        "target": "PDE4B",
+        "chembl_id": "CHEMBL484785",
+        "max_phase": "4.0",
+        "desalted_smiles": "N#Cc1ccc(Oc2ccc3c(c2)COB3O)cc1",
+        "mw": 251.05,
+        "clogp": 1.568,
+        "tpsa": 62.48,
+        "hbd": 1,
+        "hba": 4,
+        "rotatable_bonds": 2,
+        "qed": 0.823,
+        "potts_guy_log10_kp_cm_h": -3.138,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "heavy_metal"
+        ],
+        "aromatic_proportion": 0.6316,
+        "esol_log10_s_mol_l": -2.72,
+        "esol_s_ug_ml": 478.6762,
+        "j_max_ug_cm2_h": 0.348271,
+        "log10_j_max_ug_cm2_h": -0.458,
+        "j_max_nmol_cm2_h": 1.387256,
+        "fu_epi": 0.4518,
+        "c_u_epi_central_nm": 6267.565,
+        "c_u_epi_sensitivity_nm": [
+          3133.783,
+          12535.13
+        ],
+        "ic50_nm": 134.9,
+        "epidermal_margin_central": 46.46,
+        "epidermal_margin_sensitivity": [
+          23.23,
+          92.92
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 0,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "DELGOCITINIB",
+        "role": "TOPICAL_CONTROL",
+        "target": "JAK1",
+        "chembl_id": "CHEMBL4297507",
+        "max_phase": "3.0",
+        "desalted_smiles": "C[C@H]1CN(C(=O)CC#N)[C@]12CCN(c1ncnc3[nH]ccc13)C2",
+        "mw": 310.36,
+        "clogp": 1.299,
+        "tpsa": 88.91,
+        "hbd": 1,
+        "hba": 5,
+        "rotatable_bonds": 2,
+        "qed": 0.903,
+        "potts_guy_log10_kp_cm_h": -3.691,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [],
+        "aromatic_proportion": 0.3913,
+        "esol_log10_s_mol_l": -2.74,
+        "esol_s_ug_ml": 564.5449,
+        "j_max_ug_cm2_h": 0.115025,
+        "log10_j_max_ug_cm2_h": -0.939,
+        "j_max_nmol_cm2_h": 0.370618,
+        "fu_epi": 0.529,
+        "c_u_epi_central_nm": 1960.709,
+        "c_u_epi_sensitivity_nm": [
+          980.355,
+          3921.418
+        ],
+        "ic50_nm": 2.8,
+        "epidermal_margin_central": 700.25,
+        "epidermal_margin_sensitivity": [
+          350.13,
+          1400.51
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 1,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "TAPINAROF",
+        "role": "TOPICAL_CONTROL",
+        "target": "AHR",
+        "chembl_id": "CHEMBL259571",
+        "max_phase": "4.0",
+        "desalted_smiles": "CC(C)c1c(O)cc(/C=C/c2ccccc2)cc1O",
+        "mw": 254.33,
+        "clogp": 4.392,
+        "tpsa": 40.46,
+        "hbd": 2,
+        "hba": 2,
+        "rotatable_bonds": 3,
+        "qed": 0.797,
+        "potts_guy_log10_kp_cm_h": -1.153,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "stilbene"
+        ],
+        "aromatic_proportion": 0.6316,
+        "esol_log10_s_mol_l": -4.453,
+        "esol_s_ug_ml": 8.9582,
+        "j_max_ug_cm2_h": 0.629695,
+        "log10_j_max_ug_cm2_h": -0.201,
+        "j_max_nmol_cm2_h": 2.475897,
+        "fu_epi": 0.0309,
+        "c_u_epi_central_nm": 765.753,
+        "c_u_epi_sensitivity_nm": [
+          382.876,
+          1531.505
+        ],
+        "ic50_nm": 100.0,
+        "epidermal_margin_central": 7.66,
+        "epidermal_margin_sensitivity": [
+          3.83,
+          15.32
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 0,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 2
+        }
+      },
+      {
+        "drug": "CLOBETASOL PROPIONATE",
+        "role": "TOPICAL_CONTROL",
+        "target": "NR3C1",
+        "chembl_id": "CHEMBL1159650",
+        "max_phase": "4.0",
+        "desalted_smiles": "CCC(=O)O[C@]1(C(=O)CCl)[C@@H](C)C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@@]3(F)[C@@H](O)C[C@@]21C",
+        "mw": 466.98,
+        "clogp": 4.103,
+        "tpsa": 80.67,
+        "hbd": 1,
+        "hba": 5,
+        "rotatable_bonds": 4,
+        "qed": 0.498,
+        "potts_guy_log10_kp_cm_h": -2.655,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "alkyl_halide"
+        ],
+        "aromatic_proportion": 0.0,
+        "esol_log10_s_mol_l": -5.056,
+        "esol_s_ug_ml": 4.1033,
+        "j_max_ug_cm2_h": 0.009072,
+        "log10_j_max_ug_cm2_h": -2.042,
+        "j_max_nmol_cm2_h": 0.019426,
+        "fu_epi": 0.0426,
+        "c_u_epi_central_nm": 8.279,
+        "c_u_epi_sensitivity_nm": [
+          4.139,
+          16.558
+        ],
+        "ic50_nm": 1.5,
+        "epidermal_margin_central": 5.52,
+        "epidermal_margin_sensitivity": [
+          2.76,
+          11.04
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 1,
+          "n_aliphatic_basic_amines": 0,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": true,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "TRETINOIN",
+        "role": "TOPICAL_CONTROL",
+        "target": "RARA",
+        "chembl_id": "CHEMBL38",
+        "max_phase": "4.0",
+        "desalted_smiles": "CC1=C(/C=C/C(C)=C/C=C/C(C)=C/C(=O)O)C(C)(C)CCC1",
+        "mw": 300.44,
+        "clogp": 5.603,
+        "tpsa": 37.3,
+        "hbd": 1,
+        "hba": 1,
+        "rotatable_bonds": 5,
+        "qed": 0.53,
+        "potts_guy_log10_kp_cm_h": -0.575,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "Michael_acceptor_1",
+          "polyene"
+        ],
+        "aromatic_proportion": 0.0,
+        "esol_log10_s_mol_l": -4.903,
+        "esol_s_ug_ml": 3.7596,
+        "j_max_ug_cm2_h": 1.00135,
+        "log10_j_max_ug_cm2_h": 0.001,
+        "j_max_nmol_cm2_h": 3.332944,
+        "fu_epi": 0.0079,
+        "c_u_epi_central_nm": 261.76,
+        "c_u_epi_sensitivity_nm": [
+          130.88,
+          523.521
+        ],
+        "ic50_nm": 10.0,
+        "epidermal_margin_central": 26.18,
+        "epidermal_margin_sensitivity": [
+          13.09,
+          52.35
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 0,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "MINOXIDIL",
+        "role": "TOPICAL_CONTROL",
+        "target": "KCNJ8",
+        "chembl_id": "CHEMBL802",
+        "max_phase": "4.0",
+        "desalted_smiles": "Nc1cc(N2CCCCC2)nc(N)[n+]1[O-]",
+        "mw": 209.25,
+        "clogp": -0.13,
+        "tpsa": 95.11,
+        "hbd": 2,
+        "hba": 5,
+        "rotatable_bonds": 1,
+        "qed": 0.496,
+        "potts_guy_log10_kp_cm_h": -4.089,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "N_oxide",
+          "quaternary_nitrogen_1"
+        ],
+        "aromatic_proportion": 0.4,
+        "esol_log10_s_mol_l": -1.285,
+        "esol_s_ug_ml": 10844.6482,
+        "j_max_ug_cm2_h": 0.884078,
+        "log10_j_max_ug_cm2_h": -0.054,
+        "j_max_nmol_cm2_h": 4.224983,
+        "fu_epi": 0.8337,
+        "c_u_epi_central_nm": 35222.1,
+        "c_u_epi_sensitivity_nm": [
+          17611.05,
+          70444.201
+        ],
+        "ic50_nm": null,
+        "epidermal_margin_central": null,
+        "epidermal_margin_sensitivity": null,
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 3,
+          "polybasic_ph5_ionization_drag": true,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "TACROLIMUS",
+        "role": "NON_PASSIVE_CONTROL",
+        "target": "FKBP1A",
+        "chembl_id": "CHEMBL269732",
+        "max_phase": "4.0",
+        "desalted_smiles": "C=CC[C@@H]1/C=C(\\C)C[C@H](C)C[C@H](OC)[C@H]2O[C@@](O)(C(=O)C(=O)N3CCCC[C@H]3C(=O)O[C@H](/C(C)=C/[C@@H]3CC[C@@H](O)[C@H](OC)C3)[C@H](C)[C@@H](O)CC1=O)[C@H](C)C[C@@H]2OC",
+        "mw": 804.03,
+        "clogp": 4.639,
+        "tpsa": 178.36,
+        "hbd": 3,
+        "hba": 12,
+        "rotatable_bonds": 7,
+        "qed": 0.185,
+        "potts_guy_log10_kp_cm_h": -4.331,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "diketo_group",
+          "isolated_alkene"
+        ],
+        "aromatic_proportion": 0.0,
+        "esol_log10_s_mol_l": -7.286,
+        "esol_s_ug_ml": 0.0417,
+        "j_max_ug_cm2_h": 2e-06,
+        "log10_j_max_ug_cm2_h": -5.711,
+        "j_max_nmol_cm2_h": 2e-06,
+        "fu_epi": 0.0235,
+        "c_u_epi_central_nm": 0.001,
+        "c_u_epi_sensitivity_nm": [
+          0.0,
+          0.001
+        ],
+        "ic50_nm": 0.5,
+        "epidermal_margin_central": 0.0,
+        "epidermal_margin_sensitivity": [
+          0.0,
+          0.0
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 1,
+          "n_aliphatic_basic_amines": 0,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": true,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "PIMECROLIMUS",
+        "role": "NON_PASSIVE_CONTROL",
+        "target": "FKBP1A",
+        "chembl_id": "CHEMBL1200686",
+        "max_phase": "4.0",
+        "desalted_smiles": "CC[C@@H]1/C=C(\\C)C[C@H](C)C[C@H](OC)[C@H]2O[C@@](O)(C(=O)C(=O)N3CCCC[C@H]3C(=O)O[C@H](/C(C)=C/[C@@H]3CC[C@H](Cl)[C@H](OC)C3)[C@H](C)[C@@H](O)CC1=O)[C@H](C)C[C@@H]2OC",
+        "mw": 810.47,
+        "clogp": 5.719,
+        "tpsa": 158.13,
+        "hbd": 2,
+        "hba": 11,
+        "rotatable_bonds": 6,
+        "qed": 0.146,
+        "potts_guy_log10_kp_cm_h": -3.603,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "alkyl_halide",
+          "diketo_group",
+          "isolated_alkene"
+        ],
+        "aromatic_proportion": 0.0,
+        "esol_log10_s_mol_l": -8.072,
+        "esol_s_ug_ml": 0.0069,
+        "j_max_ug_cm2_h": 2e-06,
+        "log10_j_max_ug_cm2_h": -5.767,
+        "j_max_nmol_cm2_h": 2e-06,
+        "fu_epi": 0.0069,
+        "c_u_epi_central_nm": 0.0,
+        "c_u_epi_sensitivity_nm": [
+          0.0,
+          0.0
+        ],
+        "ic50_nm": 2.0,
+        "epidermal_margin_central": 0.0,
+        "epidermal_margin_sensitivity": [
+          0.0,
+          0.0
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 1,
+          "n_aliphatic_basic_amines": 0,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": true,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "AFAMELANOTIDE",
+        "role": "NON_PASSIVE_CONTROL",
+        "target": "MC1R",
+        "chembl_id": "CHEMBL441738",
+        "max_phase": "4.0",
+        "desalted_smiles": "CCCC[C@H](NC(=O)[C@H](CO)NC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@H](CO)NC(C)=O)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](Cc1c[nH]cn1)C(=O)N[C@H](Cc1ccccc1)C(=O)N[C@@H](CCCNC(=N)N)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)NCC(=O)N[C@@H](CCCCN)C(=O)N1CCC[C@H]1C(=O)N[C@H](C(N)=O)C(C)C",
+        "mw": 1646.87,
+        "clogp": -4.1,
+        "tpsa": 642.98,
+        "hbd": 23,
+        "hba": 21,
+        "rotatable_bonds": 50,
+        "qed": 0.01,
+        "potts_guy_log10_kp_cm_h": -15.677,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "Aliphatic_long_chain",
+          "imine_1",
+          "imine_2"
+        ],
+        "aromatic_proportion": 0.2203,
+        "esol_log10_s_mol_l": -4.331,
+        "esol_s_ug_ml": 76.9156,
+        "j_max_ug_cm2_h": 0.0,
+        "log10_j_max_ug_cm2_h": -13.791,
+        "j_max_nmol_cm2_h": 0.0,
+        "fu_epi": 0.8337,
+        "c_u_epi_central_nm": 0.0,
+        "c_u_epi_sensitivity_nm": [
+          0.0,
+          0.0
+        ],
+        "ic50_nm": 0.87,
+        "epidermal_margin_central": 0.0,
+        "epidermal_margin_sensitivity": [
+          0.0,
+          0.0
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 3,
+          "polybasic_ph5_ionization_drag": true,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 1
+        }
+      },
+      {
+        "drug": "PAZOPANIB",
+        "role": "NON_PASSIVE_AND_KIT_CTRL",
+        "target": "KIT",
+        "chembl_id": "CHEMBL477772",
+        "max_phase": "4.0",
+        "desalted_smiles": "Cc1ccc(Nc2nccc(N(C)c3ccc4c(C)n(C)nc4c3)n2)cc1S(N)(=O)=O",
+        "mw": 437.53,
+        "clogp": 3.139,
+        "tpsa": 119.03,
+        "hbd": 2,
+        "hba": 7,
+        "rotatable_bonds": 5,
+        "qed": 0.492,
+        "potts_guy_log10_kp_cm_h": -3.16,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [],
+        "aromatic_proportion": 0.6774,
+        "esol_log10_s_mol_l": -4.702,
+        "esol_s_ug_ml": 8.6988,
+        "j_max_ug_cm2_h": 0.006015,
+        "log10_j_max_ug_cm2_h": -2.221,
+        "j_max_nmol_cm2_h": 0.013747,
+        "fu_epi": 0.119,
+        "c_u_epi_central_nm": 16.357,
+        "c_u_epi_sensitivity_nm": [
+          8.178,
+          32.713
+        ],
+        "ic50_nm": 74.0,
+        "epidermal_margin_central": 0.22,
+        "epidermal_margin_sensitivity": [
+          0.11,
+          0.44
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 2,
+          "polybasic_ph5_ionization_drag": true,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "IMATINIB",
+        "role": "KIT_FAERS_CONTROL",
+        "target": "KIT",
+        "chembl_id": "CHEMBL941",
+        "max_phase": "4.0",
+        "desalted_smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+        "mw": 493.62,
+        "clogp": 4.59,
+        "tpsa": 86.28,
+        "hbd": 2,
+        "hba": 7,
+        "rotatable_bonds": 7,
+        "qed": 0.389,
+        "potts_guy_log10_kp_cm_h": -2.472,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [],
+        "aromatic_proportion": 0.6486,
+        "esol_log10_s_mol_l": -5.81,
+        "esol_s_ug_ml": 0.7643,
+        "j_max_ug_cm2_h": 0.002577,
+        "log10_j_max_ug_cm2_h": -2.589,
+        "j_max_nmol_cm2_h": 0.00522,
+        "fu_epi": 0.0248,
+        "c_u_epi_central_nm": 1.294,
+        "c_u_epi_sensitivity_nm": [
+          0.647,
+          2.587
+        ],
+        "ic50_nm": 100.0,
+        "epidermal_margin_central": 0.01,
+        "epidermal_margin_sensitivity": [
+          0.01,
+          0.03
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 3,
+          "polybasic_ph5_ionization_drag": true,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "SUNITINIB",
+        "role": "KIT_FAERS_CONTROL",
+        "target": "KIT",
+        "chembl_id": "CHEMBL535",
+        "max_phase": "4.0",
+        "desalted_smiles": "CCN(CC)CCNC(=O)c1c(C)[nH]c(/C=C2\\C(=O)Nc3ccc(F)cc32)c1C",
+        "mw": 398.48,
+        "clogp": 3.335,
+        "tpsa": 77.23,
+        "hbd": 3,
+        "hba": 3,
+        "rotatable_bonds": 7,
+        "qed": 0.626,
+        "potts_guy_log10_kp_cm_h": -2.783,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "Michael_acceptor_1"
+        ],
+        "aromatic_proportion": 0.3793,
+        "esol_log10_s_mol_l": -4.23,
+        "esol_s_ug_ml": 23.4472,
+        "j_max_ug_cm2_h": 0.038656,
+        "log10_j_max_ug_cm2_h": -1.413,
+        "j_max_nmol_cm2_h": 0.097008,
+        "fu_epi": 0.0973,
+        "c_u_epi_central_nm": 94.375,
+        "c_u_epi_sensitivity_nm": [
+          47.187,
+          188.75
+        ],
+        "ic50_nm": 13.0,
+        "epidermal_margin_central": 7.26,
+        "epidermal_margin_sensitivity": [
+          3.63,
+          14.52
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 1,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "PEXIDARTINIB",
+        "role": "KIT_FAERS_CONTROL",
+        "target": "KIT",
+        "chembl_id": "CHEMBL3813873",
+        "max_phase": "4.0",
+        "desalted_smiles": "FC(F)(F)c1ccc(CNc2ccc(Cc3c[nH]c4ncc(Cl)cc34)cn2)cn1",
+        "mw": 417.82,
+        "clogp": 5.228,
+        "tpsa": 66.49,
+        "hbd": 2,
+        "hba": 4,
+        "rotatable_bonds": 5,
+        "qed": 0.466,
+        "potts_guy_log10_kp_cm_h": -1.557,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [],
+        "aromatic_proportion": 0.7241,
+        "esol_log10_s_mol_l": -5.93,
+        "esol_s_ug_ml": 0.4909,
+        "j_max_ug_cm2_h": 0.01362,
+        "log10_j_max_ug_cm2_h": -1.866,
+        "j_max_nmol_cm2_h": 0.032598,
+        "fu_epi": 0.012,
+        "c_u_epi_central_nm": 3.926,
+        "c_u_epi_sensitivity_nm": [
+          1.963,
+          7.852
+        ],
+        "ic50_nm": 12.0,
+        "epidermal_margin_central": 0.33,
+        "epidermal_margin_sensitivity": [
+          0.16,
+          0.65
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 1,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "MAVORIXAFOR",
+        "role": "ADDON_LEAD",
+        "target": "CXCR4",
+        "chembl_id": "CHEMBL518924",
+        "max_phase": "4.0",
+        "desalted_smiles": "NCCCCN(Cc1nc2ccccc2[nH]1)[C@H]1CCCc2cccnc21",
+        "mw": 349.48,
+        "clogp": 3.576,
+        "tpsa": 70.83,
+        "hbd": 2,
+        "hba": 4,
+        "rotatable_bonds": 7,
+        "qed": 0.64,
+        "potts_guy_log10_kp_cm_h": -2.313,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "Aliphatic_long_chain"
+        ],
+        "aromatic_proportion": 0.5769,
+        "esol_log10_s_mol_l": -4.225,
+        "esol_s_ug_ml": 20.8374,
+        "j_max_ug_cm2_h": 0.101385,
+        "log10_j_max_ug_cm2_h": -0.994,
+        "j_max_nmol_cm2_h": 0.290103,
+        "fu_epi": 0.0755,
+        "c_u_epi_central_nm": 219.009,
+        "c_u_epi_sensitivity_nm": [
+          109.505,
+          438.019
+        ],
+        "ic50_nm": 22.9,
+        "epidermal_margin_central": 9.56,
+        "epidermal_margin_sensitivity": [
+          4.78,
+          19.13
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 2,
+          "polybasic_ph5_ionization_drag": true,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "NETARSUDIL",
+        "role": "ADDON_LEAD",
+        "target": "ROCK1",
+        "chembl_id": "CHEMBL4594250",
+        "max_phase": "4.0",
+        "desalted_smiles": "Cc1ccc(C(=O)OCc2ccc([C@@H](CN)C(=O)Nc3ccc4cnccc4c3)cc2)c(C)c1",
+        "mw": 453.54,
+        "clogp": 4.89,
+        "tpsa": 94.31,
+        "hbd": 2,
+        "hba": 5,
+        "rotatable_bonds": 7,
+        "qed": 0.389,
+        "potts_guy_log10_kp_cm_h": -2.015,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [],
+        "aromatic_proportion": 0.6471,
+        "esol_log10_s_mol_l": -5.749,
+        "esol_s_ug_ml": 0.8075,
+        "j_max_ug_cm2_h": 0.007806,
+        "log10_j_max_ug_cm2_h": -2.108,
+        "j_max_nmol_cm2_h": 0.017212,
+        "fu_epi": 0.0177,
+        "c_u_epi_central_nm": 3.042,
+        "c_u_epi_sensitivity_nm": [
+          1.521,
+          6.083
+        ],
+        "ic50_nm": 17.78,
+        "epidermal_margin_central": 0.17,
+        "epidermal_margin_sensitivity": [
+          0.09,
+          0.34
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 1,
+          "n_aliphatic_basic_amines": 1,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": true,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "VILAZODONE",
+        "role": "ADDON_LEAD",
+        "target": "HTR1A",
+        "chembl_id": "CHEMBL439849",
+        "max_phase": "4.0",
+        "desalted_smiles": "N#Cc1ccc2[nH]cc(CCCCN3CCN(c4ccc5oc(C(N)=O)cc5c4)CC3)c2c1",
+        "mw": 441.54,
+        "clogp": 4.03,
+        "tpsa": 102.29,
+        "hbd": 2,
+        "hba": 5,
+        "rotatable_bonds": 7,
+        "qed": 0.422,
+        "potts_guy_log10_kp_cm_h": -2.552,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "Aliphatic_long_chain"
+        ],
+        "aromatic_proportion": 0.5455,
+        "esol_log10_s_mol_l": -5.058,
+        "esol_s_ug_ml": 3.8627,
+        "j_max_ug_cm2_h": 0.010834,
+        "log10_j_max_ug_cm2_h": -1.965,
+        "j_max_nmol_cm2_h": 0.024537,
+        "fu_epi": 0.0462,
+        "c_u_epi_central_nm": 11.332,
+        "c_u_epi_sensitivity_nm": [
+          5.666,
+          22.663
+        ],
+        "ic50_nm": 0.4,
+        "epidermal_margin_central": 28.33,
+        "epidermal_margin_sensitivity": [
+          14.16,
+          56.66
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 2,
+          "polybasic_ph5_ionization_drag": true,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "MARAVIROC",
+        "role": "ADDON_LEAD",
+        "target": "CCR5",
+        "chembl_id": "CHEMBL256907",
+        "max_phase": "4.0",
+        "desalted_smiles": "Cc1nnc(C(C)C)n1[C@H]1C[C@H]2CC[C@@H](C1)N2CC[C@H](NC(=O)C1CCC(F)(F)CC1)c1ccccc1",
+        "mw": 513.68,
+        "clogp": 5.951,
+        "tpsa": 63.05,
+        "hbd": 1,
+        "hba": 4,
+        "rotatable_bonds": 8,
+        "qed": 0.474,
+        "potts_guy_log10_kp_cm_h": -1.628,
+        "bos_meinardi_mw_le_500": false,
+        "pains_alerts": [],
+        "brenk_alerts": [],
+        "aromatic_proportion": 0.2973,
+        "esol_log10_s_mol_l": -6.466,
+        "esol_s_ug_ml": 0.1757,
+        "j_max_ug_cm2_h": 0.004135,
+        "log10_j_max_ug_cm2_h": -2.383,
+        "j_max_nmol_cm2_h": 0.00805,
+        "fu_epi": 0.0053,
+        "c_u_epi_central_nm": 0.425,
+        "c_u_epi_sensitivity_nm": [
+          0.212,
+          0.849
+        ],
+        "ic50_nm": 1.29,
+        "epidermal_margin_central": 0.33,
+        "epidermal_margin_sensitivity": [
+          0.16,
+          0.66
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 1,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      },
+      {
+        "drug": "IGURATIMOD",
+        "role": "DOWNGRADED_WATCH",
+        "target": "MIF",
+        "chembl_id": "CHEMBL2107455",
+        "max_phase": "3.0",
+        "desalted_smiles": "CS(=O)(=O)Nc1cc2occ(NC=O)c(=O)c2cc1Oc1ccccc1",
+        "mw": 374.37,
+        "clogp": 2.525,
+        "tpsa": 114.71,
+        "hbd": 2,
+        "hba": 6,
+        "rotatable_bonds": 6,
+        "qed": 0.641,
+        "potts_guy_log10_kp_cm_h": -3.211,
+        "bos_meinardi_mw_le_500": true,
+        "pains_alerts": [],
+        "brenk_alerts": [
+          "aldehyde"
+        ],
+        "aromatic_proportion": 0.6154,
+        "esol_log10_s_mol_l": -3.811,
+        "esol_s_ug_ml": 57.8192,
+        "j_max_ug_cm2_h": 0.035577,
+        "log10_j_max_ug_cm2_h": -1.449,
+        "j_max_nmol_cm2_h": 0.095031,
+        "fu_epi": 0.215,
+        "c_u_epi_central_nm": 204.291,
+        "c_u_epi_sensitivity_nm": [
+          102.145,
+          408.582
+        ],
+        "ic50_nm": 6760.8,
+        "epidermal_margin_central": 0.03,
+        "epidermal_margin_sensitivity": [
+          0.02,
+          0.06
+        ],
+        "chemistry_flags": {
+          "n_hydrolyzable_esters": 0,
+          "n_aliphatic_basic_amines": 0,
+          "polybasic_ph5_ionization_drag": false,
+          "ester_hydrolysis_prodrug_flag": false,
+          "has_catechol_oxidation_alert": false,
+          "n_phenols": 0
+        }
+      }
+    ],
+    "gate_f1": {
+      "pass": true,
+      "verdict": "PASS",
+      "auroc": 1.0,
+      "mann_whitney_p_greater": 0.00202020202020202,
+      "topical_controls_median_log10_jmax": -0.605,
+      "non_passive_controls_median_log10_jmax": -5.739
+    },
+    "gate_f2": {
+      "pass": true,
+      "verdict": "PASS",
+      "ruxolitinib_margin_central": 148.76,
+      "leads_clearing_10x": [
+        "ROFLUMILAST",
+        "VILAZODONE"
+      ],
+      "n_leads_clearing_10x": 2
+    }
+  },
+  "arm2_cutaneous_adme_expression": {
+    "n_biopsies_gse311770": 105,
+    "n_cells_gse298871": 19834,
+    "gse298871_lineage_counts": {
+      "Keratinocyte": 8565,
+      "Melanocyte": 308,
+      "Fibroblast": 4340,
+      "Endothelial": 5123,
+      "T_Cell": 944,
+      "Myeloid": 554
+    },
+    "per_gene": {
+      "CES1": {
+        "symbol": "CES1",
+        "gse311770_all105_median_cpm": 29.944,
+        "gse311770_pl_ls_median_cpm": 22.932,
+        "gse311770_pl_ls_pct_ge_1cpm": 100.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.098,
+            "pct_positive": 1.98
+          },
+          "Melanocyte": {
+            "mean_cp10k": 1.053,
+            "pct_positive": 22.73
+          },
+          "Fibroblast": {
+            "mean_cp10k": 1.2,
+            "pct_positive": 20.88
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.007,
+            "pct_positive": 0.23
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.036,
+            "pct_positive": 1.08
+          }
+        },
+        "gse234070_unstim_mean_tpm": 20.85,
+        "gse234070_ifng_stim_mean_tpm": 48.7,
+        "gse234070_jak1_kd_mean_tpm": 66.12
+      },
+      "CES2": {
+        "symbol": "CES2",
+        "gse311770_all105_median_cpm": 106.982,
+        "gse311770_pl_ls_median_cpm": 105.236,
+        "gse311770_pl_ls_pct_ge_1cpm": 100.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.396,
+            "pct_positive": 14.13
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.142,
+            "pct_positive": 4.55
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.214,
+            "pct_positive": 5.58
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.166,
+            "pct_positive": 7.4
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.139,
+            "pct_positive": 2.44
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.166,
+            "pct_positive": 5.05
+          }
+        },
+        "gse234070_unstim_mean_tpm": 12.21,
+        "gse234070_ifng_stim_mean_tpm": 22.21,
+        "gse234070_jak1_kd_mean_tpm": 20.57
+      },
+      "CYP3A4": {
+        "symbol": "CYP3A4",
+        "gse311770_all105_median_cpm": 0.376,
+        "gse311770_pl_ls_median_cpm": 0.267,
+        "gse311770_pl_ls_pct_ge_1cpm": 21.6,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.003,
+            "pct_positive": 0.09
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.04
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          }
+        },
+        "gse234070_unstim_mean_tpm": 0.0,
+        "gse234070_ifng_stim_mean_tpm": 0.0,
+        "gse234070_jak1_kd_mean_tpm": 0.04
+      },
+      "CYP3A5": {
+        "symbol": "CYP3A5",
+        "gse311770_all105_median_cpm": 62.771,
+        "gse311770_pl_ls_median_cpm": 61.559,
+        "gse311770_pl_ls_pct_ge_1cpm": 100.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.396,
+            "pct_positive": 9.71
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.009,
+            "pct_positive": 0.65
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.051,
+            "pct_positive": 1.31
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.017,
+            "pct_positive": 0.72
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.032,
+            "pct_positive": 0.53
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.035,
+            "pct_positive": 1.08
+          }
+        },
+        "gse234070_unstim_mean_tpm": 0.85,
+        "gse234070_ifng_stim_mean_tpm": 2.44,
+        "gse234070_jak1_kd_mean_tpm": 4.48
+      },
+      "CYP2C9": {
+        "symbol": "CYP2C9",
+        "gse311770_all105_median_cpm": 0.949,
+        "gse311770_pl_ls_median_cpm": 0.582,
+        "gse311770_pl_ls_pct_ge_1cpm": 39.2,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.04
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.001,
+            "pct_positive": 0.04
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          }
+        },
+        "gse234070_unstim_mean_tpm": 0.13,
+        "gse234070_ifng_stim_mean_tpm": 0.05,
+        "gse234070_jak1_kd_mean_tpm": 0.05
+      },
+      "CYP2D6": {
+        "symbol": "CYP2D6",
+        "gse311770_all105_median_cpm": 0.0,
+        "gse311770_pl_ls_median_cpm": 0.0,
+        "gse311770_pl_ls_pct_ge_1cpm": 3.9,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.038,
+            "pct_positive": 1.69
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.017,
+            "pct_positive": 0.97
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.011,
+            "pct_positive": 0.37
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.022,
+            "pct_positive": 0.82
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.008,
+            "pct_positive": 0.11
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.033,
+            "pct_positive": 0.72
+          }
+        },
+        "gse234070_unstim_mean_tpm": 0.34,
+        "gse234070_ifng_stim_mean_tpm": 1.46,
+        "gse234070_jak1_kd_mean_tpm": 2.14
+      },
+      "CYP1A1": {
+        "symbol": "CYP1A1",
+        "gse311770_all105_median_cpm": 0.243,
+        "gse311770_pl_ls_median_cpm": 0.228,
+        "gse311770_pl_ls_pct_ge_1cpm": 31.4,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.044,
+            "pct_positive": 1.06
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.007,
+            "pct_positive": 0.32
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.002,
+            "pct_positive": 0.09
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.488,
+            "pct_positive": 10.13
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          }
+        },
+        "gse234070_unstim_mean_tpm": 20.7,
+        "gse234070_ifng_stim_mean_tpm": 31.4,
+        "gse234070_jak1_kd_mean_tpm": 29.32
+      },
+      "CYP1B1": {
+        "symbol": "CYP1B1",
+        "gse311770_all105_median_cpm": 64.888,
+        "gse311770_pl_ls_median_cpm": 55.592,
+        "gse311770_pl_ls_pct_ge_1cpm": 100.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.232,
+            "pct_positive": 7.34
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.183,
+            "pct_positive": 7.14
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.757,
+            "pct_positive": 12.37
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.355,
+            "pct_positive": 9.86
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.031,
+            "pct_positive": 0.32
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.017,
+            "pct_positive": 1.08
+          }
+        },
+        "gse234070_unstim_mean_tpm": 14.36,
+        "gse234070_ifng_stim_mean_tpm": 35.64,
+        "gse234070_jak1_kd_mean_tpm": 34.41
+      },
+      "CYP2E1": {
+        "symbol": "CYP2E1",
+        "gse311770_all105_median_cpm": 2.466,
+        "gse311770_pl_ls_median_cpm": 2.639,
+        "gse311770_pl_ls_pct_ge_1cpm": 84.3,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.048,
+            "pct_positive": 2.25
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.021,
+            "pct_positive": 0.41
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.009,
+            "pct_positive": 0.39
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.037,
+            "pct_positive": 0.64
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.02,
+            "pct_positive": 1.99
+          }
+        },
+        "gse234070_unstim_mean_tpm": 1.07,
+        "gse234070_ifng_stim_mean_tpm": 0.84,
+        "gse234070_jak1_kd_mean_tpm": 0.84
+      },
+      "UGT1A1": {
+        "symbol": "UGT1A1",
+        "gse311770_all105_median_cpm": 7.208,
+        "gse311770_pl_ls_median_cpm": 6.09,
+        "gse311770_pl_ls_pct_ge_1cpm": 100.0,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.006,
+            "pct_positive": 0.27
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.001,
+            "pct_positive": 0.02
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          }
+        },
+        "gse234070_unstim_mean_tpm": 0.0,
+        "gse234070_ifng_stim_mean_tpm": 0.0,
+        "gse234070_jak1_kd_mean_tpm": 0.0
+      },
+      "ABCB1": {
+        "symbol": "ABCB1",
+        "gse311770_all105_median_cpm": 5.815,
+        "gse311770_pl_ls_median_cpm": 4.995,
+        "gse311770_pl_ls_pct_ge_1cpm": 94.1,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.806,
+            "pct_positive": 16.77
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.789,
+            "pct_positive": 14.94
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.397,
+            "pct_positive": 7.95
+          },
+          "Endothelial": {
+            "mean_cp10k": 2.136,
+            "pct_positive": 35.39
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.229,
+            "pct_positive": 3.71
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.668,
+            "pct_positive": 14.44
+          }
+        },
+        "gse234070_unstim_mean_tpm": 1.07,
+        "gse234070_ifng_stim_mean_tpm": 1.58,
+        "gse234070_jak1_kd_mean_tpm": 1.52
+      },
+      "ABCG2": {
+        "symbol": "ABCG2",
+        "gse311770_all105_median_cpm": 1.451,
+        "gse311770_pl_ls_median_cpm": 1.485,
+        "gse311770_pl_ls_pct_ge_1cpm": 58.8,
+        "gse298871_by_lineage": {
+          "Keratinocyte": {
+            "mean_cp10k": 0.006,
+            "pct_positive": 0.37
+          },
+          "Melanocyte": {
+            "mean_cp10k": 0.0,
+            "pct_positive": 0.0
+          },
+          "Fibroblast": {
+            "mean_cp10k": 0.027,
+            "pct_positive": 0.67
+          },
+          "Endothelial": {
+            "mean_cp10k": 0.15,
+            "pct_positive": 5.95
+          },
+          "T_Cell": {
+            "mean_cp10k": 0.007,
+            "pct_positive": 0.21
+          },
+          "Myeloid": {
+            "mean_cp10k": 0.029,
+            "pct_positive": 0.72
+          }
+        },
+        "gse234070_unstim_mean_tpm": 0.33,
+        "gse234070_ifng_stim_mean_tpm": 0.44,
+        "gse234070_jak1_kd_mean_tpm": 0.41
+      }
+    },
+    "gate_f3": {
+      "pass": true,
+      "verdict": "PASS",
+      "wilcoxon_p_ces_gt_cyp3a4": 2.917717369616875e-19,
+      "all105_median_max_ces_cpm": 107.041,
+      "all105_median_cyp3a4_cpm": 0.376,
+      "pl_ls_median_ces1_cpm": 22.932,
+      "pl_ls_median_ces2_cpm": 105.236,
+      "pl_ls_median_cyp3a4_cpm": 0.267
+    }
+  },
+  "arm3_openfda_labels_and_faers": {
+    "queried_at_utc": "2026-12-25T18:25:06.942016+00:00",
+    "faers_background": {
+      "grand_total_reports": 21053772,
+      "depigmentation_cluster_reports": 5547,
+      "irritation_cluster_reports": 69026,
+      "depigmentation_pts": [
+        "VITILIGO",
+        "SKIN DEPIGMENTATION",
+        "SKIN HYPOPIGMENTATION",
+        "LEUKODERMA"
+      ],
+      "irritation_pts": [
+        "APPLICATION SITE ERYTHEMA",
+        "APPLICATION SITE IRRITATION",
+        "APPLICATION SITE PAIN",
+        "APPLICATION SITE PRURITUS",
+        "DERMATITIS CONTACT"
+      ]
+    },
+    "fda_labels": {
+      "RUXOLITINIB": {
+        "brand_name": "OPZELURA",
+        "route": "TOPICAL",
+        "has_boxed_warning": true,
+        "boxed_warning_excerpt": "WARNING: SERIOUS INFECTIONS, MORTALITY, MALIGNANCY, MAJOR ADVERSE CARDIOVASCULAR EVENTS, AND THROMBOSIS SERIOUS INFECTIONS Patients treated with oral Janus kinase inhibitors for inflammatory conditions are at risk for developing serious infections that may lead to hospitalization or death [see Warnings and Precautions ...",
+        "vehicle_description_excerpt": "11 DESCRIPTION Ruxolitinib phosphate is a Janus kinase inhibitor with the chemical name ( R )-3-(4-(7 H -pyrrolo[2,3- d ]pyrimidin-4-yl)-1 H -pyrazol-1-yl)-3-cyclopentylpropanenitrile phosphate and a molecular weight of 404.36 g/mol. Ruxolitinib phosphate has the following structural formula: Ruxolitinib phosphate is a white to off-white to light yellow to light pink powder. OPZELURA (ruxolitinib) cream is a white to off-white oil-in-water, solubilized emulsion cream for topical use. Each gram of OPZELURA contains 15 mg of ruxolitinib (equivale...",
+        "drug_interactions_excerpt": "7 DRUG INTERACTIONS Drug interaction studies with OPZELURA have not been conducted. Ruxolitinib is known to be a substrate for cytochrome P450 3A4 (CYP3A4). Inhibitors of CYP3A4 may increase ruxolitinib systemic concentrations whereas inducers of CYP3A4 may decrease ruxolitinib systemic concentrations [see Clinical Pharmacology ( 12.3 )] . Strong Inhibitors of CYP3A4 Avoid concomitant use of OPZELURA with strong inhi...",
+        "adverse_reactions_excerpt": "6 ADVERSE REACTIONS In atopic dermatitis, the most common adverse reactions (incidence ≥ 1%) are nasopharyngitis, diarrhea, bronchitis, ear infection, eosinophil count increased, urticaria, folliculitis, tonsillitis, rhinorrhea, upper respiratory tract infection, COVID-19, application site reactions, pyrexia, and white blood cell decreased. ( 6 ) In nonsegmental vitiligo, the most common adverse reactions (incidence ...",
+        "cyp_enzymes_mentioned_in_label": [
+          "CYP3A4"
+        ]
+      },
+      "ROFLUMILAST": {
+        "brand_name": "ZORYVE",
+        "route": "TOPICAL",
+        "has_boxed_warning": false,
+        "boxed_warning_excerpt": "",
+        "vehicle_description_excerpt": "11 DESCRIPTION ZORYVE (roflumilast) cream is a white to off-white cream for topical use. The active ingredient, roflumilast, is a phosphodiesterase 4 (PDE4) inhibitor. Roflumilast is described chemically as 3-cyclopropylmethoxy- N -(3,5-dichloropyridin-4-yl)-4-(difluoromethoxy)benzamide. The empirical formula is C 17 H 14 Cl 2 F 2 N 2 O 3, and the molecular weight is 403.21. The structural formula is represented below: Roflumilast is practically insoluble in water and hexane, sparingly soluble in ethanol, and freely soluble in acetone. Each gra...",
+        "drug_interactions_excerpt": "7 DRUG INTERACTIONS Co-administration of roflumilast with systemic CYP3A4 inhibitors or dual inhibitors that inhibit both CYP3A4 and CYP1A2 simultaneously may increase roflumilast systemic exposure and may result in increased adverse reactions. If these products are co-administered with ZORYVE cream, weigh the potential for increased adverse reactions against benefit. ( 7.1 ) Co-administration of roflumilast with ora...",
+        "adverse_reactions_excerpt": "6 ADVERSE REACTIONS The most common adverse reactions (reported in ≥1% of subjects) are: Plaque Psoriasis: diarrhea, headache, insomnia, nausea, application site pain, upper respiratory tract infection, and urinary tract infection. ( 6.1 ) Atopic Dermatitis: headache, nausea, application site pain, diarrhea, vomiting, upper respiratory tract infection, rhinitis, and conjunctivitis. ( 6.1 ) To report SUSPECTED ADVERSE...",
+        "cyp_enzymes_mentioned_in_label": [
+          "CYP1A2",
+          "CYP3A4"
+        ]
+      },
+      "CRISABOROLE": {
+        "brand_name": "Eucrisa",
+        "route": "TOPICAL",
+        "has_boxed_warning": false,
+        "boxed_warning_excerpt": "",
+        "vehicle_description_excerpt": "11 DESCRIPTION EUCRISA contains 2% crisaborole (w/w) in a petrolatum-based, white to off-white ointment and is for topical use. The active ingredient, crisaborole, is a phosphodiesterase-4 (PDE-4) inhibitor. Crisaborole is described chemically as 5-(4-cyanophenoxy)-1,3-dihydro-1-hydroxy-[2,1]-benzoxaborole. The empirical formula is C 14 H 10 BNO 3 and the molecular weight is 251.1 g/mol. The structural formula is represented below: Crisaborole drug substance is freely soluble in common organic solvents such as isopropyl alcohol and propylene gl...",
+        "drug_interactions_excerpt": "",
+        "adverse_reactions_excerpt": "6 ADVERSE REACTIONS The most common adverse reaction occurring in ≥1% in subjects is application site pain. ( 6.1 ) To report SUSPECTED ADVERSE REACTIONS, contact Pfizer Inc. at 1-800-438-1985 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch. 6.1 Clinical Trials Experience Because clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be ...",
+        "cyp_enzymes_mentioned_in_label": []
+      },
+      "TAPINAROF": {
+        "brand_name": "VTAMA",
+        "route": "TOPICAL",
+        "has_boxed_warning": false,
+        "boxed_warning_excerpt": "",
+        "vehicle_description_excerpt": "11 DESCRIPTION VTAMA (tapinarof) cream contains tapinarof as the active ingredient. Tapinarof is an aryl hydrocarbon receptor agonist. Tapinarof is a white to pale brown powder. Chemically, tapinarof is 3, 5-dihydroxy-4-isopropyl- trans -stilbene, also known as (E)-2-isopropyl-5-styrylbenzene-1,3-diol, with the empirical formula C 17 H 18 O 2 , a molecular weight of 254.32, and the following structural formula. Each gram of VTAMA cream for topical use contains 10 mg of tapinarof in a white to off-white cream. VTAMA cream also contains the follo...",
+        "drug_interactions_excerpt": "",
+        "adverse_reactions_excerpt": "6 ADVERSE REACTIONS In plaque psoriasis, the most common adverse reactions (incidence ≥ 1%) were folliculitis, nasopharyngitis, contact dermatitis, headache, pruritus, and influenza. ( 6.1 ) In atopic dermatitis, the most common adverse reactions (incidence ≥ 1%) were upper respiratory tract infection, folliculitis, lower respiratory tract infection, headache, asthma, vomiting, ear infection, pain in extremity, and a...",
+        "cyp_enzymes_mentioned_in_label": []
+      },
+      "NETARSUDIL": {
+        "brand_name": "Rhopressa",
+        "route": "OPHTHALMIC",
+        "has_boxed_warning": false,
+        "boxed_warning_excerpt": "",
+        "vehicle_description_excerpt": "11 DESCRIPTION Netarsudil is a Rho kinase inhibitor. Its chemical name is (S)-4-(3-amino-1-(isoquinolin-6-yl-amino)-1-oxopropan-2-yl) benzyl 2,4-dimethylbenzoate dimesylate. The molecular formula of the free base is C 28 H 27 N 3 O 3 and the molecular formula of the dimesylate is C 30 H 35 N 3 O 9 S 2 . The molecular weight of the free base is 453.54 and the molecular weight of the dimesylate is 645.74. The chemical structure is: Netarsudil dimesylate is a light yellow-to-white powder that is freely soluble in water, soluble in methanol, sparin...",
+        "drug_interactions_excerpt": "",
+        "adverse_reactions_excerpt": "6 ADVERSE REACTIONS The most common adverse reaction is conjunctival hyperemia (53%). Other common adverse reactions, approximately 20% include: corneal verticillata, instillation site pain, and conjunctival hemorrhage. ( 6.1 ) To report SUSPECTED ADVERSE REACTIONS, contact Alcon Laboratories, Inc. at 1‑800-757-9195, or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch . 6.1 Clinical Trials Experience Because clinical st...",
+        "cyp_enzymes_mentioned_in_label": []
+      },
+      "MAVORIXAFOR": {
+        "brand_name": "XOLREMDI",
+        "route": "ORAL",
+        "has_boxed_warning": false,
+        "boxed_warning_excerpt": "",
+        "vehicle_description_excerpt": "11 DESCRIPTION Mavorixafor is an orally bioavailable CXC Chemokine Receptor 4 (CXCR4) antagonist [see Clinical Pharmacology (12.1) ] . The chemical name of the active ingredient, mavorixafor, is N 1 -(1 H -benzimidazol-2-ylmethyl)- N 1 -[(8 S )-5,6,7,8-tetrahydroquinolin-8-yl]butane-1,4-diamine. It has a molecular formula of C 21 H 27 N 5 and a molecular weight of 349.48 g/mol. Mavorixafor is of the S configuration and its structural formula is provided in Figure 1. Figure 1: Structural Formula Mavorixafor is optically active and is a white to ...",
+        "drug_interactions_excerpt": "7 DRUG INTERACTIONS Strong CYP3A4 inhibitors: Reduce XOLREMDI daily dosage. ( 2.2 , 7.1 ) P-gp inhibitors or moderate CYP3A4 inhibitors: Monitor more frequently for XOLREMDI adverse reactions and reduce XOLREMDI daily dosage if necessary. ( 7.1 ) Strong CYP3A4 Inducers: Avoid concomitant use. ( 7.1 ) CYP3A4 or P-gp substrates: Monitor more frequently for substrate adverse reactions unless otherwise recommended. ( 7.2...",
+        "adverse_reactions_excerpt": "6 ADVERSE REACTIONS The following clinically significant adverse reactions are described elsewhere in the labeling: QTc Interval Prolongation [see Warnings and Precautions (5.2) ] The most common adverse reactions (›10% and at a frequency higher than placebo) were: thrombocytopenia, pityriasis, rash, rhinitis, epistaxis, vomiting, and dizziness. ( 6.1 ) To report SUSPECTED ADVERSE REACTIONS, contact X4 Pharmaceutical...",
+        "cyp_enzymes_mentioned_in_label": [
+          "CYP3A4"
+        ]
+      },
+      "MARAVIROC": {
+        "brand_name": "Maraviroc",
+        "route": "ORAL",
+        "has_boxed_warning": true,
+        "boxed_warning_excerpt": "BOXED WARNING WARNING: HEPATOTOXICITY Hepatotoxicity has been reported with use of maraviroc tablets. Severe rash or evidence of a systemic allergic reaction (e.g., fever, eosinophilia, or elevated IgE) prior to the development of hepatotoxicity may occur. Patients with signs or symptoms of hepatitis or allergic reacti...",
+        "vehicle_description_excerpt": "11 DESCRIPTION Maraviroc is a selective, slowly reversible, small molecule antagonist of the interaction between human CCR5 and HIV-1 gp120. Blocking this interaction prevents CCR5-tropic HIV-1 entry into cells. Maraviroc is available as film-coated tablets for oral administration containing either 150 or 300 mg of maraviroc and the following inactive ingredients: colloidal silicon dioxide, lactose monohydrate, magnesium stearate, microcrystalline cellulose, sodium starch glycolate. The tablets are coated with, Opadry II White contains lecithin...",
+        "drug_interactions_excerpt": "7 DRUG INTERACTIONS • Coadministration with CYP3A inhibitors, including protease inhibitors (except tipranavir/ritonavir), will increase the concentration of maraviroc. ( 7.1 ) • Coadministration with CYP3A inducers, including efavirenz, may decrease the concentration of maraviroc. ( 7.1 ) • Coadministration with St. John’s wort is not recommended. ( 7.1 ). 7.1 Effect of Concomitant Drugs on the Pharmacokinetics of M...",
+        "adverse_reactions_excerpt": "6 ADVERSE REACTIONS The following adverse reactions are discussed in other sections of the labeling: • Hepatotoxicity [ see Boxed Warning, Warnings and Precautions ( 5.1 ) ] • Severe Skin and Hypersensitivity Reactions [ see Warnings and Precautions ( 5.2 ) ] • Cardiovascular Events [ see Warnings and Precautions ( 5.3 ) ] • The most common adverse events in treatment-experienced adult subjects (greater than 8% incid...",
+        "cyp_enzymes_mentioned_in_label": []
+      },
+      "VILAZODONE": {
+        "brand_name": "VILAZODONE HYDROCHLORIDE",
+        "route": "ORAL",
+        "has_boxed_warning": true,
+        "boxed_warning_excerpt": "WARNING: SUICIDAL THOUGHTS AND BEHAVIORS Antidepressants increased the risk of suicidal thoughts and behaviors in pediatric and young adult patients in short-term studies. Closely monitor all antidepressant-treated patients for clinical worsening and for emergence of suicidal thoughts and behaviors [see Warnings and Pr...",
+        "vehicle_description_excerpt": "11 DESCRIPTION Vilazodone hydrochloride tablets for oral administration contain vilazodone hydrochloride (HCl), a selective serotonin reuptake inhibitor and a 5HT 1A receptor partial agonist. Vilazodone HCl is 2-benzofurancarboxamide, 5-[4-[4-(5-cyano-1 H -indol-3-yl)butyl]-1-piperazinyl]-, hydrochloride (1:1). Its molecular weight is 477.99. The structural formula is: In addition to the active ingredient, vilazodone hydrochloride tablets contain microcrystalline cellulose, colloidal silicon dioxide, sodium starch glycolate, magnesium stearate,...",
+        "drug_interactions_excerpt": "7 DRUG INTERACTIONS •CYP3A4 Inhibitors: The vilazodone hydrochloride tablet dose should not exceed 20 mg once daily when co-administered with strong CYP3A4 inhibitors (2.4, 7). •CYP3A4 Inducers: Consider increasing vilazodone hydrochloride tablets dosage by 2-fold, up to 80 mg once-daily over 1 to 2 weeks when used concomitantly with strong CYP3A4 inducers for greater than 14 days (2.4, 7). 7.1 Drugs Having Clinicall...",
+        "adverse_reactions_excerpt": "6 ADVERSE REACTIONS The following adverse reactions are discussed in greater detail in other sections of the labeling: • Suicidal Thoughts and Behaviors in Adolescents and Young Adults [see Warnings and Precautions (5.1)]. • Serotonin Syndrome [see Warnings and Precautions (5.2)]. • Increased Risk of Bleeding [see Warnings and Precautions (5.3)]. • Activation of Mania or Hypomania [see Warnings and Precautions (5.4)]...",
+        "cyp_enzymes_mentioned_in_label": [
+          "CYP3A4"
+        ]
+      }
+    },
+    "faers_disproportionality": {
+      "PAZOPANIB": {
+        "drug": "PAZOPANIB",
+        "total_faers_reports": 26971,
+        "depigmentation_reports": 84,
+        "depigmentation_rate_pct": 0.3114,
+        "depigmentation_stats": {
+          "a": 84,
+          "b": 26887,
+          "c": 5463,
+          "d": 21021338,
+          "ror": 12.022,
+          "ci95_low": 9.688,
+          "ci95_high": 14.918,
+          "fisher_p_greater": 4.905513874530986e-59
+        },
+        "irritation_reports": 3,
+        "irritation_rate_pct": 0.0111,
+        "irritation_stats": {
+          "a": 3,
+          "b": 26968,
+          "c": 69023,
+          "d": 20957778,
+          "ror": 0.034,
+          "ci95_low": 0.011,
+          "ci95_high": 0.105,
+          "fisher_p_greater": 1.0
+        }
+      },
+      "IMATINIB": {
+        "drug": "IMATINIB",
+        "total_faers_reports": 41786,
+        "depigmentation_reports": 55,
+        "depigmentation_rate_pct": 0.1316,
+        "depigmentation_stats": {
+          "a": 55,
+          "b": 41731,
+          "c": 5492,
+          "d": 21006494,
+          "ror": 5.041,
+          "ci95_low": 3.865,
+          "ci95_high": 6.576,
+          "fisher_p_greater": 2.640715497244731e-21
+        },
+        "irritation_reports": 5,
+        "irritation_rate_pct": 0.012,
+        "irritation_stats": {
+          "a": 5,
+          "b": 41781,
+          "c": 69021,
+          "d": 20942965,
+          "ror": 0.036,
+          "ci95_low": 0.015,
+          "ci95_high": 0.087,
+          "fisher_p_greater": 1.0
+        }
+      },
+      "SUNITINIB": {
+        "drug": "SUNITINIB",
+        "total_faers_reports": 39145,
+        "depigmentation_reports": 26,
+        "depigmentation_rate_pct": 0.0664,
+        "depigmentation_stats": {
+          "a": 26,
+          "b": 39119,
+          "c": 5521,
+          "d": 21009106,
+          "ror": 2.529,
+          "ci95_low": 1.72,
+          "ci95_high": 3.718,
+          "fisher_p_greater": 2.8626816509398908e-05
+        },
+        "irritation_reports": 9,
+        "irritation_rate_pct": 0.023,
+        "irritation_stats": {
+          "a": 9,
+          "b": 39136,
+          "c": 69017,
+          "d": 20945610,
+          "ror": 0.07,
+          "ci95_low": 0.036,
+          "ci95_high": 0.134,
+          "fisher_p_greater": 1.0
+        }
+      },
+      "PEXIDARTINIB": {
+        "drug": "PEXIDARTINIB",
+        "total_faers_reports": 717,
+        "depigmentation_reports": 9,
+        "depigmentation_rate_pct": 1.2552,
+        "depigmentation_stats": {
+          "a": 9,
+          "b": 708,
+          "c": 5538,
+          "d": 21047517,
+          "ror": 48.312,
+          "ci95_low": 25.02,
+          "ci95_high": 93.287,
+          "fisher_p_greater": 6.745474428968299e-13
+        },
+        "irritation_reports": 2,
+        "irritation_rate_pct": 0.2789,
+        "irritation_stats": {
+          "a": 2,
+          "b": 715,
+          "c": 69024,
+          "d": 20984031,
+          "ror": 0.85,
+          "ci95_low": 0.212,
+          "ci95_high": 3.407,
+          "fisher_p_greater": 0.6811778310311238
+        }
+      },
+      "RUXOLITINIB": {
+        "drug": "RUXOLITINIB",
+        "total_faers_reports": 73257,
+        "depigmentation_reports": 193,
+        "depigmentation_rate_pct": 0.2635,
+        "depigmentation_stats": {
+          "a": 193,
+          "b": 73064,
+          "c": 5354,
+          "d": 20975161,
+          "ror": 10.349,
+          "ci95_low": 8.963,
+          "ci95_high": 11.949,
+          "fisher_p_greater": 4.6006745817694785e-121
+        },
+        "irritation_reports": 224,
+        "irritation_rate_pct": 0.3058,
+        "irritation_stats": {
+          "a": 224,
+          "b": 73033,
+          "c": 68802,
+          "d": 20911713,
+          "ror": 0.932,
+          "ci95_low": 0.817,
+          "ci95_high": 1.063,
+          "fisher_p_greater": 0.8603227181182485
+        }
+      },
+      "ROFLUMILAST": {
+        "drug": "ROFLUMILAST",
+        "total_faers_reports": 7259,
+        "depigmentation_reports": 3,
+        "depigmentation_rate_pct": 0.0413,
+        "depigmentation_stats": {
+          "a": 3,
+          "b": 7256,
+          "c": 5544,
+          "d": 21040969,
+          "ror": 1.569,
+          "ci95_low": 0.506,
+          "ci95_high": 4.868,
+          "fisher_p_greater": 0.29965243084480986
+        },
+        "irritation_reports": 44,
+        "irritation_rate_pct": 0.6061,
+        "irritation_stats": {
+          "a": 44,
+          "b": 7215,
+          "c": 68982,
+          "d": 20977531,
+          "ror": 1.855,
+          "ci95_low": 1.379,
+          "ci95_high": 2.495,
+          "fisher_p_greater": 0.00012917724037355332
+        }
+      },
+      "MAVORIXAFOR": {
+        "drug": "MAVORIXAFOR",
+        "total_faers_reports": 8,
+        "depigmentation_reports": 0,
+        "depigmentation_rate_pct": 0.0,
+        "depigmentation_stats": {
+          "a": 0,
+          "b": 8,
+          "c": 5547,
+          "d": 21048217,
+          "ror": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": null,
+          "fisher_p_greater": 1.0
+        },
+        "irritation_reports": 0,
+        "irritation_rate_pct": 0.0,
+        "irritation_stats": {
+          "a": 0,
+          "b": 8,
+          "c": 69026,
+          "d": 20984738,
+          "ror": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": null,
+          "fisher_p_greater": 1.0
+        }
+      },
+      "NETARSUDIL": {
+        "drug": "NETARSUDIL",
+        "total_faers_reports": 2917,
+        "depigmentation_reports": 1,
+        "depigmentation_rate_pct": 0.0343,
+        "depigmentation_stats": {
+          "a": 1,
+          "b": 2916,
+          "c": 5546,
+          "d": 21045309,
+          "ror": 1.301,
+          "ci95_low": 0.183,
+          "ci95_high": 9.243,
+          "fisher_p_greater": 0.5363806029436357
+        },
+        "irritation_reports": 5,
+        "irritation_rate_pct": 0.1714,
+        "irritation_stats": {
+          "a": 5,
+          "b": 2912,
+          "c": 69021,
+          "d": 20981834,
+          "ror": 0.522,
+          "ci95_low": 0.217,
+          "ci95_high": 1.255,
+          "fisher_p_greater": 0.9615549523683765
+        }
+      },
+      "MARAVIROC": {
+        "drug": "MARAVIROC",
+        "total_faers_reports": 2292,
+        "depigmentation_reports": 0,
+        "depigmentation_rate_pct": 0.0,
+        "depigmentation_stats": {
+          "a": 0,
+          "b": 2292,
+          "c": 5547,
+          "d": 21045933,
+          "ror": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": null,
+          "fisher_p_greater": 1.0
+        },
+        "irritation_reports": 1,
+        "irritation_rate_pct": 0.0436,
+        "irritation_stats": {
+          "a": 1,
+          "b": 2291,
+          "c": 69025,
+          "d": 20982455,
+          "ror": 0.133,
+          "ci95_low": 0.019,
+          "ci95_high": 0.942,
+          "fisher_p_greater": 0.9994617616449207
+        }
+      },
+      "VILAZODONE": {
+        "drug": "VILAZODONE",
+        "total_faers_reports": 9233,
+        "depigmentation_reports": 3,
+        "depigmentation_rate_pct": 0.0325,
+        "depigmentation_stats": {
+          "a": 3,
+          "b": 9230,
+          "c": 5544,
+          "d": 21038995,
+          "ror": 1.233,
+          "ci95_low": 0.398,
+          "ci95_high": 3.826,
+          "fisher_p_greater": 0.4388249687678825
+        },
+        "irritation_reports": 16,
+        "irritation_rate_pct": 0.1733,
+        "irritation_stats": {
+          "a": 16,
+          "b": 9217,
+          "c": 69010,
+          "d": 20975529,
+          "ror": 0.528,
+          "ci95_low": 0.323,
+          "ci95_high": 0.862,
+          "fisher_p_greater": 0.998337943468218
+        }
+      },
+      "CRISABOROLE": {
+        "drug": "CRISABOROLE",
+        "total_faers_reports": 9605,
+        "depigmentation_reports": 22,
+        "depigmentation_rate_pct": 0.229,
+        "depigmentation_stats": {
+          "a": 22,
+          "b": 9583,
+          "c": 5525,
+          "d": 21038642,
+          "ror": 8.742,
+          "ci95_low": 5.749,
+          "ci95_high": 13.294,
+          "fisher_p_greater": 5.612273128050078e-14
+        },
+        "irritation_reports": 1621,
+        "irritation_rate_pct": 16.8766,
+        "irritation_stats": {
+          "a": 1621,
+          "b": 7984,
+          "c": 67405,
+          "d": 20976762,
+          "ror": 63.184,
+          "ci95_low": 59.867,
+          "ci95_high": 66.685,
+          "fisher_p_greater": 0.0
+        }
+      },
+      "TAPINAROF": {
+        "drug": "TAPINAROF",
+        "total_faers_reports": 1974,
+        "depigmentation_reports": 3,
+        "depigmentation_rate_pct": 0.152,
+        "depigmentation_stats": {
+          "a": 3,
+          "b": 1971,
+          "c": 5544,
+          "d": 21046254,
+          "ror": 5.778,
+          "ci95_low": 1.861,
+          "ci95_high": 17.937,
+          "fisher_p_greater": 0.015935274749684928
+        },
+        "irritation_reports": 275,
+        "irritation_rate_pct": 13.9311,
+        "irritation_stats": {
+          "a": 275,
+          "b": 1699,
+          "c": 68751,
+          "d": 20983047,
+          "ror": 49.4,
+          "ci95_low": 43.482,
+          "ci95_high": 56.125,
+          "fisher_p_greater": 0.0
+        }
+      },
+      "TACROLIMUS": {
+        "drug": "TACROLIMUS",
+        "total_faers_reports": 160104,
+        "depigmentation_reports": 59,
+        "depigmentation_rate_pct": 0.0369,
+        "depigmentation_stats": {
+          "a": 59,
+          "b": 160045,
+          "c": 5488,
+          "d": 20888180,
+          "ror": 1.403,
+          "ci95_low": 1.086,
+          "ci95_high": 1.814,
+          "fisher_p_greater": 0.008051704918144132
+        },
+        "irritation_reports": 168,
+        "irritation_rate_pct": 0.1049,
+        "irritation_stats": {
+          "a": 168,
+          "b": 159936,
+          "c": 68858,
+          "d": 20824810,
+          "ror": 0.318,
+          "ci95_low": 0.273,
+          "ci95_high": 0.37,
+          "fisher_p_greater": 1.0
+        }
+      }
+    },
+    "gate_f4": {
+      "pass": true,
+      "verdict": "PASS",
+      "kit_controls_passing": [
+        "IMATINIB",
+        "PAZOPANIB",
+        "PEXIDARTINIB"
+      ],
+      "kit_controls_total": 4,
+      "addon_leads_flagged": [],
+      "addon_leads_total": 5
+    }
+  },
+  "arm4_coformulation_matrix": {
+    "backbone": "RUXOLITINIB 1.5% cream (pH ~5.0 O/W emulsion)",
+    "pair_cards": [
+      {
+        "pair": "RUXOLITINIB + ROFLUMILAST",
+        "addon_drug": "ROFLUMILAST",
+        "coformulation_tier": "SINGLE_VEHICLE_COMPATIBLE_LEAD",
+        "mw_da": 403.21,
+        "clogp": 5.031,
+        "esol_s_ug_ml": 1.6465,
+        "j_max_ug_cm2_h": 0.040643,
+        "c_u_epi_central_nm": 15.183,
+        "ic50_nm": 0.69,
+        "epidermal_margin_central": 22.0,
+        "epidermal_margin_sensitivity": [
+          11.0,
+          44.01
+        ],
+        "faers_depigmentation_reports": 3,
+        "faers_depigmentation_ror": 1.569,
+        "fda_label_brand": "ZORYVE",
+        "fda_label_cyp_mentions": [
+          "CYP1A2",
+          "CYP3A4"
+        ],
+        "chemistry_flags": [],
+        "vehicle_mitigation": "Neutral/weakly ionizable <=500 Da molecule compatible with pH 5.0-5.5 aqueous O/W cream (mirrors FDA-approved Opzelura & Zoryve emulsion vehicles); candidate for single-tube or layered Stage 2/3 test."
+      },
+      {
+        "pair": "RUXOLITINIB + MAVORIXAFOR",
+        "addon_drug": "MAVORIXAFOR",
+        "coformulation_tier": "LOW_EXPOSURE_OR_SAFETY_BLOCKED",
+        "mw_da": 349.48,
+        "clogp": 3.576,
+        "esol_s_ug_ml": 20.8374,
+        "j_max_ug_cm2_h": 0.101385,
+        "c_u_epi_central_nm": 219.009,
+        "ic50_nm": 22.9,
+        "epidermal_margin_central": 9.56,
+        "epidermal_margin_sensitivity": [
+          4.78,
+          19.13
+        ],
+        "faers_depigmentation_reports": 0,
+        "faers_depigmentation_ror": 0.0,
+        "fda_label_brand": "XOLREMDI",
+        "fda_label_cyp_mentions": [
+          "CYP3A4"
+        ],
+        "chemistry_flags": [
+          "LOW_PASSIVE_EPIDERMAL_MARGIN",
+          "POLYBASIC_AMINE_PH5_DRAG (2 basic amines)"
+        ],
+        "vehicle_mitigation": "Requires chemical penetration enhancer or higher non-aqueous loading. Protonates at pH 4.5-5.5 acid-mantle cream pH (reducing unionized partitioning); test sequential dosing or pH 6.5-7.5 / fatty-acid ion-pair vehicle separately from Ruxolitinib pH 5 cream."
+      },
+      {
+        "pair": "RUXOLITINIB + NETARSUDIL",
+        "addon_drug": "NETARSUDIL",
+        "coformulation_tier": "LOW_EXPOSURE_OR_SAFETY_BLOCKED",
+        "mw_da": 453.54,
+        "clogp": 4.89,
+        "esol_s_ug_ml": 0.8075,
+        "j_max_ug_cm2_h": 0.007806,
+        "c_u_epi_central_nm": 3.042,
+        "ic50_nm": 17.78,
+        "epidermal_margin_central": 0.17,
+        "epidermal_margin_sensitivity": [
+          0.09,
+          0.34
+        ],
+        "faers_depigmentation_reports": 1,
+        "faers_depigmentation_ror": 1.301,
+        "fda_label_brand": "Rhopressa",
+        "fda_label_cyp_mentions": [],
+        "chemistry_flags": [
+          "LOW_PASSIVE_EPIDERMAL_MARGIN",
+          "ESTER_PRODRUG_HYDROLYSIS_RISK (1 ester)"
+        ],
+        "vehicle_mitigation": "Requires chemical penetration enhancer or higher non-aqueous loading. Susceptible to aqueous hydrolysis in O/W emulsions; formulate in anhydrous/low-water vehicle or apply sequentially (epidermal CES1/CES2 bioactivates locally to active metabolite)."
+      },
+      {
+        "pair": "RUXOLITINIB + VILAZODONE",
+        "addon_drug": "VILAZODONE",
+        "coformulation_tier": "SEQUENTIAL_OR_PH_TUNED_VEHICLE_NEEDED",
+        "mw_da": 441.54,
+        "clogp": 4.03,
+        "esol_s_ug_ml": 3.8627,
+        "j_max_ug_cm2_h": 0.010834,
+        "c_u_epi_central_nm": 11.332,
+        "ic50_nm": 0.4,
+        "epidermal_margin_central": 28.33,
+        "epidermal_margin_sensitivity": [
+          14.16,
+          56.66
+        ],
+        "faers_depigmentation_reports": 3,
+        "faers_depigmentation_ror": 1.233,
+        "fda_label_brand": "VILAZODONE HYDROCHLORIDE",
+        "fda_label_cyp_mentions": [
+          "CYP3A4"
+        ],
+        "chemistry_flags": [
+          "POLYBASIC_AMINE_PH5_DRAG (2 basic amines)"
+        ],
+        "vehicle_mitigation": "Protonates at pH 4.5-5.5 acid-mantle cream pH (reducing unionized partitioning); test sequential dosing or pH 6.5-7.5 / fatty-acid ion-pair vehicle separately from Ruxolitinib pH 5 cream."
+      },
+      {
+        "pair": "RUXOLITINIB + MARAVIROC",
+        "addon_drug": "MARAVIROC",
+        "coformulation_tier": "LOW_EXPOSURE_OR_SAFETY_BLOCKED",
+        "mw_da": 513.68,
+        "clogp": 5.951,
+        "esol_s_ug_ml": 0.1757,
+        "j_max_ug_cm2_h": 0.004135,
+        "c_u_epi_central_nm": 0.425,
+        "ic50_nm": 1.29,
+        "epidermal_margin_central": 0.33,
+        "epidermal_margin_sensitivity": [
+          0.16,
+          0.66
+        ],
+        "faers_depigmentation_reports": 0,
+        "faers_depigmentation_ror": 0.0,
+        "fda_label_brand": "Maraviroc",
+        "fda_label_cyp_mentions": [],
+        "chemistry_flags": [
+          "LOW_PASSIVE_EPIDERMAL_MARGIN",
+          "MW_GT_500_DA"
+        ],
+        "vehicle_mitigation": "Requires chemical penetration enhancer or higher non-aqueous loading. Exceeds 500 Da Bos-Meinardi rule; use permeation enhancer or sequential delivery."
+      }
+    ],
+    "gate_f5": {
+      "pass": true,
+      "verdict": "PASS",
+      "single_vehicle_compatible_leads": [
+        "ROFLUMILAST"
+      ],
+      "n_pairs_evaluated": 5
+    }
+  }
+}

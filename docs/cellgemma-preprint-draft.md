@@ -4,7 +4,7 @@
 **Author:** Recep Sirin¹  
 **Affiliation:** ¹ Independent Researcher, The Vitiligo Initiative  
 **Keywords:** single-cell perturbation prediction; virtual cell foundation model; CellGemma; transfer learning; pre-registration; noise ceiling; vitiligo; human immunology  
-**Repository, Dataset & Archive:** https://github.com/recepsirin/vitiligo-initiative (Apache-2.0) · Hugging Face Benchmark (`18` configs, `515` scored runs): https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark · Zenodo Archive (`v1.6.1`): https://doi.org/10.5281/zenodo.25452855 (Concept DOI: https://doi.org/10.5281/zenodo.25288392)
+**Repository, Dataset & Archive:** https://github.com/recepsirin/vitiligo-initiative (Apache-2.0) · Hugging Face Benchmark (`18` configs, `515` scored runs): https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark · Zenodo Archive (`v1.7.0`): https://doi.org/10.5281/zenodo.25637393 (Concept DOI: https://doi.org/10.5281/zenodo.25288392)
 
 ---
 
@@ -162,7 +162,7 @@ Our audit yields an operational transfer-boundary map for researchers deploying 
 
 - **Source Code & Pre-Registration Seals (Apache-2.0):** https://github.com/recepsirin/vitiligo-initiative (`src/vitiligo/cellgemma/`, `scripts/cellgemma/build_cellgemma_hardened_stats.py`, `scripts/cellgemma/make_cellgemma_preprint_figures.py`, `docs/cellgemma-hardened-stats.json`, `docs/cellgemma-noise-ceiling-audit.json`).
 - **Unified Hugging Face Benchmark Dataset (Apache-2.0, `18` configs, `515` scored runs + biological noise ceilings):** https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark.
-- **Zenodo Archival Reproducibility Snapshot (`v1.6.1`, Apache-2.0, `344` checksummed files):** https://doi.org/10.5281/zenodo.25452855 (Concept DOI: https://doi.org/10.5281/zenodo.25288392).
+- **Zenodo Archival Reproducibility Snapshot (`v1.7.0`, Apache-2.0, `374` checksummed files):** https://doi.org/10.5281/zenodo.25637393 (Concept DOI: https://doi.org/10.5281/zenodo.25288392).
 - **Interactive Explorer:** https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite.
 - **Evaluated Upstream Model:** https://huggingface.co/google/cellgemma-e4b (Apache-2.0).
 
@@ -196,4 +196,4 @@ Our audit yields an operational transfer-boundary map for researchers deploying 
 14. Rosmarin D, Passeron T, Pandya AG, et al. Two phase 3, randomized, controlled trials of ruxolitinib cream for vitiligo (`TRuE-V1/V2`). *N Engl J Med*. 2022;387(16):1445–1455. doi:10.1056/NEJMoa2118828. PMID:36260792.
 15. Passeron T, Lebwohl M, Lynde C, et al. Vitiligo biomarker CXCL10 correlates with clinical response to ruxolitinib cream in the phase 2 randomized TRuE-V mechanism-of-action trial (`NCT04896385`). *J Invest Dermatol*. 2026. doi:10.1016/j.jid.2026.09.857. PMID:42869214.
 16. Google DeepMind. `google/cellgemma-e4b`: Gemma 4 two-stage single-cell perturbation prediction model (`Apache-2.0`). *Hugging Face*. 2026. https://huggingface.co/google/cellgemma-e4b.
-17. Sirin R. Vitiligo Initiative `v1.6.1`: open evidence engine, knowledge graph, pre-registered validations, and wet-lab power package (`Apache-2.0`). *Zenodo*. 2026. doi:10.5281/zenodo.25452855.
+17. Sirin R. Vitiligo Initiative `v1.7.0`: open evidence engine, knowledge graph, pre-registered validations, Vitiligo-Bench, and wet-lab validation package (`Apache-2.0`). *Zenodo*. 2026. doi:10.5281/zenodo.25637393.

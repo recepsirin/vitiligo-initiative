@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 980" width="1480" height="980" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1480" height="980" fill="#ffffff"/>
+<text x="36" y="40" font-size="21" font-weight="700" fill="#111827">Seal #34: Topical Co-Formulation Flux, Cutaneous ADME &amp; Live openFDA FAERS Safety</text>
+<text x="36" y="62" font-size="12.5" fill="#4b5563">Protocol PREREG-TOPICAL-COFORMULATION-EXPOSURE-SAFETY-2026-V1 · SHA-256 b64e01f17e46 · 5/5 Primary Gates PASS · Strictly &lt; perturbation_in_vitro · Apache-2.0</text>
+<rect x="36" y="84" width="692" height="415" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="52" y="110" font-size="14" font-weight="700" fill="#111827">A. Saturated Stratum-Corneum Flux (log10 J_max) &amp; Margin</text>
+<text x="52" y="128" font-size="11.5" fill="#4b5563">F1 [PASS]: Topicals vs non-passive AUROC 1.000 (p=0.0020) · F2 [PASS]: RUX + 2/5 leads &gt;=10x</text>
+<line x1="241.5" y1="142" x2="241.5" y2="456" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="241.5" y="472" font-size="10" fill="#6b7280" text-anchor="middle">-8</text>
+<line x1="299.0" y1="142" x2="299.0" y2="456" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="299.0" y="472" font-size="10" fill="#6b7280" text-anchor="middle">-6</text>
+<line x1="356.5" y1="142" x2="356.5" y2="456" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="356.5" y="472" font-size="10" fill="#6b7280" text-anchor="middle">-4</text>
+<line x1="414.0" y1="142" x2="414.0" y2="456" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="414.0" y="472" font-size="10" fill="#6b7280" text-anchor="middle">-2</text>
+<line x1="471.5" y1="142" x2="471.5" y2="456" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="471.5" y="472" font-size="10" fill="#6b7280" text-anchor="middle">0</text>
+<line x1="529.0" y1="142" x2="529.0" y2="456" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="529.0" y="472" font-size="10" fill="#6b7280" text-anchor="middle">2</text>
+<text x="356.5" y="488" font-size="10.5" fill="#374151" text-anchor="middle">log10 J_max (µg / cm² / h)</text>
+<text x="176" y="160.0" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">TRETINOIN</text>
+<rect x="184.0" y="150.0" width="287.5" height="13" rx="2" fill="#60a5fa"/>
+<text x="539" y="160.0" font-size="10" fill="#374151">+0.00 | 26x</text>
+<text x="176" y="181.5" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">MINOXIDIL</text>
+<rect x="184.0" y="171.5" width="285.9" height="13" rx="2" fill="#60a5fa"/>
+<text x="539" y="181.5" font-size="10" fill="#374151">-0.05</text>
+<text x="176" y="203.0" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">TAPINAROF</text>
+<rect x="184.0" y="193.0" width="281.7" height="13" rx="2" fill="#60a5fa"/>
+<text x="539" y="203.0" font-size="10" fill="#374151">-0.20 | 7.7x</text>
+<text x="176" y="224.5" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">CRISABOROLE</text>
+<rect x="184.0" y="214.5" width="274.3" height="13" rx="2" fill="#60a5fa"/>
+<text x="539" y="224.5" font-size="10" fill="#374151">-0.46 | 46x</text>
+<text x="176" y="246.0" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">RUXOLITINIB</text>
+<rect x="184.0" y="236.0" width="265.9" height="13" rx="2" fill="#1d4ed8"/>
+<text x="539" y="246.0" font-size="10" fill="#374151">-0.75 | 149x</text>
+<text x="176" y="267.5" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">DELGOCITINIB</text>
+<rect x="184.0" y="257.5" width="260.5" height="13" rx="2" fill="#60a5fa"/>
+<text x="539" y="267.5" font-size="10" fill="#374151">-0.94 | 700x</text>
+<text x="176" y="289.0" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">MAVORIXAFOR</text>
+<rect x="184.0" y="279.0" width="258.9" height="13" rx="2" fill="#0f766e"/>
+<text x="539" y="289.0" font-size="10" fill="#374151">-0.99 | 9.6x</text>
+<text x="176" y="310.5" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">ROFLUMILAST</text>
+<rect x="184.0" y="300.5" width="247.5" height="13" rx="2" fill="#059669"/>
+<text x="539" y="310.5" font-size="10" fill="#374151">-1.39 | 22x</text>
+<text x="176" y="332.0" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">VILAZODONE</text>
+<rect x="184.0" y="322.0" width="231.0" height="13" rx="2" fill="#0f766e"/>
+<text x="539" y="332.0" font-size="10" fill="#374151">-1.97 | 28x</text>
+<text x="176" y="353.5" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">NETARSUDIL</text>
+<rect x="184.0" y="343.5" width="226.9" height="13" rx="2" fill="#0f766e"/>
+<text x="539" y="353.5" font-size="10" fill="#374151">-2.11 | 0.2x</text>
+<text x="176" y="375.0" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">PAZOPANIB</text>
+<rect x="184.0" y="365.0" width="223.6" height="13" rx="2" fill="#b91c1c"/>
+<text x="539" y="375.0" font-size="10" fill="#374151">-2.22 | 0.2x</text>
+<text x="176" y="396.5" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">MARAVIROC</text>
+<rect x="184.0" y="386.5" width="219.0" height="13" rx="2" fill="#0f766e"/>
+<text x="539" y="396.5" font-size="10" fill="#374151">-2.38 | 0.3x</text>
+<text x="176" y="418.0" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">TACROLIMUS</text>
+<rect x="184.0" y="408.0" width="123.3" height="13" rx="2" fill="#dc2626"/>
+<text x="539" y="418.0" font-size="10" fill="#374151">-5.71 | 0.0x</text>
+<text x="176" y="439.5" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">AFAMELANOTIDE</text>
+<rect x="184.0" y="429.5" width="3.0" height="13" rx="2" fill="#dc2626"/>
+<text x="539" y="439.5" font-size="10" fill="#374151">-13.79 | 0.0x</text>
+<rect x="748" y="84" width="696" height="415" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="764" y="110" font-size="14" font-weight="700" fill="#111827">B. Human Vitiligo Skin ADME Expression (GSE311770 + GSE298871)</text>
+<text x="764" y="128" font-size="11.5" fill="#4b5563">F3 [PASS]: PL/LS CES1 22.9, CES2 105.2 vs CYP3A4 0.267 CPM (p=2.9e-19)</text>
+<text x="1205" y="146" font-size="10.5" font-weight="700" fill="#374151">PL/LS CPM · Kerat / Mel / Myel (%+)</text>
+<text x="845" y="169.0" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">CES2</text>
+<rect x="853" y="158.0" width="340.0" height="15" rx="2.5" fill="#059669"/>
+<text x="1205" y="169.0" font-size="10" fill="#374151">105.2 | K 14% · M 5% · My 5%</text>
+<text x="845" y="194.5" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">CYP3A5</text>
+<rect x="853" y="183.5" width="301.4" height="15" rx="2.5" fill="#6366f1"/>
+<text x="1205" y="194.5" font-size="10" fill="#374151"> 61.6 | K 10% · M 1% · My 1%</text>
+<text x="845" y="220.0" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">CYP1B1</text>
+<rect x="853" y="209.0" width="294.1" height="15" rx="2.5" fill="#6366f1"/>
+<text x="1205" y="220.0" font-size="10" fill="#374151"> 55.6 | K 7% · M 7% · My 1%</text>
+<text x="845" y="245.5" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">CES1</text>
+<rect x="853" y="234.5" width="231.4" height="15" rx="2.5" fill="#059669"/>
+<text x="1205" y="245.5" font-size="10" fill="#374151"> 22.9 | K 2% · M 23% · My 1%</text>
+<text x="845" y="271.0" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">UGT1A1</text>
+<rect x="853" y="260.0" width="142.7" height="15" rx="2.5" fill="#6366f1"/>
+<text x="1205" y="271.0" font-size="10" fill="#374151">  6.1 | K 0% · M 0% · My 0%</text>
+<text x="845" y="296.5" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">ABCB1</text>
+<rect x="853" y="285.5" width="130.5" height="15" rx="2.5" fill="#2563eb"/>
+<text x="1205" y="296.5" font-size="10" fill="#374151">  5.0 | K 17% · M 15% · My 14%</text>
+<text x="845" y="322.0" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">CYP2E1</text>
+<rect x="853" y="311.0" width="94.1" height="15" rx="2.5" fill="#6366f1"/>
+<text x="1205" y="322.0" font-size="10" fill="#374151">  2.6 | K 2% · M 0% · My 2%</text>
+<text x="845" y="347.5" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">ABCG2</text>
+<rect x="853" y="336.5" width="66.3" height="15" rx="2.5" fill="#2563eb"/>
+<text x="1205" y="347.5" font-size="10" fill="#374151">  1.5 | K 0% · M 0% · My 1%</text>
+<text x="845" y="373.0" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">CYP2C9</text>
+<rect x="853" y="362.0" width="33.4" height="15" rx="2.5" fill="#6366f1"/>
+<text x="1205" y="373.0" font-size="10" fill="#374151">  0.6 | K 0% · M 0% · My 0%</text>
+<text x="845" y="398.5" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">CYP3A4</text>
+<rect x="853" y="387.5" width="17.2" height="15" rx="2.5" fill="#dc2626"/>
+<text x="1205" y="398.5" font-size="10" fill="#374151">  0.3 | K 0% · M 0% · My 0%</text>
+<text x="845" y="424.0" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">CYP1A1</text>
+<rect x="853" y="413.0" width="15.0" height="15" rx="2.5" fill="#6366f1"/>
+<text x="1205" y="424.0" font-size="10" fill="#374151">  0.2 | K 1% · M 0% · My 0%</text>
+<text x="845" y="449.5" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">CYP2D6</text>
+<rect x="853" y="438.5" width="2.0" height="15" rx="2.5" fill="#6366f1"/>
+<text x="1205" y="449.5" font-size="10" fill="#374151">  0.0 | K 2% · M 1% · My 1%</text>
+<text x="764" y="485" font-size="9.5" fill="#4b5563">Green: esterases (NETARSUDIL bioactivation) · Red: hepatic CYP3A4 (trace) · Indigo: CYP/UGT · Blue: ABC efflux</text>
+<rect x="36" y="518" width="692" height="430" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="52" y="544" font-size="14" font-weight="700" fill="#111827">C. Live openFDA FAERS Depigmentation / Vitiligo Signal (ROR)</text>
+<text x="52" y="562" font-size="11.5" fill="#4b5563">F4 [PASS]: 3/4 KIT controls flagged vs 0/5 add-on leads (N=21,053,772 FAERS)</text>
+<line x1="251.0" y1="578" x2="251.0" y2="902" stroke="#9ca3af" stroke-dasharray="4,3" stroke-width="1.2"/>
+<line x1="318.4" y1="578" x2="318.4" y2="902" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.2"/>
+<text x="322.4" y="575" font-size="9.5" font-weight="600" fill="#dc2626">ROR = 3 gate</text>
+<text x="208.5" y="917" font-size="10" fill="#6b7280" text-anchor="middle">0.5x</text>
+<text x="251.0" y="917" font-size="10" fill="#6b7280" text-anchor="middle">1x</text>
+<text x="336.0" y="917" font-size="10" fill="#6b7280" text-anchor="middle">4x</text>
+<text x="421.0" y="917" font-size="10" fill="#6b7280" text-anchor="middle">16x</text>
+<text x="506.0" y="917" font-size="10" fill="#6b7280" text-anchor="middle">64x</text>
+<text x="336.0" y="934" font-size="10.5" fill="#374151" text-anchor="middle">Reporting Odds Ratio (log2 scale, 95% Wald CI) · *RUXOLITINIB = indication-confounded</text>
+<text x="158" y="590" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">PAZOPANIB</text>
+<line x1="390.2" y1="586" x2="416.7" y2="586" stroke="#dc2626" stroke-width="2"/>
+<circle cx="403.5" cy="586" r="4.5" fill="#dc2626"/>
+<text x="516" y="590" font-size="10" fill="#374151">84/26,971 · ROR 12.02</text>
+<text x="158" y="616" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">IMATINIB</text>
+<line x1="333.9" y1="612" x2="366.5" y2="612" stroke="#dc2626" stroke-width="2"/>
+<circle cx="350.2" cy="612" r="4.5" fill="#dc2626"/>
+<text x="516" y="616" font-size="10" fill="#374151">55/41,786 · ROR 5.04</text>
+<text x="158" y="642" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">SUNITINIB</text>
+<line x1="284.3" y1="638" x2="331.5" y2="638" stroke="#dc2626" stroke-width="2"/>
+<circle cx="307.9" cy="638" r="4.5" fill="#dc2626"/>
+<text x="516" y="642" font-size="10" fill="#374151">26/39,145 · ROR 2.53</text>
+<text x="158" y="668" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">PEXIDARTINIB</text>
+<line x1="448.4" y1="664" x2="506.0" y2="664" stroke="#dc2626" stroke-width="2"/>
+<circle cx="488.8" cy="664" r="4.5" fill="#dc2626"/>
+<text x="516" y="668" font-size="10" fill="#374151">9/717 · ROR 48.31</text>
+<text x="158" y="694" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">RUXOLITINIB*</text>
+<line x1="385.5" y1="690" x2="403.1" y2="690" stroke="#2563eb" stroke-width="2"/>
+<circle cx="394.3" cy="690" r="4.5" fill="#2563eb"/>
+<text x="516" y="694" font-size="10" fill="#374151">193/73,257 · ROR 10.35</text>
+<text x="158" y="720" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">ROFLUMILAST</text>
+<line x1="209.2" y1="716" x2="348.0" y2="716" stroke="#059669" stroke-width="2"/>
+<circle cx="278.6" cy="716" r="4.5" fill="#059669"/>
+<text x="516" y="720" font-size="10" fill="#374151">3/7,259 · ROR 1.57</text>
+<text x="158" y="746" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">MAVORIXAFOR</text>
+<circle cx="166.0" cy="742" r="4" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<text x="516" y="746" font-size="10" fill="#374151">0/8 · 0 events (sparse N)</text>
+<text x="158" y="772" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">NETARSUDIL</text>
+<line x1="166.0" y1="768" x2="387.4" y2="768" stroke="#059669" stroke-width="2"/>
+<circle cx="267.1" cy="768" r="4.5" fill="#059669"/>
+<text x="516" y="772" font-size="10" fill="#374151">1/2,917 · ROR 1.30</text>
+<text x="158" y="798" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">MARAVIROC</text>
+<circle cx="166.0" cy="794" r="4" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<text x="516" y="798" font-size="10" fill="#374151">0/2,292 · 0 events</text>
+<text x="158" y="824" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">VILAZODONE</text>
+<line x1="194.5" y1="820" x2="333.3" y2="820" stroke="#059669" stroke-width="2"/>
+<circle cx="263.8" cy="820" r="4.5" fill="#059669"/>
+<text x="516" y="824" font-size="10" fill="#374151">3/9,233 · ROR 1.23</text>
+<text x="158" y="850" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">CRISABOROLE</text>
+<line x1="358.2" y1="846" x2="409.6" y2="846" stroke="#2563eb" stroke-width="2"/>
+<circle cx="383.9" cy="846" r="4.5" fill="#2563eb"/>
+<text x="516" y="850" font-size="10" fill="#374151">22/9,605 · ROR 8.74</text>
+<text x="158" y="876" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end">TAPINAROF</text>
+<line x1="289.1" y1="872" x2="428.0" y2="872" stroke="#2563eb" stroke-width="2"/>
+<circle cx="358.5" cy="872" r="4.5" fill="#2563eb"/>
+<text x="516" y="876" font-size="10" fill="#374151">3/1,974 · ROR 5.78</text>
+<rect x="748" y="518" width="696" height="430" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="764" y="544" font-size="14" font-weight="700" fill="#111827">D. RUXOLITINIB 1.5% Backbone Co-Formulation Blueprint (F5: PASS)</text>
+<text x="764" y="562" font-size="11.5" fill="#4b5563">Deterministic vehicle compatibility, pH/esterase traps, and Stage 2–3 formulation rules</text>
+<rect x="762" y="578" width="668" height="62" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="772" y="597" font-size="12" font-weight="700" fill="#111827">RUXOLITINIB + ROFLUMILAST</text>
+<rect x="1258" y="585" width="158" height="19" rx="9" fill="#dcfce7"/>
+<text x="1337" y="598" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">SINGLE VEHICLE</text>
+<text x="772" y="614" font-size="10.2" fill="#374151">MW 403.2 Da · cLogP 5.03 · Margin 22.0x · FAERS depig 3</text>
+<text x="772" y="630" font-size="10" fill="#6b7280">No chemical/pH flags</text>
+<rect x="762" y="649" width="668" height="62" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="772" y="668" font-size="12" font-weight="700" fill="#111827">RUXOLITINIB + MAVORIXAFOR</text>
+<rect x="1258" y="656" width="158" height="19" rx="9" fill="#fee2e2"/>
+<text x="1337" y="669" font-size="9.5" font-weight="700" fill="#991b1b" text-anchor="middle">LOW MARGIN / BLOCKED</text>
+<text x="772" y="685" font-size="10.2" fill="#374151">MW 349.5 Da · cLogP 3.58 · Margin 9.6x · FAERS depig 0</text>
+<text x="772" y="701" font-size="10" fill="#6b7280">LOW_PASSIVE_EPIDERMAL_MARGIN, POLYBASIC_AMINE_PH5_DRAG (2 basic amines)</text>
+<rect x="762" y="720" width="668" height="62" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="772" y="739" font-size="12" font-weight="700" fill="#111827">RUXOLITINIB + NETARSUDIL</text>
+<rect x="1258" y="727" width="158" height="19" rx="9" fill="#fee2e2"/>
+<text x="1337" y="740" font-size="9.5" font-weight="700" fill="#991b1b" text-anchor="middle">LOW MARGIN / BLOCKED</text>
+<text x="772" y="756" font-size="10.2" fill="#374151">MW 453.5 Da · cLogP 4.89 · Margin 0.2x · FAERS depig 1</text>
+<text x="772" y="772" font-size="10" fill="#6b7280">LOW_PASSIVE_EPIDERMAL_MARGIN, ESTER_PRODRUG_HYDROLYSIS_RISK (1 ester)</text>
+<rect x="762" y="791" width="668" height="62" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="772" y="810" font-size="12" font-weight="700" fill="#111827">RUXOLITINIB + VILAZODONE</text>
+<rect x="1258" y="798" width="158" height="19" rx="9" fill="#fef3c7"/>
+<text x="1337" y="811" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">SEQUENTIAL / pH TUNED</text>
+<text x="772" y="827" font-size="10.2" fill="#374151">MW 441.5 Da · cLogP 4.03 · Margin 28.3x · FAERS depig 3</text>
+<text x="772" y="843" font-size="10" fill="#6b7280">POLYBASIC_AMINE_PH5_DRAG (2 basic amines)</text>
+<rect x="762" y="862" width="668" height="62" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="772" y="881" font-size="12" font-weight="700" fill="#111827">RUXOLITINIB + MARAVIROC</text>
+<rect x="1258" y="869" width="158" height="19" rx="9" fill="#fee2e2"/>
+<text x="1337" y="882" font-size="9.5" font-weight="700" fill="#991b1b" text-anchor="middle">LOW MARGIN / BLOCKED</text>
+<text x="772" y="898" font-size="10.2" fill="#374151">MW 513.7 Da · cLogP 5.95 · Margin 0.3x · FAERS depig 0</text>
+<text x="772" y="914" font-size="10" fill="#6b7280">LOW_PASSIVE_EPIDERMAL_MARGIN, MW_GT_500_DA</text>
+</svg>

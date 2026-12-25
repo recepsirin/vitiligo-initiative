@@ -125,7 +125,7 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     assert "1/3,003" in cellgemma_html or "3,003" in cellgemma_html
     assert "NKG7" in cellgemma_html
     assert "sciplex" in cellgemma_html
-    assert "10.5281/zenodo.25452855" in cellgemma_html
+    assert "10.5281/zenodo.25637393" in cellgemma_html
     assert "<h2>7. References</h2>" in cellgemma_html
 
     forecasting_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[2][1])
@@ -150,7 +150,7 @@ def test_all_committed_figure_svgs_are_valid_xml() -> None:
         list((ROOT / "docs" / "figures").rglob("*.svg"))
         + list((ROOT / "docs" / "kinome" / "figures").rglob("*.svg"))
     )
-    assert len(svgs) == 30
+    assert len(svgs) == 31
     for svg in svgs:
         root = ET.parse(svg).getroot()
         assert root.tag.endswith("svg"), f"Unexpected root tag in {svg}: {root.tag}"

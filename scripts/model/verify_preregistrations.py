@@ -47,6 +47,7 @@ SEALS = {
     "docs/durability/human-genetics-druggability-preregistration.md": "forecasts/human-genetics-druggability-preregistration.sha256",
     "docs/durability/topical-potency-selectivity-preregistration.md": "forecasts/topical-potency-selectivity-preregistration.sha256",
     "docs/repigmentation/trophic-receptor-rescue-preregistration.md": "forecasts/trophic-receptor-rescue-preregistration.sha256",
+    "docs/durability/topical-coformulation-exposure-safety-preregistration.md": "forecasts/topical-coformulation-exposure-safety-preregistration.sha256",
 }
 
 

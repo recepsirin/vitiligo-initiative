@@ -25,8 +25,8 @@ def test_export_space_validations_round_trips_strict_json() -> None:
     raw = mod.serialize(payload)
     parsed = json.loads(raw.decode("utf-8"))
     assert parsed == payload
-    assert parsed["seals"]["verified"] == 33
-    assert parsed["seals"]["total"] == 33
+    assert parsed["seals"]["verified"] == 34
+    assert parsed["seals"]["total"] == 34
     assert parsed["mechanisms"]["total"] == 6
-    assert len(parsed["biomarker_and_perturbation_audits"]) == 22
+    assert len(parsed["biomarker_and_perturbation_audits"]) == 23
     assert parsed["outcome4_safety_audit"]["n_trials_with_posted_ae"] == 30
