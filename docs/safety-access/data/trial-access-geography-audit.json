@@ -1,0 +1,760 @@
+{
+  "schema_version": "1.0",
+  "corpus_retrieved_through": "2026-11-09",
+  "summary": {
+    "total_open_enrollment": 216,
+    "recruiting": 186,
+    "not_yet_recruiting": 30,
+    "interventional_open": 178,
+    "observational_open": 38,
+    "recent_2024_plus": 117,
+    "verify_stale_pre_2024": 99,
+    "pct_verify_stale": 45.8,
+    "ctgov_open": 68,
+    "non_ctgov_open": 148,
+    "pct_missed_by_ctgov_only": 68.5,
+    "recent_interventional_open": 95,
+    "recent_interventional_pediatric": 31,
+    "recent_interventional_non_ctgov": 41,
+    "pediatric_eligible_open": 72,
+    "adult_only_open": 84,
+    "age_unspecified_open": 60,
+    "pediatric_only_open": 7,
+    "countries_with_open_trials": 51,
+    "distinct_open_sites": 551,
+    "distinct_open_cities": 368,
+    "cross_registry_twins_merged": 18,
+    "eu_rollover_excluded": 1,
+    "active_closed_enrollment_excluded": {
+      "Enrolling by invitation": 4,
+      "Active, not recruiting": 22,
+      "Authorised (rollover/closed)": 1
+    }
+  },
+  "by_registry": [
+    {
+      "registry": "ClinicalTrials.gov",
+      "open_trials": 68
+    },
+    {
+      "registry": "CTRI (India)",
+      "open_trials": 49
+    },
+    {
+      "registry": "IRCT (Iran)",
+      "open_trials": 38
+    },
+    {
+      "registry": "ChiCTR (China)",
+      "open_trials": 34
+    },
+    {
+      "registry": "UMIN (Japan)",
+      "open_trials": 5
+    },
+    {
+      "registry": "ITMCTR (China, traditional medicine)",
+      "open_trials": 5
+    },
+    {
+      "registry": "DRKS (Germany)",
+      "open_trials": 5
+    },
+    {
+      "registry": "jRCT (Japan)",
+      "open_trials": 3
+    },
+    {
+      "registry": "PACTR (Africa)",
+      "open_trials": 3
+    },
+    {
+      "registry": "TCTR (Thailand)",
+      "open_trials": 3
+    },
+    {
+      "registry": "ISRCTN",
+      "open_trials": 1
+    },
+    {
+      "registry": "EU CTIS",
+      "open_trials": 1
+    },
+    {
+      "registry": "ReBEC (Brazil)",
+      "open_trials": 1
+    }
+  ],
+  "by_region": [
+    {
+      "region": "East & Southeast Asia",
+      "open_trials": 75,
+      "recent_open_trials": 40,
+      "interventional_open": 60,
+      "pediatric_eligible": 34,
+      "ctgov_trials": 28,
+      "non_ctgov_trials": 47,
+      "pct_missed_by_ctgov_only": 62.7,
+      "open_site_listings": 153
+    },
+    {
+      "region": "South Asia",
+      "open_trials": 56,
+      "recent_open_trials": 25,
+      "interventional_open": 48,
+      "pediatric_eligible": 4,
+      "ctgov_trials": 5,
+      "non_ctgov_trials": 51,
+      "pct_missed_by_ctgov_only": 91.1,
+      "open_site_listings": 9
+    },
+    {
+      "region": "Middle East & North Africa",
+      "open_trials": 51,
+      "recent_open_trials": 23,
+      "interventional_open": 49,
+      "pediatric_eligible": 25,
+      "ctgov_trials": 11,
+      "non_ctgov_trials": 40,
+      "pct_missed_by_ctgov_only": 78.4,
+      "open_site_listings": 11
+    },
+    {
+      "region": "Europe",
+      "open_trials": 18,
+      "recent_open_trials": 15,
+      "interventional_open": 8,
+      "pediatric_eligible": 4,
+      "ctgov_trials": 12,
+      "non_ctgov_trials": 6,
+      "pct_missed_by_ctgov_only": 33.3,
+      "open_site_listings": 210
+    },
+    {
+      "region": "North America",
+      "open_trials": 12,
+      "recent_open_trials": 12,
+      "interventional_open": 8,
+      "pediatric_eligible": 4,
+      "ctgov_trials": 12,
+      "non_ctgov_trials": 0,
+      "pct_missed_by_ctgov_only": 0.0,
+      "open_site_listings": 175
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "open_trials": 4,
+      "recent_open_trials": 3,
+      "interventional_open": 3,
+      "pediatric_eligible": 2,
+      "ctgov_trials": 3,
+      "non_ctgov_trials": 1,
+      "pct_missed_by_ctgov_only": 25.0,
+      "open_site_listings": 20
+    },
+    {
+      "region": "Oceania",
+      "open_trials": 1,
+      "recent_open_trials": 1,
+      "interventional_open": 1,
+      "pediatric_eligible": 0,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 0,
+      "pct_missed_by_ctgov_only": 0.0,
+      "open_site_listings": 3
+    },
+    {
+      "region": "Sub-Saharan Africa",
+      "open_trials": 0,
+      "recent_open_trials": 0,
+      "interventional_open": 0,
+      "pediatric_eligible": 0,
+      "ctgov_trials": 0,
+      "non_ctgov_trials": 0,
+      "pct_missed_by_ctgov_only": 0.0,
+      "open_site_listings": 0
+    }
+  ],
+  "by_country": [
+    {
+      "country": "China",
+      "region": "East & Southeast Asia",
+      "open_trials": 62,
+      "recent_open_trials": 35,
+      "pediatric_eligible": 25,
+      "ctgov_trials": 24,
+      "non_ctgov_trials": 38,
+      "open_site_listings": 135
+    },
+    {
+      "country": "India",
+      "region": "South Asia",
+      "open_trials": 52,
+      "recent_open_trials": 21,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 2,
+      "non_ctgov_trials": 50,
+      "open_site_listings": 6
+    },
+    {
+      "country": "Iran",
+      "region": "Middle East & North Africa",
+      "open_trials": 37,
+      "recent_open_trials": 11,
+      "pediatric_eligible": 19,
+      "ctgov_trials": 0,
+      "non_ctgov_trials": 37,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Egypt",
+      "region": "Middle East & North Africa",
+      "open_trials": 11,
+      "recent_open_trials": 9,
+      "pediatric_eligible": 5,
+      "ctgov_trials": 8,
+      "non_ctgov_trials": 3,
+      "open_site_listings": 8
+    },
+    {
+      "country": "United States",
+      "region": "North America",
+      "open_trials": 10,
+      "recent_open_trials": 10,
+      "pediatric_eligible": 3,
+      "ctgov_trials": 10,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 128
+    },
+    {
+      "country": "Germany",
+      "region": "Europe",
+      "open_trials": 9,
+      "recent_open_trials": 6,
+      "pediatric_eligible": 3,
+      "ctgov_trials": 4,
+      "non_ctgov_trials": 5,
+      "open_site_listings": 38
+    },
+    {
+      "country": "Japan",
+      "region": "East & Southeast Asia",
+      "open_trials": 8,
+      "recent_open_trials": 3,
+      "pediatric_eligible": 7,
+      "ctgov_trials": 2,
+      "non_ctgov_trials": 6,
+      "open_site_listings": 9
+    },
+    {
+      "country": "Italy",
+      "region": "Europe",
+      "open_trials": 7,
+      "recent_open_trials": 6,
+      "pediatric_eligible": 3,
+      "ctgov_trials": 5,
+      "non_ctgov_trials": 2,
+      "open_site_listings": 19
+    },
+    {
+      "country": "France",
+      "region": "Europe",
+      "open_trials": 6,
+      "recent_open_trials": 5,
+      "pediatric_eligible": 2,
+      "ctgov_trials": 5,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 45
+    },
+    {
+      "country": "Canada",
+      "region": "North America",
+      "open_trials": 5,
+      "recent_open_trials": 5,
+      "pediatric_eligible": 2,
+      "ctgov_trials": 5,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 44
+    },
+    {
+      "country": "Poland",
+      "region": "Europe",
+      "open_trials": 5,
+      "recent_open_trials": 4,
+      "pediatric_eligible": 2,
+      "ctgov_trials": 4,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 17
+    },
+    {
+      "country": "Hungary",
+      "region": "Europe",
+      "open_trials": 4,
+      "recent_open_trials": 3,
+      "pediatric_eligible": 2,
+      "ctgov_trials": 3,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 5
+    },
+    {
+      "country": "Pakistan",
+      "region": "South Asia",
+      "open_trials": 4,
+      "recent_open_trials": 4,
+      "pediatric_eligible": 3,
+      "ctgov_trials": 3,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 3
+    },
+    {
+      "country": "Spain",
+      "region": "Europe",
+      "open_trials": 4,
+      "recent_open_trials": 3,
+      "pediatric_eligible": 2,
+      "ctgov_trials": 3,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 19
+    },
+    {
+      "country": "United Kingdom",
+      "region": "Europe",
+      "open_trials": 4,
+      "recent_open_trials": 3,
+      "pediatric_eligible": 2,
+      "ctgov_trials": 3,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 14
+    },
+    {
+      "country": "Argentina",
+      "region": "Latin America & Caribbean",
+      "open_trials": 3,
+      "recent_open_trials": 3,
+      "pediatric_eligible": 2,
+      "ctgov_trials": 3,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 18
+    },
+    {
+      "country": "Austria",
+      "region": "Europe",
+      "open_trials": 3,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 2,
+      "open_site_listings": 2
+    },
+    {
+      "country": "Belgium",
+      "region": "Europe",
+      "open_trials": 3,
+      "recent_open_trials": 2,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 2,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 7
+    },
+    {
+      "country": "Netherlands",
+      "region": "Europe",
+      "open_trials": 3,
+      "recent_open_trials": 2,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 2,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 3
+    },
+    {
+      "country": "Portugal",
+      "region": "Europe",
+      "open_trials": 3,
+      "recent_open_trials": 2,
+      "pediatric_eligible": 2,
+      "ctgov_trials": 2,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 3
+    },
+    {
+      "country": "Switzerland",
+      "region": "Europe",
+      "open_trials": 3,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 2,
+      "open_site_listings": 10
+    },
+    {
+      "country": "Thailand",
+      "region": "East & Southeast Asia",
+      "open_trials": 3,
+      "recent_open_trials": 0,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 0,
+      "non_ctgov_trials": 3,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Brazil",
+      "region": "Latin America & Caribbean",
+      "open_trials": 2,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Bulgaria",
+      "region": "Europe",
+      "open_trials": 2,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 7
+    },
+    {
+      "country": "Czechia",
+      "region": "Europe",
+      "open_trials": 2,
+      "recent_open_trials": 2,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 2,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 3
+    },
+    {
+      "country": "Denmark",
+      "region": "Europe",
+      "open_trials": 2,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 2
+    },
+    {
+      "country": "Estonia",
+      "region": "Europe",
+      "open_trials": 2,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 2
+    },
+    {
+      "country": "Greece",
+      "region": "Europe",
+      "open_trials": 2,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 6
+    },
+    {
+      "country": "Indonesia",
+      "region": "East & Southeast Asia",
+      "open_trials": 2,
+      "recent_open_trials": 2,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 2,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 2
+    },
+    {
+      "country": "Ireland",
+      "region": "Europe",
+      "open_trials": 2,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Latvia",
+      "region": "Europe",
+      "open_trials": 2,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 1
+    },
+    {
+      "country": "Lithuania",
+      "region": "Europe",
+      "open_trials": 2,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Romania",
+      "region": "Europe",
+      "open_trials": 2,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 7
+    },
+    {
+      "country": "Taiwan",
+      "region": "East & Southeast Asia",
+      "open_trials": 2,
+      "recent_open_trials": 2,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 2,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 4
+    },
+    {
+      "country": "Turkey",
+      "region": "Middle East & North Africa",
+      "open_trials": 2,
+      "recent_open_trials": 2,
+      "pediatric_eligible": 0,
+      "ctgov_trials": 2,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 3
+    },
+    {
+      "country": "Australia",
+      "region": "Oceania",
+      "open_trials": 1,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 0,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 3
+    },
+    {
+      "country": "Colombia",
+      "region": "Latin America & Caribbean",
+      "open_trials": 1,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 2
+    },
+    {
+      "country": "Croatia",
+      "region": "Europe",
+      "open_trials": 1,
+      "recent_open_trials": 0,
+      "pediatric_eligible": 0,
+      "ctgov_trials": 0,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Hong Kong",
+      "region": "East & Southeast Asia",
+      "open_trials": 1,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 0,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 1
+    },
+    {
+      "country": "Kuwait",
+      "region": "Middle East & North Africa",
+      "open_trials": 1,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Malta",
+      "region": "Europe",
+      "open_trials": 1,
+      "recent_open_trials": 0,
+      "pediatric_eligible": 0,
+      "ctgov_trials": 0,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Mexico",
+      "region": "Latin America & Caribbean",
+      "open_trials": 1,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Norway",
+      "region": "Europe",
+      "open_trials": 1,
+      "recent_open_trials": 0,
+      "pediatric_eligible": 0,
+      "ctgov_trials": 0,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Puerto Rico",
+      "region": "North America",
+      "open_trials": 1,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 3
+    },
+    {
+      "country": "Qatar",
+      "region": "Middle East & North Africa",
+      "open_trials": 1,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Saudi Arabia",
+      "region": "Middle East & North Africa",
+      "open_trials": 1,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Slovakia",
+      "region": "Europe",
+      "open_trials": 1,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 0
+    },
+    {
+      "country": "Slovenia",
+      "region": "Europe",
+      "open_trials": 1,
+      "recent_open_trials": 0,
+      "pediatric_eligible": 0,
+      "ctgov_trials": 0,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 0
+    },
+    {
+      "country": "South Korea",
+      "region": "East & Southeast Asia",
+      "open_trials": 1,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 2
+    },
+    {
+      "country": "Ukraine",
+      "region": "Europe",
+      "open_trials": 1,
+      "recent_open_trials": 0,
+      "pediatric_eligible": 0,
+      "ctgov_trials": 0,
+      "non_ctgov_trials": 1,
+      "open_site_listings": 0
+    },
+    {
+      "country": "United Arab Emirates",
+      "region": "Middle East & North Africa",
+      "open_trials": 1,
+      "recent_open_trials": 1,
+      "pediatric_eligible": 1,
+      "ctgov_trials": 1,
+      "non_ctgov_trials": 0,
+      "open_site_listings": 0
+    }
+  ],
+  "by_subtype": {
+    "non_segmental": 67,
+    "unspecified": 141,
+    "both": 6,
+    "segmental": 2
+  },
+  "by_activity": {
+    "unspecified": 152,
+    "stable": 50,
+    "both": 1,
+    "active_progressive": 13
+  },
+  "by_interventional_group": [
+    {
+      "group": "Phototherapy & laser",
+      "open_trials": 63
+    },
+    {
+      "group": "Corticosteroid",
+      "open_trials": 30
+    },
+    {
+      "group": "Grafting & cell therapy",
+      "open_trials": 26
+    },
+    {
+      "group": "Traditional & herbal medicine",
+      "open_trials": 26
+    },
+    {
+      "group": "JAK inhibitor",
+      "open_trials": 25
+    },
+    {
+      "group": "Calcineurin inhibitor",
+      "open_trials": 23
+    },
+    {
+      "group": "Microneedling & dermabrasion",
+      "open_trials": 16
+    },
+    {
+      "group": "Other immunomodulator",
+      "open_trials": 11
+    },
+    {
+      "group": "5-fluorouracil",
+      "open_trials": 10
+    },
+    {
+      "group": "Prostaglandin analogue",
+      "open_trials": 6
+    },
+    {
+      "group": "Platelet-rich plasma",
+      "open_trials": 5
+    },
+    {
+      "group": "PDE4 inhibitor",
+      "open_trials": 4
+    },
+    {
+      "group": "Antioxidant & supplement",
+      "open_trials": 1
+    },
+    {
+      "group": "Vitamin D",
+      "open_trials": 1
+    }
+  ]
+}
