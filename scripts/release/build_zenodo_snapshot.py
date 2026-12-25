@@ -106,7 +106,7 @@ def _copy_if_exists(src: Path, dst: Path) -> bool:
 
 def build_snapshot(
     *,
-    version: str = "1.6.1",
+    version: str = "1.7.0",
     out_dir: Path | None = None,
     db_path: Path = DEFAULT_DB,
     include_db: bool = False,
@@ -153,15 +153,23 @@ def build_snapshot(
         "target-convergence-matrix.md",
         "cellgemma-noise-ceiling-audit.json",
         "cellgemma-noise-ceiling-audit.md",
+        "cellgemma-hardened-stats.json",
+        "gnn-temporal-backtest.md",
+        "gnn-temporal-backtest.json",
         "community-field-report-v1.6.0.md",
     ):
         for p in sorted((ROOT / "docs").glob(pattern)):
             _copy_if_exists(p, docs_out / p.name)
     _copy_if_exists(ROOT / "docs" / "figures" / "forecasting", docs_out / "figures" / "forecasting")
     _copy_if_exists(ROOT / "docs" / "figures" / "methods", docs_out / "figures" / "methods")
+    _copy_if_exists(ROOT / "docs" / "figures" / "cellgemma", docs_out / "figures" / "cellgemma")
+    _copy_if_exists(ROOT / "docs" / "benchmark", docs_out / "benchmark")
+    _copy_if_exists(ROOT / "docs" / "relations", docs_out / "relations")
     for rel in (
         "durability/README.md",
         "durability/maintenance-trial-concept.md",
+        "durability/data-request-draft.md",
+        "durability/val-niche-sow-and-bom.md",
         "durability/trm-signature-preregistration.md",
         "durability/trm-cross-cohort-preregistration.md",
         "durability/trm-cross-cohort-result.md",
@@ -202,6 +210,7 @@ def build_snapshot(
         "durability/data/human-genetics-druggability-validation.json",
         "durability/data/topical-potency-selectivity-validation.json",
         "durability/data/val-niche-wetlab-power.json",
+        "durability/data/val-niche-sow-and-plates.json",
         "repigmentation/README.md",
         "repigmentation/follicular-reservoir-preregistration.md",
         "repigmentation/follicular-reservoir-result.md",
@@ -209,9 +218,12 @@ def build_snapshot(
         "repigmentation/melanocyte-staging-phenol-result.md",
         "repigmentation/mitf-niche-uvb-vitiligo-preregistration.md",
         "repigmentation/mitf-niche-uvb-vitiligo-result.md",
+        "repigmentation/trophic-receptor-rescue-preregistration.md",
+        "repigmentation/trophic-receptor-rescue-result.md",
         "repigmentation/data/follicular-reservoir-validation.json",
         "repigmentation/data/melanocyte-staging-phenol-validation.json",
         "repigmentation/data/mitf-niche-uvb-vitiligo-validation.json",
+        "repigmentation/data/trophic-receptor-rescue-validation.json",
         "spread/README.md",
         "spread/arrest-definition-draft.md",
         "spread/blood-biomarker-preregistration.md",
@@ -219,7 +231,10 @@ def build_snapshot(
         "spread/data/activity-endpoints.json",
         "spread/data/blood-biomarker-validation.json",
         "safety-access/README.md",
+        "safety-access/trial-access-geography-audit.md",
         "safety-access/data/trial-safety-audit.json",
+        "safety-access/data/trial-access-geography-audit.json",
+        "safety-access/figures/fig_trial_access_geography.svg",
         "mechanisms/README.md",
     ):
         _copy_if_exists(ROOT / "docs" / rel, docs_out / rel)
@@ -320,7 +335,7 @@ vitiligo mechanism verify
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--version", default="1.6.1", help="Release / snapshot semantic version.")
+    parser.add_argument("--version", default="1.7.0", help="Release / snapshot semantic version.")
     parser.add_argument("--out-dir", default=None, help="Override output directory.")
     parser.add_argument(
         "--include-db",
