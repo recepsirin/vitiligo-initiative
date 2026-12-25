@@ -13,7 +13,7 @@
     "figure_svg": "fig_kinome_signaling_and_repurposing.svg",
     "figure_seal26_svg": "fig_kinome_singlecell_spatial.svg",
     "figure_seal27_svg": "fig_kinome_structure_genetics_escape.svg",
-    "hf_dataset_url": "https://huggingface.co/datasets/re-cep/vitiligo-alphafold-kinome-audit",
+    "hf_dataset_url": "https://huggingface.co/datasets/vitiligo-initiative/vitiligo-alphafold-kinome-audit",
     "protocol_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-preclinical-assay-cascade.md",
     "hardening_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-hardening-audit.md",
     "seal26_report_url": "https://github.com/recepsirin/vitiligo-initiative/blob/master/docs/kinome/kinome-singlecell-spatial-result.md",
