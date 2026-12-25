@@ -5,6 +5,9 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
+from typing import Any
+
+import pytest
 
 from vitiligo.cellgemma.hardened_stats import (
     bootstrap_sd_ratio,
@@ -50,9 +53,7 @@ def test_fisher_z_ci_bounds_and_sd_ratio() -> None:
     assert comp["sd_ratio_ci95"][0] > 0.0
 
 
-def test_build_cellgemma_hardened_stats_from_committed_exports() -> None:
-    """Builder produces finite JSON across all 8 decoders with exact permutation floors."""
-    payload = build_cellgemma_hardened_stats(root=ROOT)
+def _assert_hardened_stats_payload(payload: dict[str, Any]) -> None:
     encoded = json.dumps(payload, allow_nan=False)
     assert len(encoded) > 5000
     assert len(payload["transfer_matrix_8_decoders"]) == 8
@@ -67,3 +68,28 @@ def test_build_cellgemma_hardened_stats_from_committed_exports() -> None:
     assert cyt["expanded_parse_10_drivers_vs_6_controls_ifn_jak"]["auroc"] == 1.0
     assert cyt["expanded_parse_10_drivers_vs_6_controls_ifn_jak"]["n_permutations_possible"] == 8008
     assert payload["immunome_atlas_hardened"]["track4a_balanced_only"]["pearson_r"] == 0.8087
+
+
+def test_committed_cellgemma_hardened_stats_json_integrity() -> None:
+    """Committed hardened-stats artifact is finite and matches all 8-decoder invariants."""
+    committed = ROOT / "docs" / "cellgemma-hardened-stats.json"
+    assert committed.is_file()
+    payload = json.loads(committed.read_text(encoding="utf-8"))
+    _assert_hardened_stats_payload(payload)
+
+
+def test_build_cellgemma_hardened_stats_from_local_exports() -> None:
+    """Full rebuild from gitignored exports/ reproduces hardened statistics cleanly."""
+    required = [
+        ROOT / "exports" / "cellgemma_gate1_benchmark.json",
+        ROOT / "exports" / "cellgemma_immune_benchmark.json",
+        ROOT / "exports" / "cellgemma_escape_benchmark.json",
+        ROOT / "exports" / "cellgemma_robustness_benchmark.json",
+        ROOT / "exports" / "cellgemma_multidecoder_benchmark.json",
+        ROOT / "exports" / "cellgemma_immunome_atlas.json",
+    ]
+    if not all(p.is_file() for p in required):
+        pytest.skip("local CellGemma exports/ not present in lightweight CI environment")
+
+    payload = build_cellgemma_hardened_stats(root=ROOT)
+    _assert_hardened_stats_payload(payload)
