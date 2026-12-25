@@ -4,14 +4,14 @@ type: software
 title: "Vitiligo Initiative: Open Evidence Engine, Knowledge Graph, and Sealed Trial Forecasting"
 version: 1.7.0
 date-released: "2026-12-25"
-doi: 10.5281/zenodo.25288392
+doi: 10.5281/zenodo.25637393
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25637393
+    description: "Zenodo v1.7.0 Apache-2.0 reproducibility snapshot"
   - type: doi
     value: 10.5281/zenodo.25288392
     description: "Zenodo concept DOI (resolves to latest Apache-2.0 reproducibility snapshot)"
-  - type: doi
-    value: 10.5281/zenodo.25452855
-    description: "Zenodo v1.6.1 Apache-2.0 reproducibility snapshot"
 license: Apache-2.0
 repository-code: "https://github.com/recepsirin/vitiligo-initiative"
 url: "https://huggingface.co/spaces/vitiligo-initiative/vitiligo-discovery-suite"
