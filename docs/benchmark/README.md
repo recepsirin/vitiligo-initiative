@@ -1,6 +1,6 @@
 # Vitiligo-Bench v1.0: Open Pre-Registered Virtual-Cell Perturbation Benchmark & Noise-Ceiling Leaderboard
 
-**License:** Apache-2.0 · **Causal-Ladder Tier:** strictly below `perturbation_in_vitro` (research evaluation only) · **Companion Preprint:** [`docs/cellgemma-preprint-draft.md`](../cellgemma-preprint-draft.md) · **HF Benchmark Dataset:** [vitiligo-initiative/vitiligo-cellgemma-benchmark](https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark) · **Zenodo Archive (`v1.6.1`):** [10.5281/zenodo.25452855](https://doi.org/10.5281/zenodo.25452855)
+**License:** Apache-2.0 · **Causal-Ladder Tier:** strictly below `perturbation_in_vitro` (research evaluation only) · **Companion Preprint:** [`docs/cellgemma-preprint-draft.md`](../cellgemma-preprint-draft.md) · **HF Benchmark Dataset:** [vitiligo-initiative/vitiligo-cellgemma-benchmark](https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark) · **Zenodo Archive (`v1.7.0`):** [10.5281/zenodo.25637393](https://doi.org/10.5281/zenodo.25637393)
 
 `Vitiligo-Bench v1.0` converts our pre-registered 8-decoder `google/cellgemma-e4b` audit into a **model-agnostic, offline-reproducible submission harness** so any external virtual-cell perturbation model (`scGPT`, `Geneformer`, `STATE`, `GEARS`, `PerturbNet`, `CellGemma` fine-tunes, linear baselines) can be scored deterministically against:
 1. **Model-free biological split-half noise ceilings** (`GSE272551` cross-plate $r_{\text{SB}} = 0.9588$ for Crisaborole and $0.9246$ for `PF-07038124`),

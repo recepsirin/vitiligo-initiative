@@ -62,9 +62,16 @@ SOURCES = {
     "human_genetics_druggability.json": "docs/durability/data/human-genetics-druggability-validation.json",
     "topical_potency_selectivity.json": "docs/durability/data/topical-potency-selectivity-validation.json",
     "val_niche_wetlab_power.json": "docs/durability/data/val-niche-wetlab-power.json",
+    "val_niche_sow_and_plates.json": "docs/durability/data/val-niche-sow-and-plates.json",
+    "trophic_receptor_rescue.json": "docs/repigmentation/data/trophic-receptor-rescue-validation.json",
+    "gnn_temporal_backtest.json": "docs/gnn-temporal-backtest.json",
+    "extractor_structural_audit.json": "docs/relations/extractor-structural-audit.json",
     "fig15_human_genetics_druggability_safety.svg": "docs/figures/methods/fig15_human_genetics_druggability_safety.svg",
     "fig16_topical_potency_kit_selectivity.svg": "docs/figures/methods/fig16_topical_potency_kit_selectivity.svg",
     "fig17_val_niche_wetlab_power.svg": "docs/figures/methods/fig17_val_niche_wetlab_power.svg",
+    "fig18_gnn_temporal_backtest.svg": "docs/figures/methods/fig18_gnn_temporal_backtest.svg",
+    "fig19_extractor_audit.svg": "docs/figures/methods/fig19_extractor_audit.svg",
+    "fig20_trophic_receptor_rescue.svg": "docs/figures/methods/fig20_trophic_receptor_rescue.svg",
 }
 
 

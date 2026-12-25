@@ -272,11 +272,11 @@ def test_validations_endpoint_serves_verified_seals_and_audits(api_client: TestC
     resp = api_client.get("/api/validations")
     assert resp.status_code == 200
     body = resp.json()
-    assert body["seals"]["total"] == 32
-    assert body["seals"]["verified"] == 32
+    assert body["seals"]["total"] == 33
+    assert body["seals"]["verified"] == 33
     assert body["seals"]["all_verified"] is True
     assert body["mechanisms"]["total"] == 6
-    assert len(body["biomarker_and_perturbation_audits"]) == 21
+    assert len(body["biomarker_and_perturbation_audits"]) == 22
     assert body["outcome1_activity_audit"]["all_registries"]["activity_trials_interventional"] == 83
     assert body["outcome4_safety_audit"]["n_trials_with_posted_ae"] == 30
 
@@ -286,7 +286,7 @@ def test_synthesis_endpoint_serves_cross_seal_evidence_ledger(api_client: TestCl
     resp = api_client.get("/api/synthesis")
     assert resp.status_code == 200
     body = resp.json()
-    assert body["preregistration_seals"]["verified"] == 32
+    assert body["preregistration_seals"]["verified"] == 33
     assert body["corpus_completion"]["n_total_audited_viable_geos"] == 40
     assert body["corpus_completion"]["n_total_corpus_geos_accounted"] == 57
     assert len(body["s1pr1_16_context_ledger"]) == 16
@@ -298,7 +298,7 @@ def test_target_matrix_endpoint_serves_6_layer_convergence(api_client: TestClien
     resp = api_client.get("/api/targets/matrix")
     assert resp.status_code == 200
     body = resp.json()
-    assert body["preregistration_seals"]["verified"] == 32
+    assert body["preregistration_seals"]["verified"] == 33
     assert body["summary"]["n_targets"] == 33
     assert body["summary"]["n_axes"] == 6
     assert set(body["summary"]["clinically_validated_targets"]) == {"JAK1", "JAK2", "JAK3", "TYK2"}

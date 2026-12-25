@@ -4,7 +4,7 @@ Reads strictly from committed repository files (zero LLM calls, zero hardcoded
 statistics) to assemble a live JSON ledger for ``GET /api/validations`` and the
 Evidence Engine web UI:
 
-- Live SHA-256 verification of all 32 pre-registration seals
+- Live SHA-256 verification of all 33 pre-registration seals
 - Summary of all curated causal-ladder mechanistic hypotheses
 - Outcome 1 global disease-activity endpoint audit + 4-cohort blood biomarker audit
 - Outcome 2 & 3 three-modality skin biomarker proofs (1 mm bulk, scRNA-seq,
@@ -190,6 +190,11 @@ PREREGISTRATION_SEALS: tuple[tuple[str, str, str], ...] = (
         "docs/durability/topical-potency-selectivity-preregistration.md",
         "forecasts/topical-potency-selectivity-preregistration.sha256",
         "Topical permeation (Potts-Guy/RDKit), ChEMBL 37 potency, hidden biochemical KIT collisions & skin target-engagement audit",
+    ),
+    (
+        "docs/repigmentation/trophic-receptor-rescue-preregistration.md",
+        "forecasts/trophic-receptor-rescue-preregistration.sha256",
+        "TROPHIC_5g melanocyte receptor-blindness rescue & acral repigmentation audit (6 GEO cohorts + ChEMBL 37 topical qualification)",
     ),
 )
 
@@ -965,6 +970,45 @@ def _biomarker_audits(root: Path) -> list[dict[str, Any]]:
                     f"non-kinase leads (p={float(p3b.get('fisher_p_greater', 1.0)):.2e}); "
                     f"P4 {p4.get('n_passing')}/{p4.get('actionable_targets_total')} skin targets pass "
                     f"(MIF 72.4% melanocyte watch); P5 {p5.get('n_qualified_circuits')} clean assay-ready circuits"
+                ),
+            }
+        )
+
+    trr = _read_json_optional(
+        root / "docs/repigmentation/data/trophic-receptor-rescue-validation.json"
+    )
+    if trr:
+        seal_info = trr.get("seal", {})
+        summ = trr.get("summary", {})
+        r1 = trr.get("R1_gse234070_jak1_kd", {})
+        r2 = trr.get("R2_gse272551_pde4i", {}).get("arms", {}).get("pf_07038124", {})
+        r3b = trr.get("R3_nbuvb_mcbg_responders", {}).get("r3b_gse256271_responders", {})
+        r4 = trr.get("R4_gse302067_hairless_acral", {})
+        r6 = trr.get("R6_chembl37_topical_rescue_portfolio", {})
+        qual_drugs = [
+            c.get("drug", "")
+            for c in r6.get("candidates", [])
+            if c.get("qualified_topical_rescue_addon")
+        ]
+        audits.append(
+            {
+                "id": seal_info.get("protocol_id"),
+                "domain": "Outcome 2 · TROPHIC_5g Melanocyte Receptor-Blindness Rescue & Acral Repigmentation",
+                "verdict": (
+                    f"{summ.get('gates_passed')}/{summ.get('gates_total')} STRICT PASS "
+                    f"(R5/R6 PASS; R1-R4 diagnostics: JAK1 lifts KIT, PDE4i lifts EDNRB, NB-UVB AUROC {float(r3b.get('auroc', 0.0)):.3f})"
+                ),
+                "passed": bool(r6.get("passed") and summ.get("r5_hcq_negative_control_clean")),
+                "summary": (
+                    f"6 human/mouse cohorts + ChEMBL 37/Potts-Guy (< perturbation_in_vitro): "
+                    f"R1 JAK1 KD (GSE234070) lifts KIT {float(r1.get('per_gene_trophic5', {}).get('KIT', {}).get('delta_log2', 0.0)):+.3f} "
+                    f"but misses EDNRB {float(r1.get('per_gene_trophic5', {}).get('EDNRB', {}).get('delta_log2', 0.0)):+.3f}; "
+                    f"R2 topical PDE4i (GSE272551) lifts EDNRB {float(r2.get('per_gene_trophic5_delta_log2', {}).get('EDNRB', 0.0)):+.3f} "
+                    f"+ MEL_DIFF {float(r2.get('mel_diff5_delta_log2', 0.0)):+.3f}; "
+                    f"R3b NB-UVB responders vs non-responders (GSE256271) {float(r3b.get('responder_minus_nonresponder_trophic5_delta_log2', 0.0)):+.2f} log2 "
+                    f"(AUROC {float(r3b.get('auroc', 0.0)):.3f}); "
+                    f"R4 hairless vitiligo (GSE302067) drops {r4.get('receptors_down_count')}/5 receptors (AUROC {float(r4.get('collapse_auroc', 0.0)):.3f}); "
+                    f"R6 qualified {r6.get('n_qualified_addons')} KIT-clean topical add-ons ({', '.join(qual_drugs)}) across {len(r6.get('qualified_axes', []))} axes"
                 ),
             }
         )

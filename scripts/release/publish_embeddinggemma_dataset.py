@@ -322,7 +322,7 @@ configs:
 
 # Vitiligo `EmbeddingGemma for Biomedicine` 4-Arm Pre-Registered Audit (Seal #28)
 
-> **License & Governance Boundary:** Evaluation outputs for `google/embeddinggemma-biomed` are governed by Google's **Health AI Developer Foundations (HAI-DEF) Terms of Use** (`google/embeddinggemma-2` and `BAAI/bge-small-en-v1.5` are Apache-2.0). This dataset is strictly segregated from our Apache-2.0 Zenodo archival release (`10.5281/zenodo.25452855`) and `CC BY 4.0` Knowledge Graph. All outputs are computational research benchmarks and never medical advice.
+> **License & Governance Boundary:** Evaluation outputs for `google/embeddinggemma-biomed` are governed by Google's **Health AI Developer Foundations (HAI-DEF) Terms of Use** (`google/embeddinggemma-2` and `BAAI/bge-small-en-v1.5` are Apache-2.0). This dataset is strictly segregated from our Apache-2.0 Zenodo archival release (`10.5281/zenodo.25637393`) and `CC BY 4.0` Knowledge Graph. All outputs are computational research benchmarks and never medical advice.
 
 ![Four-panel multimodal audit of Google DeepMind EmbeddingGemma for Biomedicine on human vitiligo](assets/fig_embeddinggemma_biomed_vitiligo.svg)
 
@@ -349,7 +349,7 @@ Cryptographically pre-registered 4-arm audit (**Seal #28**, `PREREG-EMBEDDINGGEM
 ## Code & Reproducibility
 
 - Full code, pre-registration SHA-256 seal (`3659b86df307`), and offline re-scoring script: [github.com/recepsirin/vitiligo-initiative/tree/master/docs/embeddinggemma](https://github.com/recepsirin/vitiligo-initiative/tree/master/docs/embeddinggemma)
-- Core Apache-2.0 Archival Snapshot (Zenodo `v1.6.1`): [10.5281/zenodo.25452855](https://doi.org/10.5281/zenodo.25452855) (Concept DOI: [10.5281/zenodo.25288392](https://doi.org/10.5281/zenodo.25288392))
+- Core Apache-2.0 Archival Snapshot (Zenodo `v1.7.0`): [10.5281/zenodo.25637393](https://doi.org/10.5281/zenodo.25637393) (Concept DOI: [10.5281/zenodo.25288392](https://doi.org/10.5281/zenodo.25288392))
 """
     (out_dir / "README.md").write_text(readme, encoding="utf-8")
     return counts

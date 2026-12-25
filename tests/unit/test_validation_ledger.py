@@ -7,16 +7,16 @@ from pathlib import Path
 from vitiligo.reports.validation_ledger import build_validation_ledger, verify_preregistration_seals
 
 
-def test_verify_preregistration_seals_all_32_pass() -> None:
+def test_verify_preregistration_seals_all_33_pass() -> None:
     seals = verify_preregistration_seals()
-    assert len(seals) == 32
+    assert len(seals) == 33
     assert all(s["verified"] is True for s in seals), [s for s in seals if not s["verified"]]
 
 
 def test_build_validation_ledger_populates_all_sections() -> None:
     ledger = build_validation_ledger()
-    assert ledger["seals"]["total"] == 32
-    assert ledger["seals"]["verified"] == 32
+    assert ledger["seals"]["total"] == 33
+    assert ledger["seals"]["verified"] == 33
     assert ledger["seals"]["all_verified"] is True
     assert ledger["mechanisms"]["total"] == 6
     by_mech = {m["id"]: m for m in ledger["mechanisms"]["records"]}
@@ -30,7 +30,7 @@ def test_build_validation_ledger_populates_all_sections() -> None:
     assert all(m["support_reaches_label"] != "—" for m in ledger["mechanisms"]["records"])
 
     audits = ledger["biomarker_and_perturbation_audits"]
-    assert len(audits) == 21
+    assert len(audits) == 22
     for audit in audits:
         assert audit["verdict"], f"missing verdict in {audit['id']}"
         assert "None" not in audit["summary"], f"None leaked into summary of {audit['id']}"
@@ -94,6 +94,8 @@ def test_build_validation_ledger_populates_all_sections() -> None:
         "LINIFANIB"
         in by_audit["PREREG-TOPICAL-PERMEATION-POTENCY-KIT-SELECTIVITY-2026-V1"]["summary"]
     )
+    assert "2/6 STRICT PASS" in by_audit["PREREG-TROPHIC-RECEPTOR-RESCUE-ACRAL-2026-V1"]["verdict"]
+    assert "ROFLUMILAST" in by_audit["PREREG-TROPHIC-RECEPTOR-RESCUE-ACRAL-2026-V1"]["summary"]
 
     assert ledger["outcome1_activity_audit"] is not None
     assert (
@@ -106,7 +108,7 @@ def test_build_validation_ledger_populates_all_sections() -> None:
 
 def test_build_validation_ledger_degrades_gracefully_on_empty_root(tmp_path: Path) -> None:
     ledger = build_validation_ledger(root=tmp_path)
-    assert ledger["seals"]["total"] == 32
+    assert ledger["seals"]["total"] == 33
     assert ledger["seals"]["verified"] == 0
     assert ledger["seals"]["all_verified"] is False
     assert ledger["mechanisms"]["total"] == 0
