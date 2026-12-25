@@ -1,0 +1,557 @@
+{
+  "schema_version": "1.0",
+  "title": "Automated Structural, Cross-Database, and Linguistic Audit of vitiligo-relation-extractor",
+  "generated_at": "2026-12-25T16:38:22.917521+00:00",
+  "license": "Apache-2.0",
+  "audit_scope": "automated_structural_and_corroboration_audit_not_human_precision",
+  "corpus_summary": {
+    "total_kg_edges": 95238,
+    "extractor_source_type": "biored-biomedbert-silver-gold",
+    "extractor_edges": 21138,
+    "extractor_snippets": 44004,
+    "curated_corroborated_edges": 503,
+    "curated_corroboration_rate": 0.0238,
+    "pubtator3_corroborated_edges": 3432,
+    "pubtator3_corroboration_rate": 0.1624,
+    "any_independent_corroborated_edges": 3605,
+    "any_independent_corroboration_rate": 0.1705,
+    "any_independent_corroboration_ci95": [
+      0.1655,
+      0.1757
+    ],
+    "curated_polarity_conflict_count": 24,
+    "primary_section_snippets": 8339,
+    "primary_section_share": 0.1895,
+    "secondary_section_share": 0.8105,
+    "both_entities_in_snippet_rate": 0.3282,
+    "negation_cue_rate": 0.0182,
+    "hedging_cue_rate": 0.1876,
+    "coadmin_cue_rate": 0.0234
+  },
+  "by_predicate": {
+    "ASSOCIATED_WITH": {
+      "edges": 16792,
+      "snippets": 33706,
+      "vitiligo_anchored_edges": 1747,
+      "curated_corroborated_edges": 345,
+      "curated_corroboration_rate": 0.0205,
+      "pubtator3_corroborated_edges": 2620,
+      "pubtator3_corroboration_rate": 0.156,
+      "any_independent_corroborated_edges": 2754,
+      "any_independent_corroboration_rate": 0.164,
+      "any_independent_corroboration_ci95": [
+        0.1585,
+        0.1697
+      ],
+      "curated_polarity_conflicts": 0,
+      "primary_section_snippet_rate": 0.1748,
+      "both_entities_in_snippet_rate": 0.2655,
+      "negation_cue_rate": 0.016,
+      "hedging_cue_rate": 0.1996,
+      "coadmin_cue_rate": 0.0082
+    },
+    "INHIBITS": {
+      "edges": 1746,
+      "snippets": 3147,
+      "vitiligo_anchored_edges": 0,
+      "curated_corroborated_edges": 35,
+      "curated_corroboration_rate": 0.02,
+      "pubtator3_corroborated_edges": 195,
+      "pubtator3_corroboration_rate": 0.1117,
+      "any_independent_corroborated_edges": 214,
+      "any_independent_corroboration_rate": 0.1226,
+      "any_independent_corroboration_ci95": [
+        0.108,
+        0.1388
+      ],
+      "curated_polarity_conflicts": 4,
+      "primary_section_snippet_rate": 0.143,
+      "both_entities_in_snippet_rate": 0.3397,
+      "negation_cue_rate": 0.0156,
+      "hedging_cue_rate": 0.1452,
+      "coadmin_cue_rate": 0.0337
+    },
+    "CAUSES": {
+      "edges": 1448,
+      "snippets": 2231,
+      "vitiligo_anchored_edges": 122,
+      "curated_corroborated_edges": 3,
+      "curated_corroboration_rate": 0.0021,
+      "pubtator3_corroborated_edges": 299,
+      "pubtator3_corroboration_rate": 0.2065,
+      "any_independent_corroborated_edges": 301,
+      "any_independent_corroboration_rate": 0.2079,
+      "any_independent_corroboration_ci95": [
+        0.1878,
+        0.2295
+      ],
+      "curated_polarity_conflicts": 18,
+      "primary_section_snippet_rate": 0.1739,
+      "both_entities_in_snippet_rate": 0.5029,
+      "negation_cue_rate": 0.0278,
+      "hedging_cue_rate": 0.1623,
+      "coadmin_cue_rate": 0.0269
+    },
+    "ACTIVATES": {
+      "edges": 744,
+      "snippets": 1073,
+      "vitiligo_anchored_edges": 0,
+      "curated_corroborated_edges": 1,
+      "curated_corroboration_rate": 0.0013,
+      "pubtator3_corroborated_edges": 122,
+      "pubtator3_corroboration_rate": 0.164,
+      "any_independent_corroborated_edges": 123,
+      "any_independent_corroboration_rate": 0.1653,
+      "any_independent_corroboration_ci95": [
+        0.1404,
+        0.1937
+      ],
+      "curated_polarity_conflicts": 1,
+      "primary_section_snippet_rate": 0.2805,
+      "both_entities_in_snippet_rate": 0.2442,
+      "negation_cue_rate": 0.0196,
+      "hedging_cue_rate": 0.1994,
+      "coadmin_cue_rate": 0.0177
+    },
+    "TREATS": {
+      "edges": 359,
+      "snippets": 3780,
+      "vitiligo_anchored_edges": 359,
+      "curated_corroborated_edges": 119,
+      "curated_corroboration_rate": 0.3315,
+      "pubtator3_corroborated_edges": 187,
+      "pubtator3_corroboration_rate": 0.5209,
+      "any_independent_corroborated_edges": 204,
+      "any_independent_corroboration_rate": 0.5682,
+      "any_independent_corroboration_ci95": [
+        0.5166,
+        0.6185
+      ],
+      "curated_polarity_conflicts": 1,
+      "primary_section_snippet_rate": 0.3442,
+      "both_entities_in_snippet_rate": 0.7976,
+      "negation_cue_rate": 0.0333,
+      "hedging_cue_rate": 0.1275,
+      "coadmin_cue_rate": 0.1505
+    },
+    "TARGETS": {
+      "edges": 49,
+      "snippets": 67,
+      "vitiligo_anchored_edges": 0,
+      "curated_corroborated_edges": 0,
+      "curated_corroboration_rate": 0.0,
+      "pubtator3_corroborated_edges": 9,
+      "pubtator3_corroboration_rate": 0.1837,
+      "any_independent_corroborated_edges": 9,
+      "any_independent_corroboration_rate": 0.1837,
+      "any_independent_corroboration_ci95": [
+        0.0998,
+        0.3136
+      ],
+      "curated_polarity_conflicts": 0,
+      "primary_section_snippet_rate": 0.0896,
+      "both_entities_in_snippet_rate": 0.3881,
+      "negation_cue_rate": 0.0597,
+      "hedging_cue_rate": 0.1642,
+      "coadmin_cue_rate": 0.0
+    }
+  },
+  "confidence_calibration_vs_independent_corroboration": {
+    "[0.80, 0.90)": {
+      "edges": 6408,
+      "curated_corroborated": 28,
+      "curated_rate": 0.0044,
+      "any_independent_corroborated": 568,
+      "any_independent_rate": 0.0886,
+      "any_independent_ci95": [
+        0.0819,
+        0.0958
+      ]
+    },
+    "[0.90, 0.95)": {
+      "edges": 4501,
+      "curated_corroborated": 29,
+      "curated_rate": 0.0064,
+      "any_independent_corroborated": 549,
+      "any_independent_rate": 0.122,
+      "any_independent_ci95": [
+        0.1127,
+        0.1319
+      ]
+    },
+    "[0.95, 0.99)": {
+      "edges": 6242,
+      "curated_corroborated": 108,
+      "curated_rate": 0.0173,
+      "any_independent_corroborated": 1046,
+      "any_independent_rate": 0.1676,
+      "any_independent_ci95": [
+        0.1585,
+        0.177
+      ]
+    },
+    "[0.99, 1.00]": {
+      "edges": 3987,
+      "curated_corroborated": 338,
+      "curated_rate": 0.0848,
+      "any_independent_corroborated": 1442,
+      "any_independent_rate": 0.3617,
+      "any_independent_ci95": [
+        0.3469,
+        0.3767
+      ]
+    }
+  },
+  "by_section": {
+    "INTRO": {
+      "snippets": 20793,
+      "share": 0.4725,
+      "section_tier": "secondary",
+      "edge_indep_corrob_rate": 0.4577,
+      "negation_cue_rate": 0.0135,
+      "hedging_cue_rate": 0.1823
+    },
+    "DISCUSS": {
+      "snippets": 10629,
+      "share": 0.2415,
+      "section_tier": "secondary",
+      "edge_indep_corrob_rate": 0.5035,
+      "negation_cue_rate": 0.0215,
+      "hedging_cue_rate": 0.2523
+    },
+    "RESULTS": {
+      "snippets": 6095,
+      "share": 0.1385,
+      "section_tier": "primary",
+      "edge_indep_corrob_rate": 0.454,
+      "negation_cue_rate": 0.0267,
+      "hedging_cue_rate": 0.1396
+    },
+    "METHODS": {
+      "snippets": 3324,
+      "share": 0.0755,
+      "section_tier": "secondary",
+      "edge_indep_corrob_rate": 0.435,
+      "negation_cue_rate": 0.0202,
+      "hedging_cue_rate": 0.1303
+    },
+    "ABSTRACT": {
+      "snippets": 1069,
+      "share": 0.0243,
+      "section_tier": "primary",
+      "edge_indep_corrob_rate": 0.8007,
+      "negation_cue_rate": 0.0075,
+      "hedging_cue_rate": 0.174
+    },
+    "CONCL": {
+      "snippets": 919,
+      "share": 0.0209,
+      "section_tier": "secondary",
+      "edge_indep_corrob_rate": 0.5713,
+      "negation_cue_rate": 0.0174,
+      "hedging_cue_rate": 0.2938
+    },
+    "CASE": {
+      "snippets": 596,
+      "share": 0.0135,
+      "section_tier": "primary",
+      "edge_indep_corrob_rate": 0.5621,
+      "negation_cue_rate": 0.0503,
+      "hedging_cue_rate": 0.0352
+    },
+    "REGISTRY": {
+      "snippets": 541,
+      "share": 0.0123,
+      "section_tier": "primary",
+      "edge_indep_corrob_rate": 1.0,
+      "negation_cue_rate": 0.0111,
+      "hedging_cue_rate": 0.037
+    },
+    "abstract": {
+      "snippets": 30,
+      "share": 0.0007,
+      "section_tier": "primary",
+      "edge_indep_corrob_rate": 0.6333,
+      "negation_cue_rate": 0.0333,
+      "hedging_cue_rate": 0.0333
+    },
+    "title": {
+      "snippets": 8,
+      "share": 0.0002,
+      "section_tier": "primary",
+      "edge_indep_corrob_rate": 0.875,
+      "negation_cue_rate": 0.0,
+      "hedging_cue_rate": 0.0
+    }
+  },
+  "curated_polarity_conflicts": [
+    {
+      "edge_id": 9921,
+      "subject": "plerixafor",
+      "extracted_predicate": "INHIBITS",
+      "curated_opposite": "ACTIVATES",
+      "object": "CXCR4",
+      "max_score": 0.996,
+      "sample_source_id": "pmid:38256077"
+    },
+    {
+      "edge_id": 15950,
+      "subject": "Fingolimod Hydrochloride",
+      "extracted_predicate": "INHIBITS",
+      "curated_opposite": "ACTIVATES",
+      "object": "S1PR1",
+      "max_score": 0.852,
+      "sample_source_id": "pmid:39698313"
+    },
+    {
+      "edge_id": 20815,
+      "subject": "Panitumumab",
+      "extracted_predicate": "INHIBITS",
+      "curated_opposite": "ACTIVATES",
+      "object": "EGFR",
+      "max_score": 0.951,
+      "sample_source_id": "pmid:35738806"
+    },
+    {
+      "edge_id": 23417,
+      "subject": "Bromocriptine",
+      "extracted_predicate": "INHIBITS",
+      "curated_opposite": "ACTIVATES",
+      "object": "DRD2",
+      "max_score": 0.861,
+      "sample_source_id": "pmid:34360837"
+    },
+    {
+      "edge_id": 4572,
+      "subject": "tyrosine",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.998,
+      "sample_source_id": "pmid:34485014"
+    },
+    {
+      "edge_id": 4805,
+      "subject": "selenium",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.966,
+      "sample_source_id": "pmid:19882005"
+    },
+    {
+      "edge_id": 5120,
+      "subject": "Superoxides",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.941,
+      "sample_source_id": "pmid:40303919"
+    },
+    {
+      "edge_id": 5144,
+      "subject": "psoralen",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.995,
+      "sample_source_id": "pmid:35141382"
+    },
+    {
+      "edge_id": 5350,
+      "subject": "phenol",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.996,
+      "sample_source_id": "pmid:36433836"
+    },
+    {
+      "edge_id": 5351,
+      "subject": "hydroquinone",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.999,
+      "sample_source_id": "pmid:40415096"
+    },
+    {
+      "edge_id": 5509,
+      "subject": "adalimumab",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.999,
+      "sample_source_id": "pmid:38646109"
+    },
+    {
+      "edge_id": 5721,
+      "subject": "diphenylcyclopropenone",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.998,
+      "sample_source_id": "pmid:24966635"
+    },
+    {
+      "edge_id": 6754,
+      "subject": "histamine",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.997,
+      "sample_source_id": "pmid:36675078"
+    },
+    {
+      "edge_id": 9293,
+      "subject": "secukinumab",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.998,
+      "sample_source_id": "pmid:40920788"
+    },
+    {
+      "edge_id": 14588,
+      "subject": "tildrakizumab",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.978,
+      "sample_source_id": "pmid:40920788"
+    },
+    {
+      "edge_id": 18128,
+      "subject": "Ascorbic Acid",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.965,
+      "sample_source_id": "pmid:37787420"
+    },
+    {
+      "edge_id": 20082,
+      "subject": "methoxsalen",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.952,
+      "sample_source_id": "pmid:36430668"
+    },
+    {
+      "edge_id": 21748,
+      "subject": "Oxygen",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.913,
+      "sample_source_id": "pmid:35360245"
+    },
+    {
+      "edge_id": 25790,
+      "subject": "prednisolone",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.962,
+      "sample_source_id": "pmid:30368475"
+    },
+    {
+      "edge_id": 26549,
+      "subject": "hyaluronic acid",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.855,
+      "sample_source_id": "pmid:27047918"
+    },
+    {
+      "edge_id": 95319,
+      "subject": "cholecalciferol",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.894,
+      "sample_source_id": "pmid:39822479"
+    },
+    {
+      "edge_id": 99107,
+      "subject": "Etanercept",
+      "extracted_predicate": "CAUSES",
+      "curated_opposite": "TREATS",
+      "object": "Vitiligo",
+      "max_score": 0.93,
+      "sample_source_id": "pmid:29175284"
+    },
+    {
+      "edge_id": 17977,
+      "subject": "histamine",
+      "extracted_predicate": "ACTIVATES",
+      "curated_opposite": "INHIBITS",
+      "object": "HRH3",
+      "max_score": 0.851,
+      "sample_source_id": "pmid:37841274"
+    },
+    {
+      "edge_id": 4618,
+      "subject": "hydroquinone",
+      "extracted_predicate": "TREATS",
+      "curated_opposite": "CAUSES",
+      "object": "Vitiligo",
+      "max_score": 0.999,
+      "sample_source_id": "pmid:41363062"
+    }
+  ],
+  "prior_v1_spotcheck_wilson": {
+    "overall": {
+      "correct": 45,
+      "total": 60,
+      "precision": 0.75,
+      "wilson_ci95": [
+        0.6277,
+        0.8422
+      ],
+      "note": "Initial single-annotator v1 spotcheck reported on HF KG card; underpowered per predicate."
+    },
+    "vitiligo_anchored": {
+      "correct": 15,
+      "total": 17,
+      "precision": 0.8824,
+      "wilson_ci95": [
+        0.6566,
+        0.9671
+      ]
+    }
+  },
+  "blinded_validation_pack_summary": {
+    "sample_seed": 2026,
+    "total_items": 400,
+    "by_predicate": {
+      "ACTIVATES": 70,
+      "ASSOCIATED_WITH": 70,
+      "CAUSES": 70,
+      "INHIBITS": 70,
+      "TARGETS": 49,
+      "TREATS": 71
+    },
+    "by_section_tier": {
+      "primary": 182,
+      "secondary": 218
+    },
+    "by_confidence_tier": {
+      "high": 120,
+      "low": 167,
+      "mid": 113
+    },
+    "blinding_fields_withheld": [
+      "model_score",
+      "score_bin",
+      "raw_biored_relation",
+      "corroborated_curated",
+      "corroborated_pubtator3",
+      "curated_polarity_conflict",
+      "linguistic_flags"
+    ],
+    "status": "awaiting_independent_human_annotators_a_and_b"
+  }
+}
