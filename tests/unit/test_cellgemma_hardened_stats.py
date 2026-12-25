@@ -83,8 +83,8 @@ def test_build_cellgemma_hardened_stats_from_local_exports() -> None:
     required = [
         ROOT / "exports" / "cellgemma_gate1_benchmark.json",
         ROOT / "exports" / "cellgemma_immune_benchmark.json",
-        ROOT / "exports" / "cellgemma_escape_benchmark.json",
-        ROOT / "exports" / "cellgemma_robustness_benchmark.json",
+        ROOT / "exports" / "cellgemma_cure_pathway_screen.json",
+        ROOT / "exports" / "cellgemma_robustness_validation.json",
         ROOT / "exports" / "cellgemma_multidecoder_benchmark.json",
         ROOT / "exports" / "cellgemma_immunome_atlas.json",
     ]
