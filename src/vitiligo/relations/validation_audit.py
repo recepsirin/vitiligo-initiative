@@ -701,14 +701,162 @@ def _load_annotator_csv(csv_path: Path) -> dict[str, dict[str, str]]:
     return out
 
 
+def validate_annotator_csv(
+    csv_path: Path,
+    blind_csv_path: Path | None = None,
+) -> dict[str, Any]:
+    """Validate an annotator or adjudicated CSV for completeness and label/error consistency.
+
+    Never reads the withheld key file, so annotators can run this check safely while blinded.
+    """
+    expected_ids: list[str] = []
+    if blind_csv_path is not None and blind_csv_path.exists():
+        with blind_csv_path.open("r", encoding="utf-8", newline="") as fh:
+            expected_ids = [
+                (r.get("item_id") or "").strip()
+                for r in csv.DictReader(fh)
+                if (r.get("item_id") or "").strip()
+            ]
+
+    seen_counts: Counter[str] = Counter()
+    unlabeled_ids: list[str] = []
+    invalid_labels: list[dict[str, str]] = []
+    invalid_error_codes: list[dict[str, str]] = []
+    consistency_errors: list[dict[str, str]] = []
+    label_distribution: Counter[str] = Counter()
+    error_distribution: Counter[str] = Counter()
+    total_rows = 0
+
+    with csv_path.open("r", encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        cols = set(reader.fieldnames or [])
+        for req in ("item_id", "label", "error_code"):
+            if req not in cols:
+                raise ValueError(f"{csv_path}: missing required column {req!r}")
+        for row in reader:
+            total_rows += 1
+            iid = (row.get("item_id") or "").strip()
+            if not iid:
+                continue
+            seen_counts[iid] += 1
+            lbl = (row.get("label") or "").strip().upper()
+            err = (row.get("error_code") or "").strip().upper()
+            if not lbl:
+                unlabeled_ids.append(iid)
+                continue
+            if lbl not in VALID_LABELS:
+                invalid_labels.append({"item_id": iid, "label": lbl})
+                continue
+            label_distribution[lbl] += 1
+            norm_err = err or ("NONE" if lbl == "CORRECT" else "")
+            if norm_err and norm_err not in VALID_ERROR_CODES:
+                invalid_error_codes.append({"item_id": iid, "error_code": norm_err})
+                continue
+            if lbl == "CORRECT" and norm_err != "NONE":
+                consistency_errors.append(
+                    {
+                        "item_id": iid,
+                        "issue": f"CORRECT row must have error_code=NONE (got {norm_err!r})",
+                    }
+                )
+            elif lbl != "CORRECT" and (not norm_err or norm_err == "NONE"):
+                consistency_errors.append(
+                    {
+                        "item_id": iid,
+                        "issue": f"{lbl} row requires a non-NONE error_code (got {norm_err or 'EMPTY'!r})",
+                    }
+                )
+            elif norm_err != "NONE":
+                error_distribution[norm_err] += 1
+
+    duplicates = sorted(iid for iid, c in seen_counts.items() if c > 1)
+    missing_ids = sorted(set(expected_ids) - set(seen_counts)) if expected_ids else []
+    extra_ids = sorted(set(seen_counts) - set(expected_ids)) if expected_ids else []
+
+    labeled_count = sum(label_distribution.values())
+    expected_total = len(expected_ids) if expected_ids else total_rows
+    is_ready = (
+        expected_total > 0
+        and labeled_count == expected_total
+        and not unlabeled_ids
+        and not invalid_labels
+        and not invalid_error_codes
+        and not consistency_errors
+        and not duplicates
+        and not missing_ids
+    )
+    return {
+        "csv_path": str(csv_path.name),
+        "expected_rows": expected_total,
+        "rows_in_file": total_rows,
+        "labeled_rows": labeled_count,
+        "completion_rate": round(labeled_count / max(expected_total, 1), 4),
+        "is_ready_for_scoring": is_ready,
+        "unlabeled_count": len(unlabeled_ids),
+        "unlabeled_item_ids_preview": unlabeled_ids[:20],
+        "duplicate_item_ids": duplicates,
+        "missing_item_ids": missing_ids[:20],
+        "extra_item_ids": extra_ids[:20],
+        "invalid_labels": invalid_labels,
+        "invalid_error_codes": invalid_error_codes,
+        "consistency_errors": consistency_errors,
+        "label_distribution": dict(label_distribution),
+        "error_code_distribution": dict(error_distribution),
+    }
+
+
+def _compute_corpus_weighted_precision(
+    by_pred_summary: dict[str, dict[str, Any]],
+    corpus_pred_counts: dict[str, int],
+    z: float = 1.959963984540054,
+) -> dict[str, Any] | None:
+    """Compute post-stratified Horvitz-Thompson corpus-weighted precision with FPC 95% CI."""
+    covered_preds = [
+        p
+        for p, n_pop in corpus_pred_counts.items()
+        if n_pop > 0 and p in by_pred_summary and by_pred_summary[p]["n"] > 0
+    ]
+    total_pop = sum(corpus_pred_counts[p] for p in covered_preds)
+    if total_pop <= 0:
+        return None
+
+    est = 0.0
+    var = 0.0
+    stratum_weights: dict[str, float] = {}
+    for p in sorted(covered_preds):
+        n_pop = corpus_pred_counts[p]
+        w = n_pop / total_pop
+        stratum_weights[p] = round(w, 4)
+        n_h = int(by_pred_summary[p]["n"])
+        p_h = float(by_pred_summary[p]["precision"])
+        est += w * p_h
+        # Finite population correction: vanishes to 0 when n_h == n_pop (e.g. 49/49 TARGETS census)
+        fpc = max(0.0, (n_pop - n_h) / max(n_pop - 1, 1)) if n_pop > 1 else 0.0
+        s2_h = (p_h * (1.0 - p_h)) / max(n_h - 1, 1) if n_h > 1 else 0.0
+        var += (w * w) * fpc * s2_h
+
+    se = math.sqrt(max(var, 0.0))
+    lo = max(0.0, est - z * se)
+    hi = min(1.0, est + z * se)
+    return {
+        "corpus_edges_covered": total_pop,
+        "weighted_precision": round(est, 4),
+        "se": round(se, 4),
+        "ci95": [round(lo, 4), round(hi, 4)],
+        "stratum_weights": stratum_weights,
+        "method": "post_stratified_horvitz_thompson_with_fpc",
+    }
+
+
 def score_dual_annotations(
     annotator_a_csv: Path,
     annotator_b_csv: Path,
     key_json_path: Path,
     *,
     adjudicated_csv: Path | None = None,
+    audit_json_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Compute Cohen's kappa, per-predicate Wilson 95% CIs, calibration, and error taxonomy."""
+    """Compute Cohen's kappa, per-predicate Wilson 95% CIs, corpus-weighted precision, and error taxonomy."""
     key_data = json.loads(key_json_path.read_text(encoding="utf-8"))
     key_items: dict[str, dict[str, Any]] = key_data["items"]
 
@@ -758,17 +906,28 @@ def score_dual_annotations(
     by_bin_ids: dict[str, list[str]] = defaultdict(list)
     vit_ids: list[str] = []
     non_vit_ids: list[str] = []
+    corrob_yes_ids: list[str] = []
+    corrob_no_ids: list[str] = []
+    conflict_yes_ids: list[str] = []
     error_counts: Counter[str] = Counter()
+    label_counts: Counter[str] = Counter()
 
     for iid in gold_ids:
         meta = key_items[iid]
         by_pred_ids[meta["predicate"]].append(iid)
         by_sec_ids[meta["section_tier"]].append(iid)
         by_bin_ids[meta["score_bin"]].append(iid)
-        if meta["vitiligo_anchored"]:
+        if meta.get("vitiligo_anchored"):
             vit_ids.append(iid)
         else:
             non_vit_ids.append(iid)
+        if meta.get("corroborated_any_independent"):
+            corrob_yes_ids.append(iid)
+        else:
+            corrob_no_ids.append(iid)
+        if meta.get("curated_polarity_conflict"):
+            conflict_yes_ids.append(iid)
+        label_counts[gold_labels[iid]] += 1
         if gold_labels[iid] != "CORRECT":
             error_counts[gold_errors[iid]] += 1
 
@@ -778,16 +937,34 @@ def score_dual_annotations(
             "predicate": key_items[iid]["predicate"],
             "annotator_a": ann_a[iid]["label"],
             "annotator_b": ann_b[iid]["label"],
+            "annotator_a_error": ann_a[iid]["error_code"],
+            "annotator_b_error": ann_b[iid]["error_code"],
+            "annotator_a_notes": ann_a[iid]["notes"],
+            "annotator_b_notes": ann_b[iid]["notes"],
         }
         for iid in shared_ids
         if ann_a[iid]["label"] != ann_b[iid]["label"]
     ]
+    error_code_only_disagreements = sum(
+        1
+        for iid in shared_ids
+        if ann_a[iid]["label"] == ann_b[iid]["label"]
+        and ann_a[iid]["error_code"] != ann_b[iid]["error_code"]
+    )
+
+    by_predicate = {p: _summarize_group(ids) for p, ids in sorted(by_pred_ids.items())}
+    corpus_weighted = None
+    if audit_json_path is not None and audit_json_path.exists():
+        audit_data = json.loads(audit_json_path.read_text(encoding="utf-8"))
+        corpus_counts = {p: int(m["edges"]) for p, m in audit_data.get("by_predicate", {}).items()}
+        corpus_weighted = _compute_corpus_weighted_precision(by_predicate, corpus_counts)
 
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "scored_at": datetime.now(UTC).isoformat(),
         "n_shared_items": len(shared_ids),
         "n_disagreements": len(disagreements),
+        "n_error_code_only_disagreements": error_code_only_disagreements,
         "gold_evaluation_mode": gold_mode,
         "inter_annotator_agreement": {
             "four_way_unweighted": iaa_4way,
@@ -795,13 +972,143 @@ def score_dual_annotations(
             "binary_correct_vs_error": iaa_binary,
         },
         "overall_precision": _summarize_group(gold_ids),
-        "by_predicate": {p: _summarize_group(ids) for p, ids in sorted(by_pred_ids.items())},
+        "corpus_weighted_precision": corpus_weighted,
+        "label_distribution": dict(label_counts.most_common()),
+        "by_predicate": by_predicate,
         "by_section_tier": {s: _summarize_group(ids) for s, ids in sorted(by_sec_ids.items())},
         "by_confidence_bin": {b: _summarize_group(ids) for b, ids in sorted(by_bin_ids.items())},
         "by_vitiligo_anchor": {
             "vitiligo_anchored": _summarize_group(vit_ids),
             "general_biomedical": _summarize_group(non_vit_ids),
         },
+        "by_independent_corroboration": {
+            "corroborated_any_independent": _summarize_group(corrob_yes_ids),
+            "uncorroborated_extractor_only": _summarize_group(corrob_no_ids),
+            "curated_polarity_conflict": _summarize_group(conflict_yes_ids),
+        },
         "error_taxonomy_counts": dict(error_counts.most_common()),
         "disagreements_to_adjudicate": disagreements,
     }
+
+
+def render_human_validation_markdown(result: dict[str, Any]) -> str:
+    """Format scored dual-annotator results into a manuscript-ready Markdown report."""
+    iaa = result["inter_annotator_agreement"]
+    ov = result["overall_precision"]
+    cw = result.get("corpus_weighted_precision")
+
+    def _pct(val: float) -> str:
+        return f"{100.0 * val:.1f}%"
+
+    def _ci(ci: list[float]) -> str:
+        return f"[{100.0 * ci[0]:.1f}%, {100.0 * ci[1]:.1f}%]"
+
+    lines: list[str] = [
+        "# Relation-Extractor Blinded Dual-Annotator Human Validation Report",
+        "",
+        f"**Evaluation mode:** `{result['gold_evaluation_mode']}`  ",
+        f"**Shared annotated items:** `{result['n_shared_items']}`  ",
+        f"**Pre-adjudication label disagreements:** `{result['n_disagreements']}` "
+        f"(`{result.get('n_error_code_only_disagreements', 0)}` error-code-only diffs)  ",
+        "",
+        "## 1. Inter-Annotator Agreement (Pre-Adjudication)",
+        "",
+        "| Agreement Metric | N | Observed Agreement | Expected Agreement | Cohen's $\\kappa$ |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for label_txt, key in (
+        ("4-way unweighted", "four_way_unweighted"),
+        ("4-way linear-weighted", "four_way_linear_weighted"),
+        ("Binary (`CORRECT` vs. error)", "binary_correct_vs_error"),
+    ):
+        m = iaa[key]
+        lines.append(
+            f"| {label_txt} | `{m['n']}` | `{_pct(m['observed_agreement'])}` | "
+            f"`{_pct(m['expected_agreement'])}` | **`{m['kappa']:.4f}`** |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 2. Overall & Corpus-Weighted Human Precision",
+            "",
+            f"- **Stratified sample precision (unweighted, `n = {ov['n']}`):** "
+            f"**`{_pct(ov['precision'])}`** (`{ov['correct']}/{ov['n']}`, Wilson 95% CI `{_ci(ov['wilson_ci95'])}`)",
+        ]
+    )
+    if cw is not None:
+        lines.append(
+            f"- **Post-stratified corpus-weighted precision (`{cw['corpus_edges_covered']:,}` edges, FPC):** "
+            f"**`{_pct(cw['weighted_precision'])}`** (95% CI `{_ci(cw['ci95'])}`, SE `{100.0 * cw['se']:.2f}` pp)"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 3. Per-Predicate Human Precision (Wilson 95% CI)",
+            "",
+            "| Predicate | Correct / N | Precision | Wilson 95% CI |",
+            "|---|---:|---:|---|",
+        ]
+    )
+    for pred, m in result["by_predicate"].items():
+        lines.append(
+            f"| **`{pred}`** | `{m['correct']} / {m['n']}` | **`{_pct(m['precision'])}`** | `{_ci(m['wilson_ci95'])}` |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 4. Section Provenance, Confidence Calibration & Corroboration Concordance",
+            "",
+            "| Stratification Slice | Correct / N | Precision | Wilson 95% CI |",
+            "|---|---:|---:|---|",
+        ]
+    )
+    for sec, m in result["by_section_tier"].items():
+        lines.append(
+            f"| Section: `{sec}` | `{m['correct']} / {m['n']}` | `{_pct(m['precision'])}` | `{_ci(m['wilson_ci95'])}` |"
+        )
+    for b in ("[0.80, 0.90)", "[0.90, 0.95)", "[0.95, 0.99)", "[0.99, 1.00]"):
+        if b in result["by_confidence_bin"]:
+            m = result["by_confidence_bin"][b]
+            lines.append(
+                f"| Model score `{b}` | `{m['correct']} / {m['n']}` | `{_pct(m['precision'])}` | `{_ci(m['wilson_ci95'])}` |"
+            )
+    for anchor_key, label_txt in (
+        ("vitiligo_anchored", "Vitiligo-anchored edges"),
+        ("general_biomedical", "General biomedical edges"),
+    ):
+        m = result["by_vitiligo_anchor"][anchor_key]
+        lines.append(
+            f"| {label_txt} | `{m['correct']} / {m['n']}` | `{_pct(m['precision'])}` | `{_ci(m['wilson_ci95'])}` |"
+        )
+    corrob = result.get("by_independent_corroboration", {})
+    for ckey, label_txt in (
+        ("corroborated_any_independent", "Independently corroborated (DB/PubTator3)"),
+        ("uncorroborated_extractor_only", "Extractor-only (uncorroborated)"),
+        ("curated_polarity_conflict", "Flagged curated polarity conflict"),
+    ):
+        if ckey in corrob and corrob[ckey]["n"] > 0:
+            m = corrob[ckey]
+            lines.append(
+                f"| {label_txt} | `{m['correct']} / {m['n']}` | `{_pct(m['precision'])}` | `{_ci(m['wilson_ci95'])}` |"
+            )
+
+    lines.extend(
+        [
+            "",
+            "## 5. Error Taxonomy Breakdown (Non-`CORRECT` Gold Items)",
+            "",
+            "| Primary Error Code | Count | Share of Errors |",
+            "|---|---:|---:|",
+        ]
+    )
+    tot_err = sum(result["error_taxonomy_counts"].values())
+    if tot_err == 0:
+        lines.append("| `NONE` (0 errors) | `0` | `0.0%` |")
+    else:
+        for code, cnt in result["error_taxonomy_counts"].items():
+            lines.append(f"| `{code}` | `{cnt}` | `{100.0 * cnt / tot_err:.1f}%` |")
+
+    return "\n".join(lines) + "\n"

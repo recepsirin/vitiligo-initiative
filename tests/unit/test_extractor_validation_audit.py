@@ -4,16 +4,24 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
 
+from vitiligo.relations.annotator_workbench import (
+    FORBIDDEN_KEY_COLUMNS,
+    build_annotator_workbench_html,
+    resolve_source_url,
+)
 from vitiligo.relations.validation_audit import (
     VALID_LABELS,
     analyze_snippet_flags,
     cohens_kappa,
+    render_human_validation_markdown,
     score_dual_annotations,
+    validate_annotator_csv,
     wilson_ci,
 )
 
@@ -23,6 +31,7 @@ AUDIT_JSON = REL_DIR / "extractor-structural-audit.json"
 BLIND_CSV = REL_DIR / "extractor-validation-blind-sheet.csv"
 KEY_JSON = REL_DIR / "extractor-validation-key.json"
 PROTOCOL_MD = REL_DIR / "extractor-validation-protocol.md"
+WORKBENCH_HTML = REL_DIR / "annotator-workbench.html"
 AUDIT_SVG = ROOT / "docs" / "figures" / "methods" / "fig19_extractor_audit.svg"
 
 
@@ -200,3 +209,173 @@ def test_committed_extractor_audit_and_blinded_pack_integrity() -> None:
     assert "/Users/" not in svg_txt
     root = ET.fromstring(svg_txt)
     assert root.tag.endswith("svg")
+
+
+def test_resolve_source_url_covers_all_blind_sheet_prefixes() -> None:
+    """Every source_id in the committed 400-row blind sheet resolves to an HTTPS reference URL."""
+    with BLIND_CSV.open("r", encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    assert len(rows) == 400
+    for r in rows:
+        url, label = resolve_source_url(r["source_id"])
+        assert url.startswith("https://"), f"Unresolved source_id: {r['source_id']}"
+        assert label
+
+
+def test_annotator_workbench_html_strictly_blinded_and_offline(tmp_path: Path) -> None:
+    """Offline HTML workbench embeds all 400 rows cleanly with zero withheld metadata or CDN tags."""
+    assert WORKBENCH_HTML.exists(), f"Missing committed workbench: {WORKBENCH_HTML}"
+    html_txt = WORKBENCH_HTML.read_text(encoding="utf-8")
+    assert "/Users/" not in html_txt
+    assert "N = 400" in html_txt
+    assert not re.search(r"<(?:script|link)[^>]+https?://", html_txt, re.IGNORECASE)
+
+    # Extract embedded ITEMS JSON and verify exact 400-item blinded schema
+    m = re.search(r"const ITEMS = (\[.*?\]);", html_txt, re.DOTALL)
+    assert m is not None, "Could not locate embedded ITEMS JSON payload"
+    items = json.loads(m.group(1).replace("<\\/", "</"))
+    assert len(items) == 400
+    assert items[0]["item_id"] == "EXT-001"
+    assert items[-1]["item_id"] == "EXT-400"
+    for item in items:
+        assert not (set(item.keys()) & FORBIDDEN_KEY_COLUMNS)
+        assert item["source_url"].startswith("https://")
+
+    # Builder rejects any CSV containing withheld key columns
+    leaky_csv = tmp_path / "leaky.csv"
+    leaky_csv.write_text(
+        "item_id,subject_name,subject_kind,predicate,object_name,object_kind,section,source_id,snippet,model_score\n"
+        "EXT-001,A,DRUG,TREATS,Vitiligo,DISEASE,RESULTS,pmid:1,text,0.99\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="withheld key columns"):
+        build_annotator_workbench_html(leaky_csv)
+
+
+def test_validate_annotator_csv_and_corpus_weighted_scoring(tmp_path: Path) -> None:
+    """Preflight validator catches mismatches; scorer computes Horvitz-Thompson precision & Markdown/SVG."""
+    blind = tmp_path / "blind.csv"
+    with blind.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["item_id", "predicate", "label", "error_code", "notes"])
+        for iid, pred in (
+            ("EXT-001", "TREATS"),
+            ("EXT-002", "TREATS"),
+            ("EXT-003", "TARGETS"),
+            ("EXT-004", "ASSOCIATED_WITH"),
+        ):
+            w.writerow([iid, pred, "", "", ""])
+
+    def _write(path: Path, rows: list[tuple[str, str, str]]) -> None:
+        with path.open("w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["item_id", "label", "error_code", "notes"])
+            for iid, lbl, err in rows:
+                w.writerow([iid, lbl, err, ""])
+
+    # Missing error_code on non-CORRECT row must fail preflight validation
+    bad_consistency = tmp_path / "inconsistent.csv"
+    _write(
+        bad_consistency,
+        [
+            ("EXT-001", "CORRECT", "NONE"),
+            ("EXT-002", "DIRECTION_OR_POLARITY_ERROR", "NONE"),
+            ("EXT-003", "CORRECT", "NONE"),
+            ("EXT-004", "CORRECT", "NONE"),
+        ],
+    )
+    rep_bad = validate_annotator_csv(bad_consistency, blind)
+    assert rep_bad["is_ready_for_scoring"] is False
+    assert len(rep_bad["consistency_errors"]) == 1
+
+    # Valid complete dual annotations + corpus weights
+    csv_a = tmp_path / "a.csv"
+    csv_b = tmp_path / "b.csv"
+    _write(
+        csv_a,
+        [
+            ("EXT-001", "CORRECT", "NONE"),
+            ("EXT-002", "DIRECTION_OR_POLARITY_ERROR", "WRONG_DIRECTION"),
+            ("EXT-003", "CORRECT", "NONE"),
+            ("EXT-004", "CORRECT", "NONE"),
+        ],
+    )
+    _write(
+        csv_b,
+        [
+            ("EXT-001", "CORRECT", "NONE"),
+            ("EXT-002", "DIRECTION_OR_POLARITY_ERROR", "WRONG_DIRECTION"),
+            ("EXT-003", "CORRECT", "NONE"),
+            ("EXT-004", "CORRECT", "NONE"),
+        ],
+    )
+    rep_ok = validate_annotator_csv(csv_a, blind)
+    assert rep_ok["is_ready_for_scoring"] is True
+    assert rep_ok["completion_rate"] == 1.0
+
+    key_path = tmp_path / "key.json"
+    key_path.write_text(
+        json.dumps(
+            {
+                "items": {
+                    "EXT-001": {
+                        "predicate": "TREATS",
+                        "score_bin": "[0.99, 1.00]",
+                        "section_tier": "primary",
+                        "vitiligo_anchored": True,
+                        "corroborated_any_independent": True,
+                        "curated_polarity_conflict": False,
+                    },
+                    "EXT-002": {
+                        "predicate": "TREATS",
+                        "score_bin": "[0.80, 0.90)",
+                        "section_tier": "secondary",
+                        "vitiligo_anchored": True,
+                        "corroborated_any_independent": False,
+                        "curated_polarity_conflict": True,
+                    },
+                    "EXT-003": {
+                        "predicate": "TARGETS",
+                        "score_bin": "[0.80, 0.90)",
+                        "section_tier": "primary",
+                        "vitiligo_anchored": False,
+                        "corroborated_any_independent": False,
+                        "curated_polarity_conflict": False,
+                    },
+                    "EXT-004": {
+                        "predicate": "ASSOCIATED_WITH",
+                        "score_bin": "[0.95, 0.99)",
+                        "section_tier": "secondary",
+                        "vitiligo_anchored": False,
+                        "corroborated_any_independent": True,
+                        "curated_polarity_conflict": False,
+                    },
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    audit_path = tmp_path / "audit.json"
+    audit_path.write_text(
+        json.dumps(
+            {
+                "by_predicate": {
+                    "TREATS": {"edges": 200},
+                    "TARGETS": {"edges": 1},
+                    "ASSOCIATED_WITH": {"edges": 800},
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    res = score_dual_annotations(csv_a, csv_b, key_path, audit_json_path=audit_path)
+    cw = res["corpus_weighted_precision"]
+    assert cw is not None
+    # Weighted: (200*0.5 + 1*1.0 + 800*1.0) / 1001 = 901 / 1001 = 0.9001
+    assert abs(cw["weighted_precision"] - (901 / 1001)) < 0.001
+    assert res["by_independent_corroboration"]["corroborated_any_independent"]["precision"] == 1.0
+    assert res["by_independent_corroboration"]["curated_polarity_conflict"]["precision"] == 0.0
+
+    md = render_human_validation_markdown(res)
+    assert "Post-stratified corpus-weighted precision" in md
+    assert "WRONG_DIRECTION" in md

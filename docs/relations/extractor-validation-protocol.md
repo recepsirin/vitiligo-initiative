@@ -5,8 +5,9 @@
 **Artifacts:**
 - Automated structural & cross-database audit ledger: [`extractor-structural-audit.json`](extractor-structural-audit.json)
 - Blinded 400-relation annotation sheet (for Annotator A & Annotator B): [`extractor-validation-blind-sheet.csv`](extractor-validation-blind-sheet.csv)
+- Standalone offline HTML Dual-Annotator & Adjudication Workbench (zero CDN / strictly blinded): [`annotator-workbench.html`](annotator-workbench.html)
 - Sealed stratification & calibration key (withheld from annotators): [`extractor-validation-key.json`](extractor-validation-key.json)
-- Audit & scoring CLI: [`scripts/review/run_extractor_validation_audit.py`](../../scripts/review/run_extractor_validation_audit.py) ([`src/vitiligo/relations/validation_audit.py`](../../src/vitiligo/relations/validation_audit.py))
+- Audit, validation & scoring CLI: [`scripts/review/run_extractor_validation_audit.py`](../../scripts/review/run_extractor_validation_audit.py) ([`src/vitiligo/relations/validation_audit.py`](../../src/vitiligo/relations/validation_audit.py), [`src/vitiligo/relations/annotator_workbench.py`](../../src/vitiligo/relations/annotator_workbench.py))
 
 ![Automated Structural, Cross-Database & Provenance Audit of vitiligo-relation-extractor](../figures/methods/fig19_extractor_audit.svg)
 
@@ -73,9 +74,11 @@ Higher BiomedBERT probabilities strongly and monotonically predict independent e
 - **Precision power:** `n = 70` per major predicate provides a Wilson 95% CI half-width of `±9.0` pp at `80%` precision (`±3.9` pp across `N = 400`).
 - **Strict blinding:** `extractor-validation-blind-sheet.csv` withholds `model_score`, `score_bin`, `raw_biored_relation`, `corroborated_curated`, `corroborated_pubtator3`, `curated_polarity_conflict`, and `linguistic_flags`.
 
-### 3.2 Annotation Instructions & Rubric
+### 3.2 Annotation Instructions, Offline Workbench & Rubric
 
-Each of **two independent human annotators** copies [`extractor-validation-blind-sheet.csv`](extractor-validation-blind-sheet.csv) to `annotator_a.csv` and `annotator_b.csv` without discussing labels until both finish all 400 rows. Judge each row strictly from the quoted `snippet` (and, if truncated, the linked `source_id` full text).
+**Fastest workflow (recommended):** Double-click [`annotator-workbench.html`](annotator-workbench.html) directly in any browser (works 100% offline with zero external network calls and zero withheld key metadata). Pick your profile (`Annotator A` or `Annotator B`), annotate with keyboard shortcuts (`1`–`4` label, `q`/`w`/`e`/`r`/`t`/`y` error code, `←`/`→` navigate, `u` next unlabeled, `f` flag, `?` rubric), and click **Export CSV** when finished.
+
+Alternatively, each of **two independent human annotators** can copy [`extractor-validation-blind-sheet.csv`](extractor-validation-blind-sheet.csv) to `annotator_a.csv` and `annotator_b.csv` without discussing labels until both finish all 400 rows. Judge each row strictly from the quoted `snippet` (and, if truncated, the linked `source_id` full text).
 
 | `label` (required, choose 1) | Definition |
 |---|---|
@@ -92,15 +95,32 @@ For every row where `label != CORRECT`, assign one primary `error_code` (`NONE` 
 - `ENTITY_MISMATCH` — entity name/species/disease normalization error or cross-sentence disease confusion
 - `TABLE_OR_NOISE` — unparseable fragment, bibliography, or unrelated co-occurrence
 
-### 3.3 Adjudication & Offline Scoring Command
+### 3.3 Blinded Preflight Check, Adjudication & Offline Scoring Commands
 
-Once both annotators finish independently, score agreement and per-predicate Wilson 95% CIs (and emit the exact list of disagreements to adjudicate):
+Before unblinding, either annotator can validate their CSV for completeness (`400/400`) and label/error-code consistency without touching the withheld key:
+
+```bash
+python scripts/review/run_extractor_validation_audit.py validate --csv path/to/annotator_a.csv
+```
+
+Once both annotators finish independently, score pre-adjudication agreement (`4-way` unweighted/linear-weighted & binary Cohen's $\kappa$), unweighted + post-stratified corpus-weighted precision (with finite-population correction on the `49/49` `TARGETS` census), per-predicate Wilson 95% CIs, corroboration concordance, and emit the exact list of disagreements to adjudicate:
 
 ```bash
 python scripts/review/run_extractor_validation_audit.py score \
   --annotator-a path/to/annotator_a.csv \
   --annotator-b path/to/annotator_b.csv \
-  --out-json docs/relations/extractor-human-validation-result.json
+  --out-json docs/relations/extractor-human-validation-result.json \
+  --out-md docs/relations/extractor-human-validation-report.md
 ```
 
-After resolving disagreements jointly into `adjudicated.csv`, re-run with `--adjudicated path/to/adjudicated.csv` to publish final adjudicated per-predicate precision alongside pre-adjudication Cohen's $\kappa$.
+To resolve disagreements jointly in minutes, open the **2. Adjudicate A vs B** tab inside [`annotator-workbench.html`](annotator-workbench.html), load both CSVs locally, step through only the disagreements (`a` / `b` or custom consensus), and export `adjudicated.csv`. Then re-run `score` with `--adjudicated` and `--svg-out` to generate the final publication-ready JSON, Markdown table, and vector figure:
+
+```bash
+python scripts/review/run_extractor_validation_audit.py score \
+  --annotator-a path/to/annotator_a.csv \
+  --annotator-b path/to/annotator_b.csv \
+  --adjudicated path/to/adjudicated.csv \
+  --out-json docs/relations/extractor-human-validation-result.json \
+  --out-md docs/relations/extractor-human-validation-report.md \
+  --svg-out docs/figures/methods/fig22_extractor_human_validation.svg
+```
