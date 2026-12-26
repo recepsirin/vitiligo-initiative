@@ -1,0 +1,74 @@
+# KG-Hub / Monarch Initiative KGX Ingestion Manifest (Vitiligo Initiative)
+# Target submission: open PR / issue with KG-Hub & Monarch once bioRxiv DOI is minted.
+
+id: vitiligo-kg
+name: Vitiligo Initiative Knowledge Graph
+version: "1.7.0"
+biolink_model_version: "4.2.0"
+format: kgx-tsv
+license: CC-BY-4.0
+homepage: https://github.com/recepsirin/vitiligo-initiative
+repository: https://github.com/recepsirin/vitiligo-initiative
+huggingface_dataset: https://huggingface.co/datasets/vitiligo-initiative/vitiligo-knowledge-graph
+zenodo_concept_doi: "10.5281/zenodo.25288392"
+zenodo_version_doi: "10.5281/zenodo.25637393"
+disease_focus:
+  - id: MONDO:0008661
+    name: Vitiligo
+    xrefs:
+      - EFO:0004208
+      - MESH:D014820
+    monarch_page: https://monarchinitiative.org/MONDO:0008661
+
+maintainer:
+  name: Recep Sirin
+  github: recepsirin
+  organization: https://huggingface.co/vitiligo-initiative
+
+artifacts:
+  permissive_core:
+    license: CC-BY-4.0
+    nodes_file: vitiligo_kg_cc_by_4_0_nodes.tsv
+    edges_file: vitiligo_kg_cc_by_4_0_edges.tsv
+    expected_nodes: 17090
+    expected_edges: 92816
+    direct_mondo_0008661_edges: 6737
+    external_curie_nodes: 9051
+    external_curie_rate: 0.5296
+    license_exclusions:
+      - "DrugBank (non-redistributable): 0 nodes, 0 xrefs, 0 edges"
+      - "WHO ICTRP (non-commercial): 0 ICTRP-only edges, 0 ICTRP trial aliases"
+      - "ChEMBL (CC BY-SA 3.0) & DrugCentral (CC BY-SA 4.0): isolated to optional share_alike_addon"
+      - "Third-party copyrighted article snippets: omitted from KGX tables (PMID pointers only)"
+  share_alike_addon:
+    license: CC-BY-SA-4.0
+    optional: true
+    nodes_file: share-alike/vitiligo_kg_cc_by_sa_4_0_nodes.tsv
+    edges_file: share-alike/vitiligo_kg_cc_by_sa_4_0_edges.tsv
+    expected_nodes: 551
+    expected_edges: 693
+
+reproducibility:
+  command: "python scripts/export_kgx_federation.py --out-dir exports/kgx --audit-json docs/federation/monarch-bridge-audit.json"
+  audit_report: docs/federation/monarch-bridge-audit.json
+
+primary_knowledge_sources:
+  - infores:clinicaltrials
+  - infores:vitiligo-initiative
+  - infores:wikipathways
+  - infores:geo
+  - infores:pubtator3
+  - infores:goa
+  - infores:opentargets
+  - infores:cl
+  - infores:gwas-catalog
+  - infores:reactome
+
+optional_share_alike_sources:
+  - infores:chembl
+  - infores:drugcentral
+
+evidence_boundaries:
+  computational_predictions_ceiling: "strictly_below_perturbation_in_vitro"
+  text_mining_audit_protocol: docs/relations/extractor-validation-protocol.md
+  preregistered_seals_count: 34

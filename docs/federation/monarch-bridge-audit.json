@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-26T15:05:01.015287+00:00",
+  "engine_version": "1.7.0",
+  "biolink_model_version": "4.2.0",
+  "disease_anchor": {
+    "id": "MONDO:0008661",
+    "name": "Vitiligo",
+    "category": "biolink:Disease",
+    "xrefs": [
+      "EFO:0004208",
+      "MESH:D014820"
+    ],
+    "monarch_url": "https://monarchinitiative.org/MONDO:0008661",
+    "direct_cc_by_edges": 6737,
+    "direct_edges_by_biolink_predicate": {
+      "biolink:associated_with": 3602,
+      "biolink:related_to": 1577,
+      "biolink:treats": 1365,
+      "biolink:causes": 190,
+      "biolink:affects": 3
+    },
+    "direct_neighbors_by_biolink_category": {
+      "biolink:Gene": 3061,
+      "biolink:Publication": 862,
+      "biolink:Drug": 833,
+      "biolink:ClinicalTrial": 715,
+      "biolink:Procedure": 647,
+      "biolink:ChemicalEntity": 366,
+      "biolink:MolecularEntity": 4,
+      "biolink:PathologicalProcess": 3
+    }
+  },
+  "source_database_totals": {
+    "raw_entities": 18309,
+    "raw_edges": 95238
+  },
+  "cc_by_4_0_core": {
+    "license": "CC-BY-4.0",
+    "nodes": 17090,
+    "edges": 92816,
+    "merged_curie_synonyms": 50,
+    "skipped_self_loops": 0,
+    "excluded_drugbank_evidence_rows": 8,
+    "excluded_ictrp_only_edges": 1729,
+    "deferred_share_alike_edges": 693,
+    "external_curie_nodes": 9051,
+    "external_curie_rate": 0.5296,
+    "nodes_file": "vitiligo_kg_cc_by_4_0_nodes.tsv",
+    "edges_file": "vitiligo_kg_cc_by_4_0_edges.tsv"
+  },
+  "share_alike_addon": {
+    "license": "CC-BY-SA-4.0",
+    "nodes": 551,
+    "edges": 693,
+    "skipped_self_loops": 0,
+    "nodes_file": "vitiligo_kg_cc_by_sa_4_0_nodes.tsv",
+    "edges_file": "vitiligo_kg_cc_by_sa_4_0_edges.tsv"
+  },
+  "curie_prefix_distribution": {
+    "vitiligo.entity": 8036,
+    "NCBIGene": 4064,
+    "MESH": 2307,
+    "PMID": 862,
+    "CHEMBL.COMPOUND": 640,
+    "wikipathways": 410,
+    "GO": 386,
+    "clinicaltrials": 337,
+    "euctr": 25,
+    "CL": 8,
+    "isrctn": 8,
+    "vitiligo.mechanism": 3,
+    "REACT": 2,
+    "ENSEMBL": 1,
+    "MONDO": 1
+  },
+  "biolink_category_distribution": {
+    "biolink:Disease": 6900,
+    "biolink:Gene": 4311,
+    "biolink:Drug": 1342,
+    "biolink:Procedure": 1201,
+    "biolink:ChemicalEntity": 904,
+    "biolink:Publication": 862,
+    "biolink:ClinicalTrial": 715,
+    "biolink:Pathway": 421,
+    "biolink:BiologicalProcess": 386,
+    "biolink:ClinicalAttribute": 23,
+    "biolink:Cell": 11,
+    "biolink:MolecularEntity": 8,
+    "biolink:PhenotypicFeature": 3,
+    "biolink:PathologicalProcess": 3
+  },
+  "external_curie_coverage_by_kind": {
+    "DISEASE": {
+      "nodes": 6900,
+      "external_curie": 1114,
+      "coverage_rate": 0.1614
+    },
+    "TARGET": {
+      "nodes": 4311,
+      "external_curie": 4065,
+      "coverage_rate": 0.9429
+    },
+    "TRIAL": {
+      "nodes": 1577,
+      "external_curie": 1232,
+      "coverage_rate": 0.7812
+    },
+    "DRUG": {
+      "nodes": 1342,
+      "external_curie": 930,
+      "coverage_rate": 0.693
+    },
+    "INTERVENTION": {
+      "nodes": 1201,
+      "external_curie": 0,
+      "coverage_rate": 0.0
+    },
+    "BIOMARKER": {
+      "nodes": 912,
+      "external_curie": 904,
+      "coverage_rate": 0.9912
+    },
+    "PATHWAY": {
+      "nodes": 807,
+      "external_curie": 798,
+      "coverage_rate": 0.9888
+    },
+    "OUTCOME": {
+      "nodes": 23,
+      "external_curie": 0,
+      "coverage_rate": 0.0
+    },
+    "CELL_TYPE": {
+      "nodes": 11,
+      "external_curie": 8,
+      "coverage_rate": 0.7273
+    },
+    "PHENOTYPE": {
+      "nodes": 3,
+      "external_curie": 0,
+      "coverage_rate": 0.0
+    },
+    "MECHANISM": {
+      "nodes": 3,
+      "external_curie": 0,
+      "coverage_rate": 0.0
+    }
+  },
+  "biolink_predicate_distribution": {
+    "biolink:affects": 28588,
+    "biolink:associated_with": 21796,
+    "biolink:participates_in": 21086,
+    "biolink:coexpressed_with": 8367,
+    "biolink:related_to": 4312,
+    "biolink:regulates": 2988,
+    "biolink:treats": 2772,
+    "biolink:causes": 1916,
+    "biolink:expressed_in": 832,
+    "biolink:directly_physically_interacts_with": 83,
+    "biolink:coexists_with": 61,
+    "biolink:active_in": 9,
+    "biolink:occurs_in": 6
+  },
+  "knowledge_level_distribution": {
+    "observation": 28588,
+    "knowledge_assertion": 26848,
+    "prediction": 17731,
+    "statistical_association": 10336,
+    "text_co_occurrence": 9313
+  },
+  "agent_type_distribution": {
+    "manual_agent": 49823,
+    "text_mining_agent": 27044,
+    "automated_agent": 15949
+  },
+  "primary_knowledge_source_distribution": {
+    "infores:clinicaltrials": 32372,
+    "infores:vitiligo-initiative": 19309,
+    "infores:wikipathways": 11976,
+    "infores:geo": 10286,
+    "infores:pubtator3": 9313,
+    "infores:goa": 9035,
+    "infores:opentargets": 336,
+    "infores:cl": 131,
+    "infores:gwas-catalog": 50,
+    "infores:reactome": 8
+  },
+  "kgx_validation": {
+    "cc_by_4_0_core": {
+      "passed": true,
+      "nodes": 17090,
+      "edges": 92816,
+      "has_mondo_0008661_anchor": true,
+      "duplicate_node_ids": 0,
+      "dangling_endpoints": 0,
+      "self_loops": 0,
+      "invalid_categories": [],
+      "invalid_predicates": [],
+      "invalid_knowledge_levels": [],
+      "invalid_agent_types": [],
+      "forbidden_curies": [],
+      "forbidden_edge_sources": []
+    },
+    "share_alike_addon": {
+      "passed": true,
+      "nodes": 551,
+      "edges": 693,
+      "has_mondo_0008661_anchor": false,
+      "duplicate_node_ids": 0,
+      "dangling_endpoints": 0,
+      "self_loops": 0,
+      "invalid_categories": [],
+      "invalid_predicates": [],
+      "invalid_knowledge_levels": [],
+      "invalid_agent_types": [],
+      "forbidden_curies": [],
+      "forbidden_edge_sources": []
+    }
+  }
+}

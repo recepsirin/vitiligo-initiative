@@ -1,0 +1,49 @@
+{
+  "_submission_status": "ready_pending_biorxiv_doi",
+  "_target_repository": "https://github.com/biopragmatics/bioregistry",
+  "_submission_notes": "Submit via GitHub New Prefix Request issue template once the bioRxiv preprint DOI is minted and KGX TSVs are attached to the next versioned Zenodo/Hugging Face release.",
+  "infores_proposal": {
+    "id": "infores:vitiligo-initiative",
+    "status": "draft",
+    "name": "Vitiligo Initiative Knowledge Graph",
+    "knowledge_level": "mixed",
+    "agent_type": "mixed",
+    "description": "Open, provenance-tracked biomedical knowledge graph and pre-registered validation benchmark for non-segmental vitiligo (MONDO:0008661), integrating clinical trials, primary human skin and PBMC transcriptomics, genetics, curated pathways, and audited biomedical relation extraction under a permissive CC BY 4.0 core.",
+    "xref": [
+      "https://github.com/recepsirin/vitiligo-initiative",
+      "https://huggingface.co/datasets/vitiligo-initiative/vitiligo-knowledge-graph",
+      "https://doi.org/10.5281/zenodo.25288392"
+    ],
+    "license": "CC-BY-4.0"
+  },
+  "bioregistry_entries": {
+    "vitiligo.mechanism": {
+      "prefix": "vitiligo.mechanism",
+      "name": "Vitiligo Initiative Failure Mechanism Registry",
+      "description": "Structured, provenance-linked translational failure mechanisms in non-segmental vitiligo (MONDO:0008661), linking cellular compartments, phenotypes, and primary human cohort validations.",
+      "homepage": "https://github.com/recepsirin/vitiligo-initiative",
+      "repository": "https://github.com/recepsirin/vitiligo-initiative",
+      "license": "CC-BY-4.0",
+      "pattern": "^[a-z0-9-]+$",
+      "example": "trm-il15-relapse",
+      "uri_format": "https://huggingface.co/datasets/vitiligo-initiative/vitiligo-knowledge-graph/blob/main/README.md#$1",
+      "keywords": [
+        "vitiligo",
+        "dermatology",
+        "autoimmune",
+        "knowledge graph",
+        "biolink",
+        "MONDO:0008661"
+      ],
+      "publications": [
+        {
+          "doi": "10.5281/zenodo.25637393"
+        }
+      ],
+      "contact": {
+        "name": "Recep Sirin",
+        "github": "recepsirin"
+      }
+    }
+  }
+}
