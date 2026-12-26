@@ -106,7 +106,7 @@ def make_fig1(hs: dict[str, Any]) -> str:
         )
     s.append(
         f'  <text x="{px + 14}" y="{py + ph - 10}" font-size="9" fill="#64748b">'
-        f"*sciplex is flagged as unadjusted for a known 1-index gene shift; all 12/12 Track 3A runs hit max_new_tokens=512 (550 floor).</text>"
+        f"*sciplex: unadjusted 1-index shift; all 12/12 Track 3A runs hit max_new_tokens=512 (550 floor).</text>"
     )
 
     # Panel B (right): Track 3A Pearson r + 95% Fisher-z CIs vs biological split-half ceilings

@@ -62,7 +62,7 @@
   <text x="516" y="486" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">FAIL</text>
   <text x="138" y="479" font-size="10.5" font-weight="700" fill="#0f172a">Tumor-microenvironment clinical cohorts (TISCH2)</text>
   <text x="138" y="495" font-size="9.5" fill="#334155">0/16 IFN/JAK hits; 0.14%-3.76% non-fallback across 1,464 DEGs; pr...</text>
-  <text x="38" y="526" font-size="9" fill="#64748b">*sciplex is flagged as unadjusted for a known 1-index gene shift; all 12/12 Track 3A runs hit max_new_tokens=512 (550 floor).</text>
+  <text x="38" y="526" font-size="9" fill="#64748b">*sciplex: unadjusted 1-index shift; all 12/12 Track 3A runs hit max_new_tokens=512 (550 floor).</text>
   <rect x="580" y="72" width="516" height="464" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
   <text x="594" y="94" font-size="12.5" font-weight="700" fill="#0f172a">B. Small-Molecule Transfer vs. Biological Split-Half Ceilings</text>
   <text x="594" y="110" font-size="10" fill="#64748b">GSE272551 3D pigmented human skin DEGs: CellGemma Pearson r (95% Fisher-z CI) vs. r_SB</text>
