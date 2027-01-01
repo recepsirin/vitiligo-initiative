@@ -1,33 +1,45 @@
-% ISMB/ECCB 2027 Proceedings Submission Draft (Target COSI: MLCSB)
-% Strict 9-page maximum (inclusive of title, abstract, figures, tables, references).
-% Drop into the official OUP Bioinformatics template (`bioinformatics.cls`) or Overleaf.
-\documentclass[twocolumn,9pt]{article}
-\usepackage[margin=0.68in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
-\usepackage{graphicx}
-\usepackage{hyperref}
-\usepackage{microtype}
-\usepackage{natbib}
-\usepackage{times}
+% ISMB/ECCB 2027 Proceedings Submission (Target COSI: MLCSB)
+% Native Oxford University Press `oup-authoring-template.cls` (Bioinformatics style).
+% Strict 9-page maximum (inclusive of author block, <=250-word abstract, figures, tables, references).
+% Upload `exports/ismb2027-overleaf-bundle.zip` directly to Overleaf -> Recompile (pdfLaTeX + BibTeX).
+\documentclass[unnumsec,webpdf,contemporary,large,namedate]{oup-authoring-template}
 
-\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
-
-\title{\textbf{Where CellGemma Transfers and Where It Does Not: A Pre-Registered Empirical Audit Across Eight Pretrained Decoders and Three Primary Human Vitiligo Cohorts}}
-\author{Recep Sirin$^{1,*}$\\
-\small $^{1}$Independent Researcher, The Vitiligo Initiative\\
-\small $^{*}$Corresponding author (see repository contact metadata)}
-\date{Target Venue: ISMB/ECCB 2027 Proceedings (MLCSB COSI) $\cdot$ Deadline: January 14, 2027}
+\graphicspath{{figures/}}
+\newcommand{\societylogo}{}
 
 \begin{document}
-\maketitle
 
-\begin{abstract}
-\noindent\textbf{Motivation:} Single-cell perturbation foundation models are increasingly proposed for zero-shot therapeutic screening, yet external evaluations rarely test where domain transfer holds versus fails in primary human disease tissue under pre-registered pass/fail gates and explicit biological noise ceilings.\\
-\textbf{Results:} We conducted a six-stage, SHA-256 pre-registered audit (\texttt{PREREG-CELLGEMMA} V1--V6, 515 deterministic \texttt{bfloat16} scored runs) of Google DeepMind's \texttt{google/cellgemma-e4b} across 8 of its 13 pretrained Stage-2 \texttt{ExpressionDecoder} modules (\texttt{parse}, \texttt{dong}, \texttt{tahoe}, \texttt{l1000}, \texttt{emeraldbay}, \texttt{sciplex}, \texttt{jurkat}, \texttt{tisch}) grounded in three primary human vitiligo cohorts: 3D pigmented skin equivalents treated with PDE4 inhibitors (\texttt{GSE272551}), matched suction-blister skin (\texttt{GSE203262}), and 135,256 PBMCs across 8 donors (\texttt{GSE231794}). Only the two in-distribution human PBMC cytokine decoders (\texttt{parse}, \texttt{dong}) passed calibration ($\text{AUROC}=1.000$, Hedges' $g=+5.49$ and $+7.00$; pooled exact permutation $p=3.33\times 10^{-4}$ [$1/3{,}003$, $g=+7.44$]; expanded 16-cytokine $p=1.25\times 10^{-4}$). Across 84 matched 6-lineage contrasts, \texttt{parse} and \texttt{dong} correlated at $r=0.751$ ($p=1.92\times 10^{-16}$), rising to $r=0.809$ after filtering Stage-1 single-sign token collapse (87/296 runs, 29.4\%). Conversely, 0/4 cancer-line small-molecule decoders transferred to primary 3D skin ($r=-0.096$ to $+0.085$; $-10.4\%$ to $+8.9\%$ of empirical split-half DEG ceilings $r_{\text{SB}}=0.925\text{--}0.959$), \texttt{jurkat} CRISPRi failed unexpressed skin-control specificity ($\text{AUROC}=0.479$, $g=0.00$), \texttt{tisch} registered 0/16 IFN/JAK hits (0.14\%--3.76\% non-fallback across 1,464 DEGs with static-prior sign flips), and 5-seed combinatorial rescues failed replication ($p\ge 0.24$).\\
-\textbf{Availability and Implementation:} Apache-2.0 code, pre-registration seals, Vitiligo-Bench v1.0 harness, and 515-run benchmark are archived on Zenodo (\url{https://doi.org/10.5281/zenodo.25637393}), GitHub (\url{https://github.com/recepsirin/vitiligo-initiative}), and Hugging Face (\url{https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark}). All predictions sit strictly below \texttt{perturbation\_in\_vitro} for research use only.
-\end{abstract}
+\journaltitle{Bioinformatics}
+\DOI{ISMB/ECCB 2027 Proceedings Submission}
+\copyrightyear{2027}
+\pubyear{2027}
+\vol{XX}
+\issue{X}
+\access{Target COSI: MLCSB}
+\appnotes{ISMB/ECCB 2027 Proceedings}
+
+\firstpage{1}
+
+\title[Where CellGemma Transfers and Where It Does Not]{Where CellGemma Transfers and Where It Does Not: A Pre-Registered Empirical Audit Across Eight Pretrained Decoders and Three Primary Human Vitiligo Cohorts}
+
+\author[1,$\ast$]{Recep Sirin}
+
+\address[1]{\orgname{The Vitiligo Initiative}, \orgaddress{\country{Independent Open-Science Research}}}
+
+\corresp[$\ast$]{Corresponding author. Contact metadata and issue tracker at \url{https://github.com/recepsirin/vitiligo-initiative}}
+
+\received{14}{01}{2027}
+\revised{00}{00}{2027}
+\accepted{00}{00}{2027}
+
+\abstract{
+\textbf{Motivation:} Single-cell perturbation foundation models are increasingly proposed for zero-shot therapeutic screening, yet external evaluations rarely map where domain transfer holds versus breaks in primary human disease tissue under pre-registered pass/fail gates and empirical biological noise ceilings.\\
+\textbf{Results:} We ran a six-stage, SHA-256 pre-registered audit (\texttt{PREREG-CELLGEMMA} V1--V6; 515 deterministic \texttt{bfloat16} runs) of \texttt{google/cellgemma-e4b} across 8 of its 13 pretrained \texttt{ExpressionDecoder} modules (\texttt{parse}, \texttt{dong}, \texttt{tahoe}, \texttt{l1000}, \texttt{emeraldbay}, \texttt{sciplex}, \texttt{jurkat}, \texttt{tisch}) using three primary human vitiligo cohorts: PDE4-inhibitor-treated 3D pigmented skin (\texttt{GSE272551}), suction-blister skin (\texttt{GSE203262}), and 135,256 PBMCs across 8 donors (\texttt{GSE231794}). Only the two in-distribution human PBMC cytokine decoders (\texttt{parse}, \texttt{dong}) passed ($\text{AUROC}=1.000$, Hedges' $g=+5.49/+7.00$; pooled exact permutation $p=3.33\times 10^{-4}$; 16-cytokine $p=1.25\times 10^{-4}$). Across 84 matched 6-lineage contrasts, \texttt{parse} and \texttt{dong} correlated at $r=0.751$, rising to $r=0.809$ after filtering Stage-1 sign-collapse runs (87/296, 29.4\%). Conversely, 0/4 cancer-line small-molecule decoders transferred to primary 3D skin ($r=-0.096$ to $+0.085$; $-10.4\%$ to $+8.9\%$ of cross-plate DEG ceilings $r_{\text{SB}}=0.925$--$0.959$), \texttt{jurkat} CRISPRi failed unexpressed skin-control specificity ($\text{AUROC}=0.479$), \texttt{tisch} scored 0/16 IFN/JAK hits (0.14\%--3.76\% non-fallback with prior sign flips), and 5-seed rescues failed replication ($p\ge 0.24$).\\
+\textbf{Availability and Implementation:} Apache-2.0 code, SHA-256 seals, Vitiligo-Bench v1.0, and all 515 runs are archived at Zenodo (\url{https://doi.org/10.5281/zenodo.25637393}), GitHub (\url{https://github.com/recepsirin/vitiligo-initiative}), and Hugging Face (\url{https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark}). Predictions sit strictly below \texttt{perturbation\_in\_vitro}.}
+
+\keywords{perturbation foundation models, CellGemma, virtual cell benchmarking, vitiligo, domain shift, pre-registration}
+
+\maketitle
 
 \section{Introduction}
 Virtual-cell foundation models aim to predict transcriptional responses to unseen drugs, cytokines, and genetic perturbations directly from baseline single-cell profiles. Google DeepMind's \texttt{google/cellgemma-e4b} (Apache-2.0) \citep{deepmind2026cellgemma} pairs a Gemma 4 language-model backbone with a gene-native vocabulary (Stage 1, emitting ranked \texttt{+GENE}/\texttt{-GENE} residual tokens) and lightweight dataset-specific multi-layer perceptron decoders (Stage 2, \texttt{ExpressionDecoder}, trained across 13 chemical, CRISPR, cytokine, and tumor-microenvironment cohorts) that add predicted residuals onto a static dataset-wide \texttt{mean\_delta\_global} prior.
@@ -55,11 +67,9 @@ Six pre-registered stages (V1--V6) tested: V1 (\texttt{tahoe} A549 Panobinostat 
 After passing the official in-distribution \texttt{tahoe} Panobinostat A549 sanity check (249 up / 256 down; 7/8 canonical HDACi markers recovered), zero-shot vitiligo transfer divided sharply along lineage and modality alignment (Table~\ref{tab:decoders}; Fig.~\ref{fig:map}). Only the two in-distribution human PBMC cytokine decoders (\texttt{parse}, \texttt{dong}) passed pre-registered gates, while 0/4 cancer-line small-molecule decoders \citep{zhang2025tahoe,subramanian2017l1000,srivatsan2020sciplex}, immortalized T-cell CRISPRi (\texttt{jurkat} \citep{replogle2022perturbseq}), and clinical TME decoding (\texttt{tisch} \citep{han2023tisch2}) passed.
 
 \begin{table*}[t]
-\centering
-\caption{Pre-registered transfer-boundary verdicts across 8 pretrained \texttt{google/cellgemma-e4b} decoders (515 deterministic \texttt{bfloat16} runs).}
-\label{tab:decoders}
-\scriptsize
-\begin{tabular}{@{}lllll@{}}
+\caption{Pre-registered transfer-boundary verdicts across 8 pretrained \texttt{google/cellgemma-e4b} decoders (515 deterministic \texttt{bfloat16} runs).\label{tab:decoders}}
+\tabcolsep=4pt
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{\extracolsep{\fill}}}
 \toprule
 \textbf{Decoder} & \textbf{Training Modality} & \textbf{Vitiligo Target} & \textbf{Verdict} & \textbf{Headline Hardened Metric} \\
 \midrule
@@ -71,16 +81,17 @@ After passing the official in-distribution \texttt{tahoe} Panobinostat A549 sani
 \texttt{sciplex}$^{*}$ & Cancer scRNA small molecules & \texttt{GSE272551} 3D skin & \textbf{FAIL$^{*}$} & Crisaborole $r=+0.085$ ($p=0.18$); Haloperidol $r=+0.095$ (unadjusted 1-index offset) \\
 \texttt{jurkat} & Immortalized T-cell CRISPRi & \texttt{GSE231794} PV CD8$^{+}$ & \textbf{FAIL} & AUROC 0.479 (95\% CI [0.167, 0.792], $g=0.00$) vs.\ unexpressed skin controls \\
 \texttt{tisch} & Clinical TME (\texttt{TISCH2}) & \texttt{GSE231794} CD8$^{+}$ & \textbf{FAIL} & 0/16 IFN/JAK hits; 0.14\%--3.76\% non-fallback across 1,464 DEGs; prior sign flips \\
-\bottomrule
-\end{tabular}
-\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize $^{*}$\texttt{sciplex} carries an unadjusted 1-index gene-index offset (see Limitations); excluding it still leaves 0/3 un-caveated cancer-line small-molecule decoders passing.}
+\botrule
+\end{tabular*}
+\begin{tablenotes}
+\item[$^{*}$]\texttt{sciplex} carries an unadjusted 1-index gene-index offset (see Limitations); excluding it still leaves 0/3 un-caveated cancer-line small-molecule decoders passing.
+\end{tablenotes}
 \end{table*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{../figures/cellgemma/fig1_cellgemma_transfer_map.pdf}
-\caption{\textbf{Transfer-boundary map and small-molecule noise-ceiling deficit.} \textbf{A.} Verdicts across 8 decoders. \textbf{B.} Track 3A Pearson $r$ (95\% Fisher-$z$ CIs) on \texttt{GSE272551} DEGs vs.\ static \texttt{mean\_delta\_global} baselines and empirical cross-plate split-half ceilings ($r_{\text{SB}}=0.959$ Crisaborole, $0.925$ PF-07038124).}
-\label{fig:map}
+\includegraphics[width=0.96\textwidth]{fig1_cellgemma_transfer_map.pdf}
+\caption{\textbf{Transfer-boundary map and small-molecule noise-ceiling deficit.} \textbf{A.} Verdicts across 8 decoders. \textbf{B.} Track 3A Pearson $r$ (95\% Fisher-$z$ CIs) on \texttt{GSE272551} DEGs vs.\ static \texttt{mean\_delta\_global} baselines and empirical cross-plate split-half ceilings ($r_{\text{SB}}=0.959$ Crisaborole, $0.925$ PF-07038124).\label{fig:map}}
 \end{figure*}
 
 \subsection{Small-Molecule Domain Shift vs.\ Biological Noise Ceilings}
@@ -90,11 +101,9 @@ Across all 12 small-molecule runs on \texttt{GSE272551} (4 decoders $\times$ 3 d
 Because an individual 4 vs.\ 3 comparison has discrete floor $1/\binom{7}{4}=0.0286$, we hardened PBMC cytokine calibration across effect sizes, pooled independent decoders, and the 16-cytokine Axis 3A screen (Table~\ref{tab:cytokines}; Fig.~\ref{fig:cyt}). Pooling standardized within-decoder scores tightened exact permutation significance to $p=3.33\times 10^{-4}$ ($1/3{,}003$, $g=+7.44$; $p=7.77\times 10^{-5}$ including clinically failed TNF), and the 16-cytokine panel reached $p=1.25\times 10^{-4}$ ($1/8{,}008$, $g=+3.55$). Conversely, 5-seed combinatorial rescues (\texttt{IL22} $p=0.891$, \texttt{IL4} $p=0.939$, \texttt{IL1RN} \texttt{parse} $p=0.331$ / \texttt{dong} $p=0.242$) failed replication due to Stage-1 backbone bimodality; \texttt{dong} compressed triple-storm SD $2.70\times$ (0.139 vs.\ 0.376, bootstrap 95\% CI [1.16, 7.41], Brown-Forsythe $p=0.148$).
 
 \begin{table}[t]
-\centering
-\caption{Hardened small-sample PBMC cytokine calibration on \texttt{GSE231794}.}
-\label{tab:cytokines}
-\scriptsize
-\begin{tabular}{@{}lrrrl@{}}
+\caption{Hardened small-sample PBMC cytokine calibration on \texttt{GSE231794}.\label{tab:cytokines}}
+\tabcolsep=3pt
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrl@{\extracolsep{\fill}}}
 \toprule
 \textbf{Test (\texttt{IFN\_JAK} LFC)} & \textbf{$n$} & \textbf{Hedges' $g$} & \textbf{Gap} & \textbf{Exact $p$ (Floor)} \\
 \midrule
@@ -103,15 +112,14 @@ Because an individual 4 vs.\ 3 comparison has discrete floor $1/\binom{7}{4}=0.0
 Pooled \texttt{parse}+\texttt{dong} ($z$) & 8v6 & $+7.44$ & $+1.257z$ & $\mathbf{3.33\times 10^{-4}}$ (1/3,003) \\
 Pooled incl.\ TNF ($z$) & 8v8 & $+6.96$ & $+1.178z$ & $\mathbf{7.77\times 10^{-5}}$ (1/12,870) \\
 Expanded \texttt{parse} (Axis 3A) & 10v6 & $+3.55$ & $+0.088$ & $\mathbf{1.25\times 10^{-4}}$ (1/8,008) \\
-\bottomrule
-\end{tabular}
+\botrule
+\end{tabular*}
 \end{table}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{../figures/cellgemma/fig2_cellgemma_cytokine_hardened_stats.pdf}
-\caption{\textbf{Hardened PBMC cytokine calibration and 5-seed stability.} \textbf{A.} Wide non-overlapping gaps in \texttt{parse} and \texttt{dong}. \textbf{B.} Five-seed combinatorial draws showing \texttt{IL1RN} null rescue and \texttt{dong}'s $2.70\times$ SD compression.}
-\label{fig:cyt}
+\includegraphics[width=0.96\textwidth]{fig2_cellgemma_cytokine_hardened_stats.pdf}
+\caption{\textbf{Hardened PBMC cytokine calibration and 5-seed stability.} \textbf{A.} Wide non-overlapping gaps in \texttt{parse} and \texttt{dong}. \textbf{B.} Five-seed combinatorial draws showing \texttt{IL1RN} null rescue and \texttt{dong}'s $2.70\times$ SD compression.\label{fig:cyt}}
 \end{figure*}
 
 \subsection{Immunome Atlas, Sign-Collapse QC, and 8-Donor Blunting}
@@ -119,9 +127,8 @@ Across 84 matched 6-lineage contrasts (168 runs, Track 4A), \texttt{parse} and \
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{../figures/cellgemma/fig3_cellgemma_immunome_and_qc.pdf}
-\caption{\textbf{Dual-decoder 6-lineage immunome atlas and Stage-1 sign-collapse QC (296 runs).} \textbf{A.} \texttt{parse} vs.\ \texttt{dong} concordance ($r=0.751\to 0.809$ after QC). \textbf{B.} Sign-collapse breakdown (87/296 runs). \textbf{C.} Biological-replicate CD8$^{+}$ IL15 $\Delta S_{\text{TRM}}$ across HC1--HC3 vs.\ PV1--PV5.}
-\label{fig:atlas}
+\includegraphics[width=0.96\textwidth]{fig3_cellgemma_immunome_and_qc.pdf}
+\caption{\textbf{Dual-decoder 6-lineage immunome atlas and Stage-1 sign-collapse QC (296 runs).} \textbf{A.} \texttt{parse} vs.\ \texttt{dong} concordance ($r=0.751\to 0.809$ after QC). \textbf{B.} Sign-collapse breakdown (87/296 runs). \textbf{C.} Biological-replicate CD8$^{+}$ IL15 $\Delta S_{\text{TRM}}$ across HC1--HC3 vs.\ PV1--PV5.\label{fig:atlas}}
 \end{figure*}
 
 \subsection{Silent Failure Modes Caught Only by Pre-Registered Controls}
@@ -133,9 +140,8 @@ Two out-of-distribution failure mechanisms demonstrate why naive scoring without
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{../figures/cellgemma/fig4_cellgemma_failure_mechanisms.pdf}
-\caption{\textbf{Silent failure modes.} \textbf{A.} \texttt{jurkat} CRISPRi unexpressed skin-only negatives reproducing positive-control drops (AUROC 0.479). \textbf{B.} \texttt{tisch} three-way sign separation, \texttt{NKG7} prior-flip waterfall, and 0.14\%--3.76\% non-fallback sparsity.}
-\label{fig:fail}
+\includegraphics[width=0.96\textwidth]{fig4_cellgemma_failure_mechanisms.pdf}
+\caption{\textbf{Silent failure modes.} \textbf{A.} \texttt{jurkat} CRISPRi unexpressed skin-only negatives reproducing positive-control drops (AUROC 0.479). \textbf{B.} \texttt{tisch} three-way sign separation, \texttt{NKG7} prior-flip waterfall, and 0.14\%--3.76\% non-fallback sparsity.\label{fig:fail}}
 \end{figure*}
 
 \section{Discussion and Limitations}
@@ -143,9 +149,18 @@ Zero-shot \texttt{google/cellgemma-e4b} transfer succeeded cleanly only when bot
 
 \textbf{Limitations:} (1) Stage-1 \texttt{max\_new\_tokens=512} truncated 12/12 small-molecule runs (applying an \texttt{eff\_up}/\texttt{eff\_dn} floor of 550); (2) \texttt{sciplex} carries an unadjusted 1-index gene offset (\texttt{FAIL$^{*}$}; excluding it still leaves 0/3 un-caveated decoders passing); (3) Track 3C \texttt{tisch} used $n=1$ (\texttt{seed=42}) and multi-seed variance used $N=5$; (4) every prediction sits strictly below \texttt{perturbation\_in\_vitro}.
 
-\section*{Funding and Competing Interests}
-No external funding. Competing interests: none declared. Public de-identified NCBI GEO cohorts only; no IRB approval required.
+\section{Conflicts of interest}
+None declared.
 
-\bibliographystyle{abbrvnat}
+\section{Funding}
+No external funding was received for this study.
+
+\section{Data availability}
+All code, SHA-256 pre-registration seals, 515 raw benchmark predictions, and the Vitiligo-Bench v1.0 harness are publicly archived under Apache-2.0 on Zenodo (\url{https://doi.org/10.5281/zenodo.25637393}), GitHub (\url{https://github.com/recepsirin/vitiligo-initiative}), and Hugging Face (\url{https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark}). Only public de-identified NCBI GEO cohorts (\texttt{GSE272551}, \texttt{GSE203262}, \texttt{GSE231794}) were analyzed.
+
+\section{Author contributions statement}
+R.S. conceived the study, designed and cryptographically pre-registered all six audit stages, executed the benchmarks and statistical analyses, and wrote the manuscript.
+
+\bibliographystyle{oup-abbrvnat}
 \bibliography{references}
 \end{document}
