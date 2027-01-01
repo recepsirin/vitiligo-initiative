@@ -34,7 +34,7 @@
 
 \abstract{
 \textbf{Motivation:} Single-cell perturbation foundation models are increasingly proposed for zero-shot therapeutic screening, yet external evaluations rarely map where domain transfer holds versus breaks in primary human disease tissue under pre-registered pass/fail gates and empirical biological noise ceilings.\\
-\textbf{Results:} We ran a six-stage, SHA-256 pre-registered audit (\texttt{PREREG-CELLGEMMA} V1--V6; 515 deterministic \texttt{bfloat16} runs) of \texttt{google/cellgemma-e4b} across 8 of its 13 pretrained \texttt{ExpressionDecoder} modules (\texttt{parse}, \texttt{dong}, \texttt{tahoe}, \texttt{l1000}, \texttt{emeraldbay}, \texttt{sciplex}, \texttt{jurkat}, \texttt{tisch}) using three primary human vitiligo cohorts: PDE4-inhibitor-treated 3D pigmented skin (\texttt{GSE272551}), suction-blister skin (\texttt{GSE203262}), and 135,256 PBMCs across 8 donors (\texttt{GSE231794}). Only the two in-distribution human PBMC cytokine decoders (\texttt{parse}, \texttt{dong}) passed ($\text{AUROC}=1.000$, Hedges' $g=+5.49/+7.00$; pooled exact permutation $p=3.33\times 10^{-4}$; 16-cytokine $p=1.25\times 10^{-4}$). Across 84 matched 6-lineage contrasts, \texttt{parse} and \texttt{dong} correlated at $r=0.751$, rising to $r=0.809$ after filtering Stage-1 sign-collapse runs (87/296, 29.4\%). Conversely, 0/4 cancer-line small-molecule decoders transferred to primary 3D skin ($r=-0.096$ to $+0.085$; $-10.4\%$ to $+8.9\%$ of cross-plate DEG ceilings $r_{\text{SB}}=0.925$--$0.959$), \texttt{jurkat} CRISPRi failed unexpressed skin-control specificity ($\text{AUROC}=0.479$), \texttt{tisch} scored 0/16 IFN/JAK hits (0.14\%--3.76\% non-fallback with prior sign flips), and 5-seed rescues failed replication ($p\ge 0.24$).\\
+\textbf{Results:} We ran a six-stage, SHA-256 pre-registered audit (\texttt{PREREG-CELLGEMMA} V1--V6; 515 deterministic \texttt{bfloat16} runs) of \texttt{google/cellgemma-e4b} across 8 of its 13 pretrained \texttt{ExpressionDecoder} modules (\texttt{parse}, \texttt{dong}, \texttt{tahoe}, \texttt{l1000}, \texttt{emeraldbay}, \texttt{sciplex}, \texttt{jurkat}, \texttt{tisch}) using three primary human vitiligo cohorts: PDE4-inhibitor-treated 3D pigmented skin (\texttt{GSE272551}), suction-blister skin (\texttt{GSE203262}), and 135,256 PBMCs across 8 donors (\texttt{GSE231794}). Only the two in-distribution human PBMC cytokine decoders (\texttt{parse}, \texttt{dong}) passed ($\text{AUROC}=1.000$, Hedges' $g=+5.49/+7.00$; pooled exact permutation $p=3.33\times 10^{-4}$; 16-cytokine $p=1.25\times 10^{-4}$). Across 84 matched 6-lineage contrasts, \texttt{parse} and \texttt{dong} correlated at $r=0.751$, rising to $r=0.809$ after filtering Stage-1 sign-collapse runs (87/296, 29.4\%). Conversely, 0/4 cancer-line small-molecule decoders transferred to primary 3D skin ($r=-0.096$ to $+0.085$; $-10.4\%$ to $+8.9\%$ of cross-plate DEG ceilings $r_{\text{SB}}=0.925$--$0.959$), \texttt{jurkat} CRISPRi failed unexpressed skin-control specificity ($\text{AUROC}=0.479$), \texttt{tisch} scored 0/16 IFN/JAK hits (0.14\%--3.76\% non-fallback with prior sign flips), and 5-seed rescues failed replication (\texttt{parse} $p\ge 0.255$; \texttt{dong} $p\ge 0.089$).\\
 \textbf{Availability and Implementation:} Apache-2.0 code, SHA-256 seals, Vitiligo-Bench v1.0, and all 515 runs are archived at Zenodo (\url{https://doi.org/10.5281/zenodo.25637393}), GitHub (\url{https://github.com/recepsirin/vitiligo-initiative}), and Hugging Face (\url{https://huggingface.co/datasets/vitiligo-initiative/vitiligo-cellgemma-benchmark}). Predictions sit strictly below \texttt{perturbation\_in\_vitro}.}
 
 \keywords{perturbation foundation models, CellGemma, virtual cell benchmarking, vitiligo, domain shift, pre-registration}
@@ -68,8 +68,9 @@ After passing the official in-distribution \texttt{tahoe} Panobinostat A549 sani
 
 \begin{table*}[t]
 \caption{Pre-registered transfer-boundary verdicts across 8 pretrained \texttt{google/cellgemma-e4b} decoders (515 deterministic \texttt{bfloat16} runs).\label{tab:decoders}}
-\tabcolsep=4pt
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{\extracolsep{\fill}}}
+\scriptsize
+\tabcolsep=3pt
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l>{\raggedright\arraybackslash}p{1.32in}>{\raggedright\arraybackslash}p{1.08in}l>{\raggedright\arraybackslash}p{2.85in}@{\extracolsep{\fill}}}
 \toprule
 \textbf{Decoder} & \textbf{Training Modality} & \textbf{Vitiligo Target} & \textbf{Verdict} & \textbf{Headline Hardened Metric} \\
 \midrule
@@ -77,7 +78,7 @@ After passing the official in-distribution \texttt{tahoe} Panobinostat A549 sani
 \texttt{dong} & Combinatorial PBMC cytokines & \texttt{GSE231794} PBMCs & \textbf{PASS} & AUROC 1.000, $g=+7.00$ (floor 1/35); triple-storm SD $2.70\times$ lower (95\% CI [1.16, 7.41]) \\
 \texttt{tahoe} & Cancer scRNA small molecules & \texttt{GSE272551} + 2 cohorts & \textbf{FAIL} & Crisaborole $r=+0.051$ (5.3\% of $r_{\text{SB}}=0.959$); PF-07038124 $r=-0.096$; JAKi AUROC 0.375--0.500 \\
 \texttt{l1000} & Bulk cancer small molecules & \texttt{GSE272551} 3D skin & \textbf{FAIL} & Crisaborole $r=+0.027$ (2.8\% ceiling); neg.\ ctrl Haloperidol $r=+0.037$ \\
-\texttt{emeraldbay} & Cancer scRNA small molecules & \texttt{GSE272551} 3D skin & \textbf{FAIL} & Crisaborole $r=+0.081$ (8.5\% ceiling, $p=0.20$); PF-07038124 $r=-0.011$ \\
+\texttt{emeraldbay} & Cancer scRNA small molecules & \texttt{GSE272551} 3D skin & \textbf{FAIL} & Crisaborole $r=+0.081$ (8.4\% ceiling, $p=0.20$); PF-07038124 $r=-0.011$ \\
 \texttt{sciplex}$^{*}$ & Cancer scRNA small molecules & \texttt{GSE272551} 3D skin & \textbf{FAIL$^{*}$} & Crisaborole $r=+0.085$ ($p=0.18$); Haloperidol $r=+0.095$ (unadjusted 1-index offset) \\
 \texttt{jurkat} & Immortalized T-cell CRISPRi & \texttt{GSE231794} PV CD8$^{+}$ & \textbf{FAIL} & AUROC 0.479 (95\% CI [0.167, 0.792], $g=0.00$) vs.\ unexpressed skin controls \\
 \texttt{tisch} & Clinical TME (\texttt{TISCH2}) & \texttt{GSE231794} CD8$^{+}$ & \textbf{FAIL} & 0/16 IFN/JAK hits; 0.14\%--3.76\% non-fallback across 1,464 DEGs; prior sign flips \\
@@ -98,20 +99,21 @@ After passing the official in-distribution \texttt{tahoe} Panobinostat A549 sani
 Across all 12 small-molecule runs on \texttt{GSE272551} (4 decoders $\times$ 3 drugs), zero pairs beat the static \texttt{mean\_delta\_global} prior at $p<0.05$ (Fig.~\ref{fig:map}B). Model-free cross-plate split-half analysis ruled out assay noise: whole-transcriptome reproducibility reached $r_{\text{tot}}=+0.454$ ($r_{\text{SB}}=0.624$) for crisaborole and $+0.442$ ($r_{\text{SB}}=0.613$) for PF-07038124, while DESeq2 DEG ceilings reached $r_{\text{tot}}=+0.921$ ($r_{\text{SB}}=0.959$) and $r_{\text{tot}}=+0.860$ ($r_{\text{SB}}=0.925$), with cross-PDE4i DEG agreement $r=+0.966$ ($n=584$). All four cancer-line decoders captured only $-10.4\%$ to $+8.9\%$ of the biological ceiling, and the off-target negative control haloperidol matched or outperformed PDE4 inhibitors in 3/4 decoders. In Gate 1B, \texttt{tahoe} failed to separate 6 JAK inhibitors from 4 off-target hub drugs across PV CD8$^{+}$ T cells (AUROC 0.500, $g=+0.04$), lesional T cells (0.375), and lesional keratinocytes (0.396, hallucinating \texttt{+CD8A}/\texttt{+GZMB} in epithelial cells).
 
 \subsection{Hardened Cytokine Calibration and Multi-Seed Variance}
-Because an individual 4 vs.\ 3 comparison has discrete floor $1/\binom{7}{4}=0.0286$, we hardened PBMC cytokine calibration across effect sizes, pooled independent decoders, and the 16-cytokine Axis 3A screen (Table~\ref{tab:cytokines}; Fig.~\ref{fig:cyt}). Pooling standardized within-decoder scores tightened exact permutation significance to $p=3.33\times 10^{-4}$ ($1/3{,}003$, $g=+7.44$; $p=7.77\times 10^{-5}$ including clinically failed TNF), and the 16-cytokine panel reached $p=1.25\times 10^{-4}$ ($1/8{,}008$, $g=+3.55$). Conversely, 5-seed combinatorial rescues (\texttt{IL22} $p=0.891$, \texttt{IL4} $p=0.939$, \texttt{IL1RN} \texttt{parse} $p=0.331$ / \texttt{dong} $p=0.242$) failed replication due to Stage-1 backbone bimodality; \texttt{dong} compressed triple-storm SD $2.70\times$ (0.139 vs.\ 0.376, bootstrap 95\% CI [1.16, 7.41], Brown-Forsythe $p=0.148$).
+Because an individual 4 vs.\ 3 comparison has discrete floor $1/\binom{7}{4}=0.0286$, we hardened PBMC cytokine calibration across effect sizes, pooled independent decoders, and the 16-cytokine Axis 3A screen (Table~\ref{tab:cytokines}; Fig.~\ref{fig:cyt}). Pooling standardized within-decoder scores tightened exact permutation significance to $p=3.33\times 10^{-4}$ ($1/3{,}003$, $g=+7.44$; $p=7.77\times 10^{-5}$ including clinically failed TNF), and the 16-cytokine panel reached $p=1.25\times 10^{-4}$ ($1/8{,}008$, $g=+3.55$). Conversely, 5-seed combinatorial rescues failed replication (\texttt{parse}: \texttt{IL22} $p=0.891$, \texttt{IL4} $p=0.940$, \texttt{IL1RN} $p=0.331$ dual / $p=0.255$ triple; \texttt{dong}: \texttt{IL1RN} $p=0.242$, \texttt{IL4} $p=0.238$, \texttt{IL10} $p=0.089$) due to Stage-1 backbone bimodality; \texttt{dong} compressed triple-storm SD $2.70\times$ (0.139 vs.\ 0.376, bootstrap 95\% CI [1.16, 7.41], Brown-Forsythe $p=0.148$).
 
 \begin{table}[t]
-\caption{Hardened small-sample PBMC cytokine calibration on \texttt{GSE231794}.\label{tab:cytokines}}
-\tabcolsep=3pt
+\caption{Hardened small-sample PBMC cytokine calibration on \texttt{GSE231794} (\texttt{IFN\_JAK} LFC).\label{tab:cytokines}}
+\scriptsize
+\tabcolsep=2.5pt
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrl@{\extracolsep{\fill}}}
 \toprule
-\textbf{Test (\texttt{IFN\_JAK} LFC)} & \textbf{$n$} & \textbf{Hedges' $g$} & \textbf{Gap} & \textbf{Exact $p$ (Floor)} \\
+\textbf{Test} & \textbf{$n$} & \textbf{$g$} & \textbf{Gap} & \textbf{Exact $p$ (Floor)} \\
 \midrule
-\texttt{parse} (Th1 vs.\ Th2/reg) & 4v3 & $+5.49$ & $+0.613$ & 0.0286 (1/35) \\
-\texttt{dong} (Th1 vs.\ Th2/reg) & 4v3 & $+7.00$ & $+0.346$ & 0.0286 (1/35) \\
-Pooled \texttt{parse}+\texttt{dong} ($z$) & 8v6 & $+7.44$ & $+1.257z$ & $\mathbf{3.33\times 10^{-4}}$ (1/3,003) \\
-Pooled incl.\ TNF ($z$) & 8v8 & $+6.96$ & $+1.178z$ & $\mathbf{7.77\times 10^{-5}}$ (1/12,870) \\
-Expanded \texttt{parse} (Axis 3A) & 10v6 & $+3.55$ & $+0.088$ & $\mathbf{1.25\times 10^{-4}}$ (1/8,008) \\
+\texttt{parse} (Th1/ctrl) & 4v3 & $+5.49$ & $+0.613$ & 0.0286 (1/35) \\
+\texttt{dong} (Th1/ctrl) & 4v3 & $+7.00$ & $+0.346$ & 0.0286 (1/35) \\
+Pooled $z$ & 8v6 & $+7.44$ & $+1.257z$ & $\mathbf{3.33\times 10^{-4}}$ (1/3,003) \\
+Pooled+TNF $z$ & 8v8 & $+6.96$ & $+1.178z$ & $\mathbf{7.77\times 10^{-5}}$ (1/12,870) \\
+Axis 3A (\texttt{parse}) & 10v6 & $+3.55$ & $+0.088$ & $\mathbf{1.25\times 10^{-4}}$ (1/8,008) \\
 \botrule
 \end{tabular*}
 \end{table}
