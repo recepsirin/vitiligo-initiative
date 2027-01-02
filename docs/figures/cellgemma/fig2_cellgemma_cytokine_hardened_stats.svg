@@ -183,5 +183,5 @@
   <circle cx="593" cy="459" r="4" fill="#2563eb"/>
   <text x="601" y="462" font-size="9" fill="#1e293b">parse (N=5 seeds, mean +/- SD)</text>
   <circle cx="773" cy="459" r="4" fill="#059669"/>
-  <text x="781" y="462" font-size="9" fill="#1e293b">dong (N=5 seeds, mean +/- SD) · All rescues p > 0.24</text>
+  <text x="781" y="462" font-size="9" fill="#1e293b">dong (N=5 seeds, mean +/- SD) · All shown rescues p &gt;= 0.238</text>
 </svg>

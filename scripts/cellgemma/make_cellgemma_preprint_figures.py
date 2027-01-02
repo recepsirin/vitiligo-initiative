@@ -391,7 +391,7 @@ def make_fig2(hs: dict[str, Any]) -> str:
     )
     s.append(f'  <circle cx="{bx + 198}" cy="{ly2 - 3}" r="4" fill="#059669"/>')
     s.append(
-        f'  <text x="{bx + 206}" y="{ly2}" font-size="9" fill="#1e293b">dong (N=5 seeds, mean +/- SD) · All rescues p > 0.24</text>'
+        f'  <text x="{bx + 206}" y="{ly2}" font-size="9" fill="#1e293b">dong (N=5 seeds, mean +/- SD) · All shown rescues p &gt;= 0.238</text>'
     )
 
     s.append("</svg>")
