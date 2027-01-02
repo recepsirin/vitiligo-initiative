@@ -34,12 +34,13 @@ Each scorecard automatically stamps `submission_sha256`, `ground_truth_sha256`, 
 |---|---:|---:|---:|---:|---:|---|
 | **Empirical Biological Ceiling (Split-Half $r_{\text{SB}}$)** | **`+0.9588`** | **`+0.9246`** | **`+0.9417`** | **`100.0%`** | — | **CEILING** |
 | `google/cellgemma-e4b (emeraldbay)` | `+0.0810` | `-0.0114` | `+0.0348` | `+3.6%` | `+0.0345` | **FAIL** |
-| `google/cellgemma-e4b (l1000)` | `+0.0270` | `+0.0340` | `+0.0305` | `+3.2%` | `+0.0369` | **FAIL** |
-| `google/cellgemma-e4b (sciplex*)` | `+0.0852` | `-0.0453` | `+0.0200` | `+2.0%` | `+0.0950` | **FAIL\*** |
-| `google/cellgemma-e4b (tahoe)` | `+0.0509` | `-0.0960` | `-0.0225` | `-2.5%` | `+0.0926` | **FAIL** |
-| Static Prior Baseline (`tahoe mean_delta_global`) | `+0.0261` | `-0.1602` | `-0.0671` | `-7.3%` | `+0.0261` | **BASELINE** |
+| `google/cellgemma-e4b (l1000)` | `+0.0269` | `+0.0340` | `+0.0305` | `+3.2%` | `+0.0369` | **FAIL** |
+| `google/cellgemma-e4b (sciplex*)` | `+0.0852` | `-0.0453` | `+0.0199` | `+2.0%` | `+0.0950` | **FAIL\*** |
+| `google/cellgemma-e4b (tahoe, 2048 tok)` | `+0.0574` | `-0.0226` | `+0.0174` | `+1.8%` | `+0.0790` | **FAIL** |
+| `google/cellgemma-e4b (tahoe, 512 tok)` | `+0.0509` | `-0.0960` | `-0.0226` | `-2.5%` | `+0.0928` | **FAIL** |
+| Static Prior Baseline (`tahoe mean_delta_global`) | `+0.0261` | `-0.1602` | `-0.0670` | `-7.3%` | `+0.0261` | **BASELINE** |
 
-*\*`sciplex` is flagged as unadjusted for a known 1-index gene shift; all `12/12` CellGemma Track 3A runs hit `max_new_tokens = 512` (`550` floor).*
+*\*`sciplex` is flagged as unadjusted for a known 1-index gene shift; primary Track 3A runs used `max_new_tokens = 512`, and the `4×` budget sensitivity check on `tahoe` (`2,048` tokens, [`cellgemma-truncation-sensitivity.json`](../cellgemma-truncation-sensitivity.json)) remained `FAIL` with off-target haloperidol still outperforming both active PDE4 inhibitors.*
 
 ### Task 2 — Human PBMC Cytokine Calibration (`GSE231794`, `IFN_JAK_MODULE` 16-gene LFC)
 *Locked PASS gate: `4v3` `AUROC ≥ 0.85`, Hedges' $g \ge 1.50$, exact exhaustive permutation $p < 0.05$ (floor `1/35`; optional expanded `10v6` floor `1/8,008`).*

@@ -2,7 +2,7 @@
   "benchmark_name": "vitiligo-bench",
   "benchmark_version": "1.0.0",
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T12:53:01.652400+00:00",
+  "generated_at": "2027-01-02T09:38:50.216864+00:00",
   "license": "Apache-2.0",
   "causal_ladder_tier": "strictly_below_perturbation_in_vitro",
   "noise_ceilings": {
@@ -92,6 +92,21 @@
         "caveats": [
           "truncated_at_512_tokens_550_floor",
           "unadjusted_sciplex_1index_offset"
+        ]
+      },
+      {
+        "entry_id": "cellgemma_e4b_tahoe_2048tok",
+        "model": "google/cellgemma-e4b (tahoe, 2048 tok)",
+        "kind": "model",
+        "crisaborole_r": 0.0574,
+        "pf07038124_r": -0.0226,
+        "mean_active_r": 0.0174,
+        "mean_pct_sb_ceiling": 1.78,
+        "haloperidol_neg_r": 0.079,
+        "verdict": "FAIL",
+        "caveats": [
+          "truncated_at_2048_tokens_550_floor",
+          "pf07038124_midway_plus_tail_collapse"
         ]
       },
       {

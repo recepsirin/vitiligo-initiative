@@ -3,7 +3,7 @@
   "benchmark_version": "1.0.0",
   "cohort": "GSE272551",
   "system": "3D pigmented human skin equivalent (MatTek MEL-300-B, 72 h PDE4i vs DMSO)",
-  "generated_at": "2026-12-25T12:53:01.605554+00:00",
+  "generated_at": "2027-01-02T09:38:50.171362+00:00",
   "license": "Apache-2.0",
   "arms": {
     "crisaborole": {

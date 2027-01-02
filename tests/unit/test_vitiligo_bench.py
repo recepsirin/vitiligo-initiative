@@ -46,8 +46,12 @@ def test_committed_benchmark_artifacts_and_null_submission_fail_honestly() -> No
     assert gt["arms"]["PF-07038124"]["n_degs"] == 410
 
     lb = json.loads(LB_PATH.read_text(encoding="utf-8"))
-    assert len(lb["tasks"]["task1_skin_small_molecule"]) == 6
+    assert len(lb["tasks"]["task1_skin_small_molecule"]) == 7
     assert lb["tasks"]["task1_skin_small_molecule"][0]["verdict"] == "CEILING"
+    assert any(
+        e["entry_id"] == "cellgemma_e4b_tahoe_2048tok"
+        for e in lb["tasks"]["task1_skin_small_molecule"]
+    )
 
     root_svg = ET.parse(SVG_PATH).getroot()
     assert root_svg.tag.endswith("svg")

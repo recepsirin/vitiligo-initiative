@@ -557,6 +557,38 @@ def build_reference_leaderboard(root: Path) -> dict[str, Any]:
                 "caveats": cavs,
             }
         )
+    # Optional 4x token-budget sensitivity ablation on tahoe (max_new_tokens=2048)
+    sens_path = root / "docs" / "cellgemma-truncation-sensitivity.json"
+    if sens_path.is_file():
+        sens = json.loads(sens_path.read_text("utf-8"))
+        arms_2048 = {str(a["drug_name"]): a for a in sens["expanded_2048"]["arms"]}
+        cr2 = arms_2048["crisaborole"]
+        pf2 = arms_2048["PF-07038124"]
+        ha2 = arms_2048["haloperidol"]
+        mean_r2 = round(
+            0.5 * (float(cr2["pearson_cellgemma"]) + float(pf2["pearson_cellgemma"])), 4
+        )
+        mean_pct2 = round(
+            0.5 * (float(cr2["pct_of_sb_ceiling"]) + float(pf2["pct_of_sb_ceiling"])), 2
+        )
+        task1_entries.append(
+            {
+                "entry_id": "cellgemma_e4b_tahoe_2048tok",
+                "model": "google/cellgemma-e4b (tahoe, 2048 tok)",
+                "kind": "model",
+                "crisaborole_r": float(cr2["pearson_cellgemma"]),
+                "pf07038124_r": float(pf2["pearson_cellgemma"]),
+                "mean_active_r": mean_r2,
+                "mean_pct_sb_ceiling": mean_pct2,
+                "haloperidol_neg_r": float(ha2["pearson_cellgemma"]),
+                "verdict": "FAIL",
+                "caveats": [
+                    "truncated_at_2048_tokens_550_floor",
+                    "pf07038124_midway_plus_tail_collapse",
+                ],
+            }
+        )
+
     # Static prior baseline (tahoe mean_delta_global)
     t_cr = t3a_by_dec["tahoe"]["crisaborole"]
     t_pf = t3a_by_dec["tahoe"]["PF-07038124"]
@@ -807,7 +839,8 @@ def render_leaderboard_svg(lb: dict[str, Any]) -> str:
         "cellgemma_e4b_emeraldbay": "CellGemma (emeraldbay)",
         "cellgemma_e4b_l1000": "CellGemma (l1000)",
         "cellgemma_e4b_sciplex": "CellGemma (sciplex*)",
-        "cellgemma_e4b_tahoe": "CellGemma (tahoe)",
+        "cellgemma_e4b_tahoe_2048tok": "CellGemma (tahoe 2048t)",
+        "cellgemma_e4b_tahoe": "CellGemma (tahoe 512t)",
         "baseline_static_mean_shift_tahoe": "Static mean_shift prior",
     }
     for i, e in enumerate(t1):
