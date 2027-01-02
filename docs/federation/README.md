@@ -102,8 +102,9 @@ Across all `17,090` `CC-BY-4.0` KGX nodes, **`9,051` (`53.0%`)** carry authorita
 - [`monarch-bridge-audit.json`](monarch-bridge-audit.json) — Machine-generated coverage, `MONDO:0008661` bridge, and KGX validation report.
 - [`kghub-manifest.yaml`](kghub-manifest.yaml) — KG-Hub / Monarch ingestion manifest (`CC-BY-4.0` core + optional `CC-BY-SA-4.0` add-on).
 - [`bioregistry-entry.json`](bioregistry-entry.json) — Bioregistry prefix (`vitiligo.mechanism`) and `infores:vitiligo-initiative` registration proposal.
+- [`submission-drafts.md`](submission-drafts.md) — Copy-paste-ready Bioregistry, Biolink `infores`, and KG-Hub / Monarch submission drafts plus the post-bioRxiv `v1.8.0` release checklist.
 
 **Sequence after bioRxiv preprint DOI lands:**
-1. Attach `vitiligo_kg_cc_by_4_0_{nodes,edges}.tsv` (and `share-alike/`) to the next Hugging Face `vitiligo-knowledge-graph` commit and versioned Zenodo deposit.
-2. Add the bioRxiv DOI to [`bioregistry-entry.json`](bioregistry-entry.json) and open a **New Prefix Request** on `biopragmatics/bioregistry` (plus `infores:vitiligo-initiative` in Biolink's `infores_catalog.yaml`).
-3. Open a KG-Hub / Monarch Initiative integration issue pointing to [`kghub-manifest.yaml`](kghub-manifest.yaml), the CC BY 4.0 KGX TSVs, and the `6,737`-edge `MONDO:0008661` bridge.
+1. *(Done)* `vitiligo_kg_cc_by_4_0_{nodes,edges}.tsv` and `share-alike/` are live under `kgx/` on `vitiligo-initiative/vitiligo-knowledge-graph` (`HTTP 200`); attach the bioRxiv DOI and cut `v1.8.0` on GitHub + Zenodo.
+2. Add the bioRxiv DOI to [`bioregistry-entry.json`](bioregistry-entry.json) and file the drafts in [`submission-drafts.md`](submission-drafts.md) for `biopragmatics/bioregistry` and Biolink's `infores_catalog.yaml`.
+3. File the KG-Hub / Monarch Initiative integration issue pointing to [`kghub-manifest.yaml`](kghub-manifest.yaml), the live CC BY 4.0 KGX TSVs, and the `6,737`-edge `MONDO:0008661` bridge.
