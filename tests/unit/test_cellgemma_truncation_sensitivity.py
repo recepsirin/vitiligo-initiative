@@ -36,6 +36,9 @@ def test_committed_truncation_sensitivity_json_integrity() -> None:
         assert row["total_emitted_genes_2048"] > row["total_emitted_genes_512"] * 3
         assert row["emitted_degs_2048"] > row["emitted_degs_512"]
         assert abs(row["r_2048"]) < 0.10
+        assert abs(row["same_trajectory_512_prefix_r"]) < 0.10
+        assert abs(row["untruncated_stage2_r"]) < 0.10
+        assert row["untruncated_stage2_pvalue"] > 0.20
 
     # Off-target haloperidol still outperforms both active PDE4 inhibitors at 2048 tokens
     by_drug = {row["drug_name"]: row for row in paired}

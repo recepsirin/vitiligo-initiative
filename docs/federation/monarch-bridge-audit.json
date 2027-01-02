@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-26T15:05:01.015287+00:00",
+  "generated_at": "2027-01-02T01:08:11.448347+00:00",
   "engine_version": "1.7.0",
   "biolink_model_version": "4.2.0",
   "disease_anchor": {
@@ -179,9 +179,9 @@
     "infores:vitiligo-initiative": 19309,
     "infores:wikipathways": 11976,
     "infores:geo": 10286,
-    "infores:pubtator3": 9313,
+    "infores:pubtator": 9313,
     "infores:goa": 9035,
-    "infores:opentargets": 336,
+    "infores:open-targets": 336,
     "infores:cl": 131,
     "infores:gwas-catalog": 50,
     "infores:reactome": 8

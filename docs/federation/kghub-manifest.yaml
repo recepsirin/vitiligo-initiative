@@ -57,9 +57,9 @@ primary_knowledge_sources:
   - infores:vitiligo-initiative
   - infores:wikipathways
   - infores:geo
-  - infores:pubtator3
+  - infores:pubtator
   - infores:goa
-  - infores:opentargets
+  - infores:open-targets
   - infores:cl
   - infores:gwas-catalog
   - infores:reactome

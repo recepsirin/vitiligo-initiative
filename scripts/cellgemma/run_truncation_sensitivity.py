@@ -29,7 +29,7 @@ from vitiligo.cellgemma.benchmark import (
     evaluate_gse272551_prediction,
     load_smiles_lookup,
 )
-from vitiligo.cellgemma.decoder import classify_sign_collapse
+from vitiligo.cellgemma.decoder import classify_sign_collapse, reconstruct_expression
 from vitiligo.cellgemma.engine import CellGemmaRunner, PerturbationResult
 from vitiligo.cellgemma.hardened_stats import fisher_z_ci
 from vitiligo.cellgemma.multidecoder import TRACK3A_SPECS, evaluate_small_molecule_decoder
@@ -139,6 +139,7 @@ def _evaluate_budget(
         "n_truncated": sum(1 for r in rows if r["is_truncated"]),
         "n_runs": len(rows),
         "arms": rows,
+        "_results": results,
     }
 
 
@@ -178,15 +179,83 @@ def build_truncation_sensitivity_payload(
         deg_ceilings=deg_ceilings,
     )
 
+    base_results: list[PerturbationResult] = base_block.pop("_results")
+    exp_results: list[PerturbationResult] = exp_block.pop("_results")
+    decoder, _mean_deltas, _genes = runner.get_decoder(dataset)
+    gt_272551 = load_gse272551_ground_truth()
+
     paired_deltas: list[dict[str, Any]] = []
-    for b_row, e_row in zip(base_block["arms"], exp_block["arms"], strict=True):
+    for b_row, e_row, b_res, e_res in zip(
+        base_block["arms"], exp_block["arms"], base_results, exp_results, strict=True
+    ):
+        arm_key = str(e_row["ground_truth_arm"])
+        b_words = b_res.raw_text.split()
+        e_words = e_res.raw_text.split()
+        prefix_match = 0
+        for bw, ew in zip(b_words, e_words, strict=False):
+            if bw == ew:
+                prefix_match += 1
+            else:
+                break
+
+        # Exact same-trajectory 512-token prefix slice of the 2,048-token draw (controls for batch_size=3 vs 1 RNG shift)
+        prefix_text = " ".join(e_words[: len(b_words)])
+        up_p, dn_p, _rv_p, _pe_p, lfc_p = reconstruct_expression(
+            raw_text=prefix_text,
+            genes=e_res.genes,
+            ctrl_expr=e_res.ctrl_expr,
+            baseline=e_res.baseline_expr,
+            decoder=decoder,
+            is_truncated=True,
+        )
+        ev_prefix = evaluate_gse272551_prediction(
+            drug_name=str(e_row["drug_name"]),
+            ground_truth_arm=arm_key,
+            concentration_um=5.0,
+            genes=e_res.genes,
+            predicted_lfc=lfc_p,
+            mean_shift_lfc=e_res.baseline_expr - e_res.ctrl_expr,
+            up_genes=up_p,
+            down_genes=dn_p,
+            ground_truth=gt_272551[arm_key],
+        )
+
+        # Full 2,048-token output decoded without the 550 truncation floor (`is_truncated=False`)
+        up_u, dn_u, _rv_u, _pe_u, lfc_u = reconstruct_expression(
+            raw_text=e_res.raw_text,
+            genes=e_res.genes,
+            ctrl_expr=e_res.ctrl_expr,
+            baseline=e_res.baseline_expr,
+            decoder=decoder,
+            is_truncated=False,
+        )
+        ev_untrunc = evaluate_gse272551_prediction(
+            drug_name=str(e_row["drug_name"]),
+            ground_truth_arm=arm_key,
+            concentration_um=5.0,
+            genes=e_res.genes,
+            predicted_lfc=lfc_u,
+            mean_shift_lfc=e_res.baseline_expr - e_res.ctrl_expr,
+            up_genes=up_u,
+            down_genes=dn_u,
+            ground_truth=gt_272551[arm_key],
+        )
+
         paired_deltas.append(
             {
                 "drug_name": e_row["drug_name"],
-                "ground_truth_arm": e_row["ground_truth_arm"],
+                "ground_truth_arm": arm_key,
                 "r_512": b_row["pearson_cellgemma"],
                 "r_2048": e_row["pearson_cellgemma"],
                 "delta_r": round(e_row["pearson_cellgemma"] - b_row["pearson_cellgemma"], 4),
+                "prefix_match_words_vs_batched_512": prefix_match,
+                "same_trajectory_512_prefix_r": ev_prefix.pearson_cellgemma,
+                "same_trajectory_512_prefix_emitted_degs": ev_prefix.n_residual_overlap,
+                "same_trajectory_delta_r": round(
+                    e_row["pearson_cellgemma"] - ev_prefix.pearson_cellgemma, 4
+                ),
+                "untruncated_stage2_r": ev_untrunc.pearson_cellgemma,
+                "untruncated_stage2_pvalue": ev_untrunc.pearson_pvalue,
                 "pct_ceiling_512": b_row["pct_of_sb_ceiling"],
                 "pct_ceiling_2048": e_row["pct_of_sb_ceiling"],
                 "delta_pct_ceiling": round(
@@ -215,11 +284,14 @@ def build_truncation_sensitivity_payload(
         "concentration_um": 5.0,
         "seed": seed,
         "temperature": temperature,
+        "baseline_512_batch_size_note": "cached Track 3A 512-token runs used left-padded batch_size=3",
+        "expanded_2048_batch_size": batch_size,
         "causal_ladder_tier": "strictly_below_perturbation_in_vitro",
         "purpose": (
             "Post-audit reviewer sensitivity check testing whether relaxing Stage-1 "
             "max_new_tokens from 512 to 2048 rescues zero-shot small-molecule transfer "
-            "on primary pigmented human 3D skin (GSE272551)."
+            "on primary pigmented human 3D skin (GSE272551), including exact same-trajectory "
+            "512-token prefix slices and raw non-truncated Stage-2 rank scaling."
         ),
         "baseline_512": base_block,
         "expanded_2048": exp_block,

@@ -373,7 +373,7 @@ def _map_provenance(
 
     if home_tier == "cc-by-4.0" and method in {"chembl_mechanism", "drugcentral_bioactivity"}:
         if "opentargets" in source_prefixes:
-            return ("knowledge_assertion", "automated_agent", "infores:opentargets", "structured")
+            return ("knowledge_assertion", "automated_agent", "infores:open-targets", "structured")
         if "ctgov" in source_prefixes or "trial" in source_types:
             return (
                 "knowledge_assertion",
@@ -382,7 +382,7 @@ def _map_provenance(
                 "structured",
             )
         if "pubtator3" in source_types:
-            return ("text_co_occurrence", "text_mining_agent", "infores:pubtator3", "pubtator3")
+            return ("text_co_occurrence", "text_mining_agent", "infores:pubtator", "pubtator3")
         if any("biored" in st for st in source_types):
             return ("prediction", "text_mining_agent", VITILIGO_INFORES, "relation_extractor")
         return ("knowledge_assertion", "automated_agent", VITILIGO_INFORES, "structured")
@@ -410,14 +410,14 @@ def _map_provenance(
     if method == "drugcentral_bioactivity":
         return ("observation", "manual_agent", "infores:drugcentral", method_norm)
     if method == "pubtator3":
-        return ("text_co_occurrence", "text_mining_agent", "infores:pubtator3", method_norm)
+        return ("text_co_occurrence", "text_mining_agent", "infores:pubtator", method_norm)
     if method in {"biored-biomedbert-silver-gold", _OLD_BIOMEDBERT, "relation_extractor"}:
         return ("prediction", "text_mining_agent", VITILIGO_INFORES, method_norm)
     if method == "mechanism_record":
         return ("knowledge_assertion", "manual_agent", VITILIGO_INFORES, method_norm)
     if method == "structured":
         if "opentargets" in source_prefixes:
-            return ("knowledge_assertion", "automated_agent", "infores:opentargets", method_norm)
+            return ("knowledge_assertion", "automated_agent", "infores:open-targets", method_norm)
         if "ctgov" in source_prefixes or "trial" in source_types:
             return ("knowledge_assertion", "automated_agent", "infores:clinicaltrials", method_norm)
         if "euctr" in source_prefixes:

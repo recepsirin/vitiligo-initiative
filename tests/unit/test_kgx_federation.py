@@ -231,10 +231,11 @@ def test_kgx_federation_export_enforces_biolink_curie_merge_and_license_hygiene(
     assert "EFO:0004208" not in tnf_line
     assert "tnfa" in tnf_line
 
-    # Mixed chembl + pubtator3 edge in CC-BY-4.0 must use infores:pubtator3, never infores:chembl
+    # Mixed chembl + pubtator3 edge in CC-BY-4.0 must use canonical infores:pubtator, never infores:chembl
     edges_txt = cc_edges.read_text(encoding="utf-8")
     assert "infores:chembl" not in edges_txt
-    assert "infores:pubtator3" in edges_txt
+    assert "infores:pubtator" in edges_txt
+    assert "infores:pubtator3" not in edges_txt
     assert "activity_or_abundance\tdecreased" in edges_txt
     assert "clinical_outcome" in edges_txt
 

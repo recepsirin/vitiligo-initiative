@@ -1,20 +1,29 @@
 {
   "_submission_status": "ready_pending_biorxiv_doi",
   "_target_repository": "https://github.com/biopragmatics/bioregistry",
-  "_submission_notes": "Submit via GitHub New Prefix Request issue template once the bioRxiv preprint DOI is minted and KGX TSVs are attached to the next versioned Zenodo/Hugging Face release.",
+  "_submission_notes": "Submit via https://github.com/biopragmatics/bioregistry/issues/new?template=new-prefix.yml once the bioRxiv preprint DOI is minted and v1.8.0 is released.",
   "infores_proposal": {
     "id": "infores:vitiligo-initiative",
     "status": "draft",
     "name": "Vitiligo Initiative Knowledge Graph",
     "knowledge_level": "mixed",
-    "agent_type": "mixed",
-    "description": "Open, provenance-tracked biomedical knowledge graph and pre-registered validation benchmark for non-segmental vitiligo (MONDO:0008661), integrating clinical trials, primary human skin and PBMC transcriptomics, genetics, curated pathways, and audited biomedical relation extraction under a permissive CC BY 4.0 core.",
+    "agent_type": "not_provided",
+    "description": "Open, provenance-tracked biomedical knowledge graph and pre-registered validation benchmark for non-segmental vitiligo (MONDO:0008661), integrating clinical trials, primary human skin and PBMC transcriptomics, genetics, curated pathways, and audited biomedical relation extraction under a permissive CC-BY-4.0 core.",
     "xref": [
       "https://github.com/recepsirin/vitiligo-initiative",
       "https://huggingface.co/datasets/vitiligo-initiative/vitiligo-knowledge-graph",
       "https://doi.org/10.5281/zenodo.25288392"
     ],
-    "license": "CC-BY-4.0"
+    "consumes": [
+      "infores:clinicaltrials",
+      "infores:wikipathways",
+      "infores:pubtator",
+      "infores:goa",
+      "infores:open-targets",
+      "infores:cl",
+      "infores:gwas-catalog",
+      "infores:reactome"
+    ]
   },
   "bioregistry_entries": {
     "vitiligo.mechanism": {
