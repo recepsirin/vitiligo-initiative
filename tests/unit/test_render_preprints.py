@@ -75,7 +75,7 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     """All three manuscripts inline every SVG with zero leaked tokens, relative links, or raw LaTeX."""
     expected_svgs = {
         "vitiligo-methods-preprint-v2.0": 17,
-        "vitiligo-cellgemma-preprint-v1.0": 4,
+        "vitiligo-cellgemma-preprint-v1.0": 5,
         "vitiligo-forecasting-preprint-v0.3": 3,
         "vitiligo-kinome-technical-note-v1.1": 3,
     }
@@ -126,6 +126,12 @@ def test_real_methods_and_forecasting_preprints_render_cleanly() -> None:
     assert "NKG7" in cellgemma_html
     assert "sciplex" in cellgemma_html
     assert "10.5281/zenodo.25637393" in cellgemma_html
+    assert "Vitiligo-Bench v1.0" in cellgemma_html
+    assert "2,048" in cellgemma_html
+    assert cellgemma_html.count('class="table-caption"') == 4
+    assert cellgemma_html.count('class="table-block"') == 4
+    assert cellgemma_html.count('class="figure-block"') == 5
+    assert 'class="references-list"' in cellgemma_html
     assert "<h2>7. References</h2>" in cellgemma_html
 
     forecasting_html = rp.render_markdown_to_html(rp.DEFAULT_PREPRINTS[2][1])

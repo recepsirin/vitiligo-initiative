@@ -316,23 +316,77 @@ def _inline_local_svgs(html_body: str, md_path: Path) -> str:
         re.IGNORECASE,
     )
 
+    def _inject_svg_style(svg_tag_match: re.Match[str]) -> str:
+        tag = svg_tag_match.group(0)
+        responsive = "width:100%;height:auto;display:block;"
+        style_m = re.search(r'\bstyle="([^"]*)"', tag)
+        if style_m:
+            existing = style_m.group(1).strip().rstrip(";")
+            merged = f"{existing};{responsive}" if existing else responsive
+            return tag[: style_m.start()] + f'style="{merged}"' + tag[style_m.end() :]
+        return tag[:-1] + f' style="{responsive}">'
+
     def _replace(m: re.Match[str]) -> str:
         rel_src = html.unescape(m.group(1))
         svg_path = (md_path.parent / rel_src).resolve()
         if not svg_path.is_file():
             return m.group(0)
         svg_raw = svg_path.read_text(encoding="utf-8").strip()
-        # Strip XML declaration if present and make responsive inside print page
+        # Strip XML declaration if present and merge responsive sizing cleanly
         svg_raw = re.sub(r"<\?xml[^>]*\?>\s*", "", svg_raw)
-        svg_raw = re.sub(
-            r"<svg\b",
-            '<svg style="width:100%;height:auto;display:block;"',
-            svg_raw,
-            count=1,
-        )
+        svg_raw = re.sub(r"<svg\b[^>]*>", _inject_svg_style, svg_raw, count=1)
         return f'<figure class="preprint-figure">{svg_raw}</figure>'
 
     return img_re.sub(_replace, html_body)
+
+
+def _enhance_academic_blocks(html_body: str) -> str:
+    """Group figure+caption, table+caption+note, and reference lists for print pagination."""
+    # 1. Bind figure + immediately following Figure caption atomically
+    fig_re = re.compile(
+        r'(<figure class="preprint-figure">[\s\S]*?</figure>)\s*'
+        r"(<p><strong>Figure\s+\d+\.</strong>[\s\S]*?</p>)",
+    )
+    html_body = fig_re.sub(
+        lambda m: (
+            '<div class="figure-block">\n'
+            f"{m.group(1)}\n"
+            f'<p class="fig-caption">{m.group(2)[3:-4]}</p>\n'
+            "</div>"
+        ),
+        html_body,
+    )
+
+    # 2. Tag Table captions, optional Table notes, and keep compact tables (<=18 rows) unbroken
+    tbl_re = re.compile(
+        r"(?:(<p><strong>Table\s+\d+\.</strong>[\s\S]*?</p>)\s*)?"
+        r"(<table>[\s\S]*?</table>)"
+        r"(?:\s*(<p><em>(?:\*|\u2020|Notes?:)[\s\S]*?</p>))?",
+    )
+
+    def _wrap_table(m: re.Match[str]) -> str:
+        cap, tbl, note = m.group(1), m.group(2), m.group(3)
+        tbody_m = re.search(r"<tbody>([\s\S]*?)</tbody>", tbl)
+        row_count = len(re.findall(r"<tr\b", tbody_m.group(1))) if tbody_m else 0
+
+        parts: list[str] = []
+        if cap:
+            parts.append(f'<p class="table-caption">{cap[3:-4]}</p>')
+        parts.append(tbl)
+        if note:
+            parts.append(f'<p class="table-note">{note[3:-4]}</p>')
+
+        inner = "\n".join(parts)
+        if row_count <= 18:
+            return f'<div class="table-block">\n{inner}\n</div>'
+        return inner
+
+    html_body = tbl_re.sub(_wrap_table, html_body)
+
+    # 3. Style numbered References list distinctly from in-body numbered lists
+    ref_re = re.compile(r"(<h2>(?:\d+\.\s*)?References</h2>\s*)<ol>")
+    html_body = ref_re.sub(r'\1<ol class="references-list">', html_body)
+    return html_body
 
 
 def _rewrite_relative_repo_links(html_body: str, md_path: Path) -> str:
@@ -362,19 +416,19 @@ def _rewrite_relative_repo_links(html_body: str, md_path: Path) -> str:
 PRINT_CSS = """
 @page {
   size: letter portrait;
-  margin: 0.72in 0.72in 0.78in 0.72in;
+  margin: 0.60in 0.68in 0.66in 0.68in;
   @bottom-center {
     content: counter(page);
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-    font-size: 9pt;
-    color: #6b7280;
+    font-size: 8.5pt;
+    color: #64748b;
   }
 }
 * { box-sizing: border-box; }
 body {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 10.2pt;
-  line-height: 1.52;
+  font-size: 10pt;
+  line-height: 1.48;
   color: #111827;
   max-width: 820px;
   margin: 0 auto;
@@ -382,91 +436,189 @@ body {
   background: #ffffff;
 }
 @media print {
-  body { max-width: none; padding: 0; font-size: 9.6pt; }
+  body { max-width: none; padding: 0; font-size: 9.4pt; line-height: 1.45; }
 }
 h1, h2, h3, h4 {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   color: #0f172a;
   break-after: avoid;
   page-break-after: avoid;
+  hyphens: none;
 }
-h1 { font-size: 19pt; line-height: 1.22; margin: 0 0 10px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; }
-h2 { font-size: 13.5pt; margin: 22px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
-h3 { font-size: 11.2pt; margin: 16px 0 6px; }
-h4 { font-size: 10.2pt; margin: 12px 0 4px; }
-p { margin: 0 0 9px; text-align: left; }
-ul, ol { margin: 4px 0 10px; padding-left: 22px; }
-li { margin-bottom: 4px; }
-a { color: #1d4ed8; text-decoration: none; word-break: break-word; }
+h1 {
+  font-size: 16.5pt;
+  line-height: 1.22;
+  margin: 0 0 8px;
+  border-bottom: 1.8px solid #0f172a;
+  padding-bottom: 7px;
+  letter-spacing: -0.01em;
+}
+h1 + p {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 8.2pt;
+  line-height: 1.40;
+  color: #334155;
+  margin: 0 0 8px;
+  text-align: left;
+  hyphens: none;
+}
+h2 {
+  font-size: 11.8pt;
+  margin: 13px 0 5px;
+  border-bottom: 0.75px solid #cbd5e1;
+  padding-bottom: 3px;
+}
+h3 { font-size: 10.2pt; margin: 10px 0 4px; }
+h4 { font-size: 9.5pt; margin: 8px 0 3px; }
+p {
+  margin: 0 0 7px;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+  orphans: 3;
+  widows: 3;
+}
+ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+li { margin-bottom: 3px; text-align: left; hyphens: none; }
+a { color: #1d4ed8; text-decoration: none; word-break: break-word; hyphens: none; }
 code {
-  font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
-  font-size: 8.6pt;
-  background: #f1f5f9;
-  padding: 1px 4px;
-  border-radius: 3px;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.86em;
+  color: #1e293b;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  hyphens: none;
 }
+code.nowrap { white-space: nowrap; }
 pre {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 5px;
-  padding: 10px 12px;
+  border-radius: 4px;
+  padding: 8px 11px;
   overflow-x: auto;
-  font-size: 8.4pt;
-  line-height: 1.42;
+  font-size: 8.2pt;
+  line-height: 1.40;
   break-inside: avoid;
 }
-pre code { background: transparent; padding: 0; }
-hr { border: 0; border-top: 1px solid #d1d5db; margin: 16px 0; }
+pre code { background: transparent; padding: 0; color: #0f172a; }
+hr { border: 0; border-top: 1px solid #cbd5e1; margin: 9px 0 10px; }
+.table-block {
+  margin: 9px 0 11px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.table-caption {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 8.4pt;
+  line-height: 1.36;
+  color: #1e293b;
+  margin: 9px 0 4px;
+  text-align: left;
+  hyphens: none;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.table-block .table-caption { margin-top: 0; }
+.table-note {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 7.6pt;
+  line-height: 1.34;
+  color: #475569;
+  margin: 4px 0 0;
+  text-align: left;
+  hyphens: none;
+  break-before: avoid;
+  page-break-before: avoid;
+}
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 12px 0 14px;
+  margin: 8px 0 10px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-  font-size: 8.3pt;
-  line-height: 1.35;
+  font-size: 7.9pt;
+  line-height: 1.30;
   table-layout: auto;
+  border-top: 1.5px solid #0f172a;
+  border-bottom: 1.5px solid #0f172a;
 }
+.table-block table { margin: 0; }
+thead { display: table-header-group; }
+tbody tr { break-inside: avoid; page-break-inside: avoid; }
 th, td {
-  border: 1px solid #cbd5e1;
-  padding: 5px 7px;
+  border: none;
+  border-bottom: 0.5px solid #e2e8f0;
+  padding: 4px 6px;
   text-align: left;
   vertical-align: top;
   overflow-wrap: break-word;
   word-break: normal;
+  hyphens: none;
 }
-thead th { background: #f1f5f9; font-weight: 700; color: #0f172a; overflow-wrap: normal; }
-td:first-child { min-width: 78px; }
+thead th {
+  background: #f8fafc;
+  border-bottom: 1.1px solid #64748b;
+  font-weight: 700;
+  color: #0f172a;
+  overflow-wrap: normal;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: #fafcff; }
+td:first-child { min-width: 72px; }
 td:first-child code { white-space: nowrap; }
-td a, td code { overflow-wrap: anywhere; }
-tbody tr:nth-child(even) { background: #f8fafc; }
+td a { overflow-wrap: anywhere; }
+td code { overflow-wrap: break-word; }
+td[style*="text-align:right"] {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.figure-block {
+  margin: 9px 0 11px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
 .preprint-figure {
-  margin: 16px 0 8px;
-  padding: 10px;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
+  margin: 10px 0 5px;
+  padding: 6px;
+  border: 0.8px solid #e2e8f0;
+  border-radius: 5px;
   background: #ffffff;
   break-inside: avoid;
   page-break-inside: avoid;
   break-after: avoid;
   page-break-after: avoid;
 }
-.preprint-figure + p {
-  font-size: 9pt;
-  line-height: 1.44;
+.figure-block .preprint-figure { margin: 0 0 5px; }
+.preprint-figure + p,
+.fig-caption {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 8.2pt;
+  line-height: 1.38;
   color: #334155;
-  margin-bottom: 14px;
+  margin: 0 0 10px;
+  text-align: left;
+  hyphens: none;
   break-before: avoid;
   page-break-before: avoid;
 }
+.figure-block .fig-caption { margin-bottom: 0; }
 ol li { overflow-wrap: break-word; }
+ol.references-list li {
+  font-size: 8.3pt;
+  line-height: 1.33;
+  margin-bottom: 2.5px;
+  text-align: left;
+  hyphens: none;
+}
 .math-display {
-  margin: 10px 0 12px;
-  padding: 8px 12px;
+  margin: 8px 0 10px;
+  padding: 7px 11px;
   background: #f8fafc;
   border-left: 3px solid #2563eb;
   text-align: center;
   font-family: Georgia, 'Cambria Math', serif;
-  font-size: 10.2pt;
+  font-size: 9.8pt;
   overflow-x: auto;
   break-inside: avoid;
 }
@@ -506,7 +658,14 @@ def render_markdown_to_html(md_path: Path) -> str:
             val_html = md.render(val)
             body = body.replace(f"<p>{key}</p>", val_html).replace(key, val_html)
         elif val.startswith("`") and val.endswith("`"):
-            val_html = f"<code>{html.escape(val[1:-1])}</code>"
+            inner = val[1:-1]
+            escaped = html.escape(inner)
+            if len(inner) <= 18 and " " not in inner and "/" not in inner:
+                val_html = f'<code class="nowrap">{escaped}</code>'
+            elif len(inner) > 24 and "/" in inner:
+                val_html = f"<code>{escaped.replace('/', '/<wbr>')}</code>"
+            else:
+                val_html = f"<code>{escaped}</code>"
             body = body.replace(key, val_html)
         elif val.startswith('<div class="math-display">'):
             body = body.replace(f"<p>{key}</p>", val).replace(key, val)
@@ -514,6 +673,7 @@ def render_markdown_to_html(md_path: Path) -> str:
             body = body.replace(key, val)
 
     body = _inline_local_svgs(body, md_path)
+    body = _enhance_academic_blocks(body)
     body = _rewrite_relative_repo_links(body, md_path)
 
     title_match = re.search(r"^#\s+(.+)$", raw, re.MULTILINE)
